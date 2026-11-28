@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA321 interactive dimension explanation science
+
+The first interactive explanation is isolated because equal speeds and opposite directions alone do not guarantee momentum cancellation when masses differ. Interactive 02 now has an exact rational force and momentum dimension proof producer, frozen EN/MS/ZH explanation binding, original Serway source requirement, canonical eleventh V36 task and owner-only A37 admission after A1-A36. The private PDF and hosted CI are absent, so this snapshot claims no new academic acceptance or activity gate closure.
+
 ## 29 November 2026 — BSA320 MCQ09 complete explanation science
 
 MCQ09 now has a distinct exact spring-energy and rail-impulse proof producer. It binds the complete frozen EN/MS/ZH explanation, original Serway source, canonical task and ninth signed V36 row to owner-only A36 admission after A1-A35. The private PDF and hosted CI are absent from this snapshot, so no new academic acceptance or full activity gate closure is claimed.

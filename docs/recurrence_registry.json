@@ -12399,6 +12399,32 @@
       ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Host runs declared dependencies and exact-head CI, then original Serway MCQ09 source test, owner signed A36 admission and independent cross-head horizon readback. Snapshot tests confer no academic PASS and all 90 activity gates stay open."
+    },
+    {
+      "id": "BSA-20261129-321",
+      "class": "interactive02_dimension_explanation_science_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The frozen interactive 01 explanation makes an unsupported equal-speed momentum cancellation claim without equal masses. Isolate that task. Interactive 02 has a separate force versus momentum dimension claim needing a genuine source-bound producer after A36.",
+      "relatedIncidentIds": ["BSA-20261129-320", "BSA-20261127-293"],
+      "differenceFromLinkedIncident": "Two exact nonzero-force rational models independently derive change in momentum over time and distinguish force, momentum and velocity dimensions. Full frozen EN/MS/ZH explanation, original Serway source, canonical interactive 02 explanation task and eleventh signed V36 partition bind owner-only A37 after A1-A36 with cross-head readback.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/section91_dimension_match_explanation_proof.py",
+        "triggerMarker": "BSA321_CANONICAL_EXPLANATION_TASK_NOT_REDERIVED",
+        "remedyMarker": "independently_prove_dimension_explanation",
+        "normalEntryPoints": [
+          {"path":"app_generator/runtime/v3_autonomous_academic_advancement.py","marker":"admit_dimension_explanation(private=private)"},
+          {"path":"scripts/show_bosla_long_horizon.py","marker":"verify_dimension_explanation_across_git_heads"}
+        ]
+      },
+      "regressions": [
+        {"path":"tests/test_v92_dimension_explanation.py","kind":"python","marker":"test_exact_force_law_and_model_falsification"},
+        {"path":"tests/test_v92_dimension_explanation.py","kind":"python","marker":"test_frozen_locales_and_source_mutation"},
+        {"path":"tests/test_v92_dimension_explanation.py","kind":"python","marker":"test_partition_and_restart_falsification"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Host runs exact-head CI and real original Serway interactive 02 source test, then owner-only signed A37 admission and independent cross-head horizon readback. Frozen interactive 01 explanation remains isolated for scientific correction. Snapshot tests confer no academic PASS; all 90 activity gates remain open."
     }
   ]
 }

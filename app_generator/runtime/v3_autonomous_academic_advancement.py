@@ -97,6 +97,10 @@ from app_generator.runtime.v3_spring_buffer_explanation_academic_admission impor
     _FRONTIER as _SPRING_BUFFER_EXPLANATION_FRONTIER,
     admit_spring_buffer_explanation, verify_spring_buffer_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_dimension_explanation_academic_admission import (
+    _FRONTIER as _DIMENSION_EXPLANATION_FRONTIER,
+    admit_dimension_explanation, verify_dimension_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_outcome_driven_science_preflight import (
     preflight_next_a28_before_rebuild,
 )
@@ -469,12 +473,28 @@ def advance_all_eligible_academic_actions(
             or spring_verified["fullAcademicActivityPASS"]!=0
             or spring_verified["publicationAuthorized"] is not False):
             raise ValueError("BSA320_A1_A36_CHAIN_NOT_INDEPENDENTLY_REVERIFIED")
+        dimension_explanation=private/"long-horizon-development"/_DIMENSION_EXPLANATION_FRONTIER
+        if not dimension_explanation.exists() and not dimension_explanation.is_symlink():
+            admitted=admit_dimension_explanation(private=private)
+            if (admitted["independentlyAcceptedAcademicTasks"]!=37
+                or admitted["fullAcademicTasksStillOpen"]!=392):
+                raise ValueError("BSA321_DIMENSION_EXPLANATION_NOT_INDEPENDENTLY_ADMITTED")
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A37_DIMENSION_EXPLANATION_SCIENCE_TASK")
+            continue
+        dimension_verified=verify_dimension_explanation_across_git_heads(private=private)
+        if (dimension_verified["independentlyAcceptedAcademicTasks"]!=37
+            or dimension_verified["fullAcademicTasksStillOpen"]!=392
+            or dimension_verified["acceptedAcademicTaskIds"][:36]!=spring_verified["acceptedAcademicTaskIds"]
+            or dimension_verified["completeAcademicProofGatesStillOpen"]!=90
+            or dimension_verified["fullAcademicActivityPASS"]!=0
+            or dimension_verified["publicationAuthorized"] is not False):
+            raise ValueError("BSA321_A1_A37_CHAIN_NOT_INDEPENDENTLY_REVERIFIED")
         return {
-            "status":"BSA320_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA321_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":36,
-            "fullAcademicProofTasksStillOpen":393,
+            "academicProofTasksAccepted":37,
+            "fullAcademicProofTasksStillOpen":392,
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
