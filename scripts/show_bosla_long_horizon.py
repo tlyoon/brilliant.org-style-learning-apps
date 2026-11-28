@@ -875,6 +875,39 @@ def main() -> int:
             "nextActionStatus":"SOURCE_BOUND_TRILINGUAL_AND_VISUAL_PRODUCERS_REQUIRED",
             "publicationAuthorized":False,
         })
+    from app_generator.runtime.v3_contrast_explanation_academic_admission import (
+        _FRONTIER as _CONTRAST_EXPLANATION_FRONTIER,
+        verify_contrast_explanation_across_git_heads,
+    )
+    if (private/"long-horizon-development"/_CONTRAST_EXPLANATION_FRONTIER).exists():
+        try:
+            contrast=verify_contrast_explanation_across_git_heads(private=private)
+            if (outcome.get("academicProofTasksAccepted")!=37
+                or contrast["acceptedAcademicTaskIds"][:37]!=outcome.get("verifiedAcademicProofTaskIds")
+                or contrast["independentlyAcceptedAcademicTasks"]!=38
+                or contrast["fullAcademicTasksStillOpen"]!=391
+                or contrast["completeAcademicProofGatesStillOpen"]!=90
+                or contrast["fullAcademicActivityPASS"]!=0
+                or contrast["publicationAuthorized"] is not False):
+                raise ValueError("BSA322_A38_CANNOT_BYPASS_A1_A37")
+        except (OSError,ValueError,KeyError,TypeError,IndexError,ArithmeticError) as exc:
+            print(json.dumps({"status":"BOSLA_CONTRAST_EXPLANATION_SCIENCE_FRONTIER_UNTRUSTED",
+                              "errorClass":type(exc).__name__,
+                              "academicProofAcceptanceEstablished":False,
+                              "publicationAuthorized":False},sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_CONTRAST_EXPLANATION_SCIENCE_REVERIFIED",
+            "academicAcceptancesSource":"THIRTY_EIGHT_SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_SCIENCE_TASK_RECEIPTS",
+            "academicProofTasksAccepted":38,
+            "fullAcademicProofTasksStillOpen":391,
+            "completeAcademicProofGatesStillOpen":90,
+            "verifiedAcademicProofTaskIds":contrast["acceptedAcademicTaskIds"],
+            "academicContrastExplanationReceiptSha256":contrast["contrastExplanationReceiptSha256"],
+            "academicActivityPASS":0,
+            "nextActionStatus":"SOURCE_BOUND_TRILINGUAL_AND_VISUAL_PRODUCERS_REQUIRED",
+            "publicationAuthorized":False,
+        })
     print(json.dumps(outcome,sort_keys=True))
     return 0
 

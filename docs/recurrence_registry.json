@@ -12425,6 +12425,61 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Host runs exact-head CI and real original Serway interactive 02 source test, then owner-only signed A37 admission and independent cross-head horizon readback. Frozen interactive 01 explanation remains isolated for scientific correction. Snapshot tests confer no academic PASS; all 90 activity gates remain open."
+    },
+    {
+        "id": "BSA-20261129-322",
+        "class": "interactive04_complete_contrast_explanation_science_producer_missing",
+        "status": "active",
+        "rootCauseFamily": "academic-evidence",
+        "noveltyExplanation": "After A37, Interactive 04 complete contrast explanation had no distinct original-source exact physics proof or signed A38 admission. Interactive 01 unsafe equal-speed cancellation remains isolated.",
+        "relatedIncidentIds": [
+            "BSA-20261129-321",
+            "BSA-20261128-318"
+        ],
+        "differenceFromLinkedIncident": "Two independent equal-mass opposite-velocity Fraction models establish zero vector momentum and positive scalar kinetic energy; a third unequal-mass countermodel rejects cancellation from equal speeds alone. Full frozen EN/MS/ZH surface, original Serway source, canonical thirteenth V36 row and cross-head signed readback are required.",
+        "automaticRemedy": {
+            "runtimePath": "app_generator/validation/section91_energy_momentum_contrast_explanation_proof.py",
+            "triggerMarker": "BSA322_CANONICAL_EXPLANATION_TASK_NOT_REDERIVED",
+            "remedyMarker": "independently_prove_contrast_explanation",
+            "normalEntryPoints": [
+                {
+                    "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+                    "marker": "admit_contrast_explanation(private=private)"
+                },
+                {
+                    "path": "scripts/show_bosla_long_horizon.py",
+                    "marker": "verify_contrast_explanation_across_git_heads"
+                }
+            ]
+        },
+        "regressions": [
+            {
+                "path": "tests/test_v93_contrast_explanation.py",
+                "kind": "python",
+                "marker": "test_exact_countermodels_and_forged_witness"
+            },
+            {
+                "path": "tests/test_v93_contrast_explanation.py",
+                "kind": "python",
+                "marker": "test_frozen_locales_and_source_change"
+            },
+            {
+                "path": "tests/test_v93_contrast_explanation.py",
+                "kind": "python",
+                "marker": "test_signed_partition_and_cross_head_restart"
+            },
+            {
+                "path": "tests/test_v93_contrast_explanation.py",
+                "kind": "python",
+                "marker": "test_original_serway_and_signed_thirteenth_partition"
+            }
+        ],
+        "applicableEnvironments": [
+            "yoga6",
+            "github-ci"
+        ],
+        "lastValidatedDate": "2026-11-29",
+        "nextAction": "Host exact-head CI and private original Serway source test, then owner-only signed A38 admission after reverified A1-A37 and independent cross-head horizon readback. Snapshot tests do not establish academic PASS; Interactive 01 remains isolated and all 90 full activity gates remain open."
     }
   ]
 }

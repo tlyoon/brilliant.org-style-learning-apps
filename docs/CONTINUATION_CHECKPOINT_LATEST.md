@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-321 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-322 | ACTIVE
+
+> 29 NOV BSA322 Interactive 04 complete contrast explanation: exact equal-mass momentum cancellation and positive kinetic energy, plus unequal-mass falsification, are integrated with frozen EN/MS/ZH, original Serway source, thirteenth V36 row and owner-only A38 admission with cross-head readback. Private source and hosted CI are absent; no new academic PASS is claimed and all 90 activity gates remain OPEN. Interactive 01 stays isolated.
 
 > 29 NOV BSA321 interactive 02 dimension explanation: exact nonzero-force rational models, frozen trilingual explanation, eleventh signed V36 row and owner-only A37 admission with cross-head readback are integrated. Interactive 01 explanation is isolated because equal speeds alone do not make unequal-mass momenta cancel. Private original Serway PDF and hosted CI are absent; no new academic PASS is claimed and all 90 activity gates stay OPEN.
 
