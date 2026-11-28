@@ -12406,80 +12406,159 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The frozen interactive 01 explanation makes an unsupported equal-speed momentum cancellation claim without equal masses. Isolate that task. Interactive 02 has a separate force versus momentum dimension claim needing a genuine source-bound producer after A36.",
-      "relatedIncidentIds": ["BSA-20261129-320", "BSA-20261127-293"],
+      "relatedIncidentIds": [
+        "BSA-20261129-320",
+        "BSA-20261127-293"
+      ],
       "differenceFromLinkedIncident": "Two exact nonzero-force rational models independently derive change in momentum over time and distinguish force, momentum and velocity dimensions. Full frozen EN/MS/ZH explanation, original Serway source, canonical interactive 02 explanation task and eleventh signed V36 partition bind owner-only A37 after A1-A36 with cross-head readback.",
       "automaticRemedy": {
         "runtimePath": "app_generator/validation/section91_dimension_match_explanation_proof.py",
         "triggerMarker": "BSA321_CANONICAL_EXPLANATION_TASK_NOT_REDERIVED",
         "remedyMarker": "independently_prove_dimension_explanation",
         "normalEntryPoints": [
-          {"path":"app_generator/runtime/v3_autonomous_academic_advancement.py","marker":"admit_dimension_explanation(private=private)"},
-          {"path":"scripts/show_bosla_long_horizon.py","marker":"verify_dimension_explanation_across_git_heads"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "admit_dimension_explanation(private=private)"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "verify_dimension_explanation_across_git_heads"
+          }
         ]
       },
       "regressions": [
-        {"path":"tests/test_v92_dimension_explanation.py","kind":"python","marker":"test_exact_force_law_and_model_falsification"},
-        {"path":"tests/test_v92_dimension_explanation.py","kind":"python","marker":"test_frozen_locales_and_source_mutation"},
-        {"path":"tests/test_v92_dimension_explanation.py","kind":"python","marker":"test_partition_and_restart_falsification"}
+        {
+          "path": "tests/test_v92_dimension_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_force_law_and_model_falsification"
+        },
+        {
+          "path": "tests/test_v92_dimension_explanation.py",
+          "kind": "python",
+          "marker": "test_frozen_locales_and_source_mutation"
+        },
+        {
+          "path": "tests/test_v92_dimension_explanation.py",
+          "kind": "python",
+          "marker": "test_partition_and_restart_falsification"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Host runs exact-head CI and real original Serway interactive 02 source test, then owner-only signed A37 admission and independent cross-head horizon readback. Frozen interactive 01 explanation remains isolated for scientific correction. Snapshot tests confer no academic PASS; all 90 activity gates remain open."
     },
     {
-        "id": "BSA-20261129-322",
-        "class": "interactive04_complete_contrast_explanation_science_producer_missing",
-        "status": "active",
-        "rootCauseFamily": "academic-evidence",
-        "noveltyExplanation": "After A37, Interactive 04 complete contrast explanation had no distinct original-source exact physics proof or signed A38 admission. Interactive 01 unsafe equal-speed cancellation remains isolated.",
-        "relatedIncidentIds": [
-            "BSA-20261129-321",
-            "BSA-20261128-318"
-        ],
-        "differenceFromLinkedIncident": "Two independent equal-mass opposite-velocity Fraction models establish zero vector momentum and positive scalar kinetic energy; a third unequal-mass countermodel rejects cancellation from equal speeds alone. Full frozen EN/MS/ZH surface, original Serway source, canonical thirteenth V36 row and cross-head signed readback are required.",
-        "automaticRemedy": {
-            "runtimePath": "app_generator/validation/section91_energy_momentum_contrast_explanation_proof.py",
-            "triggerMarker": "BSA322_CANONICAL_EXPLANATION_TASK_NOT_REDERIVED",
-            "remedyMarker": "independently_prove_contrast_explanation",
-            "normalEntryPoints": [
-                {
-                    "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
-                    "marker": "admit_contrast_explanation(private=private)"
-                },
-                {
-                    "path": "scripts/show_bosla_long_horizon.py",
-                    "marker": "verify_contrast_explanation_across_git_heads"
-                }
-            ]
+      "id": "BSA-20261129-322",
+      "class": "interactive04_complete_contrast_explanation_science_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "After A37, Interactive 04 complete contrast explanation had no distinct original-source exact physics proof or signed A38 admission. Interactive 01 unsafe equal-speed cancellation remains isolated.",
+      "relatedIncidentIds": [
+        "BSA-20261129-321",
+        "BSA-20261128-318"
+      ],
+      "differenceFromLinkedIncident": "Two independent equal-mass opposite-velocity Fraction models establish zero vector momentum and positive scalar kinetic energy; a third unequal-mass countermodel rejects cancellation from equal speeds alone. Full frozen EN/MS/ZH surface, original Serway source, canonical thirteenth V36 row and cross-head signed readback are required.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/section91_energy_momentum_contrast_explanation_proof.py",
+        "triggerMarker": "BSA322_CANONICAL_EXPLANATION_TASK_NOT_REDERIVED",
+        "remedyMarker": "independently_prove_contrast_explanation",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "admit_contrast_explanation(private=private)"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "verify_contrast_explanation_across_git_heads"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v93_contrast_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_countermodels_and_forged_witness"
         },
-        "regressions": [
-            {
-                "path": "tests/test_v93_contrast_explanation.py",
-                "kind": "python",
-                "marker": "test_exact_countermodels_and_forged_witness"
-            },
-            {
-                "path": "tests/test_v93_contrast_explanation.py",
-                "kind": "python",
-                "marker": "test_frozen_locales_and_source_change"
-            },
-            {
-                "path": "tests/test_v93_contrast_explanation.py",
-                "kind": "python",
-                "marker": "test_signed_partition_and_cross_head_restart"
-            },
-            {
-                "path": "tests/test_v93_contrast_explanation.py",
-                "kind": "python",
-                "marker": "test_original_serway_and_signed_thirteenth_partition"
-            }
-        ],
-        "applicableEnvironments": [
-            "yoga6",
-            "github-ci"
-        ],
-        "lastValidatedDate": "2026-11-29",
-        "nextAction": "Host exact-head CI and private original Serway source test, then owner-only signed A38 admission after reverified A1-A37 and independent cross-head horizon readback. Snapshot tests do not establish academic PASS; Interactive 01 remains isolated and all 90 full activity gates remain open."
+        {
+          "path": "tests/test_v93_contrast_explanation.py",
+          "kind": "python",
+          "marker": "test_frozen_locales_and_source_change"
+        },
+        {
+          "path": "tests/test_v93_contrast_explanation.py",
+          "kind": "python",
+          "marker": "test_signed_partition_and_cross_head_restart"
+        },
+        {
+          "path": "tests/test_v93_contrast_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_thirteenth_partition"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Host exact-head CI and private original Serway source test, then owner-only signed A38 admission after reverified A1-A37 and independent cross-head horizon readback. Snapshot tests do not establish academic PASS; Interactive 01 remains isolated and all 90 full activity gates remain open."
+    },
+    {
+      "id": "BSA-20261129-323",
+      "class": "interactive03_complete_momentum_properties_explanation_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "Interactive 03 complete vector and dimensions explanation lacked a separate original-source exact proof and signed owner A39 admission after A38.",
+      "relatedIncidentIds": [
+        "BSA-20261129-322",
+        "BSA-20261129-321"
+      ],
+      "differenceFromLinkedIncident": "Two distinct rational two-component velocities with positive masses derive parallel nonzero momentum vectors and ML/T dimensions. Complete frozen EN/MS/ZH prompt and explanation, original selected Serway PDF, rederived candidate task, twelfth signed V36 row and cross-head receipt are required.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/section91_momentum_properties_explanation_proof.py",
+        "triggerMarker": "BSA323_CANONICAL_EXPLANATION_TASK_NOT_REDERIVED",
+        "remedyMarker": "independently_prove_momentum_properties_explanation",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "admit_momentum_properties_explanation(private=private)"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "verify_momentum_properties_explanation_across_git_heads"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v94_momentum_properties_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_countermodels_and_forged_witness"
+        },
+        {
+          "path": "tests/test_v94_momentum_properties_explanation.py",
+          "kind": "python",
+          "marker": "test_frozen_locales_and_source_change"
+        },
+        {
+          "path": "tests/test_v94_momentum_properties_explanation.py",
+          "kind": "python",
+          "marker": "test_signed_partition_and_cross_head_restart"
+        },
+        {
+          "path": "tests/test_v94_momentum_properties_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_twelfth_partition"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Host exact-head CI and owner-only original Serway source test, then signed A39 admission after independently reverified A1-A38 and cross-head horizon readback. Snapshot tests cannot claim academic PASS; all 90 complete activity gates remain open."
     }
   ]
 }

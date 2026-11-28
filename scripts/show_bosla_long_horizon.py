@@ -908,6 +908,39 @@ def main() -> int:
             "nextActionStatus":"SOURCE_BOUND_TRILINGUAL_AND_VISUAL_PRODUCERS_REQUIRED",
             "publicationAuthorized":False,
         })
+    from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
+        _FRONTIER as _MOMENTUM_PROPERTIES_EXPLANATION_FRONTIER,
+        verify_momentum_properties_explanation_across_git_heads,
+    )
+    if (private/"long-horizon-development"/_MOMENTUM_PROPERTIES_EXPLANATION_FRONTIER).exists():
+        try:
+            properties=verify_momentum_properties_explanation_across_git_heads(private=private)
+            if (outcome.get("academicProofTasksAccepted")!=38
+                or properties["acceptedAcademicTaskIds"][:38]!=outcome.get("verifiedAcademicProofTaskIds")
+                or properties["independentlyAcceptedAcademicTasks"]!=39
+                or properties["fullAcademicTasksStillOpen"]!=390
+                or properties["completeAcademicProofGatesStillOpen"]!=90
+                or properties["fullAcademicActivityPASS"]!=0
+                or properties["publicationAuthorized"] is not False):
+                raise ValueError("BSA323_A39_CANNOT_BYPASS_A1_A38")
+        except (OSError,ValueError,KeyError,TypeError,IndexError,ArithmeticError) as exc:
+            print(json.dumps({"status":"BOSLA_PROPERTIES_EXPLANATION_SCIENCE_FRONTIER_UNTRUSTED",
+                              "errorClass":type(exc).__name__,
+                              "academicProofAcceptanceEstablished":False,
+                              "publicationAuthorized":False},sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_PROPERTIES_EXPLANATION_SCIENCE_REVERIFIED",
+            "academicAcceptancesSource":"THIRTY_NINE_SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_SCIENCE_TASK_RECEIPTS",
+            "academicProofTasksAccepted":39,
+            "fullAcademicProofTasksStillOpen":390,
+            "completeAcademicProofGatesStillOpen":90,
+            "verifiedAcademicProofTaskIds":properties["acceptedAcademicTaskIds"],
+            "academicPropertiesExplanationReceiptSha256":properties["momentumPropertiesReceiptSha256"],
+            "academicActivityPASS":0,
+            "nextActionStatus":"SOURCE_BOUND_TRILINGUAL_AND_VISUAL_PRODUCERS_REQUIRED",
+            "publicationAuthorized":False,
+        })
     print(json.dumps(outcome,sort_keys=True))
     return 0
 
