@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-320 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-321 | ACTIVE
+
+> 29 NOV BSA321 interactive 02 dimension explanation: exact nonzero-force rational models, frozen trilingual explanation, eleventh signed V36 row and owner-only A37 admission with cross-head readback are integrated. Interactive 01 explanation is isolated because equal speeds alone do not make unequal-mass momenta cancel. Private original Serway PDF and hosted CI are absent; no new academic PASS is claimed and all 90 activity gates stay OPEN.
 
 > 29 NOV BSA320 MCQ09 complete explanation: exact rational spring energy and rail impulse producer, pinned trilingual explanation, ninth signed V36 row and owner-only A36 admission with cross-head readback are integrated. Snapshot falsification and restart checks pass. Private original Serway PDF and hosted CI are absent; no new academic PASS is claimed and all 90 full activity gates stay OPEN.
 

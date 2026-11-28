@@ -842,6 +842,39 @@ def main() -> int:
             "nextActionStatus":"SOURCE_BOUND_TRILINGUAL_AND_VISUAL_PRODUCERS_REQUIRED",
             "publicationAuthorized":False,
         })
+    from app_generator.runtime.v3_dimension_explanation_academic_admission import (
+        _FRONTIER as _DIMENSION_EXPLANATION_FRONTIER,
+        verify_dimension_explanation_across_git_heads,
+    )
+    if (private/"long-horizon-development"/_DIMENSION_EXPLANATION_FRONTIER).exists():
+        try:
+            dimension=verify_dimension_explanation_across_git_heads(private=private)
+            if (outcome.get("academicProofTasksAccepted")!=36
+                or dimension["acceptedAcademicTaskIds"][:36]!=outcome.get("verifiedAcademicProofTaskIds")
+                or dimension["independentlyAcceptedAcademicTasks"]!=37
+                or dimension["fullAcademicTasksStillOpen"]!=392
+                or dimension["completeAcademicProofGatesStillOpen"]!=90
+                or dimension["fullAcademicActivityPASS"]!=0
+                or dimension["publicationAuthorized"] is not False):
+                raise ValueError("BSA321_A37_CANNOT_BYPASS_A1_A36")
+        except (OSError,ValueError,KeyError,TypeError,IndexError,ArithmeticError) as exc:
+            print(json.dumps({"status":"BOSLA_DIMENSION_EXPLANATION_SCIENCE_FRONTIER_UNTRUSTED",
+                              "errorClass":type(exc).__name__,
+                              "academicProofAcceptanceEstablished":False,
+                              "publicationAuthorized":False},sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_DIMENSION_EXPLANATION_SCIENCE_REVERIFIED",
+            "academicAcceptancesSource":"THIRTY_SEVEN_SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_SCIENCE_TASK_RECEIPTS",
+            "academicProofTasksAccepted":37,
+            "fullAcademicProofTasksStillOpen":392,
+            "completeAcademicProofGatesStillOpen":90,
+            "verifiedAcademicProofTaskIds":dimension["acceptedAcademicTaskIds"],
+            "academicDimensionExplanationReceiptSha256":dimension["dimensionExplanationReceiptSha256"],
+            "academicActivityPASS":0,
+            "nextActionStatus":"SOURCE_BOUND_TRILINGUAL_AND_VISUAL_PRODUCERS_REQUIRED",
+            "publicationAuthorized":False,
+        })
     print(json.dumps(outcome,sort_keys=True))
     return 0
 

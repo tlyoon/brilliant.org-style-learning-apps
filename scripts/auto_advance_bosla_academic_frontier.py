@@ -45,6 +45,9 @@ from app_generator.runtime.v3_isolated_pair_explanation_academic_admission impor
 from app_generator.runtime.v3_spring_buffer_explanation_academic_admission import (
     verify_spring_buffer_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_dimension_explanation_academic_admission import (
+    verify_dimension_explanation_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -67,7 +70,7 @@ def main(argv:list[str]|None=None)->int:
             read_long_horizon_development,
         )
         state=read_long_horizon_development(private)
-        verified=verify_spring_buffer_explanation_across_git_heads(private=private)
+        verified=verify_dimension_explanation_across_git_heads(private=private)
         if (state["gitHead"]!=result["currentGitHead"]
             or verified["independentlyAcceptedAcademicTasks"]!=
                result["academicProofTasksAccepted"]
