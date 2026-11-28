@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA323 Interactive 03 momentum properties explanation
+
+The A39 producer derives two exact rational vector momentum models and ML/T dimensions for the complete Interactive 03 explanation. Frozen EN/MS/ZH surfaces, the original selected Serway source, twelfth signed V36 row and independent A1–A38 chain bind owner-only admission and cross-head readback. This snapshot has no private source or hosted CI, so academic acceptance and all 90 activity gates remain open.
+
 ## 29 November 2026 — BSA322 Interactive 04 complete contrast explanation
 
 The source-bound A38 producer proves the complete frozen Interactive 04 explanation using two exact equal-mass opposite-velocity momentum/energy models and an unequal-mass negative control. Owner admission binds the original Serway source, thirteenth V36 row, signed A1-A37 chain and independent cross-head readback. The private PDF and hosted CI are absent here, so no academic acceptance is claimed; Interactive 01 remains isolated and all 90 full activity gates remain OPEN.

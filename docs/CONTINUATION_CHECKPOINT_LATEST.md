@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-322 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-323 | ACTIVE
+
+> 29 NOV BSA323 Interactive 03 complete momentum-properties explanation: exact rational vector and ML/T models, frozen EN/MS/ZH surfaces, original Serway source and twelfth V36 row feed owner-only A39 admission with cross-head readback. Snapshot tests pass; private source, CI and signed owner acceptance remain pending. All 90 activity gates stay OPEN.
 
 > 29 NOV BSA322 Interactive 04 complete contrast explanation: exact equal-mass momentum cancellation and positive kinetic energy, plus unequal-mass falsification, are integrated with frozen EN/MS/ZH, original Serway source, thirteenth V36 row and owner-only A38 admission with cross-head readback. Private source and hosted CI are absent; no new academic PASS is claimed and all 90 activity gates remain OPEN. Interactive 01 stays isolated.
 

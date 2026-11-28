@@ -105,6 +105,11 @@ from app_generator.runtime.v3_contrast_explanation_academic_admission import (
     _FRONTIER as _CONTRAST_EXPLANATION_FRONTIER,
     admit_contrast_explanation, verify_contrast_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
+    _FRONTIER as _MOMENTUM_PROPERTIES_EXPLANATION_FRONTIER,
+    admit_momentum_properties_explanation,
+    verify_momentum_properties_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_outcome_driven_science_preflight import (
     preflight_next_a28_before_rebuild,
 )
@@ -509,12 +514,28 @@ def advance_all_eligible_academic_actions(
             or contrast_verified["fullAcademicActivityPASS"]!=0
             or contrast_verified["publicationAuthorized"] is not False):
             raise ValueError("BSA322_A1_A38_CHAIN_NOT_INDEPENDENTLY_REVERIFIED")
+        properties_frontier=private/"long-horizon-development"/_MOMENTUM_PROPERTIES_EXPLANATION_FRONTIER
+        if not properties_frontier.exists() and not properties_frontier.is_symlink():
+            admitted=admit_momentum_properties_explanation(private=private)
+            if (admitted["independentlyAcceptedAcademicTasks"]!=39
+                or admitted["fullAcademicTasksStillOpen"]!=390):
+                raise ValueError("BSA323_PROPERTIES_EXPLANATION_NOT_INDEPENDENTLY_ADMITTED")
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A39_PROPERTIES_EXPLANATION_SCIENCE_TASK")
+            continue
+        properties_verified=verify_momentum_properties_explanation_across_git_heads(private=private)
+        if (properties_verified["independentlyAcceptedAcademicTasks"]!=39
+            or properties_verified["fullAcademicTasksStillOpen"]!=390
+            or properties_verified["acceptedAcademicTaskIds"][:38]!=contrast_verified["acceptedAcademicTaskIds"]
+            or properties_verified["completeAcademicProofGatesStillOpen"]!=90
+            or properties_verified["fullAcademicActivityPASS"]!=0
+            or properties_verified["publicationAuthorized"] is not False):
+            raise ValueError("BSA323_A1_A39_CHAIN_NOT_INDEPENDENTLY_REVERIFIED")
         return {
-            "status":"BSA322_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA323_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":38,
-            "fullAcademicProofTasksStillOpen":391,
+            "academicProofTasksAccepted":39,
+            "fullAcademicProofTasksStillOpen":390,
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
