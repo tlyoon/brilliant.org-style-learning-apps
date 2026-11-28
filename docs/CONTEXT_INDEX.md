@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA322 Interactive 04 complete contrast explanation
+
+The source-bound A38 producer proves the complete frozen Interactive 04 explanation using two exact equal-mass opposite-velocity momentum/energy models and an unequal-mass negative control. Owner admission binds the original Serway source, thirteenth V36 row, signed A1-A37 chain and independent cross-head readback. The private PDF and hosted CI are absent here, so no academic acceptance is claimed; Interactive 01 remains isolated and all 90 full activity gates remain OPEN.
+
 ## 29 November 2026 — BSA321 interactive dimension explanation science
 
 The first interactive explanation is isolated because equal speeds and opposite directions alone do not guarantee momentum cancellation when masses differ. Interactive 02 now has an exact rational force and momentum dimension proof producer, frozen EN/MS/ZH explanation binding, original Serway source requirement, canonical eleventh V36 task and owner-only A37 admission after A1-A36. The private PDF and hosted CI are absent, so this snapshot claims no new academic acceptance or activity gate closure.
