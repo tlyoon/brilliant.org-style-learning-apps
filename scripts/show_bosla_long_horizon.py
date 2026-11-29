@@ -95,6 +95,11 @@ from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission
     _FRONTIER as _EQUAL_SPEED_EXPLANATION_MEANING_FRONTIER,
     verify_equal_speed_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_equal_speed_option_meaning_academic_admission import (
+    _COUNT as _EQUAL_SPEED_OPTION_MEANING_COUNT,
+    _FRONTIER as _EQUAL_SPEED_OPTION_MEANING_FRONTIER,
+    verify_equal_speed_option_meaning_across_git_heads,
+)
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
@@ -1542,6 +1547,35 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicEqualSpeedExplanationMeaningReceiptSha256":equal_speed_meaning["equalSpeedExplanationMeaningReceiptSha256"],
             "nextUnfinishedDevelopmentAction":"PROVE_MCQ06_CORRECT_OPTION_TRILINGUAL_MEANING",
+            "nextActionStatus":"A58_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    equal_speed_option_path = private / "long-horizon-development" / _EQUAL_SPEED_OPTION_MEANING_FRONTIER
+    if equal_speed_option_path.exists() or equal_speed_option_path.is_symlink():
+        try:
+            equal_speed_option = verify_equal_speed_option_meaning_across_git_heads(private=private)
+            validate_independent_stage(result=equal_speed_option, head=outcome["gitHead"],
+                                       expected_count=_EQUAL_SPEED_OPTION_MEANING_COUNT)
+            ids = equal_speed_option["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _EQUAL_SPEED_EXPLANATION_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA344_A58_CANNOT_BYPASS_A57_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_EQUAL_SPEED_OPTION_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_EQUAL_SPEED_OPTION_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":equal_speed_option["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":equal_speed_option["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicEqualSpeedOptionMeaningReceiptSha256":equal_speed_option["equalSpeedOptionMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_MCQ06_PROMPT_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })
