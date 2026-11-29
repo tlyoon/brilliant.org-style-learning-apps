@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-338 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-339 | ACTIVE
+
+> 30 NOV BSA339 implements A53 for the complete MCQ04 correct-answer label in EN/MS/ZH. Exact opposed-motion models derive zero total vector momentum and positive total kinetic energy for equal masses at equal opposite speeds. Admission binds the original Serway PDF, the canonical fourth signed V36 option row and verified A52. The Malay prompt leaves equal mass ambiguous, so prompt equivalence stays open. Hosted CI, original-source admission and cross-head readback are pending. MCQ05 explanation equivalence follows verified A53. All 90 full activity gates stay open.
 
 > 30 NOV BSA338 implements A52 for the complete MCQ04 explanation in EN/MS/ZH. Exact models derive possible vector cancellation during motion and positive additive kinetic energy. Admission binds the original Serway PDF, the canonical fourth signed V36 row and verified A51. Exact hosted CI, original-source reproof and signed cross-head readback are pending. MCQ04 correct-answer equivalence follows verified A52. All 90 full activity gates stay open.
 
