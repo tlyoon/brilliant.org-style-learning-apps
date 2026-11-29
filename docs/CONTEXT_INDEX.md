@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA337 MCQ03 prompt trilingual meaning
+
+A51 checks that the complete English, Malay and Chinese questions ask how net force relates to the probe's linear momentum under constant nonzero force along its motion. Exact vector models derive the instantaneous relation and isolate the conditions for steady magnitude growth. Admission binds the original Serway PDF, frozen V20 candidate, canonical third signed V36 prompt row and independently reverified A50. Exact hosted CI and original-source admission and readback are pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA336 MCQ03 correct-answer trilingual meaning
 
 A50 verifies the full English, Malay and Chinese correct-answer label using the original Serway momentum law, exact vector growth and a varying-force control for the instantaneous rate. Owner admission requires the distinct option-label row in the third signed V36 partition and independently reverified A49. Hosted CI, original-source admission and cross-head readback remain pending. All 90 full activity gates stay open.
