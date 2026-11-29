@@ -110,6 +110,11 @@ from app_generator.runtime.v3_conservation_derivation_explanation_academic_admis
     admit_conservation_derivation_explanation,
     verify_conservation_derivation_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_signed_momentum_ranking_explanation_academic_admission import (
+    _FRONTIER as _SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER,
+    admit_signed_momentum_ranking_explanation,
+    verify_signed_momentum_ranking_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
 )
@@ -533,18 +538,34 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA324_A40_AND_PREVIOUS_38_TASKS_NOT_INDEPENDENTLY_REVERIFIED")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A40_CONSERVATION_DERIVATION_EXPLANATION_SCIENCE_TASK")
+        ranking_frontier = private / "long-horizon-development" / _SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER
+        needs_admission = not (ranking_frontier.exists() or ranking_frontier.is_symlink())
+        if needs_admission:
+            ranking = admit_signed_momentum_ranking_explanation(private=private)
+        else:
+            ranking = verify_signed_momentum_ranking_explanation_across_git_heads(private=private)
+        if (ranking["currentGitHead"] != head
+                or ranking["independentlyAcceptedAcademicTasks"] != 40
+                or ranking["fullAcademicTasksStillOpen"] != 389
+                or ranking["acceptedAcademicTaskIds"][:-1] != derivation["acceptedAcademicTaskIds"]
+                or ranking["completeAcademicProofGatesStillOpen"] != 90
+                or ranking["fullAcademicActivityPASS"] != 0
+                or ranking["publicationAuthorized"] is not False):
+            raise ValueError("BSA327_A41_AND_PREVIOUS_39_TASKS_NOT_INDEPENDENTLY_REVERIFIED")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A41_SIGNED_MOMENTUM_RANKING_EXPLANATION_SCIENCE_TASK")
         return {
-            "status":"BSA324_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA327_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":derivation["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":derivation["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":ranking["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":ranking["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
             "isolatedScientificProofs":{"A39":_PROPERTIES_ISOLATION},
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE_06_MOMENTUM_COMPONENT_RANKING_EXPLANATION_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE_07_EQUAL_ENERGY_MOMENTUM_MAGNITUDE_EXPLANATION_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
