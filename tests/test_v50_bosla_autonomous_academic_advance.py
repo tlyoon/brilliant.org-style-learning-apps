@@ -40,6 +40,7 @@ class AutonomousAcademicFlow(TestCase):
             owner.mkdir(parents=True)
             state={"head":"c"*40 if previous_head else HEAD}
             calls=[]
+            task_ids = [f"{i:064x}" for i in range(1, 46) if i != 39]
             def latest(path):
                 return {"gitHead":state["head"],"proposalSha256":PROPOSAL}
             def worker(repo):
@@ -252,7 +253,7 @@ class AutonomousAcademicFlow(TestCase):
             speed_verify_patch=patch.object(auto,"verify_equal_speed_explanation_across_git_heads",
                 return_value={"independentlyAcceptedAcademicTasks":33,
                               "fullAcademicTasksStillOpen":396,
-                              "acceptedAcademicTaskIds":[str(i) for i in range(33)],
+                              "acceptedAcademicTaskIds":task_ids[:33],
                               "completeAcademicProofGatesStillOpen":90,
                               "fullAcademicActivityPASS":0,
                               "publicationAuthorized":False})
@@ -271,7 +272,7 @@ class AutonomousAcademicFlow(TestCase):
             energy_explanation_verify_patch=patch.object(auto,"verify_equal_energy_explanation_across_git_heads",
                 return_value={"independentlyAcceptedAcademicTasks":34,
                               "fullAcademicTasksStillOpen":395,
-                              "acceptedAcademicTaskIds":[str(i) for i in range(33)]+["new"],
+                              "acceptedAcademicTaskIds":task_ids[:34],
                               "completeAcademicProofGatesStillOpen":90,
                               "fullAcademicActivityPASS":0,
                               "publicationAuthorized":False})
@@ -290,7 +291,7 @@ class AutonomousAcademicFlow(TestCase):
             pair_explanation_verify_patch=patch.object(auto,"verify_isolated_pair_explanation_across_git_heads",
                 return_value={"independentlyAcceptedAcademicTasks":35,
                               "fullAcademicTasksStillOpen":394,
-                              "acceptedAcademicTaskIds":[str(i) for i in range(33)]+["new","new35"],
+                              "acceptedAcademicTaskIds":task_ids[:35],
                               "completeAcademicProofGatesStillOpen":90,
                               "fullAcademicActivityPASS":0,
                               "publicationAuthorized":False})
@@ -309,7 +310,7 @@ class AutonomousAcademicFlow(TestCase):
             spring_explanation_verify_patch=patch.object(auto,"verify_spring_buffer_explanation_across_git_heads",
                 return_value={"independentlyAcceptedAcademicTasks":36,
                               "fullAcademicTasksStillOpen":393,
-                              "acceptedAcademicTaskIds":[str(i) for i in range(33)]+["new","new35","new36"],
+                              "acceptedAcademicTaskIds":task_ids[:36],
                               "completeAcademicProofGatesStillOpen":90,
                               "fullAcademicActivityPASS":0,
                               "publicationAuthorized":False})
@@ -328,7 +329,7 @@ class AutonomousAcademicFlow(TestCase):
             dimension_explanation_verify_patch=patch.object(auto,"verify_dimension_explanation_across_git_heads",
                 return_value={"independentlyAcceptedAcademicTasks":37,
                               "fullAcademicTasksStillOpen":392,
-                              "acceptedAcademicTaskIds":[str(i) for i in range(33)]+["new","new35","new36","new37"],
+                              "acceptedAcademicTaskIds":task_ids[:37],
                               "completeAcademicProofGatesStillOpen":90,
                               "fullAcademicActivityPASS":0,
                               "publicationAuthorized":False})
@@ -347,7 +348,7 @@ class AutonomousAcademicFlow(TestCase):
             contrast_explanation_verify_patch=patch.object(auto,"verify_contrast_explanation_across_git_heads",
                 return_value={"independentlyAcceptedAcademicTasks":38,
                               "fullAcademicTasksStillOpen":391,
-                              "acceptedAcademicTaskIds":[str(i) for i in range(33)]+["new","new35","new36","new37","new38"],
+                              "acceptedAcademicTaskIds":task_ids[:38],
                               "completeAcademicProofGatesStillOpen":90,
                               "fullAcademicActivityPASS":0,
                               "publicationAuthorized":False})
@@ -359,8 +360,7 @@ class AutonomousAcademicFlow(TestCase):
                 "currentGitHead": HEAD,
                 "independentlyAcceptedAcademicTasks": 39,
                 "fullAcademicTasksStillOpen": 390,
-                "acceptedAcademicTaskIds": [str(i) for i in range(33)] +
-                ["new", "new35", "new36", "new37", "new38", "new40"],
+                "acceptedAcademicTaskIds": task_ids[:39],
                 "completeAcademicProofGatesStillOpen": 90,
                 "fullAcademicActivityPASS": 0,
                 "publicationAuthorized": False,
@@ -379,7 +379,7 @@ class AutonomousAcademicFlow(TestCase):
                 **derivation_readback,
                 "independentlyAcceptedAcademicTasks": 40,
                 "fullAcademicTasksStillOpen": 389,
-                "acceptedAcademicTaskIds": [*derivation_readback["acceptedAcademicTaskIds"], "new41"],
+                "acceptedAcademicTaskIds": task_ids[:40],
             }
 
             def ranking_admit(private):
@@ -395,7 +395,7 @@ class AutonomousAcademicFlow(TestCase):
                 **ranking_readback,
                 "independentlyAcceptedAcademicTasks": 41,
                 "fullAcademicTasksStillOpen": 388,
-                "acceptedAcademicTaskIds": [*ranking_readback["acceptedAcademicTaskIds"], "new42"],
+                "acceptedAcademicTaskIds": task_ids[:41],
             }
 
             def magnitude_admit(private):
@@ -412,7 +412,7 @@ class AutonomousAcademicFlow(TestCase):
                 **magnitude_readback,
                 "independentlyAcceptedAcademicTasks": 42,
                 "fullAcademicTasksStillOpen": 387,
-                "acceptedAcademicTaskIds": [*magnitude_readback["acceptedAcademicTaskIds"], "new43"],
+                "acceptedAcademicTaskIds": task_ids[:42],
             }
 
             def selection_admit(private):
@@ -429,7 +429,7 @@ class AutonomousAcademicFlow(TestCase):
                 **selection_readback,
                 "independentlyAcceptedAcademicTasks": 43,
                 "fullAcademicTasksStillOpen": 386,
-                "acceptedAcademicTaskIds": [*selection_readback["acceptedAcademicTaskIds"], "new44"],
+                "acceptedAcademicTaskIds": task_ids[:43],
             }
 
             def mechanics_admit(private):
@@ -441,6 +441,24 @@ class AutonomousAcademicFlow(TestCase):
             self.enterContext(patch.object(auto, "admit_mechanics_models_explanation", side_effect=mechanics_admit))
             self.enterContext(patch.object(auto, "verify_mechanics_models_explanation_across_git_heads",
                                            return_value=mechanics_readback))
+            meaning_readback = {
+                **mechanics_readback,
+                "status": "SYNTHETIC_VECTOR_OPTION_MEANING_REVERIFIED",
+                "independentlyAcceptedAcademicTasks": 44,
+                "fullAcademicTasksStillOpen": 385,
+                "acceptedAcademicTaskIds": task_ids,
+                "newProviderCalls": 0,
+            }
+
+            def meaning_admit(private):
+                calls.append("a45")
+                frontier = private / "long-horizon-development" / auto._VECTOR_OPTION_MEANING_FRONTIER
+                frontier.write_text("{}")
+                return meaning_readback
+
+            self.enterContext(patch.object(auto, "admit_vector_option_meaning", side_effect=meaning_admit))
+            self.enterContext(patch.object(auto, "verify_vector_option_meaning_across_git_heads",
+                                           return_value=meaning_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -523,20 +541,21 @@ class AutonomousAcademicFlow(TestCase):
 
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
-        self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44"])
-        self.assertEqual(result["academicProofTasksAccepted"],43)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],386)
+        self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44","a45"])
+        self.assertEqual(result["academicProofTasksAccepted"],44)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],385)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
         self.assertEqual(result["isolatedScientificProofs"], {"A39": auto._PROPERTIES_ISOLATION})
+        self.assertEqual(result["isolatedTrilingualProofs"], {"MCQ01_PROMPT": auto._PROMPT_ISOLATION})
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
-        self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44"])
+        self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44","a45"])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],43)
-        self.assertEqual(second["academicProofTasksAccepted"],43)
+        self.assertEqual(first["academicProofTasksAccepted"],44)
+        self.assertEqual(second["academicProofTasksAccepted"],44)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):
