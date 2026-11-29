@@ -1,4 +1,10 @@
 
+## BSA347 A61 MCQ07 correct-answer trilingual meaning
+
+The producer interprets each complete EN/MS/ZH correct answer label and derives the momentum magnitude ordering from `|p|² = 2mK` at common positive kinetic energy. Exact models cover opposite headings, equal mass, stationary motion and an unequal-energy reversal. Admission requires the original Serway PDF, frozen V20 candidate, canonical correct-option task in the seventh signed V36 partition and independently verified A60. The controller reruns the proof at the origin and current heads, and the progress verifier can retain A60 if A61 fails.
+
+The read-only Yoga6 test `test_original_serway_and_signed_seventh_partition_reprove_equal_energy_option_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source admission and independent readback are pending. MCQ07 prompt equivalence remains a separate task. All 90 full activity gates are open.
+
 ## BSA346 A60 MCQ07 explanation trilingual meaning
 
 A60 checks the full English, Malay and Chinese MCQ07 explanations. At equal positive kinetic energy, the lighter object moves faster and the heavier object has greater momentum magnitude. Exact controls verify vector momentum, quadratic energy scaling and the scope of equal positive energy. Owner admission requires original Serway reproof, the distinct canonical explanation equivalence row in the seventh signed V36 partition and independently verified A59. Exact hosted CI, signed owner admission and cross-head readback are pending. All 90 full activity gates remain open.

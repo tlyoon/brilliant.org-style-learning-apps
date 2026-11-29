@@ -13845,6 +13845,111 @@
       ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway test against the seventh signed V36 partition. The normal owner controller admits A60 after independently verified A59 and reruns the proof at the origin and current heads. MCQ07 correct-option equivalence follows verified A60. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-347",
+      "class": "mcq07_equal_energy_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner classified the failure as a local implementation defect without an exact error marker. The tracked controller ends after A60 and lacks MCQ07 correct answer label admission.",
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261130-344",
+        "BSA-20261130-346"
+      ],
+      "differenceFromLinkedIncident": "A60 establishes MCQ07 explanation equivalence. A61 interprets the distinct correct label, proves its momentum magnitude ordering even with opposite headings, and matches its own canonical ID in the seventh signed V36 partition.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_equal_energy_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA347_V36_EQUAL_ENERGY_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_equal_energy_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_equal_energy_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_equal_energy_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_equal_energy_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_equal_energy_option_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_labels_and_exact_magnitude_controls"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_label_drift_and_incomplete_labels_fail"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_momentum_and_kinetic_energy_faults_fail"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_source_pin_premises_anchor_and_changes_during_extraction"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_interrupted_admission_and_read_only_cross_head_reproof"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_row_cannot_authorize_correct_option"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_duplicate_current_option_row_isolated_without_losing_a60"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_model_digest_are_reverified"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_a61_readback_and_horizon_requires_a60_chain"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_recurrence_contract_covers_normal_dispatch"
+        },
+        {
+          "path": "tests/test_v116_equal_energy_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_seventh_partition_reprove_equal_energy_option_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the seventh signed V36 correct option row. The normal owner controller admits A61 after independent A60 readback and rederives the option on the origin and current heads. The MCQ07 prompt remains a separate task. All 90 full activity gates stay open."
     }
   ]
 }
