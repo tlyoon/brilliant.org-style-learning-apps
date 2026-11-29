@@ -1,3 +1,7 @@
+## BSA328 A42 Interactive 07 momentum magnitude ranking
+
+The complete explanation compares momentum magnitudes at the same positive kinetic energy. The proof eliminates speed to derive `|v|² = 2K/m` and `|p|² = 2mK`, then verifies two exact models at the declared mass ratios. It binds the V20 prompt, explanation and labels in EN/MS/ZH and uses the canonical task ID in the sixteenth signed V36 partition. Run exact-head hosted CI and the read-only owner test against the original selected Serway PDF. The normal controller admits A42 after A1–A38, A40 and A41, and independently reopens both code heads. A39 remains isolated. The next separate task is the Interactive 08 conservation explanation. All 90 full activity gates stay open.
+
 ## BSA327 A41 Interactive 06 signed momentum ranking
 
 The frozen V20 prompt compares signed x-components at equal positive kinetic energy. The proof derives `p_x |p_x| = sign(v_x) 2 m K` and checks two exact models where ranking by magnitude puts the reverse glider above the light forward glider. It validates all three locales of the prompt, item labels and explanation and matches the canonical explanation task to the fifteenth signed V36 partition. Run exact-head CI and the read-only owner test against the private original Serway PDF. Normal continuation admits A41 after A1-A38 and A40 and independently reopens origin and current heads. A39 remains isolated and all 90 full activity gates stay open.

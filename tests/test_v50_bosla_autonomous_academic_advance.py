@@ -391,6 +391,23 @@ class AutonomousAcademicFlow(TestCase):
             self.enterContext(patch.object(auto, "admit_signed_momentum_ranking_explanation", side_effect=ranking_admit))
             self.enterContext(patch.object(auto, "verify_signed_momentum_ranking_explanation_across_git_heads",
                                          return_value=ranking_readback))
+            magnitude_readback = {
+                **ranking_readback,
+                "independentlyAcceptedAcademicTasks": 41,
+                "fullAcademicTasksStillOpen": 388,
+                "acceptedAcademicTaskIds": [*ranking_readback["acceptedAcademicTaskIds"], "new42"],
+            }
+
+            def magnitude_admit(private):
+                calls.append("a42")
+                frontier = private / "long-horizon-development" / auto._MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_FRONTIER
+                frontier.write_text("{}")
+                return magnitude_readback
+
+            self.enterContext(patch.object(auto, "admit_momentum_magnitude_ranking_explanation",
+                                           side_effect=magnitude_admit))
+            self.enterContext(patch.object(auto, "verify_momentum_magnitude_ranking_explanation_across_git_heads",
+                                           return_value=magnitude_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -473,9 +490,9 @@ class AutonomousAcademicFlow(TestCase):
 
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
-        self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41"])
-        self.assertEqual(result["academicProofTasksAccepted"],40)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],389)
+        self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42"])
+        self.assertEqual(result["academicProofTasksAccepted"],41)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],388)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
@@ -483,10 +500,10 @@ class AutonomousAcademicFlow(TestCase):
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
-        self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41"])
+        self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42"])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],40)
-        self.assertEqual(second["academicProofTasksAccepted"],40)
+        self.assertEqual(first["academicProofTasksAccepted"],41)
+        self.assertEqual(second["academicProofTasksAccepted"],41)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):

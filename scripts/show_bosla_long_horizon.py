@@ -16,6 +16,10 @@ from app_generator.runtime.v3_signed_momentum_ranking_explanation_academic_admis
     _FRONTIER as _SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER,
     verify_signed_momentum_ranking_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_admission import (
+    _FRONTIER as _MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_FRONTIER,
+    verify_momentum_magnitude_ranking_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
 )
@@ -985,7 +989,40 @@ def main() -> int:
             "fullAcademicProofTasksStillOpen":ranking["fullAcademicTasksStillOpen"],
             "verifiedAcademicProofTaskIds":ids,
             "academicSignedMomentumRankingExplanationReceiptSha256":ranking["signedMomentumRankingExplanationReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE_07_EQUAL_ENERGY_MOMENTUM_MAGNITUDE_EXPLANATION",
+            "nextUnfinishedDevelopmentAction":"ADMIT_INTERACTIVE_07_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION",
+            "nextActionStatus":"A42_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    magnitude_path = private / "long-horizon-development" / _MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_FRONTIER
+    if magnitude_path.exists() or magnitude_path.is_symlink():
+        try:
+            magnitude = verify_momentum_magnitude_ranking_explanation_across_git_heads(private=private)
+            ids = magnitude["acceptedAcademicTaskIds"]
+            if (magnitude["currentGitHead"] != outcome["gitHead"]
+                    or outcome["academicProofTasksAccepted"] != 40
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")
+                    or magnitude["independentlyAcceptedAcademicTasks"] != 41
+                    or magnitude["fullAcademicTasksStillOpen"] != 388
+                    or magnitude["completeAcademicProofGatesStillOpen"] != 90
+                    or magnitude["fullAcademicActivityPASS"] != 0
+                    or magnitude["publicationAuthorized"] is not False):
+                raise ValueError("BSA328_A42_CANNOT_BYPASS_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_SCIENCE_REVERIFIED",
+            "academicAcceptancesSource":"FORTY_ONE_SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_SCIENCE_TASK_RECEIPTS",
+            "academicProofTasksAccepted":magnitude["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":magnitude["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicMomentumMagnitudeRankingExplanationReceiptSha256":magnitude["momentumMagnitudeRankingExplanationReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE_08_ISOLATED_PAIR_CONSERVATION_EXPLANATION",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

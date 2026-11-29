@@ -12817,6 +12817,54 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head CI and the read-only owner test against original Serway and the fifteenth signed V36 partition. Normal continuation admits A41 after independently verified A1-A38 and A40 and reopens the origin and current heads. A39 stays isolated and all 90 full activity gates remain open."
+    },
+    {
+      "id": "BSA-20261129-328",
+      "class": "interactive_07_equal_energy_momentum_magnitude_explanation_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The normal continuation stopped after A41 because it had no producer for the complete Interactive 07 explanation. This task orders momentum magnitudes for the three declared masses at common positive kinetic energy.",
+      "relatedIncidentIds": ["BSA-20261128-318", "BSA-20261129-325", "BSA-20261129-326", "BSA-20261129-327"],
+      "differenceFromLinkedIncident": "A42 eliminates speed to derive the opposing speed and momentum magnitude orders at the exact mass ratios. It requires the revised EN/MS/ZH surfaces, the original selected source and the canonical explanation row in the sixteenth signed V36 partition. Owner readback verifies the A41 chain and recomputes original and current V36 proofs.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_momentum_magnitude_ranking_explanation_academic_admission.py",
+        "triggerMarker": "BSA328_V36_MAGNITUDE_RANKING_EXPLANATION_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_momentum_magnitude_ranking_explanation(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_exact_magnitude_order_is_reverse_of_speed_order"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_exact_v20_locales_and_answer_key"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_original_source_and_candidate_are_rechecked"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_production_partition_admits_after_interruption_and_reproves_across_heads"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_admit"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_duplicate_task_in_verified_predecessor_cannot_admit"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a42_readback"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_bad_a42_preserves_independently_verified_a41"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_sixteenth_partition"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the read-only original-source test on Yoga6. Normal continuation admits A42 after verified A1-A38, A40 and A41, then reopens the proof across Git heads before reporting progress. The next separate task is the Interactive 08 conservation explanation. A39 stays isolated and all 90 full activity gates stay open."
     }
   ]
 }

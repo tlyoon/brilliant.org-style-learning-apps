@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA328 Interactive 07 momentum magnitude ranking
+
+A42 derives the opposing speed and momentum magnitude orders for three masses at common positive kinetic energy. The owner path binds the revised EN/MS/ZH surfaces to the original selected Serway PDF and the canonical explanation row in the sixteenth signed V36 partition. It requires A1–A38, A40 and A41 and independently verifies both code heads. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA327 Interactive 06 signed momentum ranking
 
 A41 derives the signed component order for the complete Interactive 06 explanation using the exact V20 EN/MS/ZH candidate, original Serway PDF and fifteenth signed V36 partition. Owner admission and independent readback require A1-A38 and A40. The original source test and hosted CI are pending. A39 remains isolated and all 90 activity gates stay open.
