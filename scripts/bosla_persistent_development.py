@@ -778,7 +778,8 @@ def _finalize_staged_patch(
            "tests.test_v96_signed_momentum_ranking_explanation",
            "tests.test_v97_momentum_magnitude_ranking_explanation",
            "tests.test_v98_conservation_selection_explanation",
-           "tests.test_v99_mechanics_models_explanation","-q"]),
+           "tests.test_v99_mechanics_models_explanation",
+           "tests.test_v100_vector_option_meaning","-q"]),
     ):
         # Existing tests from repository branch may be extended by Codex.
         code=_log_process(state,"CODEX_"+label,cmd,

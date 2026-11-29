@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA331 MCQ01 correct-option trilingual meaning
+
+A45 checks the full EN/MS/ZH correct-answer label against exact vector models and the original Serway momentum law. The owner path binds the V20 candidate, canonical first signed V36 row and independently reverified A44. The MCQ01 prompt remains pending because the Malay wording does not establish equal mass. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA330 Interactive 09 mechanics models
 
 A44 derives the force–momentum rate relation and shows how kinetic energy can enter spring potential or internal energy while the pair retains its total vector momentum. Admission requires the original Serway PDF, frozen V20 EN/MS/ZH matching surfaces, the canonical eighteenth V36 row and verified A1–A38 and A40–A43. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.

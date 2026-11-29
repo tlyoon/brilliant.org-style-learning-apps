@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-330 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-331 | ACTIVE
+
+> 29 NOV BSA331 implements A45 for the complete MCQ01 correct-answer label. English, Malay and Chinese clauses are parsed and checked against exact rational vector models and independent mass and direction controls. Owner admission requires the original Serway PDF, the canonical first signed V36 row and independently reverified A44. The Malay prompt's equal-mass premise remains unresolved, and all 90 full activity gates stay open. Exact hosted CI, original-source execution and signed readback are pending.
 
 > 29 NOV BSA330 implements the Interactive 09 explanation proof (A44). Exact spring and inelastic pair models derive the differences among force, linear momentum and kinetic energy. Owner admission requires the V20 EN/MS/ZH matching surfaces, the original Serway PDF, the eighteenth signed V36 partition and independently reverified A1–A38 and A40–A43. Original-source testing and hosted CI are pending. A39 remains isolated and all 90 full activity gates stay open.
 

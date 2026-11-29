@@ -12961,6 +12961,53 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only owner reproof against the original Serway PDF and eighteenth signed V36 partition. Normal continuation admits A44 after verified A1-A38 and A40-A43, then independently reopens the original and current code-head proofs. A39 remains isolated and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261129-331",
+      "class": "mcq01_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The normal controller reached the first trilingual task after the A44 mechanism. The Malay MCQ01 prompt can describe similar drones without establishing equal mass. The correct answer label has a separate canonical equivalence task with unambiguous clauses.",
+      "relatedIncidentIds": ["BSA-20261127-292", "BSA-20261128-312", "BSA-20261129-325", "BSA-20261129-330"],
+      "differenceFromLinkedIncident": "A45 parses the entire correct-answer label separately in English, Malay and Chinese. It compares all five semantic roles to the source momentum law, with exact opposite-velocity cases and controls that vary only mass or direction. It binds the label task in the first signed partition after independent A44 readback.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_vector_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA331_V36_VECTOR_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_vector_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_vector_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_vector_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_vector_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_vector_option_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_full_option_semantics_and_independent_vector_controls"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_pin"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_required_source_premises_and_mutation_during_extraction"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_production_v36_row_survives_interruption_and_reproves_both_heads"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_signed_wrong_row_cannot_create_receipt"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_predecessor_digest_and_resealed_meaning_are_independently_checked"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_owner_cli_rejects_unverified_result_and_progress_preserves_a44"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_first_partition_reprove_correct_option"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the opt-in original Serway and first signed V36 partition reproof on Yoga6. The normal controller admits A45 only after independent A44 readback. Keep MCQ01 prompt equivalence, A39 and all 90 activity gates open."
     }
   ]
 }
