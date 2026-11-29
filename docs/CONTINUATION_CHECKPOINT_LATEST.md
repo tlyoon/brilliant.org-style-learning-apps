@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-339 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-340 | ACTIVE
+
+> 30 NOV BSA340 implements A54 for the complete MCQ05 explanation in English, Malay and Chinese. Two exact isolated-pair models derive individual acceleration and momentum exchange with constant system momentum. The proof checks the original Serway PDF and its cited misconception note, the distinct equivalence row in the fifth signed V36 partition and independently verified A53. Hosted CI, original-source admission and cross-head readback are pending. MCQ05 correct-answer equivalence follows verified A54. All 90 full activity gates stay open.
 
 > 30 NOV BSA339 implements A53 for the complete MCQ04 correct-answer label in EN/MS/ZH. Exact opposed-motion models derive zero total vector momentum and positive total kinetic energy for equal masses at equal opposite speeds. Admission binds the original Serway PDF, the canonical fourth signed V36 option row and verified A52. The Malay prompt leaves equal mass ambiguous, so prompt equivalence stays open. Hosted CI, original-source admission and cross-head readback are pending. MCQ05 explanation equivalence follows verified A53. All 90 full activity gates stay open.
 

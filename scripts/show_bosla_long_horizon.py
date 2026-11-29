@@ -75,6 +75,11 @@ from app_generator.runtime.v3_glider_option_meaning_academic_admission import (
     verify_glider_option_meaning_across_git_heads,
 )
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
+from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import (
+    _COUNT as _THIRD_LAW_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _THIRD_LAW_EXPLANATION_MEANING_FRONTIER,
+    verify_third_law_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
@@ -1406,6 +1411,35 @@ def main() -> int:
                 **outcome["isolatedTrilingualProofs"], "MCQ04_PROMPT":_GLIDER_PROMPT_ISOLATION,
             },
             "nextUnfinishedDevelopmentAction":"PROVE_MCQ05_EXPLANATION_TRILINGUAL_MEANING",
+            "nextActionStatus":"A54_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    third_law_meaning_path = private / "long-horizon-development" / _THIRD_LAW_EXPLANATION_MEANING_FRONTIER
+    if third_law_meaning_path.exists() or third_law_meaning_path.is_symlink():
+        try:
+            third_law_meaning = verify_third_law_explanation_meaning_across_git_heads(private=private)
+            validate_independent_stage(result=third_law_meaning, head=outcome["gitHead"],
+                                       expected_count=_THIRD_LAW_EXPLANATION_MEANING_COUNT)
+            ids = third_law_meaning["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _GLIDER_OPTION_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA340_A54_CANNOT_BYPASS_A53_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_THIRD_LAW_EXPLANATION_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_THIRD_LAW_EXPLANATION_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":third_law_meaning["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":third_law_meaning["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicThirdLawExplanationMeaningReceiptSha256":third_law_meaning["thirdLawExplanationMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_MCQ05_CORRECT_OPTION_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

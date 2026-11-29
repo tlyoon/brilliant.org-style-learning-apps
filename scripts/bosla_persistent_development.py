@@ -785,7 +785,8 @@ def _finalize_staged_patch(
            "tests.test_v103_si_prompt_meaning",
            "tests.test_v104_newton_explanation_meaning",
            "tests.test_v107_glider_explanation_meaning",
-           "tests.test_v108_glider_option_meaning","-q"]),
+           "tests.test_v108_glider_option_meaning",
+           "tests.test_v109_third_law_explanation_meaning","-q"]),
     ):
         # Existing tests from repository branch may be extended by Codex.
         code=_log_process(state,"CODEX_"+label,cmd,
