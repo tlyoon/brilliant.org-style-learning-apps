@@ -39,6 +39,11 @@ from app_generator.runtime.v3_si_explanation_meaning_academic_admission import (
     _FRONTIER as _SI_EXPLANATION_MEANING_FRONTIER,
     verify_si_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_si_option_meaning_academic_admission import (
+    _COUNT as _SI_OPTION_MEANING_COUNT,
+    _FRONTIER as _SI_OPTION_MEANING_FRONTIER,
+    verify_si_option_meaning_across_git_heads,
+)
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
@@ -1165,7 +1170,35 @@ def main() -> int:
             "fullAcademicProofTasksStillOpen":si_meaning["fullAcademicTasksStillOpen"],
             "verifiedAcademicProofTaskIds":ids,
             "academicSiExplanationMeaningReceiptSha256":si_meaning["siExplanationMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_MCQ02_CORRECT_OPTION_TRILINGUAL_MEANING",
+            "nextUnfinishedDevelopmentAction":"ADMIT_MCQ02_CORRECT_OPTION_TRILINGUAL_MEANING",
+            "nextActionStatus":"A47_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    si_option_path = private / "long-horizon-development" / _SI_OPTION_MEANING_FRONTIER
+    if si_option_path.exists() or si_option_path.is_symlink():
+        try:
+            si_option = verify_si_option_meaning_across_git_heads(private=private)
+            validate_independent_stage(result=si_option, head=outcome["gitHead"], expected_count=_SI_OPTION_MEANING_COUNT)
+            ids = si_option["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _SI_EXPLANATION_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA333_A47_CANNOT_BYPASS_A46_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_SI_OPTION_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_SI_OPTION_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":si_option["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":si_option["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicSiOptionMeaningReceiptSha256":si_option["siOptionMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_MCQ02_PROMPT_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

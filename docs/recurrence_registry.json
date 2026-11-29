@@ -13057,6 +13057,55 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only reproof against the original Serway source and second signed V36 partition. The normal controller can admit A46 after independent A45 readback, then independently recheck both code heads. MCQ02 correct-answer equivalence is the next development task. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261129-333",
+      "class": "mcq02_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The normal controller identified MCQ02 correct-answer equivalence as the next unimplemented source-bound task. A46 verifies the explanation surface, while the distinct correct-answer label still requires a proof producer and signed owner readback.",
+      "relatedIncidentIds": ["BSA-20261127-294", "BSA-20261129-325", "BSA-20261129-331", "BSA-20261129-332"],
+      "differenceFromLinkedIncident": "A47 checks the complete opt-a clauses in each locale against independently derived SI exponents and exact vector controls for a moving particle. It rederives the option task ID from the V20 candidate and matches it to the production second V36 partition, which omits surfacePath. Verified A46 is required before admission.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_si_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA333_V36_SI_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_si_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_si_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_si_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_si_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_si_option_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_full_option_meaning_derives_units_dimensions_and_vector_properties"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_moving_particle_scope_and_correct_option_identity_are_bound"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a46"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_vector_claim_are_rechecked"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a47_readback"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_second_partition_reprove_si_option"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the second signed V36 partition. The normal controller admits A47 after independently reverified A46 and checks both code heads. The MCQ02 prompt equivalence task follows verified A47. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     }
   ]
 }

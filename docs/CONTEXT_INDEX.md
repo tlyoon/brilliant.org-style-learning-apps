@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA333 MCQ02 correct-answer trilingual meaning
+
+A47 derives momentum dimensions and SI units and verifies that both magnitude and direction specify a moving particle's momentum. It binds the complete English, Malay and Chinese label to the original Serway source, the canonical correct-option row in the second signed V36 partition and independently reverified A46. Exact hosted CI, original-source execution and signed readback are pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA332 MCQ02 explanation trilingual meaning
 
 A46 checks the full EN/MS/ZH MCQ02 explanation against the Serway momentum law, SI exponent derivation and exact vector models. It binds the V20 candidate, canonical second signed V36 row and independently reverified A45. The MCQ01 Malay explanation permits unequal masses, so that equivalence task stays open with the prompt task. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
