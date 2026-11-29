@@ -13204,6 +13204,43 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the third signed V36 partition. Normal continuation admits A49 after independently reverified A48 and reopens both code heads. MCQ03 correct-answer equivalence follows verified A49. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261129-336",
+      "class": "mcq03_newton_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner reported a local implementation defect without a specific error marker. The controller identifies MCQ03 correct-answer equivalence as the next missing producer. Its label is a distinct signed V36 task from the MCQ03 explanation.",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-333", "BSA-20261129-335"],
+      "differenceFromLinkedIncident": "A50 checks both complete clauses of opt-a in English, Malay and Chinese. It derives continuous momentum magnitude increase under constant aligned force and uses a changing-force control to distinguish the instantaneous derivative from the interval average. The third signed V36 partition must contain the canonical option-label row and owner admission requires independently reverified A49.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_newton_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA336_V36_NEWTON_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_newton_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"},
+          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"},
+          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"},
+          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_newton_option_meaning_academic_admission"}
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_complete_label_meaning_follows_instantaneous_rate_and_continuous_growth"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_prompt_scope_correct_key_and_all_label_locales_are_required"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a49"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_meaning_are_rechecked"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a50_readback"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_third_partition_reprove_newton_option_meaning"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the read-only A50 original Serway reproof of the third signed V36 partition. Normal continuation admits A50 after independent A49 readback and reopens both code heads. MCQ03 prompt equivalence follows verified A50. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     }
   ]
 }
