@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-327 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-328 | ACTIVE
+
+> 29 NOV BSA328 adds A42 for the Interactive 07 equal-energy momentum magnitude explanation. Exact squared quantities establish the opposing speed and momentum magnitude orders for the three frozen masses. Owner admission requires the V20 EN/MS/ZH surfaces, original Serway PDF, sixteenth signed V36 partition, A1–A38, A40 and A41, and independent cross-head readback. Original-source testing and exact-head hosted CI are pending. A39 remains isolated and all 90 full activity gates stay open.
 
 > 29 NOV BSA327 adds A41 for the Interactive 06 signed momentum ranking explanation. Exact rational models defeat ordering by magnitude. Normal continuation requires the frozen V20 EN/MS/ZH surfaces, original Serway PDF, fifteenth signed V36 partition, A1-A38 and A40, and independent cross-head readback. A39 stays isolated. Original-source owner execution and hosted CI are pending. All 90 full activity gates stay open.
 
