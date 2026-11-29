@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-346 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-347 | ACTIVE
+
+> 30 NOV BSA347 implements A61 for the complete MCQ07 correct answer label in English, Malay and Chinese. Exact models derive the heavier transport's greater momentum magnitude at equal positive kinetic energy and test direction, equal mass, zero energy and unequal energy. Owner admission requires the original Serway PDF, the canonical seventh signed V36 option row and independent A60 readback. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.
 
 > 30 NOV BSA346. A60 checks the full English, Malay and Chinese MCQ07 explanations. At equal positive kinetic energy, the lighter object moves faster and the heavier object has greater momentum magnitude. Exact controls verify vector momentum, quadratic energy scaling and the scope of equal positive energy. Owner admission requires original Serway reproof, the distinct canonical explanation equivalence row in the seventh signed V36 partition and independently verified A59. Exact hosted CI, signed owner admission and cross-head readback are pending. All 90 full activity gates remain open. MCQ07 correct-option equivalence follows verified A60.
 

@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA347 MCQ07 correct-answer trilingual meaning
+
+A61 checks the full English, Malay and Chinese correct answer label. At equal positive kinetic energy, the heavier cargo transport has greater momentum magnitude, including when it travels opposite to the scout rover. Owner admission requires the original Serway PDF, the distinct correct-option row in the seventh signed V36 partition and independently verified A60. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.
+
 ## 30 November 2026 - BSA346 MCQ07 explanation trilingual meaning
 
 A60 checks the full English, Malay and Chinese MCQ07 explanations. At equal positive kinetic energy, the lighter object moves faster and the heavier object has greater momentum magnitude. Exact controls verify vector momentum, quadratic energy scaling and the scope of equal positive energy. Owner admission requires original Serway reproof, the distinct canonical explanation equivalence row in the seventh signed V36 partition and independently verified A59. Exact hosted CI, signed owner admission and cross-head readback are pending. All 90 full activity gates remain open.
