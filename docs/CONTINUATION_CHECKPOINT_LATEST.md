@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-334 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-335 | ACTIVE
+
+> 29 NOV BSA335 implements A49 for equivalence of the complete MCQ03 explanation in EN/MS/ZH. Exact vector models show that constant force along the direction of motion gives steady momentum magnitude growth. Admission requires verified A48, the original Serway PDF and the canonical explanation equivalence row in the third signed V36 partition. Exact hosted CI, original-source reproof and signed cross-head readback are pending. MCQ03 correct-answer equivalence follows verified A49. All 90 full activity gates stay open.
 
 > 29 NOV BSA334 implements A48 for trilingual equivalence of the complete MCQ02 prompt. Each locale asks for the correct ledger entry for a moving particle's linear momentum and specifies its SI unit, dimensions and directional property. Exact models derive those properties from the Serway momentum law. Admission requires A47, the canonical prompt row in the second signed V36 partition and independent readback across code heads. Original-source execution and exact hosted CI remain pending. MCQ03 explanation equivalence follows verified A48. All 90 full activity gates stay open.
 
