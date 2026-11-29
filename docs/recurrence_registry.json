@@ -13505,6 +13505,121 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the sixth signed V36 explanation equivalence row. Normal owner admission requires independently verified A56 and reproof at the origin and current heads. MCQ06 correct-answer equivalence follows verified A57. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-344",
+      "class": "mcq06_equal_speed_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner reported a local implementation defect without an exact error marker. The tracked continuation ends at A57, leaving the distinct MCQ06 correct-answer equivalence row without a producer or admission.",
+      "relatedIncidentIds": [
+        "BSA-20261127-287",
+        "BSA-20261128-312",
+        "BSA-20261129-325",
+        "BSA-20261130-343"
+      ],
+      "differenceFromLinkedIncident": "A58 interprets the complete EN/MS/ZH correct label. Exact controls separate the mass-dependent change in momentum magnitude from the directional inequality of the vectors. Owner admission binds the canonical option row in the sixth signed V36 partition after independently verified A57.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_equal_speed_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA344_V36_EQUAL_SPEED_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_equal_speed_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_equal_speed_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_equal_speed_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_equal_speed_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_equal_speed_option_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_full_labels_and_independent_mass_direction_controls"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_scalar_or_direction_fault_cannot_produce_proof"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_locale_meaning_mutations_are_rejected"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_extended_and_wrong_answer_inputs_fail"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_source_premises_unique_anchor_and_mid_read_tampering"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_origin_and_current"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_surface_cannot_authorize_option"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_duplicate_current_row_isolates_a58_and_preserves_a57"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_model_digest_are_rechecked"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a58_readback"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_horizon_cannot_report_a58_without_its_predecessor_chain"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_recurrence_contract_covers_normal_dispatch"
+        },
+        {
+          "path": "tests/test_v113_equal_speed_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_sixth_partition_reprove_equal_speed_option_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the sixth signed V36 correct-option row. The normal owner controller admits A58 after independently verified A57. Readback recomputes at the origin and current heads. MCQ06 prompt equivalence follows verified A58. All 90 full activity gates are open."
     }
   ]
 }

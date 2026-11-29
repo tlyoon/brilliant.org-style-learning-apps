@@ -1,3 +1,7 @@
+## BSA344 A58 MCQ06 correct-answer trilingual meaning
+
+The proof interprets the complete EN/MS/ZH correct option. At equal nonzero speed, the magnitude gap is the mass gap times speed. Perpendicular directions make the vectors unequal even when the masses and magnitudes match. Admission binds the original Serway PDF and V20 candidate to the canonical sixth signed V36 option row after independent A57 readback. Yoga6 can run the read-only test `test_original_serway_and_signed_sixth_partition_reprove_equal_speed_option_meaning` with `BOSLA_OWNER_ACADEMIC_TESTS=1`. Hosted CI, owner admission and cross-head reproof remain pending. MCQ06 prompt equivalence follows verified A58. All 90 full activity gates are open.
+
 ## BSA343 A57 MCQ06 explanation trilingual meaning
 
 The A57 producer checks the complete EN/MS/ZH explanations against the momentum law and exact equal-speed vector models. Rotating and reversing the truck's velocity at fixed speed changes its momentum direction and preserves its kinetic energy. Reproof checks the original Serway source and its cited comparison, the V20 candidate, the canonical trilingual explanation row from the sixth signed V36 partition and independently verified A56. The read-only test `test_original_serway_and_signed_sixth_partition_reprove_equal_speed_explanation_meaning` runs on Yoga6 with `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source owner admission and independent origin/current-head readback remain pending. MCQ06 correct-answer equivalence follows verified A57. All 90 full activity gates stay open.

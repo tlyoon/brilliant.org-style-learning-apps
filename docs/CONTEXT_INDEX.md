@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 — BSA344 MCQ06 correct-answer trilingual meaning
+
+A58 checks the complete English, Malay and Chinese correct label. Equal-speed vector models verify the mass-dependent momentum magnitude difference and the separate effect of perpendicular headings. Owner admission requires the original Serway PDF, the canonical sixth signed V36 option row and independently verified A57. Hosted CI, original-source admission and signed cross-head readback are pending. All 90 full activity gates are open.
+
 ## 30 November 2026 — BSA343 MCQ06 explanation trilingual meaning
 
 A57 interprets the complete English, Malay and Chinese explanations. Exact models derive the mass ordering of momentum magnitudes at equal speed and verify the vector and scalar effects of turning and reversing the velocity. Owner admission binds the original Serway PDF, the cited comparison, the canonical sixth signed V36 equivalence row and independently verified A56. Hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.

@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-343 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-344 | ACTIVE
+
+> 30 NOV BSA344 implements A58 for the complete MCQ06 correct-answer label in English, Malay and Chinese. Exact equal-speed controls separate greater momentum magnitude from perpendicular vector inequality. Admission requires the original Serway PDF, the canonical sixth signed V36 option row and independently verified A57. Exact hosted CI, original-source admission and cross-head readback are pending. MCQ06 prompt equivalence follows verified A58. All 90 full activity gates are open.
 
 > 30 NOV BSA343 implements A57 for the complete MCQ06 explanation in English, Malay and Chinese. Exact models show that the heavier object has greater momentum magnitude at equal speed, that momentum follows velocity and that kinetic energy stays fixed when heading changes at fixed speed. Owner admission requires the original Serway PDF, the canonical sixth signed V36 equivalence row and verified A56. Exact hosted CI, original-source admission and cross-head readback are pending. MCQ06 correct-answer equivalence follows verified A57. All 90 full activity gates stay open.
 
