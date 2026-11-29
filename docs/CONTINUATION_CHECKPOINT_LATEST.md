@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-332 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-333 | ACTIVE
+
+> 29 NOV BSA333 implements A47 for MCQ02 correct-answer equivalence. The producer checks the complete English, Malay and Chinese label against the Serway momentum law and exact dimensional and vector models. Owner admission requires independently reverified A46 and the canonical option row in the second signed V36 partition. Original-source execution, exact hosted CI and signed cross-head readback are pending. MCQ02 prompt equivalence follows verified A47. All 90 full activity gates stay open.
 
 > 29 NOV BSA332 implements A46 for the complete MCQ02 explanation in EN/MS/ZH. It verifies the formula, SI units, dimensions and both vector properties against original Serway premises and exact rational models. Owner admission binds the canonical equivalence row in the second signed V36 partition and independently reverified A45. Exact hosted CI, original-source execution and independent signed readback are pending. The MCQ01 prompt and explanation translation tasks, A39 and all 90 full activity gates stay open.
 
