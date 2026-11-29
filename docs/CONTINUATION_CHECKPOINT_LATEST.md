@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-342 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-343 | ACTIVE
+
+> 30 NOV BSA343 implements A57 for the complete MCQ06 explanation in English, Malay and Chinese. Exact models show that the heavier object has greater momentum magnitude at equal speed, that momentum follows velocity and that kinetic energy stays fixed when heading changes at fixed speed. Owner admission requires the original Serway PDF, the canonical sixth signed V36 equivalence row and verified A56. Exact hosted CI, original-source admission and cross-head readback are pending. MCQ06 correct-answer equivalence follows verified A57. All 90 full activity gates stay open.
 
 > 30 NOV BSA342 implements A56 for the complete MCQ05 question in English, Malay and Chinese. Exact vector models derive changing particle momenta and conserved total linear momentum in an isolated pair. Owner admission requires independently verified A55, the original Serway PDF and the canonical fifth signed V36 prompt row. Exact hosted CI, original-source admission and cross-head readback are pending. MCQ06 explanation equivalence follows verified A56. All 90 full activity gates stay open.
 

@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 — BSA343 MCQ06 explanation trilingual meaning
+
+A57 interprets the complete English, Malay and Chinese explanations. Exact models derive the mass ordering of momentum magnitudes at equal speed and verify the vector and scalar effects of turning and reversing the velocity. Owner admission binds the original Serway PDF, the cited comparison, the canonical sixth signed V36 equivalence row and independently verified A56. Hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 — BSA342 MCQ05 prompt trilingual meaning
 
 A56 checks the complete English, Malay and Chinese question for an isolated pair, the changing individual momenta and the reason their total linear momentum is conserved. Exact vector models derive conservation at nonzero total momentum and test external force and zero interaction. Owner admission requires the original Serway PDF, the canonical fifth signed V36 prompt row and independently verified A55. Exact hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.

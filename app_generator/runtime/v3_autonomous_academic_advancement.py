@@ -203,6 +203,12 @@ from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import
     admit_third_law_prompt_meaning,
     verify_third_law_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import (
+    _COUNT as _EQUAL_SPEED_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _EQUAL_SPEED_EXPLANATION_MEANING_FRONTIER,
+    admit_equal_speed_explanation_meaning,
+    verify_equal_speed_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
@@ -825,12 +831,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA342_A56_CANNOT_BYPASS_A55_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A56_MCQ05_PROMPT_TRILINGUAL_MEANING")
+        equal_speed_meaning_path = private / "long-horizon-development" / _EQUAL_SPEED_EXPLANATION_MEANING_FRONTIER
+        needs_admission = not (equal_speed_meaning_path.exists() or equal_speed_meaning_path.is_symlink())
+        if needs_admission:
+            equal_speed_meaning = admit_equal_speed_explanation_meaning(private=private)
+        else:
+            equal_speed_meaning = verify_equal_speed_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=equal_speed_meaning, head=head,
+                                   expected_count=_EQUAL_SPEED_EXPLANATION_MEANING_COUNT)
+        if equal_speed_meaning["acceptedAcademicTaskIds"][:-1] != third_law_prompt["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA343_A57_CANNOT_BYPASS_A56_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A57_MCQ06_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA342_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA343_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":third_law_prompt["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":third_law_prompt["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":equal_speed_meaning["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":equal_speed_meaning["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -841,7 +859,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ04_PROMPT":_GLIDER_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "MCQ06_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "MCQ06_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
