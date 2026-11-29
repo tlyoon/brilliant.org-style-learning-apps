@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-335 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-336 | ACTIVE
+
+> 29 NOV BSA336 implements A50 for the complete MCQ03 correct-answer label in English, Malay and Chinese. Exact models distinguish instantaneous momentum rate from interval average and derive continuous momentum magnitude growth under the conditions in the prompt. Admission requires independently verified A49 and the option-label row from the third signed V36 partition for the original Serway PDF. Hosted CI, original-source reproof and signed cross-head readback are pending. MCQ03 prompt equivalence follows verified A50. All 90 full activity gates stay open.
 
 > 29 NOV BSA335 implements A49 for equivalence of the complete MCQ03 explanation in EN/MS/ZH. Exact vector models show that constant force along the direction of motion gives steady momentum magnitude growth. Admission requires verified A48, the original Serway PDF and the canonical explanation equivalence row in the third signed V36 partition. Exact hosted CI, original-source reproof and signed cross-head readback are pending. MCQ03 correct-answer equivalence follows verified A49. All 90 full activity gates stay open.
 
