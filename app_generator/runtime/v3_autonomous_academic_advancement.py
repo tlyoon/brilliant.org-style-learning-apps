@@ -191,6 +191,12 @@ from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission i
     admit_third_law_explanation_meaning,
     verify_third_law_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_third_law_option_meaning_academic_admission import (
+    _COUNT as _THIRD_LAW_OPTION_MEANING_COUNT,
+    _FRONTIER as _THIRD_LAW_OPTION_MEANING_FRONTIER,
+    admit_third_law_option_meaning,
+    verify_third_law_option_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
@@ -791,12 +797,23 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA340_A54_CANNOT_BYPASS_A53_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A54_MCQ05_EXPLANATION_TRILINGUAL_MEANING")
+        third_law_option_path = private / "long-horizon-development" / _THIRD_LAW_OPTION_MEANING_FRONTIER
+        needs_admission = not (third_law_option_path.exists() or third_law_option_path.is_symlink())
+        if needs_admission:
+            third_law_option = admit_third_law_option_meaning(private=private)
+        else:
+            third_law_option = verify_third_law_option_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=third_law_option, head=head, expected_count=_THIRD_LAW_OPTION_MEANING_COUNT)
+        if third_law_option["acceptedAcademicTaskIds"][:-1] != third_law_meaning["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA341_A55_CANNOT_BYPASS_A54_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A55_MCQ05_CORRECT_OPTION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA340_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA341_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":third_law_meaning["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":third_law_meaning["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":third_law_option["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":third_law_option["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -807,7 +824,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ04_PROMPT":_GLIDER_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "MCQ05_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "MCQ05_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

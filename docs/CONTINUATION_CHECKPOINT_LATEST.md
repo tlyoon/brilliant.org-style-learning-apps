@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-340 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-341 | ACTIVE
+
+> 30 NOV BSA341 implements A55 for the MCQ05 correct-answer label in English, Malay and Chinese. The proof derives cancellation of the two vector momentum rates and tests an equal-magnitude parallel force control. Admission requires independently verified A54, the original Serway PDF and the canonical fifth signed V36 option row. Exact hosted CI, original-source admission and independent readback are pending. MCQ05 prompt equivalence follows verified A55. All 90 full activity gates stay open.
 
 > 30 NOV BSA340 implements A54 for the complete MCQ05 explanation in English, Malay and Chinese. Two exact isolated-pair models derive individual acceleration and momentum exchange with constant system momentum. The proof checks the original Serway PDF and its cited misconception note, the distinct equivalence row in the fifth signed V36 partition and independently verified A53. Hosted CI, original-source admission and cross-head readback are pending. MCQ05 correct-answer equivalence follows verified A54. All 90 full activity gates stay open.
 
