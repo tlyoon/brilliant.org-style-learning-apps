@@ -24,6 +24,11 @@ from app_generator.runtime.v3_conservation_selection_explanation_academic_admiss
     _FRONTIER as _CONSERVATION_SELECTION_EXPLANATION_FRONTIER,
     verify_conservation_selection_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_incremental_signed_science_progress import validate_independent_stage
+from app_generator.runtime.v3_mechanics_models_explanation_academic_admission import (
+    _FRONTIER as _MECHANICS_MODELS_EXPLANATION_FRONTIER,
+    verify_mechanics_models_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
 )
@@ -1059,7 +1064,35 @@ def main() -> int:
             "fullAcademicProofTasksStillOpen":selection["fullAcademicTasksStillOpen"],
             "verifiedAcademicProofTaskIds":ids,
             "academicConservationSelectionExplanationReceiptSha256":selection["conservationSelectionExplanationReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE_09_MECHANICS_MODELS_EXPLANATION",
+            "nextUnfinishedDevelopmentAction":"ADMIT_INTERACTIVE_09_MECHANICS_MODELS_EXPLANATION",
+            "nextActionStatus":"A44_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    mechanics_path = private / "long-horizon-development" / _MECHANICS_MODELS_EXPLANATION_FRONTIER
+    if mechanics_path.exists() or mechanics_path.is_symlink():
+        try:
+            mechanics = verify_mechanics_models_explanation_across_git_heads(private=private)
+            validate_independent_stage(result=mechanics, head=outcome["gitHead"], expected_count=43)
+            ids = mechanics["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != 42
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA330_A44_CANNOT_BYPASS_A43_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_MECHANICS_MODELS_EXPLANATION_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_MECHANICS_MODELS_EXPLANATION_SCIENCE_REVERIFIED",
+            "academicAcceptancesSource":"FORTY_THREE_SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_SCIENCE_TASK_RECEIPTS",
+            "academicProofTasksAccepted":mechanics["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":mechanics["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicMechanicsModelsExplanationReceiptSha256":mechanics["mechanicsModelsExplanationReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_MCQ01_PROMPT_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

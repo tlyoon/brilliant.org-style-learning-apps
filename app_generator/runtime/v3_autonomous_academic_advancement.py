@@ -125,6 +125,11 @@ from app_generator.runtime.v3_conservation_selection_explanation_academic_admiss
     admit_conservation_selection_explanation,
     verify_conservation_selection_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_mechanics_models_explanation_academic_admission import (
+    _FRONTIER as _MECHANICS_MODELS_EXPLANATION_FRONTIER,
+    admit_mechanics_models_explanation,
+    verify_mechanics_models_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
 )
@@ -596,18 +601,34 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA329_A43_AND_PREVIOUS_41_TASKS_NOT_INDEPENDENTLY_REVERIFIED")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A43_CONSERVATION_SELECTION_EXPLANATION_SCIENCE_TASK")
+        mechanics_frontier = private / "long-horizon-development" / _MECHANICS_MODELS_EXPLANATION_FRONTIER
+        needs_admission = not (mechanics_frontier.exists() or mechanics_frontier.is_symlink())
+        if needs_admission:
+            mechanics = admit_mechanics_models_explanation(private=private)
+        else:
+            mechanics = verify_mechanics_models_explanation_across_git_heads(private=private)
+        if (mechanics["currentGitHead"] != head
+                or mechanics["independentlyAcceptedAcademicTasks"] != 43
+                or mechanics["fullAcademicTasksStillOpen"] != 386
+                or mechanics["acceptedAcademicTaskIds"][:-1] != selection["acceptedAcademicTaskIds"]
+                or mechanics["completeAcademicProofGatesStillOpen"] != 90
+                or mechanics["fullAcademicActivityPASS"] != 0
+                or mechanics["publicationAuthorized"] is not False):
+            raise ValueError("BSA330_A44_CANNOT_BYPASS_A43_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A44_MECHANICS_MODELS_EXPLANATION_SCIENCE_TASK")
         return {
-            "status":"BSA329_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA330_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":selection["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":selection["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":mechanics["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":mechanics["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
             "isolatedScientificProofs":{"A39":_PROPERTIES_ISOLATION},
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE_09_MECHANICS_MODELS_EXPLANATION_PROOF_PRODUCER_REQUIRED",
+                "MCQ01_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

@@ -12913,6 +12913,54 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original-source test on Yoga6. Normal continuation admits A43 after verified A1-A38 and A40-A42, then independently reopens the original and current code-head proofs. A39 remains isolated and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261129-330",
+      "class": "interactive_09_mechanics_models_explanation_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The normal controller reached the missing Interactive 09 explanation producer after A43. The matching exercise requires a joint proof of the momentum rate, vector reversal, and distinct kinetic-energy conversions.",
+      "relatedIncidentIds": ["BSA-20261129-320", "BSA-20261129-325", "BSA-20261129-326", "BSA-20261129-329"],
+      "differenceFromLinkedIncident": "A44 evaluates spring compression and inelastic sticking for two exact closed-pair models, including one with nonzero total momentum. It uses the exact V20 trilingual matching surfaces and the canonical explanation row from the eighteenth signed V36 partition. The owner reopens A43 and the origin and current V36 evidence before counting A44.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_explanation_academic_admission.py",
+        "triggerMarker": "BSA330_V36_MECHANICS_MODELS_EXPLANATION_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_mechanics_models_explanation(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_mechanics_models_explanation_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_exact_force_rate_momentum_reversal_and_two_energy_conversions"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_trilingual_surfaces_and_placements_fail_even_with_recomputed_package_pin"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_changes_fail_closed"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_production_v36_row_recovers_interruption_and_reproves_across_heads"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_create_receipt"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_missing_predecessor_digest_and_duplicate_task_fail_before_writing"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a44_readback"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_bad_a44_preserves_independently_verified_a43"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_eighteenth_partition"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the read-only owner reproof against the original Serway PDF and eighteenth signed V36 partition. Normal continuation admits A44 after verified A1-A38 and A40-A43, then independently reopens the original and current code-head proofs. A39 remains isolated and all 90 full activity gates stay open."
     }
   ]
 }

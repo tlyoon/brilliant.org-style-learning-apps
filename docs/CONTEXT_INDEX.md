@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA330 Interactive 09 mechanics models
+
+A44 derives the force–momentum rate relation and shows how kinetic energy can enter spring potential or internal energy while the pair retains its total vector momentum. Admission requires the original Serway PDF, frozen V20 EN/MS/ZH matching surfaces, the canonical eighteenth V36 row and verified A1–A38 and A40–A43. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA329 Interactive 08 isolated-pair conservation
 
 A43 derives the conservation of the two-puck total and the change in each puck's momentum during a nonzero interaction. Exact variable-force models distinguish instantaneous force from both momentum and its mean rate. The proof binds the V20 EN/MS/ZH prompt, explanation and selection labels, the original Serway source and the canonical explanation task in the seventeenth signed V36 partition. Owner admission requires independently reverified A1–A38 and A40–A42. Original-source execution and hosted CI are pending.
