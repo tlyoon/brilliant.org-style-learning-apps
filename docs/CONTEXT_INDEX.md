@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA345 MCQ06 prompt trilingual meaning
+
+A59 checks the complete English, Malay and Chinese question for the larger truck mass, common constant speed, north/east headings and the comparison of linear momentum vectors. Exact models distinguish equal speed, equal momentum magnitude and equal vectors. Admission requires the original Serway PDF, the canonical sixth signed V36 prompt row and independently verified A58. Hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.
+
 ## 30 November 2026 — BSA344 MCQ06 correct-answer trilingual meaning
 
 A58 checks the complete English, Malay and Chinese correct label. Equal-speed vector models verify the mass-dependent momentum magnitude difference and the separate effect of perpendicular headings. Owner admission requires the original Serway PDF, the canonical sixth signed V36 option row and independently verified A57. Hosted CI, original-source admission and signed cross-head readback are pending. All 90 full activity gates are open.

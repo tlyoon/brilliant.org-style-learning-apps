@@ -1,3 +1,9 @@
+## BSA345 A59 MCQ06 prompt trilingual meaning
+
+The producer interprets the complete EN/MS/ZH question. At common positive speed the truck-to-car momentum magnitude ratio equals the mass ratio. The directions give perpendicular nonzero momenta. The equal-mass and unequal-speed controls yield equal magnitudes with different vectors, and the same-heading control gives equal vectors. Admission binds the SHA-pinned original Serway PDF, the V20 candidate, the distinct canonical prompt row in the sixth signed V36 partition and independently verified A58.
+
+Yoga6 can run the read-only test `test_original_serway_and_signed_sixth_partition_reprove_equal_speed_prompt_meaning` with `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source admission and independent readback across origin and current code heads are pending. After verified A59, the next task is MCQ07 explanation equivalence. All 90 full activity gates stay open.
+
 ## BSA344 A58 MCQ06 correct-answer trilingual meaning
 
 The proof interprets the complete EN/MS/ZH correct option. At equal nonzero speed, the magnitude gap is the mass gap times speed. Perpendicular directions make the vectors unequal even when the masses and magnitudes match. Admission binds the original Serway PDF and V20 candidate to the canonical sixth signed V36 option row after independent A57 readback. Yoga6 can run the read-only test `test_original_serway_and_signed_sixth_partition_reprove_equal_speed_option_meaning` with `BOSLA_OWNER_ACADEMIC_TESTS=1`. Hosted CI, owner admission and cross-head reproof remain pending. MCQ06 prompt equivalence follows verified A58. All 90 full activity gates are open.
