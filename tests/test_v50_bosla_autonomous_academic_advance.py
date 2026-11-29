@@ -40,7 +40,7 @@ class AutonomousAcademicFlow(TestCase):
             owner.mkdir(parents=True)
             state={"head":"c"*40 if previous_head else HEAD}
             calls=[]
-            task_ids = [f"{i:064x}" for i in range(1, 60) if i != 39]
+            task_ids = [f"{i:064x}" for i in range(1, 61) if i != 39]
             def latest(path):
                 return {"gitHead":state["head"],"proposalSha256":PROPOSAL}
             def worker(repo):
@@ -685,7 +685,7 @@ class AutonomousAcademicFlow(TestCase):
                 "status": "SYNTHETIC_EQUAL_SPEED_PROMPT_MEANING_REVERIFIED",
                 "independentlyAcceptedAcademicTasks": 58,
                 "fullAcademicTasksStillOpen": 371,
-                "acceptedAcademicTaskIds": task_ids,
+                "acceptedAcademicTaskIds": task_ids[:58],
             }
 
             def equal_speed_prompt_admit(private):
@@ -697,6 +697,23 @@ class AutonomousAcademicFlow(TestCase):
             self.enterContext(patch.object(auto, "admit_equal_speed_prompt_meaning", side_effect=equal_speed_prompt_admit))
             self.enterContext(patch.object(auto, "verify_equal_speed_prompt_meaning_across_git_heads",
                                            return_value=equal_speed_prompt_readback))
+            equal_energy_meaning_readback = {
+                **equal_speed_prompt_readback,
+                "status": "SYNTHETIC_EQUAL_ENERGY_EXPLANATION_MEANING_REVERIFIED",
+                "independentlyAcceptedAcademicTasks": 59,
+                "fullAcademicTasksStillOpen": 370,
+                "acceptedAcademicTaskIds": task_ids,
+            }
+
+            def equal_energy_meaning_admit(private):
+                calls.append("a60")
+                frontier = private / "long-horizon-development" / auto._EQUAL_ENERGY_EXPLANATION_MEANING_FRONTIER
+                frontier.write_text("{}")
+                return equal_energy_meaning_readback
+
+            self.enterContext(patch.object(auto, "admit_equal_energy_explanation_meaning", side_effect=equal_energy_meaning_admit))
+            self.enterContext(patch.object(auto, "verify_equal_energy_explanation_meaning_across_git_heads",
+                                           return_value=equal_energy_meaning_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -779,9 +796,9 @@ class AutonomousAcademicFlow(TestCase):
 
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
-        self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44","a45","a46","a47","a48","a49","a50","a51","a52","a53","a54","a55","a56","a57","a58","a59"])
-        self.assertEqual(result["academicProofTasksAccepted"],58)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],371)
+        self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44","a45","a46","a47","a48","a49","a50","a51","a52","a53","a54","a55","a56","a57","a58","a59","a60"])
+        self.assertEqual(result["academicProofTasksAccepted"],59)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],370)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
@@ -791,14 +808,14 @@ class AutonomousAcademicFlow(TestCase):
             "MCQ01_EXPLANATION": auto._MCQ01_EXPLANATION_ISOLATION,
             "MCQ04_PROMPT": auto._GLIDER_PROMPT_ISOLATION,
         })
-        self.assertEqual(result["nextSafeDevelopmentFrontier"], "MCQ07_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
+        self.assertEqual(result["nextSafeDevelopmentFrontier"], "MCQ07_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
-        self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44","a45","a46","a47","a48","a49","a50","a51","a52","a53","a54","a55","a56","a57","a58","a59"])
+        self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27","a28","a29","a30","a31","a32","a33","a34","a35","a36","a37","a38","a40","a41","a42","a43","a44","a45","a46","a47","a48","a49","a50","a51","a52","a53","a54","a55","a56","a57","a58","a59","a60"])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],58)
-        self.assertEqual(second["academicProofTasksAccepted"],58)
+        self.assertEqual(first["academicProofTasksAccepted"],59)
+        self.assertEqual(second["academicProofTasksAccepted"],59)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):

@@ -1,3 +1,9 @@
+
+## BSA346 A60 MCQ07 explanation trilingual meaning
+
+A60 checks the full English, Malay and Chinese MCQ07 explanations. At equal positive kinetic energy, the lighter object moves faster and the heavier object has greater momentum magnitude. Exact controls verify vector momentum, quadratic energy scaling and the scope of equal positive energy. Owner admission requires original Serway reproof, the distinct canonical explanation equivalence row in the seventh signed V36 partition and independently verified A59. Exact hosted CI, signed owner admission and cross-head readback are pending. All 90 full activity gates remain open.
+
+The read-only Yoga6 regression `test_original_serway_and_signed_seventh_partition_reprove_equal_energy_explanation_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. The controller requires signed admission and independent origin and current head readback. MCQ07 correct-option equivalence follows verified A60.
 ## BSA345 A59 MCQ06 prompt trilingual meaning
 
 The producer interprets the complete EN/MS/ZH question. At common positive speed the truck-to-car momentum magnitude ratio equals the mass ratio. The directions give perpendicular nonzero momenta. The equal-mass and unequal-speed controls yield equal magnitudes with different vectors, and the same-heading control gives equal vectors. Admission binds the SHA-pinned original Serway PDF, the V20 candidate, the distinct canonical prompt row in the sixth signed V36 partition and independently verified A58.
