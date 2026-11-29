@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA329 Interactive 08 isolated-pair conservation
+
+A43 derives the conservation of the two-puck total and the change in each puck's momentum during a nonzero interaction. Exact variable-force models distinguish instantaneous force from both momentum and its mean rate. The proof binds the V20 EN/MS/ZH prompt, explanation and selection labels, the original Serway source and the canonical explanation task in the seventeenth signed V36 partition. Owner admission requires independently reverified A1–A38 and A40–A42. Original-source execution and hosted CI are pending.
+
 ## 29 November 2026 — BSA328 Interactive 07 momentum magnitude ranking
 
 A42 derives the opposing speed and momentum magnitude orders for three masses at common positive kinetic energy. The owner path binds the revised EN/MS/ZH surfaces to the original selected Serway PDF and the canonical explanation row in the sixteenth signed V36 partition. It requires A1–A38, A40 and A41 and independently verifies both code heads. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.

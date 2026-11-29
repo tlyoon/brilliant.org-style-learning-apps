@@ -20,6 +20,10 @@ from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_ad
     _FRONTIER as _MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_FRONTIER,
     verify_momentum_magnitude_ranking_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_selection_explanation_academic_admission import (
+    _FRONTIER as _CONSERVATION_SELECTION_EXPLANATION_FRONTIER,
+    verify_conservation_selection_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
 )
@@ -1022,7 +1026,40 @@ def main() -> int:
             "fullAcademicProofTasksStillOpen":magnitude["fullAcademicTasksStillOpen"],
             "verifiedAcademicProofTaskIds":ids,
             "academicMomentumMagnitudeRankingExplanationReceiptSha256":magnitude["momentumMagnitudeRankingExplanationReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE_08_ISOLATED_PAIR_CONSERVATION_EXPLANATION",
+            "nextUnfinishedDevelopmentAction":"ADMIT_INTERACTIVE_08_CONSERVATION_SELECTION_EXPLANATION",
+            "nextActionStatus":"A43_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    selection_path = private / "long-horizon-development" / _CONSERVATION_SELECTION_EXPLANATION_FRONTIER
+    if selection_path.exists() or selection_path.is_symlink():
+        try:
+            selection = verify_conservation_selection_explanation_across_git_heads(private=private)
+            ids = selection["acceptedAcademicTaskIds"]
+            if (selection["currentGitHead"] != outcome["gitHead"]
+                    or outcome["academicProofTasksAccepted"] != 41
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")
+                    or selection["independentlyAcceptedAcademicTasks"] != 42
+                    or selection["fullAcademicTasksStillOpen"] != 387
+                    or selection["completeAcademicProofGatesStillOpen"] != 90
+                    or selection["fullAcademicActivityPASS"] != 0
+                    or selection["publicationAuthorized"] is not False):
+                raise ValueError("BSA329_A43_CANNOT_BYPASS_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_CONSERVATION_SELECTION_EXPLANATION_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_CONSERVATION_SELECTION_EXPLANATION_SCIENCE_REVERIFIED",
+            "academicAcceptancesSource":"FORTY_TWO_SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_SCIENCE_TASK_RECEIPTS",
+            "academicProofTasksAccepted":selection["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":selection["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicConservationSelectionExplanationReceiptSha256":selection["conservationSelectionExplanationReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE_09_MECHANICS_MODELS_EXPLANATION",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

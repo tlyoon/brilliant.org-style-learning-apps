@@ -120,6 +120,11 @@ from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_ad
     admit_momentum_magnitude_ranking_explanation,
     verify_momentum_magnitude_ranking_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_selection_explanation_academic_admission import (
+    _FRONTIER as _CONSERVATION_SELECTION_EXPLANATION_FRONTIER,
+    admit_conservation_selection_explanation,
+    verify_conservation_selection_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
 )
@@ -575,18 +580,34 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA328_A42_AND_PREVIOUS_40_TASKS_NOT_INDEPENDENTLY_REVERIFIED")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A42_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_SCIENCE_TASK")
+        selection_frontier = private / "long-horizon-development" / _CONSERVATION_SELECTION_EXPLANATION_FRONTIER
+        needs_admission = not (selection_frontier.exists() or selection_frontier.is_symlink())
+        if needs_admission:
+            selection = admit_conservation_selection_explanation(private=private)
+        else:
+            selection = verify_conservation_selection_explanation_across_git_heads(private=private)
+        if (selection["currentGitHead"] != head
+                or selection["independentlyAcceptedAcademicTasks"] != 42
+                or selection["fullAcademicTasksStillOpen"] != 387
+                or selection["acceptedAcademicTaskIds"][:-1] != magnitude["acceptedAcademicTaskIds"]
+                or selection["completeAcademicProofGatesStillOpen"] != 90
+                or selection["fullAcademicActivityPASS"] != 0
+                or selection["publicationAuthorized"] is not False):
+            raise ValueError("BSA329_A43_AND_PREVIOUS_41_TASKS_NOT_INDEPENDENTLY_REVERIFIED")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A43_CONSERVATION_SELECTION_EXPLANATION_SCIENCE_TASK")
         return {
-            "status":"BSA328_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA329_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":magnitude["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":magnitude["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":selection["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":selection["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
             "isolatedScientificProofs":{"A39":_PROPERTIES_ISOLATION},
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE_08_ISOLATED_PAIR_CONSERVATION_EXPLANATION_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE_09_MECHANICS_MODELS_EXPLANATION_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

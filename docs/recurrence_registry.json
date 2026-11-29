@@ -12836,7 +12836,7 @@
             "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_admission import"
           },
           {
-            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "path": "app_generator/runtime/v3_conservation_selection_explanation_academic_admission.py",
             "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_academic_admission import"
           },
           {
@@ -12856,7 +12856,7 @@
         {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_production_partition_admits_after_interruption_and_reproves_across_heads"},
         {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_admit"},
         {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_duplicate_task_in_verified_predecessor_cannot_admit"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a42_readback"},
+        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_a42_readback_requires_signed_frontier"},
         {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_bad_a42_preserves_independently_verified_a41"},
         {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
         {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_sixteenth_partition"},
@@ -12865,6 +12865,54 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original-source test on Yoga6. Normal continuation admits A42 after verified A1-A38, A40 and A41, then reopens the proof across Git heads before reporting progress. The next separate task is the Interactive 08 conservation explanation. A39 stays isolated and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261129-329",
+      "class": "interactive_08_isolated_pair_conservation_explanation_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The A42 continuation identifies Interactive 08 as the next explanation task. Its four selection statements distinguish equal and opposite contact forces, a conserved system total, and the instantaneous momentum rate of each puck.",
+      "relatedIncidentIds": ["BSA-20261128-319", "BSA-20261129-324", "BSA-20261129-325", "BSA-20261129-328"],
+      "differenceFromLinkedIncident": "A43 binds the V20 trilingual selection exercise and original Serway Pitfall Prevention 9.1 reference. Variable-force rational models derive instantaneous and average rates and falsify conservation of either puck's momentum. Owner admission verifies the canonical explanation task from the seventeenth signed V36 partition after A42.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_conservation_selection_explanation_academic_admission.py",
+        "triggerMarker": "BSA329_V36_CONSERVATION_SELECTION_EXPLANATION_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_conservation_selection_explanation(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_explanation_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_conservation_selection_explanation_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_exact_variable_force_changes_pucks_but_preserves_nonzero_total"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_full_locales_and_choices_reject_mutations_even_with_updated_package_pin"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_source_identity_premises_and_named_note_fail_closed"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_production_v36_row_survives_interruption_and_reproves_both_heads"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_create_receipt"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_duplicate_task_cannot_create_receipt"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a43_readback"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_bad_a43_preserves_independently_verified_a42"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_seventeenth_partition"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the read-only original-source test on Yoga6. Normal continuation admits A43 after verified A1-A38 and A40-A42, then independently reopens the original and current code-head proofs. A39 remains isolated and all 90 full activity gates stay open."
     }
   ]
 }
