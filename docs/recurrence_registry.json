@@ -13352,6 +13352,44 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fourth signed V36 partition. The normal controller admits A53 after independent A52 readback and verifies both code heads. MCQ05 explanation equivalence follows verified A53. The isolated tasks and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-340",
+      "class": "mcq05_third_law_explanation_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The tracked continuation after A53 calls for MCQ05 explanation equivalence. The owner reported a local implementation defect without an exact error marker. A32 already covers a different science task on the same explanation surface.",
+      "relatedIncidentIds": ["BSA-20261129-325", "BSA-20261129-326", "BSA-20261129-329", "BSA-20261130-339"],
+      "differenceFromLinkedIncident": "A54 parses the complete English, Malay and Chinese explanations for the third-law cause, individual acceleration and momentum exchange, the cited misconception and whole-system conservation. Exact vector models test internal force cancellation and the scope of the conclusion. Admission selects the distinct equivalence task from the fifth signed V36 partition and requires independently verified A53.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_third_law_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA340_V36_THIRD_LAW_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_third_law_explanation_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"},
+          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"},
+          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"},
+          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_third_law_explanation_meaning_academic_admission"}
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_complete_locale_equivalence_and_exact_pair_physics"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_nonopposing_impulse_cannot_support_the_explanation"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_changed_law_causal_relation_and_scope_fail_even_with_recomputed_digest"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_incomplete_locales_wrong_citation_and_legacy_malay_wording_are_rejected"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_source_premises_pitfall_and_both_pins_fail_closed"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_same_surface_a32_science_alias_cannot_create_a54_receipt"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_duplicate_current_row_isolates_a54_and_preserves_a53"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a54_readback"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_explanation_meaning"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 partition. The normal controller admits A54 after independent A53 readback and rederives the proof at the origin and current heads. MCQ05 correct-answer equivalence follows verified A54. All 90 full activity gates stay open."
     }
   ]
 }

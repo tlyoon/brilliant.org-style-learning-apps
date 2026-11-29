@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 — BSA340 MCQ05 explanation trilingual meaning
+
+A54 checks the complete English, Malay and Chinese explanations against exact momentum exchange and whole-system conservation in the two-particle interaction. Owner admission requires the original Serway PDF, the canonical fifth signed V36 equivalence row and independently verified A53. Hosted CI, original-source reproof and signed readback remain pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 — BSA339 MCQ04 correct-answer trilingual meaning
 
 A53 binds the complete English, Malay and Chinese correct-answer label to the original Serway PDF, frozen V20 candidate, canonical option row in the fourth signed V36 partition and independently verified A52. Exact vector models verify the two system totals. The Malay prompt leaves equal mass ambiguous, so prompt equivalence stays open. Hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates stay open.
