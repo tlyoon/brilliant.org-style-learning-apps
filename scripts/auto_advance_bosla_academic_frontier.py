@@ -87,6 +87,9 @@ from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission i
 from app_generator.runtime.v3_third_law_option_meaning_academic_admission import (
     _COUNT as _THIRD_LAW_OPTION_MEANING_COUNT, verify_third_law_option_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import (
+    _COUNT as _THIRD_LAW_PROMPT_MEANING_COUNT, verify_third_law_prompt_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -123,6 +126,7 @@ def main(argv:list[str]|None=None)->int:
             _GLIDER_OPTION_MEANING_COUNT: verify_glider_option_meaning_across_git_heads,
             _THIRD_LAW_EXPLANATION_MEANING_COUNT: verify_third_law_explanation_meaning_across_git_heads,
             _THIRD_LAW_OPTION_MEANING_COUNT: verify_third_law_option_meaning_across_git_heads,
+            _THIRD_LAW_PROMPT_MEANING_COUNT: verify_third_law_prompt_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]
