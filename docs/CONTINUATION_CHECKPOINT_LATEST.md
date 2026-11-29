@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-323 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-324 | ACTIVE
+
+> 29 NOV BSA324 adds the Interactive 05 conservation derivation (A40), including exact vector models, frozen EN/MS/ZH, the fourteenth signed V36 partition and independent cross-head readback after A1-A38. Interactive 03 (A39) remains isolated because it misclassifies potential energy. Snapshot tests confer no academic acceptance. Exact hosted CI, the original Serway source test and signed owner admission remain pending. All 90 full activity gates remain open.
 
 > 29 NOV BSA323 Interactive 03 complete momentum-properties explanation: exact rational vector and ML/T models, frozen EN/MS/ZH surfaces, original Serway source and twelfth V36 row feed owner-only A39 admission with cross-head readback. Snapshot tests pass; private source, CI and signed owner acceptance remain pending. All 90 activity gates stay OPEN.
 

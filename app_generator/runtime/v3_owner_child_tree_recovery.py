@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
+import re
 import subprocess
 from typing import Callable, Any
 
@@ -89,9 +90,13 @@ def exact_owner_identity(info:dict, state:dict, *, expected_python:Path) -> bool
     exe=info.get("exe")
     if not isinstance(command,str) or not isinstance(exe,str):
         return False
-    if ("-m "+marker not in command
-        or (marker=="scripts.auto_advance_bosla_academic_frontier"
-            and "--max-steps 8" not in command)):
+    if marker == OWNER_LABELS["OWNER_REAL_SOURCE_ADMISSION"]:
+        # Match the exact launched module and a complete supported budget token.
+        # The two older owner invocations may still be recorded on restart.
+        suffix = rf"\s-u\s+-m\s+{re.escape(marker)}\s+--max-steps\s+(?:8|14|24)\s*\Z"
+        if not re.search(suffix, command):
+            return False
+    elif "-m " + marker not in command:
         return False
     norm=lambda s:str(s).replace("/","\\").casefold()
     if norm(exe)!=norm(expected_python):

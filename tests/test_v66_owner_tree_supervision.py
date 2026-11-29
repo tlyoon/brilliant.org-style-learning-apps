@@ -60,6 +60,14 @@ class OwnerTreeSupervision(TestCase):
         self.assertEqual(result["status"],"BSA286_REFUSED_UNTRUSTED_OLD_PID_IDENTITY")
         self.assertEqual(seen,[])
 
+    def test_current_and_legacy_owner_step_budgets_are_exact(self):
+        for steps in ("8", "14", "24", "80", "240", "24 --unrelated"):
+            with self.subTest(steps=steps):
+                process = info()
+                process["command"] = process["command"].removesuffix("8") + steps
+                self.assertEqual(exact_owner_identity(process, state(), expected_python=PYTHON),
+                                 steps in {"8", "14", "24"})
+
     def test_exact_saved_tree_reaped_then_same_restart_idempotent(self):
         st=state()
         alive=[info()]

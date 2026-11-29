@@ -1,3 +1,7 @@
+## BSA324 Interactive 05 conservation derivation ? ACTIVE
+
+The A40 producer derives the general vector momentum rate and independently evaluates two exact isolated-pair models, zero interaction and nonzero external force. The normal owner controller binds the exact revised candidate, original selected Serway PDF, fourteenth V36 partition and signed A1-A38 chain before admission. Across Git heads it checks both source-bound witnesses. Interactive 03 (A39) remains isolated for potential-energy misclassification. Each stage performs one predecessor verification per chain traversal. Exact hosted CI and the private original-source test are pending, along with signed owner admission. All 90 activity gates remain open.
+
 ## BSA320 MCQ09 complete explanation proof ? ACTIVE
 
 The ninth MCQ explanation requires separate source-bound science beyond A25-A27 false-option proofs. Exact rational models derive kinetic-energy conversion to spring potential and possible heat, and transfer the pod's vector impulse to the rail. The full frozen EN/MS/ZH explanation, original selected Serway source, canonical task, ninth signed V36 row and independently reverified A1-A35 chain gate owner-only A36 admission and cross-head readback. Snapshot tests do not admit an academic task; original PDF and exact hosted CI remain owner-only requirements. All 90 full activity gates stay OPEN.

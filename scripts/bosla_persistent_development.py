@@ -606,7 +606,7 @@ def _reconcile_signed_after_owner_failure(
 
 
 def _owner_stage(state:dict[str,Any])->bool:
-    """Actual original-source V36 -> A1..A12 signed independent chain."""
+    """Run the bounded original-source controller and independent horizon."""
     current=_head()
     state["currentHead"]=current
     if state.get("lastOwnerHead")==current:
@@ -624,7 +624,7 @@ def _owner_stage(state:dict[str,Any])->bool:
     rc=_log_process(state,"OWNER_REAL_SOURCE_ADMISSION",
                     [sys.executable,"-u","-m",
                      "scripts.auto_advance_bosla_academic_frontier",
-                     "--max-steps","14"],cwd=ROOT,timeout=MAX_OWNER_SECONDS,
+                     "--max-steps","24"],cwd=ROOT,timeout=MAX_OWNER_SECONDS,
                     idle_timeout=1200)
     if rc!=0:
         _failed_owner_decision(state,head=current,exit_code=rc)
@@ -772,7 +772,8 @@ def _finalize_staged_patch(
            "tests.test_v50_bosla_autonomous_academic_advance",
            "tests.test_v51_newton_force_science_batch",
            "tests.test_v52_paired_glider_source_science",
-           "tests.test_v53_paired_glider_signed_admission","-q"]),
+           "tests.test_v53_paired_glider_signed_admission",
+           "tests.test_v95_conservation_derivation_explanation","-q"]),
     ):
         # Existing tests from repository branch may be extended by Codex.
         code=_log_process(state,"CODEX_"+label,cmd,

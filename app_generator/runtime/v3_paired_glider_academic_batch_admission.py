@@ -106,11 +106,11 @@ def _recomputed_original_glider_proofs(
 
 
 def _verify_immutable_receipt(
-    *,private:Path,ready:dict[str,str],historical:bool
-)->tuple[dict[str,Any],list[dict[str,Any]]]:
+    *,private:Path,ready:dict[str,str],historical:bool, previous: dict | None = None)->tuple[dict[str,Any],list[dict[str,Any]]]:
     v36,part,proofs=_recomputed_original_glider_proofs(
         private=private,ready=ready,historical=historical)
-    previous=_prior_nine(private)
+    if previous is None:
+        previous=_prior_nine(private)
     receipt=_signed(_folder(private,ready),_RECEIPT,ready)
     old_audit=_signed(_folder(private,ready),_REGISTRY_RECEIPT,ready)
     if (old_audit.get("sourceBoundRegistryAudit",{}).get(
@@ -210,11 +210,11 @@ def verify_paired_glider_batch_across_git_heads(*,private:Path)->dict[str,Any]:
         or frontier.get("fullAcademicActivityPASS")!=0
         or frontier.get("publicationAuthorized") is not False):
         raise ValueError("BSA278_HISTORICAL_GLIDER_FRONTIER_UNVERIFIED")
+    previous=_prior_nine(private)
     old,proofs=_verify_immutable_receipt(
-        private=private,ready=origin,historical=origin!=now)
+        private=private,ready=origin,historical=origin!=now, previous=previous)
     _,_,new_proofs=_recomputed_original_glider_proofs(
         private=private,ready=now,historical=False)
-    previous=_prior_nine(private)
     ids=[p["taskId"] for p in proofs]
     if (proofs!=new_proofs
         or old["integritySha256"]!=frontier.get("newScientificBatchReceiptSha256")
