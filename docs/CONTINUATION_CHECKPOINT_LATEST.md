@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-337 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-338 | ACTIVE
+
+> 30 NOV BSA338 implements A52 for the complete MCQ04 explanation in EN/MS/ZH. Exact models derive possible vector cancellation during motion and positive additive kinetic energy. Admission binds the original Serway PDF, the canonical fourth signed V36 row and verified A51. Exact hosted CI, original-source reproof and signed cross-head readback are pending. MCQ04 correct-answer equivalence follows verified A52. All 90 full activity gates stay open.
 
 > 29 NOV BSA337 implements A51 for the complete MCQ03 prompt in EN/MS/ZH. The proof checks the question and the constant nonzero aligned-force premise against the original Serway momentum law and exact vector controls. Admission requires independently verified A50 and the canonical prompt row from the third signed V36 partition. Exact hosted CI, original-source reproof and signed cross-head readback are pending. MCQ04 explanation equivalence follows verified A51. All 90 full activity gates stay open.
 
