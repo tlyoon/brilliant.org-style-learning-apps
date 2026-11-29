@@ -13467,6 +13467,44 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 prompt row. The normal owner controller admits A56 after independently verified A55 and rederives the proof at the origin and current heads. MCQ06 explanation equivalence follows verified A56. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-343",
+      "class": "mcq06_equal_speed_explanation_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner reported a local implementation defect without an exact error marker. The tracked continuation ends at A56, leaving the MCQ06 explanation equivalence task without a producer or admission. Its surface is shared with the distinct A33 scientific meaning task.",
+      "relatedIncidentIds": ["BSA-20261129-325", "BSA-20261128-317", "BSA-20261130-340", "BSA-20261130-342"],
+      "differenceFromLinkedIncident": "A57 interprets the complete EN/MS/ZH explanation. Exact equal-speed models show how mass orders momentum magnitudes, how heading changes momentum, and how kinetic energy stays fixed on rotation or reversal. A57 binds the cited Serway example and the distinct equivalence row in signed V36 partition six after independently verified A56.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_equal_speed_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA343_V36_EQUAL_SPEED_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_equal_speed_explanation_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"},
+          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"},
+          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"},
+          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission"}
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_complete_explanations_agree_with_exact_vector_and_scalar_models"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_scalar_or_direction_regression_cannot_produce_proof"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_locale_meaning_drift_fails_even_with_a_recomputed_candidate_pin"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_incomplete_or_extended_explanation_fails"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_exact_source_premises_anchor_and_cited_example_are_required"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_real_v36_row_shape_admits_then_read_only_restart_reproves_both_heads"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_same_surface_science_row_cannot_be_admitted_as_equivalence"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_failed_current_head_isolates_a57_and_preserves_a56_progress"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_model_digest_are_rechecked"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a57_readback"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_recurrence_contract_covers_normal_dispatch"},
+        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_sixth_partition_reprove_equal_speed_explanation_meaning"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the sixth signed V36 explanation equivalence row. Normal owner admission requires independently verified A56 and reproof at the origin and current heads. MCQ06 correct-answer equivalence follows verified A57. All 90 full activity gates stay open."
     }
   ]
 }
