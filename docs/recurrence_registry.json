@@ -12719,6 +12719,63 @@
       ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run hosted exact-head CI and the read-only owner tests with the original Serway PDF and third and fourth signed V36 partitions. Resume normal A30 admission and independent cross-head verification before A31. All 90 full activity gates remain open."
+    },
+    {
+      "id": "BSA-20261129-326",
+      "class": "mcq05_explanation_locale_digest_from_unrevised_package",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner reached BSA316_FROZEN_THIRD_LAW_EXPLANATION_CHANGED at A32. The older tests replaced the candidate pin with the unrevised sample hash. Running the V20 Malay repair generated the exact candidate SHA required by signed V36 and reproduced the owner error.",
+      "relatedIncidentIds": [
+        "BSA-20261127-294",
+        "BSA-20261128-316",
+        "BSA-20261129-325"
+      ],
+      "differenceFromLinkedIncident": "The mismatch was in the Malay explanation digest. Pin the reviewed V20 explanation in the existing source and physics producer. Recompute the canonical task from the byte-pinned candidate and require the matching signed fifth V36 row on admission and readback.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/section91_third_law_explanation_proof.py",
+        "triggerMarker": "BSA316_FROZEN_THIRD_LAW_EXPLANATION_CHANGED",
+        "remedyMarker": "69950ede624cac633a0394309c9eed1b532d5d36fcab2acc4f115040915cae83",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_third_law_explanation_academic_admission.py",
+            "marker": "from app_generator.validation.section91_third_law_explanation_proof import"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v87_third_law_explanation.py",
+          "kind": "python",
+          "marker": "test_frozen_v20_trilingual_surface"
+        },
+        {
+          "path": "tests/test_v87_third_law_explanation.py",
+          "kind": "python",
+          "marker": "test_source_bound_restart_falsification"
+        },
+        {
+          "path": "tests/test_v87_third_law_explanation.py",
+          "kind": "python",
+          "marker": "test_signed_fifth_partition_requires_exact_canonical_row"
+        },
+        {
+          "path": "tests/test_v87_third_law_explanation.py",
+          "kind": "python",
+          "marker": "test_v20_executor_rows_admit_and_restart_across_heads"
+        },
+        {
+          "path": "tests/test_v87_third_law_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fifth_partition"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run hosted exact-head CI and the read-only owner test with the original Serway PDF and signed fifth V36 partition. Resume the ordinary A32 owner admission and cross-head readback after A1-A31, then A33 when eligible. This snapshot establishes no new acceptance. All 90 activity gates stay open."
     }
   ]
 }

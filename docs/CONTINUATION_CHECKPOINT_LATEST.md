@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-325 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-326 | ACTIVE
+
+> 29 NOV BSA326 repairs `BSA316_FROZEN_THIRD_LAW_EXPLANATION_CHANGED` at A32. The proof now pins the corrected Malay explanation in the exact V20 candidate bound to the fifth signed V36 partition. Candidate and source mutations, V36 row forgery and cross-head restart are covered. Exact-head CI, original Serway reproof and signed owner A32 readback are pending. All 90 full activity gates stay open.
 
 > 29 NOV BSA325 repairs `BSA297_EXPLANATION_SCIENCE_NOT_REPROVEN` in A30 and the same signed-row mismatch in the following A31 verifier. The proof producers bind the explanation path through the canonical task ID. Normal admission and cross-head readback compare the ID, kind, surface digest and pending status in the signed V36 row. The snapshot reproduced the failure and tested the fix. Original-source owner tests, exact-head CI and signed readback are pending. All 90 full activity gates remain open.
 
