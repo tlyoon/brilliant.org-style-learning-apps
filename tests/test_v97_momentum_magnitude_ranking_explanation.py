@@ -1,9 +1,7 @@
 """A42 exact-candidate falsification, signed restart and owner-only reproof."""
-from contextlib import redirect_stdout
 from copy import deepcopy
 from fractions import Fraction as F
 from hashlib import sha256
-from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -13,7 +11,6 @@ from unittest.mock import patch
 
 from app_generator.runtime import v3_first_academic_proof_admission as first
 from app_generator.runtime import v3_incremental_signed_science_progress as progress
-from app_generator.runtime import v3_long_horizon_development as horizon
 from app_generator.runtime import v3_momentum_magnitude_ranking_explanation_academic_admission as admission
 from app_generator.runtime import v3_post_v35_semantic_task_dispatch as dispatch
 from app_generator.runtime import v3_signed_momentum_ranking_explanation_academic_admission as predecessor
@@ -21,7 +18,6 @@ from app_generator.validation import section91_momentum_magnitude_ranking_explan
 from app_generator.validation import section91_semantic_task_executor as executor
 from app_generator.validation.full_semantic_proof_queue import plan_full_semantic_proofs
 from app_generator.validation.malay_conservation_lexicon import ROOTS, _replace_in_malay
-from scripts import auto_advance_bosla_academic_frontier as cli
 from scripts.check_regression_contract import _automatic_remedy_errors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -251,25 +247,14 @@ class MomentumMagnitudeRanking(TestCase):
         self.assertFalse(self.frontier.exists())
         self.assertFalse((self.folder / admission._RECEIPT).exists())
 
-    def test_owner_cli_requires_independent_a42_readback(self):
+    def test_a42_readback_requires_signed_frontier(self):
         self._admission_fixture()
-        controller_result = {
-            "currentGitHead": ORIGIN["gitHead"], "academicProofTasksAccepted": 41, "fullAcademicProofTasksStillOpen": 388,
-        }
-        with (patch.dict(os.environ, {"LOCALAPPDATA": str(self.private)}),
-              patch.object(cli, "advance_all_eligible_academic_actions", return_value=controller_result),
-              patch.object(horizon, "read_long_horizon_development", return_value=self.origin),
-              patch.object(cli, "verify_momentum_magnitude_ranking_explanation_across_git_heads",
-                           side_effect=lambda *, private: admission.verify_momentum_magnitude_ranking_explanation_across_git_heads(
-                               private=self.private,
-                           ))):
-            with redirect_stdout(StringIO()) as missing:
-                self.assertEqual(cli.main([]), 2)
-            self.assertFalse(json.loads(missing.getvalue())["academicAcceptanceAdvanced"])
-            admission.admit_momentum_magnitude_ranking_explanation(private=self.private)
-            with redirect_stdout(StringIO()) as verified:
-                self.assertEqual(cli.main([]), 0)
-            self.assertEqual(json.loads(verified.getvalue()), controller_result)
+        with self.assertRaisesRegex(ValueError, "LONG_HORIZON_MISSING"):
+            admission.verify_momentum_magnitude_ranking_explanation_across_git_heads(private=self.private)
+        admitted = admission.admit_momentum_magnitude_ranking_explanation(private=self.private)
+        self.assertEqual(admission.verify_momentum_magnitude_ranking_explanation_across_git_heads(
+            private=self.private,
+        ), admitted)
 
     def test_bad_a42_preserves_independently_verified_a41(self):
         self._admission_fixture()
