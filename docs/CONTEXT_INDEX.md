@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 — BSA338 MCQ04 explanation trilingual meaning
+
+A52 checks the full English, Malay and Chinese explanations against exact vector momentum and scalar kinetic-energy derivations. The proof preserves possible cancellation during motion and positive additive energy, including unequal-mass and stationary controls. Owner admission requires the original Serway PDF, frozen V20 candidate, the canonical fourth signed V36 equivalence row and independently reverified A51. Hosted CI, original-source admission and readback remain pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA337 MCQ03 prompt trilingual meaning
 
 A51 checks that the complete English, Malay and Chinese questions ask how net force relates to the probe's linear momentum under constant nonzero force along its motion. Exact vector models derive the instantaneous relation and isolate the conditions for steady magnitude growth. Admission binds the original Serway PDF, frozen V20 candidate, canonical third signed V36 prompt row and independently reverified A50. Exact hosted CI and original-source admission and readback are pending. All 90 full activity gates stay open.
