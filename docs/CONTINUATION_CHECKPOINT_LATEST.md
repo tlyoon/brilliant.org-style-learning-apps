@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-326 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-327 | ACTIVE
+
+> 29 NOV BSA327 adds A41 for the Interactive 06 signed momentum ranking explanation. Exact rational models defeat ordering by magnitude. Normal continuation requires the frozen V20 EN/MS/ZH surfaces, original Serway PDF, fifteenth signed V36 partition, A1-A38 and A40, and independent cross-head readback. A39 stays isolated. Original-source owner execution and hosted CI are pending. All 90 full activity gates stay open.
 
 > 29 NOV BSA326 repairs `BSA316_FROZEN_THIRD_LAW_EXPLANATION_CHANGED` at A32. The proof now pins the corrected Malay explanation in the exact V20 candidate bound to the fifth signed V36 partition. Candidate and source mutations, V36 row forgery and cross-head restart are covered. Exact-head CI, original Serway reproof and signed owner A32 readback are pending. All 90 full activity gates stay open.
 

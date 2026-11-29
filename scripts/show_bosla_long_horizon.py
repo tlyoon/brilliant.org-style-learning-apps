@@ -12,6 +12,10 @@ from app_generator.runtime.v3_conservation_derivation_explanation_academic_admis
     _FRONTIER as _CONSERVATION_DERIVATION_EXPLANATION_FRONTIER,
     verify_conservation_derivation_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_signed_momentum_ranking_explanation_academic_admission import (
+    _FRONTIER as _SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER,
+    verify_signed_momentum_ranking_explanation_across_git_heads,
+)
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
 )
@@ -948,7 +952,40 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicConservationDerivationExplanationReceiptSha256":derivation["conservationDerivationExplanationReceiptSha256"],
             "academicActivityPASS":0,
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE_06_MOMENTUM_COMPONENT_RANKING_EXPLANATION",
+            "nextUnfinishedDevelopmentAction":"ADMIT_INTERACTIVE_06_SIGNED_MOMENTUM_RANKING_EXPLANATION",
+            "nextActionStatus":"A41_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    ranking_path = private / "long-horizon-development" / _SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER
+    if ranking_path.exists() or ranking_path.is_symlink():
+        try:
+            ranking = verify_signed_momentum_ranking_explanation_across_git_heads(private=private)
+            ids = ranking["acceptedAcademicTaskIds"]
+            if (ranking["currentGitHead"] != outcome["gitHead"]
+                    or outcome["academicProofTasksAccepted"] != 39
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")
+                    or ranking["independentlyAcceptedAcademicTasks"] != 40
+                    or ranking["fullAcademicProofTasksStillOpen"] != 389
+                    or ranking["completeAcademicProofGatesStillOpen"] != 90
+                    or ranking["fullAcademicActivityPASS"] != 0
+                    or ranking["publicationAuthorized"] is not False):
+                raise ValueError("BSA327_A41_CANNOT_BYPASS_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_SIGNED_MOMENTUM_RANKING_EXPLANATION_SCIENCE_REVERIFIED",
+            "academicAcceptancesSource":"FORTY_SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_SCIENCE_TASK_RECEIPTS",
+            "academicProofTasksAccepted":ranking["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":ranking["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicSignedMomentumRankingExplanationReceiptSha256":ranking["signedMomentumRankingExplanationReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE_07_EQUAL_ENERGY_MOMENTUM_MAGNITUDE_EXPLANATION",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

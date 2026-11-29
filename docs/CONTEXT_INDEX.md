@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA327 Interactive 06 signed momentum ranking
+
+A41 derives the signed component order for the complete Interactive 06 explanation using the exact V20 EN/MS/ZH candidate, original Serway PDF and fifteenth signed V36 partition. Owner admission and independent readback require A1-A38 and A40. The original source test and hosted CI are pending. A39 remains isolated and all 90 activity gates stay open.
+
 ## 29 November 2026 — BSA325 Newton explanation admission recovery
 
 The A30 verifier rejected the signed third V36 partition because it required a field the V36 executor omits. The Newton proof producer already binds the complete explanation path to the canonical task ID. A30 and the following A31 verifier now use that ID with the signed kind, surface digest and pending status. The owner must reprove the original Serway source against the signed partitions before the academic count can advance.
