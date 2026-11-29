@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-324 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-325 | ACTIVE
+
+> 29 NOV BSA325 repairs `BSA297_EXPLANATION_SCIENCE_NOT_REPROVEN` in A30 and the same signed-row mismatch in the following A31 verifier. The proof producers bind the explanation path through the canonical task ID. Normal admission and cross-head readback compare the ID, kind, surface digest and pending status in the signed V36 row. The snapshot reproduced the failure and tested the fix. Original-source owner tests, exact-head CI and signed readback are pending. All 90 full activity gates remain open.
 
 > 29 NOV BSA324 adds the Interactive 05 conservation derivation (A40), including exact vector models, frozen EN/MS/ZH, the fourteenth signed V36 partition and independent cross-head readback after A1-A38. Interactive 03 (A39) remains isolated because it misclassifies potential energy. Snapshot tests confer no academic acceptance. Exact hosted CI, the original Serway source test and signed owner admission remain pending. All 90 full activity gates remain open.
 

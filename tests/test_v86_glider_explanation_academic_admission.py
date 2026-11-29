@@ -1,6 +1,7 @@
 """BSA298 owner admission and independent historical/current-head controls."""
+import os
 from pathlib import Path
-from unittest import TestCase
+from unittest import TestCase, skipUnless
 from unittest.mock import patch
 
 from app_generator.runtime import v3_glider_explanation_academic_admission as a
@@ -31,7 +32,8 @@ class GliderExplanationAdmission(TestCase):
         v36["signedPartitionHashes"][3] = {"activityId":"act-mcq-04-two-particle-opposite-momentum",
                                               "signedEvidenceSha256":"signed-fourth"}
         row = {"taskId":"t"*64, "kind":"COMPLETE_SCIENTIFIC_MEANING",
-               "surfacePath":"explanation", "status":"BOUNDED_SUPPORT_ONLY_REVIEW_REQUIRED",
+               "evidenceClass":"SOURCE_DERIVED_FORMAL_ANSWER_MODEL_NOT_FULL_CLAUSE_TRUTH",
+               "status":"BOUNDED_SUPPORT_ONLY_REVIEW_REQUIRED",
                "surfaceSha256":"surface"}
         partition = {"integritySha256":"signed-fourth",
                      "activity":{"activityId":"act-mcq-04-two-particle-opposite-momentum", "evidenceRows":[row]},
@@ -45,7 +47,7 @@ class GliderExplanationAdmission(TestCase):
                   patch.object(a,"independently_check_glider_explanation_witness")):
                 return a._original_proof(private=Path("."),ready=ready,historical=False)
         self.assertEqual(run(partition)[2],proof)
-        for field in ("taskId","surfaceSha256","status"):
+        for field in ("taskId","kind","surfaceSha256","status"):
             bad = {**partition,"activity":{**partition["activity"],"evidenceRows":[{**row,field:"forged"}]}}
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"SCIENCE_NOT_REPROVEN"):
                 run(bad)
@@ -112,3 +114,17 @@ class GliderExplanationAdmission(TestCase):
                             ("newScientificProof",{"taskId":"t"*64,"models":[]})):
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"IMMUTABLE_RECEIPT_CHANGED"):
                 check({**receipt,field:value})
+
+
+@skipUnless(os.name == "nt" and os.environ.get("BOSLA_OWNER_ACADEMIC_TESTS") == "1",
+            "Original selected Serway PDF and signed V36 are owner-only")
+class OwnerGliderExplanationAdmission(TestCase):
+    def test_original_serway_and_signed_fourth_partition(self):
+        private = Path(os.environ["LOCALAPPDATA"]) / "Microvid" / "BoslaV3ReviewYoga6"
+        state = a.read_long_horizon_development(private)
+        ready = {key: state[key] for key in ("gitHead", "proposalSha256")}
+        _, partition, proof = a._original_proof(private=private, ready=ready, historical=False)
+        rows = [row for row in partition["activity"]["evidenceRows"] if row["taskId"] == proof["taskId"]]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["surfaceSha256"], proof["surfaceSha256"])
+        self.assertIs(proof["academicTaskAccepted"], False)

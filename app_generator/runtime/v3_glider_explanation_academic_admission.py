@@ -63,8 +63,8 @@ def _original_proof(*, private: Path, ready: dict, historical: bool) -> tuple[di
     independently_check_glider_explanation_witness(proof)
     rows = part["activity"].get("evidenceRows", [])
     hits = [row for row in rows if row.get("taskId") == proof["taskId"]]
+    # The canonical task ID already binds the explanation path to this surface.
     if (len(hits) != 1 or hits[0].get("kind") != "COMPLETE_SCIENTIFIC_MEANING" or
-        hits[0].get("surfacePath") != "explanation" or
         hits[0].get("status") != "BOUNDED_SUPPORT_ONLY_REVIEW_REQUIRED" or
         hits[0].get("surfaceSha256") != proof["surfaceSha256"] or
         proof.get("newProviderCalls") != 0 or proof.get("publicationAuthorized") is not False):

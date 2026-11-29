@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA325 Newton explanation admission recovery
+
+The A30 verifier rejected the signed third V36 partition because it required a field the V36 executor omits. The Newton proof producer already binds the complete explanation path to the canonical task ID. A30 and the following A31 verifier now use that ID with the signed kind, surface digest and pending status. The owner must reprove the original Serway source against the signed partitions before the academic count can advance.
+
 ## 29 November 2026 ? BSA324 Interactive 05 conservation derivation
 
 A40 derives system momentum conservation from Newton's laws and tests the nonzero-external-force case. Owner admission requires the original selected Serway PDF, revised EN/MS/ZH candidate, fourteenth V36 row and reverified A1-A38. A39 is isolated for its potential-energy misclassification. The snapshot establishes no new academic acceptance.
