@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-336 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-337 | ACTIVE
+
+> 29 NOV BSA337 implements A51 for the complete MCQ03 prompt in EN/MS/ZH. The proof checks the question and the constant nonzero aligned-force premise against the original Serway momentum law and exact vector controls. Admission requires independently verified A50 and the canonical prompt row from the third signed V36 partition. Exact hosted CI, original-source reproof and signed cross-head readback are pending. MCQ04 explanation equivalence follows verified A51. All 90 full activity gates stay open.
 
 > 29 NOV BSA336 implements A50 for the complete MCQ03 correct-answer label in English, Malay and Chinese. Exact models distinguish instantaneous momentum rate from interval average and derive continuous momentum magnitude growth under the conditions in the prompt. Admission requires independently verified A49 and the option-label row from the third signed V36 partition for the original Serway PDF. Hosted CI, original-source reproof and signed cross-head readback are pending. MCQ03 prompt equivalence follows verified A50. All 90 full activity gates stay open.
 

@@ -22,6 +22,7 @@ _HEAD = re.compile(r"[0-9a-f]{40}\Z")
 TOTAL = 429
 # Descending: never replay/write proof producers here. Verifiers only.
 STAGES = (
+ (50,"app_generator.runtime.v3_newton_prompt_meaning_academic_admission","_FRONTIER","verify_newton_prompt_meaning_across_git_heads"),
  (49,"app_generator.runtime.v3_newton_option_meaning_academic_admission","_FRONTIER","verify_newton_option_meaning_across_git_heads"),
  (48,"app_generator.runtime.v3_newton_explanation_meaning_academic_admission","_FRONTIER","verify_newton_explanation_meaning_across_git_heads"),
  (47,"app_generator.runtime.v3_si_prompt_meaning_academic_admission","_FRONTIER","verify_si_prompt_meaning_across_git_heads"),

@@ -167,6 +167,12 @@ from app_generator.runtime.v3_newton_option_meaning_academic_admission import (
     admit_newton_option_meaning,
     verify_newton_option_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import (
+    _COUNT as _NEWTON_PROMPT_MEANING_COUNT,
+    _FRONTIER as _NEWTON_PROMPT_MEANING_FRONTIER,
+    admit_newton_prompt_meaning,
+    verify_newton_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
@@ -722,12 +728,23 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA336_A50_CANNOT_BYPASS_A49_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A50_MCQ03_CORRECT_OPTION_TRILINGUAL_MEANING")
+        newton_prompt_frontier = private / "long-horizon-development" / _NEWTON_PROMPT_MEANING_FRONTIER
+        needs_admission = not (newton_prompt_frontier.exists() or newton_prompt_frontier.is_symlink())
+        if needs_admission:
+            newton_prompt = admit_newton_prompt_meaning(private=private)
+        else:
+            newton_prompt = verify_newton_prompt_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=newton_prompt, head=head, expected_count=_NEWTON_PROMPT_MEANING_COUNT)
+        if newton_prompt["acceptedAcademicTaskIds"][:-1] != newton_option["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA337_A51_CANNOT_BYPASS_A50_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A51_MCQ03_PROMPT_TRILINGUAL_MEANING")
         return {
-            "status":"BSA336_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA337_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":newton_option["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":newton_option["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":newton_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":newton_prompt["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -737,7 +754,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ01_EXPLANATION":_MCQ01_EXPLANATION_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "MCQ03_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "MCQ04_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
