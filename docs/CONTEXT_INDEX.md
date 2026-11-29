@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA332 MCQ02 explanation trilingual meaning
+
+A46 checks the full EN/MS/ZH MCQ02 explanation against the Serway momentum law, SI exponent derivation and exact vector models. It binds the V20 candidate, canonical second signed V36 row and independently reverified A45. The MCQ01 Malay explanation permits unequal masses, so that equivalence task stays open with the prompt task. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA331 MCQ01 correct-option trilingual meaning
 
 A45 checks the full EN/MS/ZH correct-answer label against exact vector models and the original Serway momentum law. The owner path binds the V20 candidate, canonical first signed V36 row and independently reverified A44. The MCQ01 prompt remains pending because the Malay wording does not establish equal mass. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.

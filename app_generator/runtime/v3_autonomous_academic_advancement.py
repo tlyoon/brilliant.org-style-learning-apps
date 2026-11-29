@@ -137,6 +137,13 @@ from app_generator.runtime.v3_vector_option_meaning_academic_admission import (
     admit_vector_option_meaning,
     verify_vector_option_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_si_explanation_meaning_academic_admission import (
+    _COUNT as _SI_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _SI_EXPLANATION_MEANING_FRONTIER,
+    admit_si_explanation_meaning,
+    verify_si_explanation_meaning_across_git_heads,
+)
+from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
     _ISOLATION_REASON as _PROPERTIES_ISOLATION,
@@ -636,19 +643,33 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA331_A45_CANNOT_BYPASS_A44_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A45_MCQ01_CORRECT_OPTION_TRILINGUAL_MEANING")
+        si_meaning_frontier = private / "long-horizon-development" / _SI_EXPLANATION_MEANING_FRONTIER
+        needs_admission = not (si_meaning_frontier.exists() or si_meaning_frontier.is_symlink())
+        if needs_admission:
+            si_meaning = admit_si_explanation_meaning(private=private)
+        else:
+            si_meaning = verify_si_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=si_meaning, head=head, expected_count=_SI_EXPLANATION_MEANING_COUNT)
+        if si_meaning["acceptedAcademicTaskIds"][:-1] != meaning["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA332_A46_CANNOT_BYPASS_A45_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A46_MCQ02_SI_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA331_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA332_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":meaning["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":meaning["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":si_meaning["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":si_meaning["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
             "isolatedScientificProofs":{"A39":_PROPERTIES_ISOLATION},
-            "isolatedTrilingualProofs":{"MCQ01_PROMPT":_PROMPT_ISOLATION},
+            "isolatedTrilingualProofs":{
+                "MCQ01_PROMPT":_PROMPT_ISOLATION,
+                "MCQ01_EXPLANATION":_MCQ01_EXPLANATION_ISOLATION,
+            },
             "nextSafeDevelopmentFrontier":
-                "MCQ01_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "MCQ02_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
