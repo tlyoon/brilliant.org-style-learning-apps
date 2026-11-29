@@ -105,11 +105,11 @@ def _current_v36_si_tasks(
 
 
 def _verify_receipt(
-    *,private:Path,ready:dict[str,str],historical:bool
-)->tuple[dict[str,Any],list[dict[str,Any]]]:
+    *,private:Path,ready:dict[str,str],historical:bool, previous: dict | None = None)->tuple[dict[str,Any],list[dict[str,Any]]]:
     v36,part,proofs=_current_v36_si_tasks(
         private=private,ready=ready,historical=historical)
-    previous=_prior_three(private)
+    if previous is None:
+        previous=_prior_three(private)
     receipt=_signed(_folder(private,ready),_RECEIPT,ready)
     audit=_signed(_folder(private,ready),_REGISTRY_RECEIPT,ready)
     if (audit.get("sourceBoundRegistryAudit",{}).get(
@@ -208,11 +208,11 @@ def verify_si_unit_batch_across_git_heads(*,private:Path)->dict[str,Any]:
         or frontier.get("fullAcademicActivityPASS")!=0
         or frontier.get("publicationAuthorized") is not False):
         raise ValueError("BSA276_SOURCE_BOUND_ACADEMIC_FRONTIER_UNTRUSTED")
+    previous=_prior_three(private)
     old,old_proofs=_verify_receipt(
-        private=private,ready=origin,historical=origin!=now)
+        private=private,ready=origin,historical=origin!=now, previous=previous)
     _,_,new_proofs=_current_v36_si_tasks(
         private=private,ready=now,historical=False)
-    previous=_prior_three(private)
     ids=[p["taskId"] for p in old_proofs]
     if (old_proofs!=new_proofs
         or old["integritySha256"]!=frontier.get("proofReceiptSha256")

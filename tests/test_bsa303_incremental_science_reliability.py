@@ -11,6 +11,7 @@ from io import StringIO
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase,skipUnless
 from unittest.mock import patch
 
@@ -66,6 +67,37 @@ class SignedScienceReliability(TestCase):
             progress.apply_independent_progress(
                 state=state,verified=low,head=self.HEAD,now=self.NOW,cycle=76)
         self.assertEqual(state["scientificProgress"]["accepted"],21)
+
+    def test_a40_recovery_falls_back_to_independently_verified_a38(self):
+        from app_generator.runtime import v3_conservation_derivation_explanation_academic_admission as a40
+        from app_generator.runtime import v3_contrast_explanation_academic_admission as a38
+
+        with TemporaryDirectory() as temp:
+            private = Path(temp)
+            horizon = private / "long-horizon-development"
+            horizon.mkdir()
+            for name in (a40._FRONTIER, a38._FRONTIER):
+                (horizon / name).write_text("synthetic fixture", encoding="utf8")
+            state = {}
+            with (patch.object(progress, "read_long_horizon_development", return_value={"gitHead": self.HEAD}),
+                  patch.object(a40, "verify_conservation_derivation_explanation_across_git_heads",
+                               side_effect=ValueError("synthetic broken receipt")) as latest,
+                  patch.object(a38, "verify_contrast_explanation_across_git_heads",
+                               return_value=self.signed_result(38)) as previous):
+                result = progress.reconcile_independent_science(
+                    private=private, state=state, head=self.HEAD, now=self.NOW, cycle=75,
+                )
+                self.assertEqual(result["acceptedCount"], 38)
+                self.assertEqual(result["higherFrontiersQuarantined"], [{"count": 39, "class": "ValueError"}])
+                latest.assert_called_once_with(private=private)
+                previous.assert_called_once_with(private=private)
+                latest.side_effect = None
+                latest.return_value = self.signed_result(39)
+                result = progress.reconcile_independent_science(
+                    private=private, state=state, head=self.HEAD, now=self.NOW, cycle=76,
+                )
+                self.assertEqual(result["acceptedCount"], 39)
+                previous.assert_called_once_with(private=private)
 
     def test_forged_ids_count_wrong_head_missing_source_and_false_pass_rejected(self):
         variants=(

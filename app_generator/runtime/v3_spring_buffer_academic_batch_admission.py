@@ -109,11 +109,11 @@ def _original_spring_buffer_proofs(
 
 
 def _verify_receipt(
-    *,private:Path,ready:dict[str,str],historical:bool,
-)->tuple[dict[str,Any],list[dict[str,Any]]]:
+    *,private:Path,ready:dict[str,str],historical:bool, old: dict | None = None)->tuple[dict[str,Any],list[dict[str,Any]]]:
     v36,part,proofs=_original_spring_buffer_proofs(
         private=private,ready=ready,historical=historical)
-    old=_prior_twenty_four(private)
+    if old is None:
+        old=_prior_twenty_four(private)
     receipt=_signed(_folder(private,ready),_RECEIPT,ready)
     audit=_signed(_folder(private,ready),_REGISTRY_RECEIPT,ready)
     if (audit.get("sourceBoundRegistryAudit",{}).get(
@@ -218,11 +218,11 @@ def verify_spring_buffer_batch_across_git_heads(*,private:Path)->dict[str,Any]:
         or frontier.get("fullAcademicActivityPASS")!=0
         or frontier.get("publicationAuthorized") is not False):
         raise ValueError("BSA291_HISTORICAL_SPRING_BUFFER_FRONTIER_UNVERIFIED")
+    prior=_prior_twenty_four(private)
     receipt,proofs=_verify_receipt(
-        private=private,ready=origin,historical=origin!=now)
+        private=private,ready=origin,historical=origin!=now, old=prior)
     _,_,recomputed=_original_spring_buffer_proofs(
         private=private,ready=now,historical=False)
-    prior=_prior_twenty_four(private)
     ids=[p["taskId"] for p in proofs]
     if (proofs!=recomputed
         or receipt["integritySha256"]!=frontier.get(

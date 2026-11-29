@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 ? BSA324 Interactive 05 conservation derivation
+
+A40 derives system momentum conservation from Newton's laws and tests the nonzero-external-force case. Owner admission requires the original selected Serway PDF, revised EN/MS/ZH candidate, fourteenth V36 row and reverified A1-A38. A39 is isolated for its potential-energy misclassification. The snapshot establishes no new academic acceptance.
+
 ## 29 November 2026 — BSA323 Interactive 03 momentum properties explanation
 
 The A39 producer derives two exact rational vector momentum models and ML/T dimensions for the complete Interactive 03 explanation. Frozen EN/MS/ZH surfaces, the original selected Serway source, twelfth signed V36 row and independent A1–A38 chain bind owner-only admission and cross-head readback. This snapshot has no private source or hosted CI, so academic acceptance and all 90 activity gates remain open.

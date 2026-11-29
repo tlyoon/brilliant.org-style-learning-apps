@@ -139,7 +139,8 @@ class PropertiesExplanation(TestCase):
                "sourceSha256":a._SOURCE_SHA,"candidateSha256":a._CANDIDATE_SHA}
         receipt = {"integritySha256":"signed","previousMomentumPropertiesReceiptSha256":"prior"}
         def restart(fresh):
-            with (patch.object(a,"_read_signed",return_value=frontier),
+            with (patch.object(a,"_ISOLATED_CANDIDATES",frozenset()),
+                  patch.object(a,"_read_signed",return_value=frontier),
                   patch.object(a,"read_long_horizon_development",return_value=now),
                   patch.object(a,"_verify_receipt",return_value=(receipt,proof)),
                   patch.object(a,"_original_proof",return_value=({}, {}, fresh)),

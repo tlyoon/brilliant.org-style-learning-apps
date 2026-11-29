@@ -156,11 +156,11 @@ def _prior_two(private:Path)->dict[str,Any]:
 
 def _verify_batch_receipt(
     *,private:Path,ready:dict[str,str],historical:bool,
-    rules:ScienceAdmissionRegistry,
-)->tuple[dict[str,Any],list[dict[str,Any]]]:
+    rules:ScienceAdmissionRegistry, old: dict | None = None)->tuple[dict[str,Any],list[dict[str,Any]]]:
     v36,partition,proofs=_proofs_for_signed_v36(
         private=private,ready=ready,historical=historical,rules=rules)
-    old=_prior_two(private)
+    if old is None:
+        old=_prior_two(private)
     receipt=_signed(_folder(private,ready),_RECEIPT,ready)
     # Original BSA274 registry audit is immutable under the proof-origin HEAD.
     # The current-head audit may be a separate signed instance; do not replace
@@ -276,11 +276,11 @@ def verify_academic_batch_across_git_heads(
         or frontier.get("fullAcademicActivityPASS")!=0
         or frontier.get("publicationAuthorized") is not False):
         raise ValueError("BSA275_HISTORICAL_ACADEMIC_BATCH_FRONTIER_CHANGED")
+    old=_prior_two(private)
     old_receipt,proofs=_verify_batch_receipt(
-        private=private,ready=original,historical=original!=now,rules=rules)
+        private=private,ready=original,historical=original!=now,rules=rules, old=old)
     _,_,new_proofs=_proofs_for_signed_v36(
         private=private,ready=now,historical=False,rules=rules)
-    old=_prior_two(private)
     accepted=set(old["acceptedAcademicTaskIds"])
     newids=[p["taskId"] for p in proofs]
     if (old_receipt.get("integritySha256")!=frontier.get("signedBatchReceiptSha256")

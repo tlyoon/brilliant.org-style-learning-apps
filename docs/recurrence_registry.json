@@ -12558,7 +12558,104 @@
         "github-ci"
       ],
       "lastValidatedDate": "2026-11-29",
-      "nextAction": "Host exact-head CI and owner-only original Serway source test, then signed A39 admission after independently reverified A1-A38 and cross-head horizon readback. Snapshot tests cannot claim academic PASS; all 90 complete activity gates remain open."
+      "nextAction": "BSA324 isolated this frozen explanation because the vector proof cannot justify the classification of potential energy as non-mechanical. Keep any original receipts and require a scientifically corrected candidate before admitting A39. Independently eligible A40 follows A1-A38."
+    },
+    {
+      "id": "BSA-20261129-324",
+      "class": "interactive05_conservation_explanation_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "Interactive 05 had no complete source-bound Newton-law conservation explanation producer. The preceding Interactive 03 explanation misclassifies potential energy as non-mechanical. Repeated predecessor verification also doubled chain work at each stage.",
+      "relatedIncidentIds": [
+        "BSA-20261129-323",
+        "BSA-20261129-322",
+        "BSA-20261127-294",
+        "BSA-20261127-285"
+      ],
+      "differenceFromLinkedIncident": "Derive the general vector force sum, verify two exact isolated systems with changing particle momenta and constant total momentum, and test zero interaction and nonzero external force. Bind the exact V20 revised candidate, all three explanation locales, original Serway source and fourteenth signed V36 row. Isolate Interactive 03 and chain A40 after A1-A38. Reuse the verified predecessor within a single readback to avoid recursive duplication. The normal worker uses the existing 24-step bound and recognizes its exact launch arguments after restart.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_conservation_derivation_explanation_academic_admission.py",
+        "triggerMarker": "BSA324_SIGNED_CONSERVATION_EXPLANATION_TASK_NOT_REPROVEN",
+        "remedyMarker": "def admit_conservation_derivation_explanation(",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_explanation_academic_admission import"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_isolated_models_and_falsification"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_revised_locale_and_canonical_row"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_original_source_required_before_and_after_extraction"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_signed_partition_mismatch_never_creates_receipt"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_a39_misclassification_blocks_admission_and_leaves_receipts_intact"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_restart_reopens_origin_and_current_without_resigning"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_resealed_model_claim_or_duplicate_is_rejected"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_predecessor_checks_prior_chain_once_per_read"
+        },
+        {
+          "path": "tests/test_v95_conservation_derivation_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fourteenth_partition"
+        },
+        {
+          "path": "tests/test_bsa303_incremental_science_reliability.py",
+          "kind": "python",
+          "marker": "test_a40_recovery_falls_back_to_independently_verified_a38"
+        },
+        {
+          "path": "tests/test_v66_owner_tree_supervision.py",
+          "kind": "python",
+          "marker": "test_current_and_legacy_owner_step_budgets_are_exact"
+        },
+        {
+          "path": "tests/test_v65_scientific_acceptance_watchdog.py",
+          "kind": "python",
+          "marker": "test_normal_owner_acceptance_requires_true_independent_receipt"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "On the host run exact-head CI and the owner-only original Serway source test. Run normal A40 owner admission after authentic A1-A38 verification and independently read it across Git heads. A39 remains isolated and all 90 full-activity gates remain open. Interactive 06 momentum component ranking is the next separate explanation proof."
     }
   ]
 }

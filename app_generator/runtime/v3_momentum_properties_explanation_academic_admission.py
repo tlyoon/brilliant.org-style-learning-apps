@@ -23,6 +23,15 @@ _RECEIPT = "BOSLA_ACADEMIC_MOMENTUM_PROPERTIES_EXPLANATION_A39_V1.json"
 _FRONTIER = "BOSLA_ACADEMIC_MOMENTUM_PROPERTIES_EXPLANATION_FRONTIER_V1.json"
 _STATUS = "BSA323_INDEPENDENT_INTERACTIVE_03_MOMENTUM_PROPERTIES_EXPLANATION_SCIENCE_TASK_ADMITTED"
 _FRONTIER_STATUS = "BSA323_PRIVATE_MOMENTUM_PROPERTIES_EXPLANATION_SCIENCE_TASK_ACCEPTED"
+_ISOLATION_REASON = "BSA324_INTERACTIVE_03_POTENTIAL_ENERGY_MISCLASSIFIED"
+_ISOLATED_CANDIDATES = frozenset({"454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38"})
+
+
+def _require_admissible_explanation() -> None:
+    # The vector proof does not justify calling mechanical potential energy
+    # non-mechanical. Keep historical files intact and require a new revision.
+    if _CANDIDATE_SHA in _ISOLATED_CANDIDATES:
+        raise ValueError(_ISOLATION_REASON)
 
 
 def _folder(private: Path, ready: dict) -> Path:
@@ -71,9 +80,10 @@ def _original_proof(*, private: Path, ready: dict, historical: bool) -> tuple[di
     return v36, part, proof
 
 
-def _verify_receipt(*, private: Path, ready: dict, historical: bool) -> tuple[dict, dict]:
+def _verify_receipt(*, private: Path, ready: dict, historical: bool, old: dict | None = None) -> tuple[dict, dict]:
     v36, part, proof = _original_proof(private=private, ready=ready, historical=historical)
-    old = _prior(private)
+    if old is None:
+        old = _prior(private)
     receipt = _signed(_folder(private, ready), _RECEIPT, ready)
     audit = _signed(_folder(private, ready), _REGISTRY_RECEIPT, ready)
     if (audit.get("sourceBoundRegistryAudit", {}).get("acceptedMcqDistractorTaskCount") != 2 or
@@ -98,6 +108,7 @@ def _verify_receipt(*, private: Path, ready: dict, historical: bool) -> tuple[di
 
 
 def admit_momentum_properties_explanation(*, private: Path) -> dict:
+    _require_admissible_explanation()
     frontier = private / "long-horizon-development" / _FRONTIER
     if frontier.exists() or frontier.is_symlink():
         return verify_momentum_properties_explanation_across_git_heads(private=private)
@@ -140,6 +151,7 @@ def admit_momentum_properties_explanation(*, private: Path) -> dict:
 
 
 def verify_momentum_properties_explanation_across_git_heads(*, private: Path) -> dict:
+    _require_admissible_explanation()
     frontier = _read_signed(private / "long-horizon-development" / _FRONTIER)
     now_ck = read_long_horizon_development(private)
     origin = {"gitHead": frontier.get("gitHead"), "proposalSha256": frontier.get("proposalSha256")}
@@ -155,9 +167,9 @@ def verify_momentum_properties_explanation_across_git_heads(*, private: Path) ->
         frontier.get("fullAcademicActivityPASS") != 0 or
         frontier.get("publicationAuthorized") is not False):
         raise ValueError("BSA323_HISTORICAL_EXPLANATION_FRONTIER_UNVERIFIED")
-    receipt, proof = _verify_receipt(private=private, ready=origin, historical=origin != now)
-    _, _, recomputed = _original_proof(private=private, ready=now, historical=False)
     prior = _prior(private)
+    receipt, proof = _verify_receipt(private=private, ready=origin, historical=origin != now, old=prior)
+    _, _, recomputed = _original_proof(private=private, ready=now, historical=False)
     if (proof != recomputed or
         receipt["integritySha256"] != frontier.get("newScientificReceiptSha256") or
         receipt["previousMomentumPropertiesReceiptSha256"] != prior["contrastExplanationReceiptSha256"] or

@@ -117,11 +117,12 @@ class IndependentScienceProgressTests(TestCase):
               patch.object(worker,"_branch",return_value=worker.MAIN_BRANCH),
               patch.object(worker,"_clean",return_value=True),
               patch.object(worker,"_hosted_ci",return_value="CI_SUCCESS"),
-              patch.object(worker,"_log_process",return_value=0),
+              patch.object(worker,"_log_process",return_value=0) as log_process,
               patch.object(worker,"_safe_last_log",return_value=payload(HEAD_B)),
               patch.object(worker,"_update",side_effect=lambda s,status,**kw:s.update(kw)),
               patch.object(worker,"_utc",return_value=T5)):
             self.assertTrue(worker._owner_stage(st))
+        self.assertEqual(log_process.call_args_list[0].args[2][-2:], ["--max-steps", "24"])
         self.assertEqual(st["scienceAcceptance"]["acceptedCount"],15)
         self.assertEqual(st["lastOwnerHead"],HEAD_B)
 
