@@ -13428,6 +13428,45 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 option row. The normal owner controller admits A55 after independently verified A54 and rederives the proof at the origin and current heads. MCQ05 prompt equivalence follows verified A55. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-342",
+      "class": "mcq05_third_law_prompt_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner reported a local implementation defect without an exact error marker. The tracked continuation stops at MCQ05 prompt equivalence after A55. The prompt is a separate task from the correct option and explanation in the fifth signed V36 partition.",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-337", "BSA-20261130-341"],
+      "differenceFromLinkedIncident": "A56 checks the complete question across EN/MS/ZH, including the absence of external forces and the change in each particle's momentum. The proof derives why total linear momentum stays fixed, with exact controls for zero interaction, balanced nonzero external forces and a nonzero external impulse. Its admission resolves the canonical prompt task after independently verified A55.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_third_law_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA342_V36_THIRD_LAW_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_third_law_prompt_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"},
+          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"},
+          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"},
+          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_third_law_prompt_meaning_academic_admission"}
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_complete_questions_and_exact_momentum_controls"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_force_sign_and_control_regressions_fail"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_digest"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_missing_and_truncated_locale_and_wrong_activity_fail"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_source_pin_premises_unique_anchor_and_mid_read_mutation"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_signed_option_alias_cannot_create_prompt_receipt"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_duplicate_current_row_isolates_a56_and_preserves_a55"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_signed_same_surface_science_cannot_create_prompt_receipt"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a56_readback"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_prompt_meaning"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 prompt row. The normal owner controller admits A56 after independently verified A55 and rederives the proof at the origin and current heads. MCQ06 explanation equivalence follows verified A56. All 90 full activity gates stay open."
     }
   ]
 }

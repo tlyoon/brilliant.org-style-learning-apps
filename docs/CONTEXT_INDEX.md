@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 — BSA342 MCQ05 prompt trilingual meaning
+
+A56 checks the complete English, Malay and Chinese question for an isolated pair, the changing individual momenta and the reason their total linear momentum is conserved. Exact vector models derive conservation at nonzero total momentum and test external force and zero interaction. Owner admission requires the original Serway PDF, the canonical fifth signed V36 prompt row and independently verified A55. Exact hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 — BSA341 MCQ05 correct-answer trilingual meaning
 
 A55 derives the zero sum of the isolated pair's instantaneous vector momentum rates and checks the full correct-answer label in EN/MS/ZH. Admission binds the original Serway PDF, canonical option row in signed V36 partition five and independently verified A54. Exact hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.

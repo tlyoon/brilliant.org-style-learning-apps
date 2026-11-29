@@ -22,6 +22,7 @@ _HEAD = re.compile(r"[0-9a-f]{40}\Z")
 TOTAL = 429
 # Descending: never replay/write proof producers here. Verifiers only.
 STAGES = (
+ (55,"app_generator.runtime.v3_third_law_prompt_meaning_academic_admission","_FRONTIER","verify_third_law_prompt_meaning_across_git_heads"),
  (54,"app_generator.runtime.v3_third_law_option_meaning_academic_admission","_FRONTIER","verify_third_law_option_meaning_across_git_heads"),
  (53,"app_generator.runtime.v3_third_law_explanation_meaning_academic_admission","_FRONTIER","verify_third_law_explanation_meaning_across_git_heads"),
  (52,"app_generator.runtime.v3_glider_option_meaning_academic_admission","_FRONTIER","verify_glider_option_meaning_across_git_heads"),
