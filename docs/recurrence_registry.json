@@ -13008,6 +13008,55 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the opt-in original Serway and first signed V36 partition reproof on Yoga6. The normal controller admits A45 only after independent A44 readback. Keep MCQ01 prompt equivalence, A39 and all 90 activity gates open."
+    },
+    {
+      "id": "BSA-20261129-332",
+      "class": "mcq02_si_explanation_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "After A45 the controller pointed to the MCQ01 explanation. Its Malay similarity premise allows unequal masses, and equal opposite speeds then leave nonzero total momentum. MCQ02 has a separate complete explanation equivalence task pending owner proof.",
+      "relatedIncidentIds": ["BSA-20261127-293", "BSA-20261128-312", "BSA-20261129-325", "BSA-20261129-331"],
+      "differenceFromLinkedIncident": "A46 parses the complete dimensional explanation in all three locales, derives the mass and velocity exponent sum and verifies vector direction and magnitude with rational controls. It uses the explanation equivalence row in the second signed V36 partition, which differs from the scientific task for the same text, and requires independently reverified A45.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_si_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA332_V36_SI_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_si_explanation_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_si_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_si_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_si_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_si_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_complete_explanation_matches_exact_si_and_vector_derivation"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_wrong_meanings_and_extra_clauses_fail_even_with_recomputed_candidate_pin"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_mcq01_malay_explanation_allows_noncancelling_momenta"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_production_v36_rows_restart_and_reproof_on_both_heads"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_signed_science_row_cannot_substitute_for_explanation_translation"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_resealed_current_wrong_translation_digest_preserves_prior_frontier"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_locale_meaning_are_independently_checked"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a46_readback"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_second_partition_reprove_si_explanation"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the read-only reproof against the original Serway source and second signed V36 partition. The normal controller can admit A46 after independent A45 readback, then independently recheck both code heads. MCQ02 correct-answer equivalence is the next development task. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     }
   ]
 }
