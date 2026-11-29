@@ -221,6 +221,12 @@ from app_generator.runtime.v3_equal_speed_prompt_meaning_academic_admission impo
     admit_equal_speed_prompt_meaning,
     verify_equal_speed_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_equal_energy_explanation_meaning_academic_admission import (
+    _COUNT as _EQUAL_ENERGY_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _EQUAL_ENERGY_EXPLANATION_MEANING_FRONTIER,
+    admit_equal_energy_explanation_meaning,
+    verify_equal_energy_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
@@ -879,12 +885,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA345_A59_CANNOT_BYPASS_A58_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A59_MCQ06_PROMPT_TRILINGUAL_MEANING")
+        equal_energy_meaning_path = private / "long-horizon-development" / _EQUAL_ENERGY_EXPLANATION_MEANING_FRONTIER
+        needs_admission = not (equal_energy_meaning_path.exists() or equal_energy_meaning_path.is_symlink())
+        if needs_admission:
+            equal_energy_explanation_meaning = admit_equal_energy_explanation_meaning(private=private)
+        else:
+            equal_energy_explanation_meaning = verify_equal_energy_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=equal_energy_explanation_meaning, head=head,
+                                   expected_count=_EQUAL_ENERGY_EXPLANATION_MEANING_COUNT)
+        if equal_energy_explanation_meaning["acceptedAcademicTaskIds"][:-1] != equal_speed_prompt["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA346_A60_CANNOT_BYPASS_A59_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A60_MCQ07_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA345_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA346_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":equal_speed_prompt["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":equal_speed_prompt["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":equal_energy_explanation_meaning["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":equal_energy_explanation_meaning["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -895,7 +913,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ04_PROMPT":_GLIDER_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "MCQ07_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "MCQ07_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA346 MCQ07 explanation trilingual meaning
+
+A60 checks the full English, Malay and Chinese MCQ07 explanations. At equal positive kinetic energy, the lighter object moves faster and the heavier object has greater momentum magnitude. Exact controls verify vector momentum, quadratic energy scaling and the scope of equal positive energy. Owner admission requires original Serway reproof, the distinct canonical explanation equivalence row in the seventh signed V36 partition and independently verified A59. Exact hosted CI, signed owner admission and cross-head readback are pending. All 90 full activity gates remain open.
+
 ## 30 November 2026 - BSA345 MCQ06 prompt trilingual meaning
 
 A59 checks the complete English, Malay and Chinese question for the larger truck mass, common constant speed, north/east headings and the comparison of linear momentum vectors. Exact models distinguish equal speed, equal momentum magnitude and equal vectors. Admission requires the original Serway PDF, the canonical sixth signed V36 prompt row and independently verified A58. Hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.

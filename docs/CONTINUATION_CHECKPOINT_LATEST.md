@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-345 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-346 | ACTIVE
+
+> 30 NOV BSA346. A60 checks the full English, Malay and Chinese MCQ07 explanations. At equal positive kinetic energy, the lighter object moves faster and the heavier object has greater momentum magnitude. Exact controls verify vector momentum, quadratic energy scaling and the scope of equal positive energy. Owner admission requires original Serway reproof, the distinct canonical explanation equivalence row in the seventh signed V36 partition and independently verified A59. Exact hosted CI, signed owner admission and cross-head readback are pending. All 90 full activity gates remain open. MCQ07 correct-option equivalence follows verified A60.
 
 > 30 NOV BSA345 implements A59 for the full MCQ06 question in English, Malay and Chinese. Exact vector models check the effect of heavy and light masses at the same constant speed along north and east, with controls for equal magnitudes and vector equality. Owner admission requires the original Serway PDF, the canonical sixth signed V36 prompt row and independent A58 readback. Hosted CI, original-source admission and cross-head readback are pending. MCQ07 explanation equivalence follows verified A59. All 90 full activity gates are open.
 
