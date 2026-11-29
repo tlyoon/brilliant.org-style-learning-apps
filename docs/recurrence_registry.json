@@ -13106,6 +13106,55 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the second signed V36 partition. The normal controller admits A47 after independently reverified A46 and checks both code heads. The MCQ02 prompt equivalence task follows verified A47. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261129-334",
+      "class": "mcq02_prompt_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The controller stopped at MCQ02 prompt equivalence after A47. The prompt has its own pending second-partition V36 task and needs a proof of the full question in each locale.",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-332", "BSA-20261129-333"],
+      "differenceFromLinkedIncident": "A48 verifies the moving-particle scope, the request to select the correct ledger entry and the three properties asked for in each locale. It derives the unit, dimensions and vector behavior from the original Serway momentum law, matches the signed prompt task and requires independently reverified A47.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_si_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA334_V36_SI_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_si_prompt_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_si_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_si_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_si_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_si_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_full_prompt_equivalence_is_supported_by_exact_si_vector_controls"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_activity_identity_and_all_prompt_locales_are_required"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_signed_option_alias_cannot_create_prompt_receipt"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a47"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_question_claim_are_rechecked"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a48_readback"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_second_partition_reprove_si_prompt"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the second signed V36 partition. Normal continuation admits A48 after independently reverified A47 and reopens both code heads. MCQ03 explanation equivalence follows verified A48. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     }
   ]
 }
