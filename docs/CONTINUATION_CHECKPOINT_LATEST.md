@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-344 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-345 | ACTIVE
+
+> 30 NOV BSA345 implements A59 for the full MCQ06 question in English, Malay and Chinese. Exact vector models check the effect of heavy and light masses at the same constant speed along north and east, with controls for equal magnitudes and vector equality. Owner admission requires the original Serway PDF, the canonical sixth signed V36 prompt row and independent A58 readback. Hosted CI, original-source admission and cross-head readback are pending. MCQ07 explanation equivalence follows verified A59. All 90 full activity gates are open.
 
 > 30 NOV BSA344 implements A58 for the complete MCQ06 correct-answer label in English, Malay and Chinese. Exact equal-speed controls separate greater momentum magnitude from perpendicular vector inequality. Admission requires the original Serway PDF, the canonical sixth signed V36 option row and independently verified A57. Exact hosted CI, original-source admission and cross-head readback are pending. MCQ06 prompt equivalence follows verified A58. All 90 full activity gates are open.
 
