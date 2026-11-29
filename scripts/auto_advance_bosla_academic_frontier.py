@@ -78,6 +78,9 @@ from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import (
 from app_generator.runtime.v3_glider_explanation_meaning_academic_admission import (
     _COUNT as _GLIDER_EXPLANATION_MEANING_COUNT, verify_glider_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_glider_option_meaning_academic_admission import (
+    _COUNT as _GLIDER_OPTION_MEANING_COUNT, verify_glider_option_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -111,6 +114,7 @@ def main(argv:list[str]|None=None)->int:
             _NEWTON_OPTION_MEANING_COUNT: verify_newton_option_meaning_across_git_heads,
             _NEWTON_PROMPT_MEANING_COUNT: verify_newton_prompt_meaning_across_git_heads,
             _GLIDER_EXPLANATION_MEANING_COUNT: verify_glider_explanation_meaning_across_git_heads,
+            _GLIDER_OPTION_MEANING_COUNT: verify_glider_option_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]

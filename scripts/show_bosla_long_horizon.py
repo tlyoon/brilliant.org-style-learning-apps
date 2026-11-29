@@ -69,6 +69,12 @@ from app_generator.runtime.v3_glider_explanation_meaning_academic_admission impo
     _FRONTIER as _GLIDER_EXPLANATION_MEANING_FRONTIER,
     verify_glider_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_glider_option_meaning_academic_admission import (
+    _COUNT as _GLIDER_OPTION_MEANING_COUNT,
+    _FRONTIER as _GLIDER_OPTION_MEANING_FRONTIER,
+    verify_glider_option_meaning_across_git_heads,
+)
+from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
 from app_generator.runtime.v3_momentum_properties_explanation_academic_admission import (
@@ -1368,6 +1374,38 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicGliderExplanationMeaningReceiptSha256":glider_explanation["gliderExplanationMeaningReceiptSha256"],
             "nextUnfinishedDevelopmentAction":"PROVE_MCQ04_CORRECT_OPTION_TRILINGUAL_MEANING",
+            "nextActionStatus":"A53_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    glider_option_path = private / "long-horizon-development" / _GLIDER_OPTION_MEANING_FRONTIER
+    if glider_option_path.exists() or glider_option_path.is_symlink():
+        try:
+            glider_option = verify_glider_option_meaning_across_git_heads(private=private)
+            validate_independent_stage(result=glider_option, head=outcome["gitHead"],
+                                       expected_count=_GLIDER_OPTION_MEANING_COUNT)
+            ids = glider_option["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _GLIDER_EXPLANATION_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA339_A53_CANNOT_BYPASS_A52_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_GLIDER_OPTION_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_GLIDER_OPTION_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":glider_option["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":glider_option["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicGliderOptionMeaningReceiptSha256":glider_option["gliderOptionMeaningReceiptSha256"],
+            "isolatedTrilingualProofs":{
+                **outcome["isolatedTrilingualProofs"], "MCQ04_PROMPT":_GLIDER_PROMPT_ISOLATION,
+            },
+            "nextUnfinishedDevelopmentAction":"PROVE_MCQ05_EXPLANATION_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

@@ -13315,6 +13315,43 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fourth signed V36 partition. The normal controller admits A52 after independent A51 readback and verifies both code heads. MCQ04 correct-answer equivalence follows verified A52. The isolated tasks and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-339",
+      "class": "mcq04_glider_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The tracked continuation stops after A52 at MCQ04 correct-answer equivalence. The owner supplied a local implementation failure classification without an exact error marker. The Malay prompt permits similar gliders without explicitly establishing equal mass.",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-331", "BSA-20261130-338"],
+      "differenceFromLinkedIncident": "A53 checks the separate complete English, Malay and Chinese label of opt-a. Two exact opposed-motion models derive zero system momentum and positive total kinetic energy under equal mass and opposite velocities. Unequal mass, unequal speed, same direction and rest test the scope. Admission binds the canonical option row in the fourth signed V36 partition and independently verified A52. MCQ04 prompt equivalence stays open.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_glider_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA339_V36_GLIDER_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_glider_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"},
+          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"},
+          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"},
+          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_glider_option_meaning_academic_admission"}
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_label_equivalence_and_exact_momentum_energy_controls"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_correct_option_prompt_identity_and_all_locales_are_required"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_source_binding_premises_anchor_and_mid_read_mutation"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a52"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a53_readback"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fourth_partition_reprove_glider_option_meaning"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fourth signed V36 partition. The normal controller admits A53 after independent A52 readback and verifies both code heads. MCQ05 explanation equivalence follows verified A53. The isolated tasks and all 90 full activity gates stay open."
     }
   ]
 }
