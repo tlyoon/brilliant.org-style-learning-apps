@@ -12656,6 +12656,69 @@
       ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "On the host run exact-head CI and the owner-only original Serway source test. Run normal A40 owner admission after authentic A1-A38 verification and independently read it across Git heads. A39 remains isolated and all 90 full-activity gates remain open. Interactive 06 momentum component ranking is the next separate explanation proof."
+    },
+    {
+      "id": "BSA-20261129-325",
+      "class": "bsa297_newton_explanation_admission_requires_field_absent_from_signed_v36_rows",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The exact owner error BSA297_EXPLANATION_SCIENCE_NOT_REPROVEN recurred at A30 after earlier fixes to A28 and A29. The third signed V36 partition omits surfacePath by construction. A30 required the field, and its old regression gave the row an extra field that production never writes. The immediately following A31 handler had the same defect.",
+      "relatedIncidentIds": [
+        "BSA-20261127-294",
+        "BSA-20261128-297",
+        "BSA-20261128-298",
+        "BSA-20261128-312",
+        "BSA-20261128-315"
+      ],
+      "differenceFromLinkedIncident": "The A30 and A31 producers already bind the explanation path in the independently regenerated canonical task ID. Their admission and cross-head verification match exactly one signed row by canonical ID, kind, surface digest and pending status. A regression generates rows through the V36 executor and exercises A30 admission and readback across heads with test-only inputs.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_newton_explanation_academic_admission.py",
+        "triggerMarker": "BSA297_EXPLANATION_SCIENCE_NOT_REPROVEN",
+        "remedyMarker": "hits[0].get(\"surfaceSha256\") != proof[\"surfaceSha256\"]",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_newton_explanation_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_newton_explanation_academic_admission import"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v84_newton_explanation_academic_admission.py",
+          "kind": "python",
+          "marker": "test_executor_rows_admit_and_restart_across_heads"
+        },
+        {
+          "path": "tests/test_v84_newton_explanation_academic_admission.py",
+          "kind": "python",
+          "marker": "test_partition_task_and_science_are_independently_rechecked"
+        },
+        {
+          "path": "tests/test_v84_newton_explanation_academic_admission.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_third_partition"
+        },
+        {
+          "path": "tests/test_v86_glider_explanation_academic_admission.py",
+          "kind": "python",
+          "marker": "test_partition_task_and_science_are_independently_rechecked"
+        },
+        {
+          "path": "tests/test_v86_glider_explanation_academic_admission.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fourth_partition"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-29",
+      "nextAction": "Run hosted exact-head CI and the read-only owner tests with the original Serway PDF and third and fourth signed V36 partitions. Resume normal A30 admission and independent cross-head verification before A31. All 90 full activity gates remain open."
     }
   ]
 }
