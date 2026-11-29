@@ -66,6 +66,9 @@ from app_generator.runtime.v3_si_option_meaning_academic_admission import (
 from app_generator.runtime.v3_si_prompt_meaning_academic_admission import (
     _COUNT as _SI_PROMPT_MEANING_COUNT, verify_si_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_newton_explanation_meaning_academic_admission import (
+    _COUNT as _NEWTON_EXPLANATION_MEANING_COUNT, verify_newton_explanation_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -95,6 +98,7 @@ def main(argv:list[str]|None=None)->int:
             _SI_EXPLANATION_MEANING_COUNT: verify_si_explanation_meaning_across_git_heads,
             _SI_OPTION_MEANING_COUNT: verify_si_option_meaning_across_git_heads,
             _SI_PROMPT_MEANING_COUNT: verify_si_prompt_meaning_across_git_heads,
+            _NEWTON_EXPLANATION_MEANING_COUNT: verify_newton_explanation_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]

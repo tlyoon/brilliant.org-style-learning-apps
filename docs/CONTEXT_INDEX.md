@@ -1,5 +1,9 @@
 # Context index
 
+## 29 November 2026 — BSA335 MCQ03 explanation trilingual meaning
+
+A49 checks the complete EN/MS/ZH Newton explanation. A constant net force in the direction of motion gives a steady increase in momentum magnitude, matching the explicit Chinese conclusion. Owner admission binds the original Serway PDF, the revised V20 candidate, the canonical third signed V36 row and independently reverified A48. Hosted CI and original-source admission and readback remain pending. All 90 full activity gates stay open.
+
 ## 29 November 2026 — BSA334 MCQ02 prompt trilingual meaning
 
 A48 binds the complete moving-particle question in English, Malay and Chinese to the Serway momentum law, exact SI and vector derivations, the canonical prompt row in the second signed V36 partition and independently reverified A47. The owner readback requires both code heads. Original-source execution and exact hosted CI remain pending. All 90 full activity gates stay open.
