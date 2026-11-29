@@ -51,6 +51,9 @@ from app_generator.runtime.v3_contrast_explanation_academic_admission import (
 from app_generator.runtime.v3_conservation_selection_explanation_academic_admission import (
     verify_conservation_selection_explanation_across_git_heads,
 )
+from app_generator.runtime.v3_mechanics_models_explanation_academic_admission import (
+    verify_mechanics_models_explanation_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -73,7 +76,10 @@ def main(argv:list[str]|None=None)->int:
             read_long_horizon_development,
         )
         state=read_long_horizon_development(private)
-        verified=verify_conservation_selection_explanation_across_git_heads(private=private)
+        readback = (verify_conservation_selection_explanation_across_git_heads
+                    if result["academicProofTasksAccepted"] == 42
+                    else verify_mechanics_models_explanation_across_git_heads)
+        verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]
             or verified["currentGitHead"]!=state["gitHead"]
             or verified["independentlyAcceptedAcademicTasks"]!=
