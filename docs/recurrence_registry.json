@@ -13390,6 +13390,44 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 partition. The normal controller admits A54 after independent A53 readback and rederives the proof at the origin and current heads. MCQ05 correct-answer equivalence follows verified A54. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-341",
+      "class": "mcq05_third_law_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The tracked continuation stops at MCQ05 correct-answer equivalence after A54. The owner reported a local implementation defect without a specific error marker. The fifth partition has separate tasks for the correct label, the explanation and the three signed distractor science proofs.",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261130-339", "BSA-20261130-340"],
+      "differenceFromLinkedIncident": "A55 parses the complete EN/MS/ZH correct label and proves why the two instantaneous vector momentum rates sum to zero. An exact parallel-force control has equal magnitudes and a nonzero sum. Admission resolves the option through its canonical fifth-partition task ID after independently verified A54.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_third_law_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA341_V36_THIRD_LAW_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_third_law_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"},
+          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"},
+          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"},
+          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_third_law_option_meaning_academic_admission"}
+        ]
+      },
+      "regressions": [
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_complete_labels_and_exact_vector_rate_cancellation"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_force_sign_or_symbolic_coefficient_regression_is_rejected"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_digest"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_wrong_key_or_incomplete_label_fails"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_source_pin_premises_unique_anchor_and_mid_read_mutation"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_duplicate_current_row_isolates_a55_and_preserves_a54"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a55_readback"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
+        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_option_meaning"},
+        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 option row. The normal owner controller admits A55 after independently verified A54 and rederives the proof at the origin and current heads. MCQ05 prompt equivalence follows verified A55. All 90 full activity gates stay open."
     }
   ]
 }

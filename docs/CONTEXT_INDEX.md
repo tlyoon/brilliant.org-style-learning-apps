@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 — BSA341 MCQ05 correct-answer trilingual meaning
+
+A55 derives the zero sum of the isolated pair's instantaneous vector momentum rates and checks the full correct-answer label in EN/MS/ZH. Admission binds the original Serway PDF, canonical option row in signed V36 partition five and independently verified A54. Exact hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 — BSA340 MCQ05 explanation trilingual meaning
 
 A54 checks the complete English, Malay and Chinese explanations against exact momentum exchange and whole-system conservation in the two-particle interaction. Owner admission requires the original Serway PDF, the canonical fifth signed V36 equivalence row and independently verified A53. Hosted CI, original-source reproof and signed readback remain pending. All 90 full activity gates stay open.
