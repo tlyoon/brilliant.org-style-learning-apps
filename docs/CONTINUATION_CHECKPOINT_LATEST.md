@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261129-333 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261129-334 | ACTIVE
+
+> 29 NOV BSA334 implements A48 for trilingual equivalence of the complete MCQ02 prompt. Each locale asks for the correct ledger entry for a moving particle's linear momentum and specifies its SI unit, dimensions and directional property. Exact models derive those properties from the Serway momentum law. Admission requires A47, the canonical prompt row in the second signed V36 partition and independent readback across code heads. Original-source execution and exact hosted CI remain pending. MCQ03 explanation equivalence follows verified A48. All 90 full activity gates stay open.
 
 > 29 NOV BSA333 implements A47 for MCQ02 correct-answer equivalence. The producer checks the complete English, Malay and Chinese label against the Serway momentum law and exact dimensional and vector models. Owner admission requires independently reverified A46 and the canonical option row in the second signed V36 partition. Original-source execution, exact hosted CI and signed cross-head readback are pending. MCQ02 prompt equivalence follows verified A47. All 90 full activity gates stay open.
 
