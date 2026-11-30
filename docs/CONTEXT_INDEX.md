@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA348 MCQ08 explanation trilingual meaning
+
+A62 checks the complete English, Malay and Chinese explanations. Exact vector models show how Leo's force changes Nadia's individual momentum while the isolated pair's total remains zero from rest. Owner admission requires the original Serway PDF, the canonical equivalence row from the eighth signed V36 partition and independently verified A61. MCQ07 prompt equivalence stays open because the Malay wording leaves exact kinetic-energy equality ambiguous. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates remain open.
+
 ## 30 November 2026 - BSA347 MCQ07 correct-answer trilingual meaning
 
 A61 checks the full English, Malay and Chinese correct answer label. At equal positive kinetic energy, the heavier cargo transport has greater momentum magnitude, including when it travels opposite to the scout rover. Owner admission requires the original Serway PDF, the distinct correct-option row in the seventh signed V36 partition and independently verified A60. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.

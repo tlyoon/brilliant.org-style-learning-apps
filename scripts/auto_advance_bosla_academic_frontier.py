@@ -105,6 +105,9 @@ from app_generator.runtime.v3_equal_energy_explanation_meaning_academic_admissio
 from app_generator.runtime.v3_equal_energy_option_meaning_academic_admission import (
     _COUNT as _EQUAL_ENERGY_OPTION_MEANING_COUNT, verify_equal_energy_option_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_isolated_pair_explanation_meaning_academic_admission import (
+    _COUNT as _ISOLATED_PAIR_EXPLANATION_MEANING_COUNT, verify_isolated_pair_explanation_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -147,6 +150,7 @@ def main(argv:list[str]|None=None)->int:
             _EQUAL_SPEED_PROMPT_MEANING_COUNT: verify_equal_speed_prompt_meaning_across_git_heads,
             _EQUAL_ENERGY_EXPLANATION_MEANING_COUNT: verify_equal_energy_explanation_meaning_across_git_heads,
             _EQUAL_ENERGY_OPTION_MEANING_COUNT: verify_equal_energy_option_meaning_across_git_heads,
+            _ISOLATED_PAIR_EXPLANATION_MEANING_COUNT: verify_isolated_pair_explanation_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]

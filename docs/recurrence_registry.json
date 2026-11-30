@@ -13950,6 +13950,111 @@
       ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the seventh signed V36 correct option row. The normal owner controller admits A61 after independent A60 readback and rederives the option on the origin and current heads. The MCQ07 prompt remains a separate task. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-348",
+      "class": "mcq08_isolated_pair_explanation_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner reported a local implementation defect without an exact failure marker. The tracked controller ends after A61. The pinned MCQ07 Malay prompt uses serupa for an exact kinetic-energy equality, leaving that prompt's equivalence unresolved.",
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261128-319",
+        "BSA-20261130-347"
+      ],
+      "differenceFromLinkedIncident": "A62 proves the complete MCQ08 explanation across English, Malay and Chinese. The same surface already has a distinct science task. Admit only the separately rederived equivalence task from the eighth V36 partition after independent A61 readback.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_isolated_pair_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA348_V36_ISOLATED_PAIR_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_isolated_pair_explanation_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_isolated_pair_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_isolated_pair_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_isolated_pair_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_isolated_pair_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_explanations_rederive_individual_and_system_momentum"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_locale_changes_and_incomplete_explanations_fail"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_same_body_force_cancellation_and_wrong_system_rate_fail"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_pin_premises_anchor_and_changes_during_extraction"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_interrupted_admission_and_read_only_cross_head_reproof"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_same_surface_science_row_cannot_authorize_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_duplicate_current_meaning_row_isolated_without_losing_a61"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_model_digest_are_reverified"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_a62_readback_and_horizon_requires_a61_chain"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_recurrence_contract_covers_normal_dispatch"
+        },
+        {
+          "path": "tests/test_v117_isolated_pair_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_eighth_partition_reprove_isolated_pair_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the eighth signed V36 explanation equivalence row. The normal owner controller admits A62 after independent A61 readback and rederives it on both heads. MCQ08 correct-option equivalence follows. MCQ07 prompt equivalence and all 90 full activity gates stay open."
     }
   ]
 }
