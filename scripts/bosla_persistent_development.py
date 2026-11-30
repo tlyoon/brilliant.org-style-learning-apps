@@ -804,7 +804,8 @@ def _finalize_staged_patch(
            "tests.test_v122_spring_buffer_prompt_meaning",
            "tests.test_v123_classification_prompt_meaning",
            "tests.test_v124_dimension_match_prompt_meaning",
-           "tests.test_v125_momentum_properties_prompt_meaning","-q"]),
+           "tests.test_v125_momentum_properties_prompt_meaning",
+           "tests.test_v126_momentum_properties_answer_logic_meaning","-q"]),
     ):
         # Existing tests from repository branch may be extended by Codex.
         code=_log_process(state,"CODEX_"+label,cmd,

@@ -1,3 +1,9 @@
+## BSA363 A74 Interactive 03 momentum properties answer-logic trilingual meaning
+
+The proof interprets the complete English, Malay and Chinese answer logic. It derives momentum as the product of mass and velocity, checks direction and SI dimensions, and compares spring compression with an inelastic collision. Exact isolated pairs with zero and nonzero total momentum show that the bulk kinetic loss becomes spring potential energy or internal energy while each system conserves its total linear momentum.
+
+The normal owner controller requires independently reverified A73 and checks the canonical answer-logic equivalence row in signed V36 partition twelve. Readback reopens the source, candidate and row at the receipt's origin and current heads. A read-only check matched the exact frozen owner candidate to the existing signed A74 row. The read-only Yoga6 test `test_original_serway_and_signed_twelfth_partition_reprove_properties_answer_logic` uses `BOSLA_OWNER_ACADEMIC_TESTS=1` and stopped at Windows access denial for the original PDF in the snapshot. Exact hosted CI, original-source reproof and signed owner readback are pending. Interactive 04 prompt equivalence follows verified A74. The separate Interactive 03 explanation still misclassifies potential energy and remains isolated. All 90 full activity gates stay open.
+
 ## BSA362 A73 Interactive 03 momentum properties prompt trilingual meaning
 
 The proof interprets each locale's instruction to select every accurate statement about the physical properties and definitions of linear momentum. It evaluates the four localized statements against the original source premises. Exact rational models check vector alignment, reversal, rotation, rest and SI base scaling. An isolated inelastic collision demonstrates momentum transfer while bulk kinetic energy decreases.
