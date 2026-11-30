@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA370 Interactive 06 signed momentum ranking prompt
+
+A81 interprets the complete English, Malay and Chinese instructions and glider labels. Exact equal-energy models establish signed x-momentum order and distinguish it from magnitude order and the order along the opposite axis. The frozen owner candidate matched the canonical prompt equivalence row in signed V36 partition fifteen. Windows denied the original PDF read. Exact hosted CI, independent A80 verification, original-source reproof and signed A81 admission and readback remain pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA369 Interactive 06 signed momentum ranking explanation
 
 A80 interprets the complete English, Malay and Chinese explanations. Exact models distinguish signed x-momentum from its magnitude and derive the square-root magnitude relation for positive common kinetic energy. The frozen owner candidate matched the canonical explanation equivalence row in signed V36 partition fifteen. Windows denied access to the original PDF during the read-only reproof. Exact hosted CI, independent A79 readback, original-source reproof and signed A80 admission and readback remain pending. All 90 full activity gates stay open.
