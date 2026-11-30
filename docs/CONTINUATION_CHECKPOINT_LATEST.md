@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-368 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-369 | ACTIVE
+
+> 1 DEC BSA369 implements A80 for the complete Interactive 06 explanation in English, Malay and Chinese. It derives the equal-energy magnitude relation and tests ranking by signed x-momentum when reversed motion has a larger magnitude. The frozen owner candidate matched the canonical row in signed V36 partition fifteen. Windows denied access to the original PDF. Exact hosted CI, independent A79 verification, original-source reproof and signed A80 admission and readback remain pending. All 90 full activity gates stay open.
 
 > 1 DEC BSA368 implements A79 for the complete Interactive 05 explanation in English, Malay and Chinese. It derives why the net force on the whole system equals the net external force and tests momentum exchange, coasting and a nonzero external impulse. Exact hosted CI, independent A78 verification, original Serway reproof and signed A79 admission and readback are pending. All 90 full activity gates stay open.
 

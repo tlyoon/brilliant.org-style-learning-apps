@@ -1,3 +1,9 @@
+## BSA369 A80 Interactive 06 signed momentum ranking explanation equivalence
+
+The producer interprets the complete English, Malay and Chinese explanations and derives the magnitude relation from linear momentum and quadratic kinetic energy. Two equal-energy models place the reverse glider last by signed x-momentum even when its magnitude is largest or intermediate. Fixed-mass scaling, direction reversal, rest and unequal-energy controls establish the scope of the explanation.
+
+Normal admission requires independently reverified A79 and matches the distinct explanation equivalence row in signed V36 partition fifteen. The controller and independent horizon verify the predecessor chain, and the receipt verifier recomputes the proof against the original source and canonical row at both code heads. The frozen owner candidate matched the signed row. The opt-in test `test_original_serway_and_signed_fifteenth_partition_reprove_ranking_explanation_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1` and reached the proof producer, where Windows denied access to the original PDF. Exact hosted CI, original-source reproof, signed admission and independent readback remain pending. Interactive 06 prompt equivalence follows verified A80. All 90 full activity gates stay open.
+
 ## BSA368 A79 Interactive 05 conservation derivation explanation
 
 The producer derives the system momentum rate by summing the particle rates, which removes the internal force pair. This establishes why the Malay net force on the whole system has the same meaning as net external force in English and Chinese. Two exact isolated models exchange individual momentum while preserving a nonzero total. A coasting control limits the individual nonzero-force clause to the interaction, and an externally forced control changes the total by the net external impulse.

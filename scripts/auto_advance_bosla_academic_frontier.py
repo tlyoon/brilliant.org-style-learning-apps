@@ -170,6 +170,10 @@ from app_generator.runtime.v3_conservation_derivation_explanation_meaning_academ
     _COUNT as _CONSERVATION_DERIVATION_EXPLANATION_MEANING_COUNT,
     verify_conservation_derivation_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_signed_momentum_ranking_explanation_meaning_academic_admission import (
+    _COUNT as _SIGNED_MOMENTUM_RANKING_EXPLANATION_MEANING_COUNT,
+    verify_signed_momentum_ranking_explanation_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -234,6 +238,8 @@ def main(argv:list[str]|None=None)->int:
                 verify_conservation_derivation_prompt_meaning_across_git_heads,
             _CONSERVATION_DERIVATION_EXPLANATION_MEANING_COUNT:
                 verify_conservation_derivation_explanation_meaning_across_git_heads,
+            _SIGNED_MOMENTUM_RANKING_EXPLANATION_MEANING_COUNT:
+                verify_signed_momentum_ranking_explanation_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]
