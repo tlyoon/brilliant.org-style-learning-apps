@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA368 Interactive 05 explanation trilingual meaning
+
+A79 reads the complete English, Malay and Chinese explanations. Internal forces cancel in the whole-system sum, so the Malay net-force statement agrees with the English and Chinese net-external-force statements. Exact models check momentum exchange during interaction, constant nonzero total momentum, coasting and a nonzero external impulse. Owner admission requires independently verified A78 and the canonical explanation equivalence row in signed V36 partition fourteen. Exact hosted CI, private source reproof and signed readback are pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA367 Interactive 05 ordering prompt trilingual meaning
 
 A78 checks the complete English, Malay and Chinese instruction and derives the order from Newton's third law through the second law and the zero total momentum derivative. Exact models show conservation for an isolated pair and distinguish balanced and unbalanced external forces. Owner admission requires independently verified A77 and the canonical prompt-equivalence row in signed V36 partition fourteen. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
