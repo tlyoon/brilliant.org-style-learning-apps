@@ -14055,6 +14055,112 @@
       ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the eighth signed V36 explanation equivalence row. The normal owner controller admits A62 after independent A61 readback and rederives it on both heads. MCQ08 correct-option equivalence follows. MCQ07 prompt equivalence and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-349",
+      "class": "mcq08_isolated_pair_correct_option_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner classified the failure as a local implementation defect. The tracked controller identifies MCQ08 correct-option equivalence as the next pending task after A62.",
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261128-296",
+        "BSA-20261129-325",
+        "BSA-20261130-347",
+        "BSA-20261130-348"
+      ],
+      "differenceFromLinkedIncident": "A63 interprets the distinct MCQ08 correct label and derives the force external to Nadia's one-body subsystem and her individual momentum rate. The separately derived correct-label ID must match exactly one row in the eighth signed V36 partition.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_isolated_pair_option_meaning_academic_admission.py",
+        "triggerMarker": "BSA349_V36_ISOLATED_PAIR_OPTION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_isolated_pair_option_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_isolated_pair_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_isolated_pair_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_isolated_pair_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_isolated_pair_option_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_labels_rederive_subsystem_boundary_and_momentum_rate"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_incorrect_labels_and_incomplete_locales_fail"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_wrong_force_subsystem_and_contact_only_rate_fail"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_source_pin_premises_anchor_and_changes_during_extraction"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_interrupted_admission_and_read_only_cross_head_reproof"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_row_cannot_authorize_correct_option"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_duplicate_current_option_row_isolated_without_losing_a62"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_model_digest_are_reverified"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_a63_readback_and_horizon_requires_a62_chain"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_recurrence_contract_covers_normal_dispatch"
+        },
+        {
+          "path": "tests/test_v118_isolated_pair_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_eighth_partition_reprove_isolated_pair_option_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the eighth signed V36 correct-option row. The normal owner controller requires independently verified A62 before admitting A63 and rederives A63 on the origin and current heads. MCQ08 prompt equivalence and all 90 full activity gates stay open."
     }
   ]
 }

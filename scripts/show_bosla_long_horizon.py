@@ -120,6 +120,11 @@ from app_generator.runtime.v3_isolated_pair_explanation_meaning_academic_admissi
     _FRONTIER as _ISOLATED_PAIR_EXPLANATION_MEANING_FRONTIER,
     verify_isolated_pair_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_isolated_pair_option_meaning_academic_admission import (
+    _COUNT as _ISOLATED_PAIR_OPTION_MEANING_COUNT,
+    _FRONTIER as _ISOLATED_PAIR_OPTION_MEANING_FRONTIER,
+    verify_isolated_pair_option_meaning_across_git_heads,
+)
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
@@ -1715,7 +1720,36 @@ def main() -> int:
             "fullAcademicProofTasksStillOpen":isolated_pair["fullAcademicTasksStillOpen"],
             "verifiedAcademicProofTaskIds":ids,
             "academicIsolatedPairExplanationMeaningReceiptSha256":isolated_pair["isolatedPairExplanationMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_MCQ08_CORRECT_OPTION_TRILINGUAL_MEANING",
+            "nextUnfinishedDevelopmentAction":"ADMIT_A63_SOURCE_BOUND_MCQ08_CORRECT_OPTION_TRILINGUAL_MEANING",
+            "nextActionStatus":"A63_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    isolated_pair_option_path = private / "long-horizon-development" / _ISOLATED_PAIR_OPTION_MEANING_FRONTIER
+    if isolated_pair_option_path.exists() or isolated_pair_option_path.is_symlink():
+        try:
+            isolated_pair_option = verify_isolated_pair_option_meaning_across_git_heads(private=private)
+            validate_independent_stage(result=isolated_pair_option, head=outcome["gitHead"],
+                                       expected_count=_ISOLATED_PAIR_OPTION_MEANING_COUNT)
+            ids = isolated_pair_option["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _ISOLATED_PAIR_EXPLANATION_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA349_A63_CANNOT_BYPASS_A62_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_ISOLATED_PAIR_OPTION_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_ISOLATED_PAIR_OPTION_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":isolated_pair_option["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":isolated_pair_option["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicIsolatedPairOptionMeaningReceiptSha256":isolated_pair_option["isolatedPairOptionMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_MCQ08_PROMPT_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

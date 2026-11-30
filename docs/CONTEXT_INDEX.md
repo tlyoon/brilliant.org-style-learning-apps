@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA349 MCQ08 correct-answer trilingual meaning
+
+A63 interprets the complete English, Malay and Chinese correct-answer labels. Exact models derive the momentum rate of Nadia alone and cancel the mutual force in the isolated pair's total momentum rate. The owner controller requires the original Serway PDF, the canonical correct-answer equivalence row in signed V36 partition eight and independent A62 readback. Hosted CI, authentic source reproof and signed admission are pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA348 MCQ08 explanation trilingual meaning
 
 A62 checks the complete English, Malay and Chinese explanations. Exact vector models show how Leo's force changes Nadia's individual momentum while the isolated pair's total remains zero from rest. Owner admission requires the original Serway PDF, the canonical equivalence row from the eighth signed V36 partition and independently verified A61. MCQ07 prompt equivalence stays open because the Malay wording leaves exact kinetic-energy equality ambiguous. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates remain open.
