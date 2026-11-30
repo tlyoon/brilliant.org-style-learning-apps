@@ -175,6 +175,11 @@ from app_generator.runtime.v3_momentum_properties_prompt_meaning_academic_admiss
     _FRONTIER as _MOMENTUM_PROPERTIES_PROMPT_MEANING_FRONTIER,
     verify_momentum_properties_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_momentum_properties_answer_logic_meaning_academic_admission import (
+    _COUNT as _MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_COUNT,
+    _FRONTIER as _MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_FRONTIER,
+    verify_momentum_properties_answer_logic_meaning_across_git_heads,
+)
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
@@ -2090,7 +2095,37 @@ def main() -> int:
             "fullAcademicProofTasksStillOpen":properties_prompt["fullAcademicTasksStillOpen"],
             "verifiedAcademicProofTaskIds":ids,
             "academicMomentumPropertiesPromptMeaningReceiptSha256":properties_prompt["momentumPropertiesPromptMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE03_MOMENTUM_PROPERTIES_ANSWER_LOGIC_TRILINGUAL_MEANING",
+            "nextUnfinishedDevelopmentAction":"ADMIT_A74_SOURCE_BOUND_INTERACTIVE03_ANSWER_LOGIC_TRILINGUAL_MEANING",
+            "nextActionStatus":"A74_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    properties_logic_path = private / "long-horizon-development" / _MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_FRONTIER
+    if properties_logic_path.exists() or properties_logic_path.is_symlink():
+        try:
+            properties_logic = verify_momentum_properties_answer_logic_meaning_across_git_heads(private=private)
+            validate_independent_stage(result=properties_logic, head=outcome["gitHead"],
+                                       expected_count=_MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_COUNT)
+            ids = properties_logic["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _MOMENTUM_PROPERTIES_PROMPT_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA363_A74_CANNOT_BYPASS_A73_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":properties_logic["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":properties_logic["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicMomentumPropertiesAnswerLogicMeaningReceiptSha256":
+                properties_logic["momentumPropertiesAnswerLogicMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_PROMPT_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

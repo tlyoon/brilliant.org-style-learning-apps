@@ -15170,6 +15170,92 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, reprove the original Serway source and the canonical prompt equivalence row in signed V36 partition twelve. The normal owner controller independently reopens A72, admits A73 and rechecks the receipt at the origin and current heads. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-363",
+      "class": "interactive03_momentum_properties_answer_logic_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261128-312", "BSA-20261129-325", "BSA-20261130-362"],
+      "differenceFromLinkedIncident": "A74 covers the full EN/MS/ZH answer logic and its distinct canonical V36 row. The exact spring and inelastic interactions test conversion to potential and internal energy while preserving total linear momentum. The separate explanation still misclassifies potential energy.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_momentum_properties_answer_logic_meaning_academic_admission.py",
+        "triggerMarker": "BSA363_V36_MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_momentum_properties_answer_logic_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_momentum_properties_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_momentum_properties_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_momentum_properties_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_momentum_properties_answer_logic_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_locales_and_exact_energy_conversion_with_momentum_transfer"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_reversal_units_and_conversion_drift_are_rejected"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_original_premise_and_falsified_pair_are_rejected"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_same_surface_science_row_cannot_substitute_for_equivalence"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_a73_required_and_interrupted_admission_replays_across_heads_read_only"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a74_and_preserves_a73"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_the_derived_model"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a74_and_horizon_requires_a73"
+        },
+        {
+          "path": "tests/test_v126_momentum_properties_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_twelfth_partition_reprove_properties_answer_logic"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "After exact hosted CI, the owner independently reverifies A73, reproves the canonical answer-logic equivalence row against the original Serway PDF and signed V36 partition twelve, and checks signed A74 at its origin and current heads. Interactive 04 prompt equivalence follows verified A74. All 90 full activity gates stay open."
     }
   ]
 }
