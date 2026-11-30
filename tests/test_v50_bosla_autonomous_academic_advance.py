@@ -40,7 +40,7 @@ class AutonomousAcademicFlow(TestCase):
             owner.mkdir(parents=True)
             state={"head":"c"*40 if previous_head else HEAD}
             calls=[]
-            task_ids = [f"{i:064x}" for i in range(1, 82) if i != 39]
+            task_ids = [f"{i:064x}" for i in range(1, 83) if i != 39]
             def latest(path):
                 return {"gitHead":state["head"],"proposalSha256":PROPOSAL}
             def worker(repo, owner_private):
@@ -1074,7 +1074,7 @@ class AutonomousAcademicFlow(TestCase):
                 "status": "SYNTHETIC_SIGNED_MOMENTUM_RANKING_PROMPT_MEANING_REVERIFIED",
                 "independentlyAcceptedAcademicTasks": 80,
                 "fullAcademicTasksStillOpen": 349,
-                "acceptedAcademicTaskIds": task_ids,
+                "acceptedAcademicTaskIds": task_ids[:80],
             }
 
             def ranking_prompt_admit(private):
@@ -1087,6 +1087,24 @@ class AutonomousAcademicFlow(TestCase):
                                            side_effect=ranking_prompt_admit))
             self.enterContext(patch.object(auto, "verify_signed_momentum_ranking_prompt_meaning_across_git_heads",
                                            return_value=ranking_prompt_readback))
+            magnitude_prompt_readback = {
+                **ranking_prompt_readback,
+                "status": "SYNTHETIC_MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_REVERIFIED",
+                "independentlyAcceptedAcademicTasks": 81,
+                "fullAcademicTasksStillOpen": 348,
+                "acceptedAcademicTaskIds": task_ids,
+            }
+
+            def magnitude_prompt_admit(private):
+                calls.append("a82")
+                path = private / "long-horizon-development" / auto._MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_FRONTIER
+                path.write_text("{}")
+                return magnitude_prompt_readback
+
+            self.enterContext(patch.object(auto, "admit_momentum_magnitude_ranking_prompt_meaning",
+                                           side_effect=magnitude_prompt_admit))
+            self.enterContext(patch.object(auto, "verify_momentum_magnitude_ranking_prompt_meaning_across_git_heads",
+                                           return_value=magnitude_prompt_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -1170,9 +1188,9 @@ class AutonomousAcademicFlow(TestCase):
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
         self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 82) if i != 39)])
-        self.assertEqual(result["academicProofTasksAccepted"],80)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],349)
+            f"a{i}" for i in range(28, 83) if i != 39)])
+        self.assertEqual(result["academicProofTasksAccepted"],81)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],348)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
@@ -1184,17 +1202,18 @@ class AutonomousAcademicFlow(TestCase):
             "MCQ07_PROMPT": auto._MCQ07_PROMPT_ISOLATION,
             "INTERACTIVE03_EXPLANATION": auto._PROPERTIES_ISOLATION,
             "INTERACTIVE04_EXPLANATION": auto._CONTRAST_EXPLANATION_ISOLATION,
+            "INTERACTIVE06_ANSWER_LOGIC": auto._SIGNED_RANKING_ANSWER_LOGIC_ISOLATION,
         })
         self.assertEqual(result["nextSafeDevelopmentFrontier"],
-                         "INTERACTIVE06_SIGNED_MOMENTUM_RANKING_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
+                         "INTERACTIVE07_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
         self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 82) if i != 39)])
+            f"a{i}" for i in range(28, 83) if i != 39)])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],80)
-        self.assertEqual(second["academicProofTasksAccepted"],80)
+        self.assertEqual(first["academicProofTasksAccepted"],81)
+        self.assertEqual(second["academicProofTasksAccepted"],81)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):

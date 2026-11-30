@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-370 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-371 | ACTIVE
+
+> 1 DEC BSA371 implements A82 for the complete Interactive 07 momentum magnitude ranking prompt and mass labels in English, Malay and Chinese. Exact controls distinguish magnitude order, speed order and signed component order. Interactive 06 answer logic remains open for ambiguous Malay kinetic-energy equality. The frozen owner candidate matched the signed Interactive 07 prompt row in V36 partition sixteen. Windows denied access to the original PDF. Exact hosted CI, independent A81 verification, original-source reproof, signed admission and readback remain pending. All 90 full activity gates stay open.
 
 > 1 DEC BSA370 implements A81 for the complete Interactive 06 prompt and all glider labels in English, Malay and Chinese. Exact equal-energy models distinguish signed x-momentum order from magnitude order and order along the opposite axis. The frozen owner candidate matched the prompt row in signed V36 partition fifteen. Windows denied the original PDF read. Exact hosted CI, independent A80 verification, original-source reproof and signed admission and readback remain pending. All 90 full activity gates stay open.
 
