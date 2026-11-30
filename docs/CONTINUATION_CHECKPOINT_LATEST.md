@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-364 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-365 | ACTIVE
+
+> 1 DEC BSA365 implements A76 for the complete Interactive 04 answer logic in English, Malay and Chinese. Exact models distinguish equal opposite speeds from equal and opposite momenta, and derive quadratic kinetic energy and energy conversion alongside momentum transfer. The frozen owner candidate matched the canonical row in signed V36 partition thirteen. Windows denied the read-only test access to the original PDF. Exact hosted CI, independent A75 verification, original-source A76 admission and cross-head readback are pending. Interactive 04 explanation equivalence follows verified A76. All 90 full activity gates stay open.
 
 > 1 DEC BSA364 implements A75 for Interactive 04 classification prompt equivalence in English, Malay and Chinese. Exact controls cover the four placements, including possible momentum cancellation for equal masses and positive scalar kinetic energy. The frozen owner candidate matched the canonical row in signed V36 partition thirteen. Windows denied the read-only test access to the original PDF. Exact hosted CI, independent A74 verification, original-source A75 admission and origin/current-head readback are pending. Interactive 04 answer-logic equivalence follows verified A75. All 90 full activity gates stay open.
 

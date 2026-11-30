@@ -15352,6 +15352,97 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, independently reverify A74 and reprove the A75 prompt against the original Serway PDF and canonical row in signed V36 partition thirteen. The normal owner controller admits A75 and independently reads back the origin and current heads. Evaluate Interactive 04 answer-logic equivalence after verified A75. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-365",
+      "class": "interactive04_contrast_answer_logic_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-322", "BSA-20261129-325", "BSA-20261201-364"],
+      "differenceFromLinkedIncident": "A76 checks the complete EN/MS/ZH answer logic and its own canonical task row in signed V36 partition thirteen. Unequal masses test possible cancellation with unequal speeds and a residual with equal speeds. Exact rotation, speed scaling and contact models test the two formulas, scalar addition, momentum transfer and the conversion of kinetic energy.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_contrast_answer_logic_meaning_academic_admission.py",
+        "triggerMarker": "BSA365_V36_CONTRAST_ANSWER_LOGIC_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_contrast_answer_logic_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_locales_and_exact_momentum_energy_distinctions"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_formula_polarity_direction_and_scope_drift_are_rejected"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_false_models_are_rejected"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_source_is_rechecked_after_extraction_and_before_witness"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_answer_logic_science_kind_cannot_substitute_for_equivalence"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_a75_required_and_interrupted_a76_admission_restarts_across_heads_read_only"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a76_and_reopens_a75"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_the_derived_model"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a76_and_horizon_requires_a75"
+        },
+        {
+          "path": "tests/test_v128_contrast_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_thirteenth_partition_reprove_contrast_answer_logic"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI, independently reverify A75 and reprove the A76 answer logic against the original Serway PDF and canonical row in signed V36 partition thirteen. The normal owner controller admits A76 and independently reads its receipt at the origin and current heads. Interactive 04 explanation equivalence follows verified A76. All 90 full activity gates stay open."
     }
   ]
 }
