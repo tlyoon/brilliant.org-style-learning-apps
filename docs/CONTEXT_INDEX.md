@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA362 Interactive 03 momentum properties prompt trilingual meaning
+
+A73 interprets the full English, Malay and Chinese instructions and all four statements. Exact vector, SI-scaling and collision calculations support the same correct selections in each locale. Admission binds the original Serway PDF, the frozen V20 candidate, the canonical prompt equivalence row in signed V36 partition twelve and independently verified A72. Hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA361 Interactive 02 explanation trilingual meaning
 
 A72 interprets the complete English, Malay and Chinese explanations. Exact vector trajectories show that instantaneous net force equals the momentum derivative and that dividing momentum by time can yield force units with a different physical value. Admission binds the original Serway PDF, the canonical explanation equivalence row in signed V36 partition eleven and independently reverified A71. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.

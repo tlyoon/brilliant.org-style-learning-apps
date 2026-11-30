@@ -299,6 +299,12 @@ from app_generator.runtime.v3_dimension_match_explanation_meaning_academic_admis
     admit_dimension_match_explanation_meaning,
     verify_dimension_match_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_momentum_properties_prompt_meaning_academic_admission import (
+    _COUNT as _MOMENTUM_PROPERTIES_PROMPT_MEANING_COUNT,
+    _FRONTIER as _MOMENTUM_PROPERTIES_PROMPT_MEANING_FRONTIER,
+    admit_momentum_properties_prompt_meaning,
+    verify_momentum_properties_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -1113,12 +1119,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA361_A72_CANNOT_BYPASS_A71_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A72_INTERACTIVE02_EXPLANATION_TRILINGUAL_MEANING")
+        properties_prompt_path = private / "long-horizon-development" / _MOMENTUM_PROPERTIES_PROMPT_MEANING_FRONTIER
+        needs_admission = not (properties_prompt_path.exists() or properties_prompt_path.is_symlink())
+        if needs_admission:
+            properties_prompt = admit_momentum_properties_prompt_meaning(private=private)
+        else:
+            properties_prompt = verify_momentum_properties_prompt_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=properties_prompt, head=head,
+                                   expected_count=_MOMENTUM_PROPERTIES_PROMPT_MEANING_COUNT)
+        if properties_prompt["acceptedAcademicTaskIds"][:-1] != dimension_explanation["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA362_A73_CANNOT_BYPASS_A72_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A73_INTERACTIVE03_PROMPT_TRILINGUAL_MEANING")
         return {
-            "status":"BSA361_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA362_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":dimension_explanation["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":dimension_explanation["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":properties_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":properties_prompt["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1130,7 +1148,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE03_MOMENTUM_PROPERTIES_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE03_MOMENTUM_PROPERTIES_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

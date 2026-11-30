@@ -15079,6 +15079,97 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, reprove the original Serway source and the canonical explanation equivalence row in signed V36 partition eleven. The normal owner controller independently reopens A71, admits A72 and reads back the origin and current heads. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-362",
+      "class": "interactive03_momentum_properties_prompt_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-323", "BSA-20261129-325", "BSA-20261130-361"],
+      "differenceFromLinkedIncident": "The A73 proof interprets the complete multi-select prompt and its four statements in each locale. It derives the vector and SI properties, checks the claim of alternative momentum forms against the original Serway premise, and binds the canonical prompt equivalence row in signed V36 partition twelve. The scientific explanation remains a separate isolated task.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_momentum_properties_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA362_V36_MOMENTUM_PROPERTIES_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_momentum_properties_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_momentum_properties_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_momentum_properties_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_momentum_properties_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_momentum_properties_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_locales_and_exact_vector_scaling_and_collision"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_prompt_scope_polarity_and_coverage_are_rejected"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_selection_translation_and_answer_key_are_rejected"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_wrong_vector_and_source_drift_are_rejected"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_scientific_prompt_row_cannot_substitute_for_equivalence"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_a72_required_and_interrupted_a73_admission_replays_read_only"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_current_head_row_fault_quarantines_a73_and_preserves_a72"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_the_derived_model"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a73_and_horizon_requires_a72"
+        },
+        {
+          "path": "tests/test_v125_momentum_properties_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_twelfth_partition_reprove_properties_prompt"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "After exact hosted CI, reprove the original Serway source and the canonical prompt equivalence row in signed V36 partition twelve. The normal owner controller independently reopens A72, admits A73 and rechecks the receipt at the origin and current heads. All 90 full activity gates stay open."
     }
   ]
 }
