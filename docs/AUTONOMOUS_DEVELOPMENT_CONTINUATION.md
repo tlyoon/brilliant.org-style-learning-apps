@@ -1,3 +1,9 @@
+## BSA367 A78 Interactive 05 conservation derivation ordering prompt
+
+The complete English, Malay and Chinese prompts ask learners to order a derivation from Newton's third and second laws for an isolated two-particle system. The producer derives the order from mutual-force cancellation through the time derivative of total momentum to constancy. Exact models preserve a nonzero total while each particle exchanges momentum. Balanced external forces preserve the total and an unbalanced external impulse changes it by the exact impulse.
+
+Normal continuation independently verifies A77 and selects the canonical prompt-equivalence row in signed V36 partition fourteen. Admission and the independent horizon recompute the witness, including the dependency order and exact models, at the origin and current heads. The frozen owner candidate matched the existing signed row. The read-only source regression `test_original_serway_and_signed_fourteenth_partition_reprove_ordering_prompt` uses `BOSLA_OWNER_ACADEMIC_TESTS=1` and reached the producer, where Windows denied access to the private PDF path. Exact hosted CI, original-source reproof and signed A78 readback are pending. Interactive 05 explanation equivalence is the next distinct task. All 90 full activity gates stay open.
+
 ## BSA366 owner horizon readback and A77 Interactive 05 conservation derivation answer logic
 
 The latest owner controller reported 75 accepted tasks and 354 pending. Its independent horizon child then stopped with a `KeyError` at A41. The horizon had requested its report's pending-count field from the A41 verifier. It now consumes the shared independent-stage contract and checks that the verified task IDs extend A40. The regression uses the actual A41 verifier with signed test fixtures and rejects a stale head or changed A40 prefix.

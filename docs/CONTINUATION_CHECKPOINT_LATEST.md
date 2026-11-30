@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-366 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-367 | ACTIVE
+
+> 1 DEC BSA367 implements A78 for the complete Interactive 05 ordering prompt in English, Malay and Chinese. It derives the four-step dependency order and tests the momentum result with isolated pairs and balanced and unbalanced external forces. The frozen owner candidate matched the canonical prompt row in signed V36 partition fourteen. Windows denied access to the private PDF path during the read-only reproof. Exact hosted CI, independent A77 verification, original Serway reproof and signed A78 admission and readback are pending. All 90 full activity gates stay open.
 
 > 1 DEC BSA366 fixes the A41 field mismatch that stopped the independent horizon after the owner controller reported 75 accepted tasks. A77 checks the complete Interactive 05 answer logic with exact Newtonian momentum models. The existing signed V36 partition fourteen row matched the frozen candidate. Windows denied access to the private original PDF during the opt-in test. Exact hosted CI, original-source reproof, A77 admission and independent horizon readback are pending. The Interactive 04 explanation remains open because Malay similarity does not establish equal mass. All 90 full activity gates stay open.
 
