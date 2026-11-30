@@ -1,4 +1,12 @@
 
+## BSA355 signed V36 recovery and BSA356 A69 answer-logic meaning
+
+The reported `BSA276_NORMAL_OWNER_V36_WORKER_NOT_SUCCESSFUL` identifies the failed subprocess boundary. The snapshot exposes two defects at that boundary. The generic wrapper obscures the precise child failure, and a quarantined independent lane can move the horizon before the worker exits nonzero. The worker now reports a bounded machine error and leaves the previous horizon in place after quarantine. Before a new horizon is recorded, the normal handoff independently recomputes the original Serway 429-task roster and checks all eighteen signed partitions. A changed source, candidate, root or row stops this handoff and preserves prior academic receipts.
+
+A69 checks the complete Interactive 01 answer logic in English, Malay and Chinese. Exact positive-mass models derive the product of mass and vector velocity, show positive momentum alignment for nonzero velocity under rotation and reversal, and give zero momentum at rest. Mass and kinetic energy remain scalar. The owner handler binds the canonical answer-logic equivalence row in signed V36 partition ten and independently verified A68, then rechecks the proof at the origin and current heads. The distinct Interactive 01 explanation remains open. Interactive 02 dimension-match prompt equivalence follows verified A69.
+
+The opt-in `BOSLA_OWNER_ACADEMIC_TESTS=1` tests read the original owner roster and source and reject an in-memory mutation of a signed row. The PDF and signed artifacts are absent from the snapshot. Exact hosted CI, original-source testing and signed owner readback are pending. All 90 full activity gates stay open.
+
 ## BSA354 A68 Interactive 01 classification prompt trilingual meaning
 
 The producer interprets the complete EN/MS/ZH instructions to classify each supplied quantity. Exact models rotate and reverse velocity and momentum at fixed magnitude and derive the scalar invariance of mass and kinetic energy. Speed scaling and rest check the magnitude dependence. Admission requires the original selected Serway PDF, frozen V20 candidate, canonical prompt equivalence row of the tenth signed V36 partition and independently reverified A67. The verifier recomputes the source-bound proof at the origin and current heads.

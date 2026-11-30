@@ -29,7 +29,7 @@ from app_generator.runtime.v3_post_v34_interactive_source_roles import (
     _STATUS35,run_post_v34_interactive_source_roles,
 )
 from app_generator.runtime.v3_post_v35_semantic_task_dispatch import (
-    _STATUS36,run_post_v35_semantic_task_dispatch,
+    _STATUS36,run_post_v35_semantic_task_dispatch,verify_signed_semantic_dispatch,
 )
 from app_generator.runtime.v3_blocker_isolated_development import (
     run_safe_isolated_development_lanes,
@@ -155,6 +155,13 @@ def advance_eligible_verified_development_stages(
         **output,
     }
     if persist_long_horizon:
+        if not run_independent_lanes or not independent_ok:
+            # V33 has already preserved the scoped failures and other lanes.
+            # Keep the previous horizon so a restart still completes V1–V36.
+            raise ValueError("BSA355_OWNER_V36_INDEPENDENT_LANES_UNVERIFIED")
+        verified_v36 = verify_signed_semantic_dispatch(private=private, ready=ready)
+        if verified_v36 != handoff.get("privateSemanticTaskDispatch"):
+            raise ValueError("BSA355_OWNER_V36_INDEPENDENT_READBACK_MISMATCH")
         from app_generator.runtime.v3_long_horizon_development import (
             persist_long_horizon_development,
         )

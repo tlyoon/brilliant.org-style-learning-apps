@@ -7,12 +7,10 @@ import subprocess
 import sys
 
 from app_generator.runtime.v3_public_bundle_handoff import _trusted_json
-from app_generator.runtime.v3_revised_source_proof_rebinding import _signed
 from app_generator.runtime.v3_selected_textbook_scientific_provenance import _SOURCE_BINDING
 from app_generator.runtime.v3_exact_revised_review_reconciliation import _CANDIDATE
-from app_generator.runtime.v3_post_v35_semantic_task_dispatch import _V36, _STATUS36, _PREFIX
+from app_generator.runtime.v3_post_v35_semantic_task_dispatch import verify_signed_semantic_dispatch
 from app_generator.validation.section91_semantic_task_executor import audit_semantic_backlog
-from app_generator.validation.section91_formal_physics import _digest
 
 ROOT=Path(__file__).resolve().parents[1]
 PRIVATE=Path(os.environ["LOCALAPPDATA"])/"Microvid"/"BoslaV3ReviewYoga6"
@@ -20,11 +18,11 @@ PRIVATE=Path(os.environ["LOCALAPPDATA"])/"Microvid"/"BoslaV3ReviewYoga6"
 def verify(*,audit_only:bool=False)->dict:
     head=subprocess.check_output(
         ["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
-    source=Path(_trusted_json(PRIVATE/_SOURCE_BINDING)["sourcePdf"])
     folder_root=PRIVATE/"owner-five-stage-completion"
     if audit_only:
         import hashlib
         from app_generator.validation.section91_formal_physics import _CANDIDATE_SHA
+        source=Path(_trusted_json(PRIVATE/_SOURCE_BINDING)["sourcePdf"])
         candidates=[x for x in folder_root.glob("*/*/"+_CANDIDATE)
                     if x.is_file()
                     and hashlib.sha256(x.read_bytes()).hexdigest()==_CANDIDATE_SHA]
@@ -40,35 +38,8 @@ def verify(*,audit_only:bool=False)->dict:
     folders=[x for x in (folder_root/head).iterdir() if x.is_dir()]
     if len(folders)!=1:
         raise ValueError("BSA264_EXACT_HEAD_PRIVATE_PROPOSAL_NOT_UNIQUE")
-    folder=folders[0]
-    result=audit_semantic_backlog(
-        source_pdf=source,candidate_path=folder/_CANDIDATE)
-    record=_signed(folder,_V36,{"gitHead":head,"proposalSha256":folder.name})
-    if (record.get("status")!=_STATUS36
-            or record.get("sourceSha256")!=result["sourceSha256"]
-            or record.get("revisedCandidateSha256")!=result["candidateSha256"]
-            or record.get("exactTaskRosterSha256")!=result["queueSha256"]
-            or record.get("taskEvidenceRowsSha256")!=result["activityEvidenceRowsSha256"]
-            or record.get("semanticTasksAutomaticallyDispatched")!=429
-            or record.get("activitySignedPartitionCount")!=18
-            or record.get("fullAcademicProofTasksAccepted")!=0
-            or record.get("fullAcademicProofTasksStillOpen")!=429
-            or record.get("fullAcademicPASS")!=0
-            or record.get("publicationAuthorized") is not False):
-        raise ValueError("BSA264_SIGNED_ROOT_TASK_EVIDENCE_WRONG")
-    partition=record["signedPartitionHashes"]
-    if len(partition)!=18:
-        raise ValueError("BSA264_SIGNED_PARTITION_MISSING")
-    for i,row in enumerate(result["activityEvidenceRows"],1):
-        v=_signed(folder,f"{_PREFIX}{i:02}.json",
-                  {"gitHead":head,"proposalSha256":folder.name})
-        if (v.get("activity")!=row
-                or v.get("academicPASS")!=0
-                or v.get("publicationAuthorized") is not False
-                or partition[i-1].get("activityId")!=row["activityId"]
-                or partition[i-1].get("taskCount")!=row["taskCount"]
-                or partition[i-1].get("signedEvidenceSha256")!=v["integritySha256"]):
-            raise ValueError("BSA264_PRIVATE_SIGNED_PARTITION_INTEGRITY")
+    record=verify_signed_semantic_dispatch(
+        private=PRIVATE,ready={"gitHead":head,"proposalSha256":folders[0].name})
     return {
         "status":"BSA264_INDEPENDENT_SIGNED_429_TASK_READBACK_PASS",
         "gitHead":head,

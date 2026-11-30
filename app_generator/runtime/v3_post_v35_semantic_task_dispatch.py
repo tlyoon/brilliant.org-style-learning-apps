@@ -1,6 +1,7 @@
 """BSA264 V36 automatic 429-task signed, resumable, fail-isolated dispatch."""
 from __future__ import annotations
 from pathlib import Path
+import re
 from typing import Any
 
 from app_generator.runtime.v3_native_release_adapter import _v6_checkpoint
@@ -16,6 +17,49 @@ from app_generator.validation.section91_semantic_task_executor import audit_sema
 _V36="V36_EXACT_429_SEMANTIC_TASK_DISPATCH_NO_ACADEMIC_PASS.json"
 _STATUS36="V36_ALL_429_SEMANTIC_TASKS_BOUNDED_ATTEMPTED_PRIVATE"
 _PREFIX="V36_PARTITION_"
+
+def verify_signed_semantic_dispatch(*, private: Path, ready: dict[str, Any]) -> dict[str, Any]:
+    """Recompute the original Serway task roster and compare all signed V36 rows."""
+    if (not re.fullmatch(r"[0-9a-f]{40}", str(ready.get("gitHead")))
+            or not re.fullmatch(r"[0-9a-f]{64}", str(ready.get("proposalSha256")))):
+        raise ValueError("BSA355_OWNER_V36_EXACT_IDENTITY_REQUIRED")
+    folder = private / "owner-five-stage-completion" / ready["gitHead"] / ready["proposalSha256"]
+    record = _signed(folder, _V36, ready)
+    source = Path(_trusted_json(private / _SOURCE_BINDING)["sourcePdf"])
+    result = audit_semantic_backlog(source_pdf=source, candidate_path=folder / _CANDIDATE)
+    if (record.get("status") != _STATUS36
+            or record.get("sourceSha256") != result["sourceSha256"]
+            or record.get("revisedCandidateSha256") != result["candidateSha256"]
+            or record.get("exactTaskRosterSha256") != result["queueSha256"]
+            or record.get("taskEvidenceRowsSha256") != result["activityEvidenceRowsSha256"]
+            or record.get("semanticTasksAutomaticallyDispatched") != 429
+            or record.get("activitySignedPartitionCount") != 18
+            or record.get("fullAcademicProofTasksAccepted") != 0
+            or record.get("fullAcademicProofTasksStillOpen") != 429
+            or record.get("completeAcademicProofGatesStillOpen") != 90
+            or record.get("fullAcademicPASS") != 0
+            or record.get("publicationAuthorized") is not False):
+        raise ValueError("BSA264_SIGNED_ROOT_TASK_EVIDENCE_WRONG")
+    partitions = record["signedPartitionHashes"]
+    rows = result["activityEvidenceRows"]
+    if len(partitions) != 18 or len(rows) != 18:
+        raise ValueError("BSA264_SIGNED_PARTITION_MISSING")
+    for position, row in enumerate(rows, 1):
+        signed = _signed(folder, f"{_PREFIX}{position:02}.json", ready)
+        if (signed.get("status") != "V36_PRIVATE_BOUNDED_ACTIVITY_TASK_EVIDENCE_NOT_ACADEMIC_PASS"
+                or signed.get("sourceV35ReceiptSha256") != record.get("sourceV35ReceiptSha256")
+                or signed.get("sourceSha256") != result["sourceSha256"]
+                or signed.get("candidateSha256") != result["candidateSha256"]
+                or signed.get("activity") != row or signed.get("academicPASS") != 0
+                or signed.get("publicationAuthorized") is not False
+                or partitions[position - 1] != {
+                    "activityId": row["activityId"],
+                    "taskCount": row["taskCount"],
+                    "signedEvidenceSha256": signed["integritySha256"],
+                }):
+            raise ValueError("BSA264_PRIVATE_SIGNED_PARTITION_INTEGRITY")
+    return record
+
 
 def run_post_v35_semantic_task_dispatch(
     repo:Path,private:Path,ready:dict[str,Any],
