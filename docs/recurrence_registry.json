@@ -16090,6 +16090,124 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independent A81 verification, reprove Interactive 07 prompt meaning from the original Serway PDF and signed V36 partition sixteen. Admit A82, independently read back both heads, and evaluate the distinct Interactive 07 explanation equivalence task. Interactive 06 answer-logic equivalence and all 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-372",
+      "class": "interactive07_momentum_magnitude_explanation_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-371",
+        "BSA-20261201-369",
+        "BSA-20261129-328"
+      ],
+      "differenceFromLinkedIncident": "A83 interprets the complete Interactive 07 explanation, derives the magnitude formula and speed compensation limits, and requires the distinct explanation equivalence row in signed V36 partition sixteen. The Interactive 07 answer-logic row remains open because the Malay clause permits similar kinetic energies.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_momentum_magnitude_ranking_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA372_V36_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_momentum_magnitude_ranking_explanation_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_momentum_magnitude_ranking_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_explanation_derives_the_same_magnitude_laws_in_each_locale"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_exact_speed_gain_does_not_offset_mass_loss_and_reversal_preserves_magnitude"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_explanations_with_altered_claims_fail_in_every_language"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_locale_trailing_claim_and_signed_rank_context_are_rejected"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_rehashed_physics_fault_fail"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_digest_is_rechecked_after_derivation"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_same_surface_science_row_cannot_substitute_for_explanation_equivalence"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_a82_is_required_and_interrupted_a83_restarts_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_prompt_substitution_quarantines_a83_and_reopens_a82"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_receipt_rehash_cannot_change_the_derived_root"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a83_and_horizon_requires_a82"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_sixteenth_partition_reprove_ranking_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v135_momentum_magnitude_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a83_equivalence_row"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI and independent A82 verification, reprove all three explanations using the original Serway PDF and signed V36 partition sixteen, admit A83 and independently read both heads. Continue with Interactive 08 conservation-selection prompt equivalence. All 90 full activity gates stay open."
     }
   ]
 }

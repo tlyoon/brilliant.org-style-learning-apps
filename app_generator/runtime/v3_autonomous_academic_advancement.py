@@ -359,6 +359,15 @@ from app_generator.runtime.v3_momentum_magnitude_ranking_prompt_meaning_academic
     admit_momentum_magnitude_ranking_prompt_meaning,
     verify_momentum_magnitude_ranking_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_meaning_academic_admission import (
+    _COUNT as _MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_MEANING_FRONTIER,
+    admit_momentum_magnitude_ranking_explanation_meaning,
+    verify_momentum_magnitude_ranking_explanation_meaning_across_git_heads,
+)
+from app_generator.validation.section91_momentum_magnitude_ranking_explanation_meaning_proof import (
+    _MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
+)
 from app_generator.validation.section91_momentum_magnitude_ranking_prompt_meaning_proof import (
     _SIGNED_RANKING_ANSWER_LOGIC_ISOLATION,
 )
@@ -1316,12 +1325,27 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA371_A82_CANNOT_BYPASS_A81_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A82_INTERACTIVE07_PROMPT_TRILINGUAL_MEANING")
+        magnitude_explanation_path = (
+            private / "long-horizon-development" / _MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_MEANING_FRONTIER
+        )
+        needs_admission = not (magnitude_explanation_path.exists() or magnitude_explanation_path.is_symlink())
+        if needs_admission:
+            magnitude_explanation = admit_momentum_magnitude_ranking_explanation_meaning(private=private)
+        else:
+            magnitude_explanation = verify_momentum_magnitude_ranking_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(
+            result=magnitude_explanation, head=head, expected_count=_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_MEANING_COUNT,
+        )
+        if magnitude_explanation["acceptedAcademicTaskIds"][:-1] != magnitude_prompt["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA372_A83_CANNOT_BYPASS_A82_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A83_INTERACTIVE07_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA371_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA372_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":magnitude_prompt["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":magnitude_prompt["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":magnitude_explanation["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":magnitude_explanation["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1334,9 +1358,10 @@ def advance_all_eligible_academic_actions(
                 "INTERACTIVE03_EXPLANATION":_PROPERTIES_ISOLATION,
                 "INTERACTIVE04_EXPLANATION":_CONTRAST_EXPLANATION_ISOLATION,
                 "INTERACTIVE06_ANSWER_LOGIC":_SIGNED_RANKING_ANSWER_LOGIC_ISOLATION,
+                "INTERACTIVE07_ANSWER_LOGIC":_MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE07_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE08_CONSERVATION_SELECTION_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

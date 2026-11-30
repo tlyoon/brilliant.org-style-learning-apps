@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA372 Interactive 07 momentum magnitude ranking explanation
+
+A83 checks the complete English, Malay and Chinese explanations in the context of the positive equal-energy magnitude prompt. Exact models establish why the lighter glider moves faster and still has less momentum magnitude. Owner admission binds independently verified A82 and the distinct explanation equivalence row in signed V36 partition sixteen. The frozen owner candidate matched that row. Windows denied PDF access during the read-only reproof. The Interactive 07 answer logic leaves exact energy equality ambiguous in Malay. Original-source reproof, hosted CI and signed admission and readback remain pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA371 Interactive 07 momentum magnitude ranking prompt
 
 A82 interprets the complete English, Malay and Chinese prompt and all three mass labels. Exact models derive decreasing momentum magnitude and increasing speed for decreasing mass at common positive kinetic energy. Reversing a glider changes its signed rank while preserving magnitude. The Interactive 06 answer logic stays open because its Malay wording permits similar kinetic energies, which can reverse the forward gliders' rank. The frozen owner candidate matched the prompt row in signed V36 partition sixteen. Windows denied access to the original PDF in the snapshot. Exact hosted CI, independent A81 verification, original-source reproof and signed A82 readback remain pending. All 90 full activity gates stay open.
