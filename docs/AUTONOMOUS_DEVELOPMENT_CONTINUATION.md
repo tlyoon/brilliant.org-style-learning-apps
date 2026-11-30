@@ -1,3 +1,10 @@
+## BSA358 HTTP response verification for the owner V36 rebuild
+
+The 17:07 owner rebuild stopped after V30 and before V31 wrote its proof request. Its log contains the V36 wrapper error without the child error. The 17:47 rebuild had a signed V13 receipt and stopped before V14, with the child reporting `V13_GH_COMMAND_FAILED`. The prior stderr-based retry patch passed local tests. Its host run stopped at `BSA279_CODEX_REMOTE_CI_HANDOFF_UNVERIFIED`, so the owner head had yet to exercise it.
+
+The normal V13–V15 reader now requests the live HTTP status and headers from the pinned GitHub host. An eligible read retries once after a transient HTTP or transport failure. A rate limit yields to the bounded owner recovery cycle. Authentication errors and invalid responses stop the read. V14 still verifies the draft state, exact branch, file scope and commit tree. The candidate tests now include these recovery regressions and the V36 gate before CI handoff.
+
+On the failed owner's signed V13 receipt, an injected first-read failure recovered using fresh GitHub data. A substituted branch was rejected. Read-only structural verification rederived the source-pinned frozen candidate's 429 task identities and matched all eighteen existing signed V36 partitions. An in-memory row substitution failed. The original-source test could not read the bound PDF under sandbox permissions. Hosted exact-head CI and a genuine owner V36 source recheck are pending. All 90 full activity gates stay open.
 
 ## BSA355 signed V36 recovery and BSA356 A69 answer-logic meaning
 

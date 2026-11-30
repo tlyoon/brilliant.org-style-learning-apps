@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA358 owner V36 GitHub read recovery
+
+The failed owner rebuild surfaced `V13_GH_COMMAND_FAILED` between signed V13 and V14. The normal reader now verifies fresh HTTP responses from the pinned GitHub host and retries one transient read before applying the exact PR identity and scope checks. The original Serway PDF was inaccessible to the snapshot, so hosted CI and the owner source recheck remain pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA355 V36 owner recovery and BSA356 Interactive 01 answer-logic meaning
 
 The owner V36 worker now propagates bounded failure codes and holds the horizon at its previous head if an independent lane is quarantined or the independently recomputed 429-task roster disagrees with any signed partition. A69 separately checks the full English, Malay and Chinese answer logic against exact vector and scalar models. Admission requires the original Serway PDF, the canonical answer-logic row in signed V36 partition ten and independent A68 readback. Hosted CI, original-source verification and owner admission are pending. All 90 full activity gates stay open.
