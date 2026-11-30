@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-348 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-349 | ACTIVE
+
+> 30 NOV BSA349 implements A63 for the MCQ08 correct answer label in English, Malay and Chinese. Exact models check the force on Nadia and the rate of her individual momentum with an isolated pair, zero push and an additional force on Nadia. Owner admission requires the original Serway PDF, the canonical eighth signed V36 correct-option row and independently verified A62. Hosted CI, owner admission and signed readback are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA348 implements A62 for the complete MCQ08 explanations in English, Malay and Chinese. Exact vector models check individual momentum change under an internal push and conservation of the isolated pair's zero total momentum from rest. Owner admission requires the original Serway PDF, the canonical eighth signed V36 equivalence row and independent A61 readback. MCQ07 prompt equivalence stays open because its Malay energy wording is ambiguous. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates stay open.
 

@@ -1,4 +1,10 @@
 
+## BSA349 A63 MCQ08 correct-answer trilingual meaning
+
+The producer interprets the complete English, Malay and Chinese correct labels. Newton's second and third laws give Nadia's individual momentum rate and cancel the mutual force in the pair's momentum rate. Two exact pushes from rest, a zero push and an extra external force on Nadia check the subsystem boundary and the difference between net and contact force. Admission requires the original Serway PDF, the exact V20 candidate, the canonical correct-option equivalence row from signed V36 partition eight and independent A62 readback.
+
+Yoga6 can run the read-only original-source test in `tests/test_v118_isolated_pair_option_meaning.py` with `BOSLA_OWNER_ACADEMIC_TESTS=1`. The normal owner controller requires exact hosted CI and recomputes the proof at the receipt's origin and current heads. Failed A63 readback preserves independently verified A62. The MCQ08 prompt is a separate task, and all 90 full activity gates stay open.
+
 ## BSA348 A62 MCQ08 explanation trilingual meaning
 
 The producer interprets the complete EN/MS/ZH explanations and rederives the instantaneous momentum rates for Nadia and Leo. Exact vector controls cover a nonzero internal push from rest, a zero push, conserved nonzero pair momentum and an external force on Leo. The owner controller requires verified A61 and the original Serway PDF with the canonical explanation equivalence row in signed V36 partition eight. Cross-head readback recomputes the models and the receipt binds their digest within the existing size limit.

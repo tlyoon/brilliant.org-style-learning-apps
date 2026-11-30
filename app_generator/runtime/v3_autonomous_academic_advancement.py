@@ -239,6 +239,12 @@ from app_generator.runtime.v3_isolated_pair_explanation_meaning_academic_admissi
     admit_isolated_pair_explanation_meaning,
     verify_isolated_pair_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_isolated_pair_option_meaning_academic_admission import (
+    _COUNT as _ISOLATED_PAIR_OPTION_MEANING_COUNT,
+    _FRONTIER as _ISOLATED_PAIR_OPTION_MEANING_FRONTIER,
+    admit_isolated_pair_option_meaning,
+    verify_isolated_pair_option_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -932,12 +938,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA348_A62_CANNOT_BYPASS_A61_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A62_MCQ08_EXPLANATION_TRILINGUAL_MEANING")
+        isolated_pair_option_path = private / "long-horizon-development" / _ISOLATED_PAIR_OPTION_MEANING_FRONTIER
+        needs_admission = not (isolated_pair_option_path.exists() or isolated_pair_option_path.is_symlink())
+        if needs_admission:
+            isolated_pair_option = admit_isolated_pair_option_meaning(private=private)
+        else:
+            isolated_pair_option = verify_isolated_pair_option_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=isolated_pair_option, head=head,
+                                   expected_count=_ISOLATED_PAIR_OPTION_MEANING_COUNT)
+        if isolated_pair_option["acceptedAcademicTaskIds"][:-1] != isolated_pair_meaning["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA349_A63_CANNOT_BYPASS_A62_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A63_MCQ08_CORRECT_OPTION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA348_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA349_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":isolated_pair_meaning["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":isolated_pair_meaning["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":isolated_pair_option["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":isolated_pair_option["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -949,7 +967,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "MCQ08_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "MCQ08_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
