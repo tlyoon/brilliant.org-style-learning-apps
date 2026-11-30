@@ -251,6 +251,12 @@ from app_generator.runtime.v3_isolated_pair_prompt_meaning_academic_admission im
     admit_isolated_pair_prompt_meaning,
     verify_isolated_pair_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_spring_buffer_explanation_meaning_academic_admission import (
+    _COUNT as _SPRING_BUFFER_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _SPRING_BUFFER_EXPLANATION_MEANING_FRONTIER,
+    admit_spring_buffer_explanation_meaning,
+    verify_spring_buffer_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -968,12 +974,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA350_A64_CANNOT_BYPASS_A63_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A64_MCQ08_PROMPT_TRILINGUAL_MEANING")
+        explanation_path = private / "long-horizon-development" / _SPRING_BUFFER_EXPLANATION_MEANING_FRONTIER
+        needs_admission = not (explanation_path.exists() or explanation_path.is_symlink())
+        if needs_admission:
+            spring_buffer_meaning = admit_spring_buffer_explanation_meaning(private=private)
+        else:
+            spring_buffer_meaning = verify_spring_buffer_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=spring_buffer_meaning, head=head,
+                                   expected_count=_SPRING_BUFFER_EXPLANATION_MEANING_COUNT)
+        if spring_buffer_meaning["acceptedAcademicTaskIds"][:-1] != isolated_pair_prompt["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA351_A65_CANNOT_BYPASS_A64_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A65_MCQ09_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA350_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA351_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":isolated_pair_prompt["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":isolated_pair_prompt["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":spring_buffer_meaning["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":spring_buffer_meaning["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -985,7 +1003,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "MCQ09_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "MCQ09_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

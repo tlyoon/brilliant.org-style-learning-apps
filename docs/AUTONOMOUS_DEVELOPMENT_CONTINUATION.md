@@ -1,4 +1,10 @@
 
+## BSA351 A65 MCQ09 explanation trilingual meaning
+
+The producer interprets the complete English, Malay and Chinese explanations. Exact models check energy conversion, vector momentum transfer and the effect of reversing the approach direction. An isolated finite receiver tests when the pod still moves at maximum compression, and a co-moving control has no impulse or conversion. Owner admission binds the original Serway PDF and frozen V20 candidate to the canonical ninth V36 explanation equivalence row after independent A64 readback. Cross-head verification rederives the models and compares their digest in the immutable receipt.
+
+The read-only Yoga6 test `test_original_serway_and_signed_ninth_partition_reprove_spring_buffer_explanation_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source reproof and signed owner admission are pending. MCQ09 correct-option equivalence follows verified A65. All 90 full activity gates stay open.
+
 ## BSA350 A64 MCQ08 question trilingual meaning
 
 The producer interprets the complete English, Malay and Chinese question for the initial rest state, horizontal push, isolated pair, push interval and Nadia's individual linear momentum. Exact vector models derive the momentum transfer and distinguish it from coasting, a moving isolated pair and an additional external force that cancels Leo's force on Nadia. The owner controller binds the original Serway PDF and frozen V20 candidate to the canonical prompt equivalence row in signed V36 partition eight and requires independently reverified A63. Independent readback reconstructs the proof at both code heads.

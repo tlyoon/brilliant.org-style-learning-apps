@@ -40,7 +40,7 @@ class AutonomousAcademicFlow(TestCase):
             owner.mkdir(parents=True)
             state={"head":"c"*40 if previous_head else HEAD}
             calls=[]
-            task_ids = [f"{i:064x}" for i in range(1, 65) if i != 39]
+            task_ids = [f"{i:064x}" for i in range(1, 66) if i != 39]
             def latest(path):
                 return {"gitHead":state["head"],"proposalSha256":PROPOSAL}
             def worker(repo):
@@ -770,7 +770,7 @@ class AutonomousAcademicFlow(TestCase):
                 "status": "SYNTHETIC_ISOLATED_PAIR_PROMPT_MEANING_REVERIFIED",
                 "independentlyAcceptedAcademicTasks": 63,
                 "fullAcademicTasksStillOpen": 366,
-                "acceptedAcademicTaskIds": task_ids,
+                "acceptedAcademicTaskIds": task_ids[:63],
             }
 
             def isolated_pair_prompt_admit(private):
@@ -782,6 +782,24 @@ class AutonomousAcademicFlow(TestCase):
             self.enterContext(patch.object(auto, "admit_isolated_pair_prompt_meaning", side_effect=isolated_pair_prompt_admit))
             self.enterContext(patch.object(auto, "verify_isolated_pair_prompt_meaning_across_git_heads",
                                            return_value=isolated_pair_prompt_readback))
+            spring_buffer_meaning_readback = {
+                **isolated_pair_prompt_readback,
+                "status": "SYNTHETIC_SPRING_BUFFER_EXPLANATION_MEANING_REVERIFIED",
+                "independentlyAcceptedAcademicTasks": 64,
+                "fullAcademicTasksStillOpen": 365,
+                "acceptedAcademicTaskIds": task_ids,
+            }
+
+            def spring_buffer_meaning_admit(private):
+                calls.append("a65")
+                frontier = private / "long-horizon-development" / auto._SPRING_BUFFER_EXPLANATION_MEANING_FRONTIER
+                frontier.write_text("{}")
+                return spring_buffer_meaning_readback
+
+            self.enterContext(patch.object(auto, "admit_spring_buffer_explanation_meaning",
+                                           side_effect=spring_buffer_meaning_admit))
+            self.enterContext(patch.object(auto, "verify_spring_buffer_explanation_meaning_across_git_heads",
+                                           return_value=spring_buffer_meaning_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -865,9 +883,9 @@ class AutonomousAcademicFlow(TestCase):
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
         self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 65) if i != 39)])
-        self.assertEqual(result["academicProofTasksAccepted"],63)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],366)
+            f"a{i}" for i in range(28, 66) if i != 39)])
+        self.assertEqual(result["academicProofTasksAccepted"],64)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],365)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
@@ -878,15 +896,15 @@ class AutonomousAcademicFlow(TestCase):
             "MCQ04_PROMPT": auto._GLIDER_PROMPT_ISOLATION,
             "MCQ07_PROMPT": auto._MCQ07_PROMPT_ISOLATION,
         })
-        self.assertEqual(result["nextSafeDevelopmentFrontier"], "MCQ09_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
+        self.assertEqual(result["nextSafeDevelopmentFrontier"], "MCQ09_CORRECT_OPTION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
         self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 65) if i != 39)])
+            f"a{i}" for i in range(28, 66) if i != 39)])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],63)
-        self.assertEqual(second["academicProofTasksAccepted"],63)
+        self.assertEqual(first["academicProofTasksAccepted"],64)
+        self.assertEqual(second["academicProofTasksAccepted"],64)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):
