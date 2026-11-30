@@ -14779,6 +14779,63 @@
       ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Require exact hosted CI, original-source reproof and independent A68 before signed owner A69. Reprove A69 at its origin and current heads. Interactive 02 dimension-match prompt equivalence follows verified A69. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-358",
+      "class": "owner_v36_public_github_read_http_status_discarded",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261120-234",
+        "BSA-20261127-294",
+        "BSA-20261130-355"
+      ],
+      "differenceFromLinkedIncident": "BSA355 exposed V13_GH_COMMAND_FAILED during V14 on a head carrying a signed V13. That wrapper discarded the HTTP status for the read. The prior stderr-based patch passed local tests and stopped at the remote CI handoff. The owner head still ran the original transport. The preceding wrapper failure stopped after V30 and has no child error record.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_public_nonmerging_draft_pr.py",
+        "triggerMarker": "V13_GH_READ_RESPONSE_UNVERIFIED",
+        "remedyMarker": "def _read_github_response(endpoint: str, *, timeout: int) -> str:",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_public_pr_independent_browser_acceptance.py",
+            "marker": "from app_generator.runtime.v3_public_nonmerging_draft_pr import"
+          },
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "from app_generator.runtime.v3_public_nonmerging_draft_pr import"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v3_public_pr_independent_browser_acceptance.py",
+          "kind": "python",
+          "marker": "test_v14_recovers_structured_http_failure_and_rechecks_signed_identity"
+        },
+        {
+          "path": "tests/test_v3_public_nonmerging_draft_pr.py",
+          "kind": "python",
+          "marker": "test_github_read_rejects_bad_status_and_never_retries_auth_or_rate_limits"
+        },
+        {
+          "path": "tests/test_v3_public_nonmerging_draft_pr.py",
+          "kind": "python",
+          "marker": "test_github_read_exhaustion_reaches_existing_bounded_owner_recovery"
+        },
+        {
+          "path": "tests/test_v3_public_nonmerging_draft_pr.py",
+          "kind": "python",
+          "marker": "test_github_timeout_recovers_a_read_and_leaves_draft_reconciliation_to_caller"
+        },
+        {
+          "path": "tests/test_v36_semantic_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_original_serway_rechecks_signed_429_task_roster_and_rejects_mutated_partition"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Require hosted CI on the exact committed head and run the ordinary owner V1 through V36 continuation. Reopen the private original Serway PDF, rederive all signed V36 rows and independently read back subsequent academic admission. All 90 full activity gates stay open."
     }
   ]
 }

@@ -54,9 +54,9 @@ def _git(argv:list[str],cwd:Path|None=None,timeout:int=120)->str:
 
 
 def _gh(argv:list[str],*,timeout:int=60)->str:
-    if not (argv[:2]==["gh","api"] and len(argv)>=4 and
-            argv[2]=="--method" and argv[3]=="GET"
-            or argv[:3]==["gh","pr","create"] and
+    if len(argv) == 5 and argv[:4] == ["gh", "api", "--method", "GET"]:
+        return _read_github_response(argv[4], timeout=timeout)
+    if not (argv[:3]==["gh","pr","create"] and
             argv.count("--draft")==1 and "--repo" in argv and
             "--head" in argv and "--base" in argv and
             "--body-file" in argv and "--title" in argv):
@@ -70,6 +70,47 @@ def _gh(argv:list[str],*,timeout:int=60)->str:
     if result.returncode:
         raise ValueError("V13_GH_COMMAND_FAILED")
     return result.stdout.strip()
+
+
+def _read_github_response(endpoint: str, *, timeout: int) -> str:
+    """Read the pinned public repo with a fresh HTTP status on each attempt."""
+    if not (endpoint.startswith(f"repos/{_REPO}/")
+            and re.fullmatch(r"[A-Za-z0-9_./?&=\-]+", endpoint)
+            and all(part not in {"", ".", ".."} for part in endpoint.split("?", 1)[0].split("/"))):
+        raise ValueError("V13_UNAUTHORIZED_GH_COMMAND")
+    argv = ["gh", "api", "--method", "GET", "--hostname", "github.com", "--include", endpoint]
+    for attempt in (1, 2):
+        try:
+            result = subprocess.run(argv, capture_output=True, text=True, check=False,
+                                    timeout=timeout, encoding="utf8", errors="replace")
+        except OSError:
+            raise ValueError("V13_GH_READ_CLI_UNAVAILABLE") from None
+        except subprocess.TimeoutExpired:
+            failure = "V13_GH_READ_TRANSIENT_TIMEOUTEXPIRED"
+        else:
+            headers, separator, body = result.stdout.replace("\r\n", "\n").partition("\n\n")
+            line, _, fields = headers.partition("\n")
+            status = re.fullmatch(r"HTTP/[0-9.]+ ([1-5][0-9]{2})(?: [^\n]*)?", line)
+            if separator and status:
+                code = int(status[1])
+                if code == 200 and result.returncode == 0 and body.strip():
+                    return body.strip()
+                if code == 429 or (code == 403 and re.search(
+                        r"(?im)^(?:retry-after:[ \t]*[0-9]+|x-ratelimit-remaining:[ \t]*0)[ \t]*$",
+                        fields)):
+                    raise ValueError("V13_GH_READ_RATE_LIMITED")
+                if code not in {408, 500, 502, 503, 504} or result.returncode == 0:
+                    raise ValueError(f"V13_GH_READ_HTTP_{code}_UNVERIFIED")
+                failure = f"V13_GH_READ_TRANSIENT_HTTP_{code}"
+            elif result.returncode and re.search(
+                    r'(?im)^\s*(?:error: )?get "https://api\.github\.com/[^"\n]+": [^\n]*'
+                    r'(?:i/o timeout|tls handshake timeout|connection reset|connection refused|'
+                    r'forcibly closed|temporary failure in name resolution)', result.stderr):
+                failure = "V13_GH_READ_TRANSIENT_TRANSPORT"
+            else:
+                raise ValueError("V13_GH_READ_RESPONSE_UNVERIFIED")
+        if attempt == 2:
+            raise ValueError(failure)
 
 
 def _ls_remote(branch:str)->str|None:

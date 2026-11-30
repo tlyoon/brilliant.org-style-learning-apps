@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-356 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-358 | ACTIVE
+
+> 30 NOV BSA358 addresses `V13_GH_COMMAND_FAILED` on the normal owner V36 rebuild. Read-only requests obtain the live HTTP status from the pinned GitHub host, retry one transient read, and still require the exact draft, file scope and commit tree. The frozen owner candidate matched all 429 task rows across eighteen signed V36 partitions, and a substituted row failed. Access to the original Serway PDF was denied in the snapshot. Exact hosted CI, owner V36 source reproof and academic readback are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA355 addresses the failed normal owner V36 boundary. The child preserves a sanitized error code. Quarantine or a mismatch in the independently recomputed original Serway 429-task roster and its eighteen signed partitions stops the horizon update. BSA356 adds A69 for the complete Interactive 01 answer logic in English, Malay and Chinese, with exact momentum alignment, reversal and rest controls. Owner admission requires the original Serway PDF, the canonical tenth signed V36 partition row and independent A68 readback. Hosted CI, original-source testing and admission are pending. All 90 full activity gates stay open.
 
