@@ -1,3 +1,9 @@
+## BSA362 A73 Interactive 03 momentum properties prompt trilingual meaning
+
+The proof interprets each locale's instruction to select every accurate statement about the physical properties and definitions of linear momentum. It evaluates the four localized statements against the original source premises. Exact rational models check vector alignment, reversal, rotation, rest and SI base scaling. An isolated inelastic collision demonstrates momentum transfer while bulk kinetic energy decreases.
+
+Normal admission independently reverifies A72 and checks the canonical prompt equivalence row in signed V36 partition twelve. Readback recomputes A73 at the origin and current heads. A read-only check matched the exact owner V20 candidate to the existing signed prompt row. The opt-in Yoga6 test `test_original_serway_and_signed_twelfth_partition_reprove_properties_prompt` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. The sandbox reached the proof producer but Windows denied access to the original PDF. Exact hosted CI, source reproof and signed owner readback are pending. Interactive 03 answer-logic equivalence is the next development task. The isolated A39 explanation and all 90 full activity gates stay open.
+
 ## BSA361 A72 Interactive 02 dimension-match explanation trilingual meaning
 
 The proof interprets the full English, Malay and Chinese explanations. Exact vector trajectories recover the instantaneous momentum derivative and interval impulse. A coasting particle retains nonzero momentum with zero net force, and changing the clock origin changes its momentum quotient. The quotient and net force share SI dimensions.

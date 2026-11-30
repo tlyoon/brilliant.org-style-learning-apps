@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-361 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-362 | ACTIVE
+
+> 30 NOV BSA362 implements A73 for the Interactive 03 prompt in English, Malay and Chinese. Exact models derive the vector and SI properties and distinguish momentum transfer from kinetic-energy loss. Owner admission requires the original Serway PDF, the canonical prompt equivalence row in signed V36 partition twelve and independent A72 readback. The sandbox's source read was denied. Exact hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA361 implements A72 for the complete Interactive 02 explanations in English, Malay and Chinese. Exact vector trajectories derive instantaneous momentum rate and distinguish it from an interval average and the momentum quotient. Owner admission requires the original Serway PDF, the canonical explanation equivalence row in signed V36 partition eleven and independent A71 readback. Exact hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
 
