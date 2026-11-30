@@ -14257,6 +14257,101 @@
       ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and read-only original Serway reproof of the eighth signed V36 prompt row. Normal admission requires independently verified A63 and reproof at the origin and current heads. MCQ09 explanation equivalence follows verified A64. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-351",
+      "class": "mcq09_spring_buffer_explanation_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner classified the failure as a local implementation defect. The tracked controller ends at A64 and lacks a handler for the separate MCQ09 explanation equivalence task. A36 checks scientific meaning on the same explanation surface.",
+      "relatedIncidentIds": [
+        "BSA-20261128-296",
+        "BSA-20261129-320",
+        "BSA-20261129-325",
+        "BSA-20261130-350"
+      ],
+      "differenceFromLinkedIncident": "A65 interprets every clause in the three MCQ09 explanations. Exact elastic, dissipative, reversed, co-moving and zero-total-momentum compression models distinguish scalar energy conversion from vector momentum transfer. The canonical explanation equivalence row has a separate task ID from the A36 science row.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_spring_buffer_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA351_V36_SPRING_BUFFER_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_spring_buffer_explanation_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_spring_buffer_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_spring_buffer_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_spring_buffer_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_spring_buffer_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_explanation_distinguishes_energy_conversion_from_vector_transfer"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_explanation_mutations_fail_in_each_locale"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_impulse_fault_and_original_source_changes_fail_closed"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_science_row_cannot_authorize_explanation_equivalence"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_interrupted_receipt_write_and_read_only_cross_head_reproof"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_invalid_current_partition_preserves_reverified_a64"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_model_digest_is_rejected_by_source_reproof"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_a65_readback_and_horizon_requires_a64_chain"
+        },
+        {
+          "path": "tests/test_v120_spring_buffer_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_ninth_partition_reprove_spring_buffer_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Require exact hosted CI, read-only original Serway reproof in V36 partition nine and independent A64 readback before authentic owner A65 admission. Repeat A65 reproof at the receipt's origin and current heads. MCQ09 correct-option equivalence follows verified A65. All 90 full activity gates stay open."
     }
   ]
 }

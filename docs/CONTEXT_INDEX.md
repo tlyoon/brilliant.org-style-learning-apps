@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA351 MCQ09 explanation trilingual meaning
+
+A65 checks the complete English, Malay and Chinese explanations. Exact spring-buffer models show how kinetic energy can become elastic potential or internal energy while interaction forces transfer vector momentum to the receiver. A finite receiver retains bulk kinetic energy at maximum compression when the system has nonzero total momentum. Owner admission requires the original Serway PDF, the canonical explanation equivalence row in signed V36 partition nine and independent A64 readback. Hosted CI, original-source execution and signed admission are pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA350 MCQ08 question trilingual meaning
 
 A64 checks the complete English, Malay and Chinese MCQ08 questions. Each asks about Nadia's linear momentum during a horizontal push, starting from rest and treating the astronaut pair as isolated. Exact models derive Nadia's changing momentum during the push and the pair's conserved total. Coasting, initial motion and a net external force test the limits of those conclusions. Owner admission requires the original Serway PDF, the canonical prompt row in signed V36 partition eight and independent A63 readback. Exact hosted CI, original-source execution and signed admission are pending. MCQ09 explanation equivalence follows A64. All 90 full activity gates stay open.

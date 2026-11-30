@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-350 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-351 | ACTIVE
+
+> 30 NOV BSA351 implements A65 for the complete MCQ09 explanations in English, Malay and Chinese. Exact compression models distinguish scalar energy conversion from vector impulse transfer and test reversal, co-motion and remaining bulk motion. Admission requires the original Serway PDF, the canonical ninth signed V36 equivalence row and independently verified A64. Hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA350 implements A64 for the complete MCQ08 questions in English, Malay and Chinese. Exact models distinguish Nadia's changing momentum during the push from the isolated pair's conserved total and check coasting, initial motion and external force. Admission requires independently verified A63, the original Serway PDF and the canonical prompt row in signed V36 partition eight. Exact hosted CI, original-source execution and signed readback are pending. MCQ09 explanation equivalence follows verified A64. All 90 full activity gates stay open.
 
