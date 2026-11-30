@@ -22,6 +22,7 @@ _HEAD = re.compile(r"[0-9a-f]{40}\Z")
 TOTAL = 429
 # Descending: never replay/write proof producers here. Verifiers only.
 STAGES = (
+ (65,"app_generator.runtime.v3_spring_buffer_option_meaning_academic_admission","_FRONTIER","verify_spring_buffer_option_meaning_across_git_heads"),
  (64,"app_generator.runtime.v3_spring_buffer_explanation_meaning_academic_admission","_FRONTIER","verify_spring_buffer_explanation_meaning_across_git_heads"),
  (63,"app_generator.runtime.v3_isolated_pair_prompt_meaning_academic_admission","_FRONTIER","verify_isolated_pair_prompt_meaning_across_git_heads"),
  (62,"app_generator.runtime.v3_isolated_pair_option_meaning_academic_admission","_FRONTIER","verify_isolated_pair_option_meaning_across_git_heads"),

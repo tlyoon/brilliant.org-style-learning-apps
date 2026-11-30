@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-351 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-352 | ACTIVE
+
+> 30 NOV BSA352 implements A66 for the complete MCQ09 correct answer in English, Malay and Chinese. Exact elastic compression derives spring energy storage and contact impulse received by the guide rail system. Reversal, stiffness and finite-rail controls test those claims. Admission requires the original Serway PDF, the canonical correct-answer row in signed V36 partition nine and independently verified A65. Hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA351 implements A65 for the complete MCQ09 explanations in English, Malay and Chinese. Exact compression models distinguish scalar energy conversion from vector impulse transfer and test reversal, co-motion and remaining bulk motion. Admission requires the original Serway PDF, the canonical ninth signed V36 equivalence row and independently verified A64. Hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
 
