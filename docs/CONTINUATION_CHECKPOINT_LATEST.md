@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-363 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-364 | ACTIVE
+
+> 1 DEC BSA364 implements A75 for Interactive 04 classification prompt equivalence in English, Malay and Chinese. Exact controls cover the four placements, including possible momentum cancellation for equal masses and positive scalar kinetic energy. The frozen owner candidate matched the canonical row in signed V36 partition thirteen. Windows denied the read-only test access to the original PDF. Exact hosted CI, independent A74 verification, original-source A75 admission and origin/current-head readback are pending. Interactive 04 answer-logic equivalence follows verified A75. All 90 full activity gates stay open.
 
 > 30 NOV BSA363 implements A74 for the full Interactive 03 answer logic in English, Malay and Chinese. Exact spring and sticking models derive kinetic-energy conversion and momentum transfer. Admission requires independently verified A73 and the original-source canonical answer-logic equivalence row in signed V36 partition twelve. The read-only owner candidate and signed row matched. Windows denied access to the original PDF. Exact hosted CI, original Serway reproof and signed owner readback are pending. Interactive 04 prompt equivalence follows verified A74. The Interactive 03 explanation remains isolated and all 90 full activity gates stay open.
 

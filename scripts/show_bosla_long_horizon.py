@@ -180,6 +180,11 @@ from app_generator.runtime.v3_momentum_properties_answer_logic_meaning_academic_
     _FRONTIER as _MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_FRONTIER,
     verify_momentum_properties_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_contrast_prompt_meaning_academic_admission import (
+    _COUNT as _CONTRAST_PROMPT_MEANING_COUNT,
+    _FRONTIER as _CONTRAST_PROMPT_MEANING_FRONTIER,
+    verify_contrast_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
@@ -2125,7 +2130,36 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicMomentumPropertiesAnswerLogicMeaningReceiptSha256":
                 properties_logic["momentumPropertiesAnswerLogicMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_PROMPT_TRILINGUAL_MEANING",
+            "nextUnfinishedDevelopmentAction":"ADMIT_A75_SOURCE_BOUND_INTERACTIVE04_PROMPT_TRILINGUAL_MEANING",
+            "nextActionStatus":"A75_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    contrast_prompt_path = private / "long-horizon-development" / _CONTRAST_PROMPT_MEANING_FRONTIER
+    if contrast_prompt_path.exists() or contrast_prompt_path.is_symlink():
+        try:
+            contrast_prompt = verify_contrast_prompt_meaning_across_git_heads(private=private)
+            validate_independent_stage(result=contrast_prompt, head=outcome["gitHead"],
+                                       expected_count=_CONTRAST_PROMPT_MEANING_COUNT)
+            ids = contrast_prompt["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA364_A75_CANNOT_BYPASS_A74_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_CONTRAST_PROMPT_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_CONTRAST_PROMPT_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":contrast_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":contrast_prompt["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicContrastPromptMeaningReceiptSha256":contrast_prompt["contrastPromptMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_ANSWER_LOGIC_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

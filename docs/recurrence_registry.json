@@ -15256,6 +15256,102 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, the owner independently reverifies A73, reproves the canonical answer-logic equivalence row against the original Serway PDF and signed V36 partition twelve, and checks signed A74 at its origin and current heads. Interactive 04 prompt equivalence follows verified A74. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-364",
+      "class": "interactive04_contrast_prompt_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261128-312", "BSA-20261129-322", "BSA-20261130-363"],
+      "differenceFromLinkedIncident": "A38 checks the Interactive 04 scientific explanation. The distinct A75 prompt task interprets the complete classification instruction and all four item meanings in EN/MS/ZH. Exact controls test vector cancellation, scalar addition and both energy conversions. A75 requires independently verified A74 and its own canonical row in signed V36 partition thirteen.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_contrast_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA364_V36_CONTRAST_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_contrast_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_contrast_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_contrast_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_contrast_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_contrast_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_locales_and_derived_contrast"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_scope_operation_and_category_drift_are_rejected"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_cancellation_guarantee_target_translation_and_key_fail"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_falsified_models_are_rejected"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_source_is_rechecked_after_passage_extraction"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_same_surface_science_row_cannot_substitute_for_equivalence"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_a74_required_and_interrupted_admission_replays_across_heads_read_only"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a75_and_preserves_a74"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_the_derived_model"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a75_and_horizon_requires_a74"
+        },
+        {
+          "path": "tests/test_v127_contrast_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_thirteenth_partition_reprove_contrast_prompt"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI, independently reverify A74 and reprove the A75 prompt against the original Serway PDF and canonical row in signed V36 partition thirteen. The normal owner controller admits A75 and independently reads back the origin and current heads. Evaluate Interactive 04 answer-logic equivalence after verified A75. All 90 full activity gates stay open."
     }
   ]
 }

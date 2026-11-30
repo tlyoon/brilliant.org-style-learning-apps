@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA364 Interactive 04 momentum and kinetic energy prompt trilingual meaning
+
+A75 interprets the complete classification prompt and checks all four placements in English, Malay and Chinese. Exact rotation, rest, opposite-motion, spring and sticking models distinguish the vector sum of momenta from scalar kinetic energy and its conversion. Admission requires independently verified A74 and the original-source canonical prompt row in signed V36 partition thirteen. Exact hosted CI and signed owner readback are pending. Interactive 04 answer-logic equivalence follows verified A75. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA363 Interactive 03 momentum properties answer-logic trilingual meaning
 
 A74 interprets the complete English, Malay and Chinese answer logic. Exact vector, spring and sticking models show momentum alignment, SI scaling and energy conversion with conserved total momentum. Admission requires independently verified A73 and the original-source canonical answer-logic row in signed V36 partition twelve. Exact hosted CI and signed owner readback are pending. Interactive 04 prompt equivalence follows verified A74. All 90 full activity gates stay open.
