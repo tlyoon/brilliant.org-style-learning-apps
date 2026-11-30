@@ -14457,6 +14457,98 @@
       ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Require exact hosted CI, read-only original Serway reproof in V36 partition nine and independent A65 readback before authentic owner A66 admission. Repeat A66 reproof at the receipt's origin and current heads. MCQ09 prompt equivalence follows verified A66. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-353",
+      "class": "mcq09_spring_buffer_prompt_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "noveltyExplanation": "The owner classified the failure as a local implementation defect. The tracked continuation ends at the MCQ09 correct-answer handler and has no executable proof for the separate prompt equivalence row.",
+      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261130-350", "BSA-20261130-352"],
+      "differenceFromLinkedIncident": "A67 interprets the complete prompt in three languages. The exact spring trajectory separates the approach, maximum deflection and rebound. A moving finite receiver tests the explicit stop premise. A67 binds the canonical prompt ID and A66 binds the correct-option ID.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_spring_buffer_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA353_V36_SPRING_BUFFER_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "proof = independently_prove_spring_buffer_prompt_meaning(source_pdf=source, candidate_path=candidate)",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_spring_buffer_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_spring_buffer_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_spring_buffer_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_spring_buffer_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_question_derives_stop_at_peak_and_separates_rebound"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_question_changes_are_rejected_in_each_locale"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_turning_point_fault_and_source_or_candidate_drift_fail_closed"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rejects_signed_wrong_task_id_even_with_matching_prompt_digest"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rejects_duplicate_signed_prompt_rows"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_interrupted_admission_reuses_exact_receipt_and_readback_checks_both_heads"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_wrong_surface_in_current_partition_preserves_reverified_a66"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_receipt_model_digest_is_rejected"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_readback_and_horizon_rejects_missing_a66"
+        },
+        {
+          "path": "tests/test_v122_spring_buffer_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_ninth_partition_reprove_spring_buffer_prompt_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "Require exact hosted CI, read-only original Serway reproof in V36 partition nine and independent A66 readback before authentic owner A67 admission. Reprove A67 at the receipt's origin and current heads. Interactive 01 classification prompt equivalence follows verified A67. All 90 full activity gates stay open."
     }
   ]
 }

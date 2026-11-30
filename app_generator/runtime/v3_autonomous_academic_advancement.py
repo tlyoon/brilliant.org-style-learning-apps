@@ -263,6 +263,12 @@ from app_generator.runtime.v3_spring_buffer_option_meaning_academic_admission im
     admit_spring_buffer_option_meaning,
     verify_spring_buffer_option_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_spring_buffer_prompt_meaning_academic_admission import (
+    _COUNT as _SPRING_BUFFER_PROMPT_MEANING_COUNT,
+    _FRONTIER as _SPRING_BUFFER_PROMPT_MEANING_FRONTIER,
+    admit_spring_buffer_prompt_meaning,
+    verify_spring_buffer_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -1004,12 +1010,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA352_A66_CANNOT_BYPASS_A65_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A66_MCQ09_CORRECT_OPTION_TRILINGUAL_MEANING")
+        prompt_path = private / "long-horizon-development" / _SPRING_BUFFER_PROMPT_MEANING_FRONTIER
+        needs_admission = not (prompt_path.exists() or prompt_path.is_symlink())
+        if needs_admission:
+            spring_buffer_prompt = admit_spring_buffer_prompt_meaning(private=private)
+        else:
+            spring_buffer_prompt = verify_spring_buffer_prompt_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=spring_buffer_prompt, head=head,
+                                   expected_count=_SPRING_BUFFER_PROMPT_MEANING_COUNT)
+        if spring_buffer_prompt["acceptedAcademicTaskIds"][:-1] != spring_buffer_option["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA353_A67_CANNOT_BYPASS_A66_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A67_MCQ09_PROMPT_TRILINGUAL_MEANING")
         return {
-            "status":"BSA352_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA353_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":spring_buffer_option["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":spring_buffer_option["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":spring_buffer_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":spring_buffer_prompt["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1021,7 +1039,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "MCQ09_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE01_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-352 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-353 | ACTIVE
+
+> 30 NOV BSA353 implements A67 for the complete MCQ09 question in English, Malay and Chinese. Exact spring motion derives the momentary stop at maximum compression and distinguishes approach, rebound and a moving finite receiver. Admission requires the original Serway PDF, the canonical prompt row in signed V36 partition nine and independently verified A66. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA352 implements A66 for the complete MCQ09 correct answer in English, Malay and Chinese. Exact elastic compression derives spring energy storage and contact impulse received by the guide rail system. Reversal, stiffness and finite-rail controls test those claims. Admission requires the original Serway PDF, the canonical correct-answer row in signed V36 partition nine and independently verified A65. Hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
 
