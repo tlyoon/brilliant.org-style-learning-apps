@@ -22,6 +22,7 @@ _HEAD = re.compile(r"[0-9a-f]{40}\Z")
 TOTAL = 429
 # Descending: never replay/write proof producers here. Verifiers only.
 STAGES = (
+ (70,"app_generator.runtime.v3_dimension_match_answer_logic_meaning_academic_admission","_FRONTIER","verify_dimension_match_answer_logic_meaning_across_git_heads"),
  (69,"app_generator.runtime.v3_dimension_match_prompt_meaning_academic_admission","_FRONTIER","verify_dimension_match_prompt_meaning_across_git_heads"),
  (68,"app_generator.runtime.v3_classification_answer_logic_meaning_academic_admission","_FRONTIER","verify_classification_answer_logic_meaning_across_git_heads"),
  (67,"app_generator.runtime.v3_classification_prompt_meaning_academic_admission","_FRONTIER","verify_classification_prompt_meaning_across_git_heads"),

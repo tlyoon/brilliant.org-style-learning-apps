@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA360 Interactive 02 answer-logic trilingual meaning
+
+A71 interprets the complete English, Malay and Chinese answer logic for linear momentum, net force and velocity. Exact trajectories distinguish instantaneous rates from quotients and averages. Admission binds the original Serway PDF, the canonical answer-logic equivalence row in signed V36 partition eleven and independently reverified A70. Exact hosted CI, original-source reproof and signed owner readback are pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA359 Interactive 02 prompt trilingual meaning
 
 A70 checks that the complete English, Malay and Chinese prompts request a match for every quantity by both physical definition and base SI dimensions. Exact motion and scaling models distinguish velocity, momentum and net force and verify all three matches in each locale. Owner admission binds the original Serway PDF, the canonical prompt row in signed V36 partition eleven and independent A69 readback. Exact hosted CI, private source reproof and signed owner readback are pending. All 90 full activity gates stay open.
