@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA367 Interactive 05 ordering prompt trilingual meaning
+
+A78 checks the complete English, Malay and Chinese instruction and derives the order from Newton's third law through the second law and the zero total momentum derivative. Exact models show conservation for an isolated pair and distinguish balanced and unbalanced external forces. Owner admission requires independently verified A77 and the canonical prompt-equivalence row in signed V36 partition fourteen. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA366 owner horizon readback and Interactive 05 trilingual answer logic
 
 The owner controller reported 75 accepted tasks. The separate horizon reader stopped on the A41 verifier's pending-count field. The reader now uses the shared verifier contract and checks the A40 task prefix. A77 interprets the complete English, Malay and Chinese answer logic and derives conservation with exact time-varying forces. Admission requires independently verified A76 and the canonical equivalence row in signed V36 partition fourteen. The Interactive 04 explanation stays open because its Malay wording leaves equal mass ambiguous. Exact hosted CI and original-source A77 reproof are pending. All 90 full activity gates stay open.

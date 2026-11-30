@@ -195,6 +195,11 @@ from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_acade
     _FRONTIER as _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_FRONTIER,
     verify_conservation_derivation_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_derivation_prompt_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_DERIVATION_PROMPT_MEANING_COUNT,
+    _FRONTIER as _CONSERVATION_DERIVATION_PROMPT_MEANING_FRONTIER,
+    verify_conservation_derivation_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_conservation_derivation_answer_logic_meaning_proof import (
     _CONTRAST_EXPLANATION_ISOLATION,
 )
@@ -2237,7 +2242,39 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicConservationDerivationAnswerLogicMeaningReceiptSha256":
                 derivation_logic["conservationDerivationAnswerLogicMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE05_CONSERVATION_DERIVATION_PROMPT_TRILINGUAL_MEANING",
+            "nextUnfinishedDevelopmentAction":"ADMIT_A78_SOURCE_BOUND_INTERACTIVE05_PROMPT_TRILINGUAL_MEANING",
+            "nextActionStatus":"A78_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    derivation_prompt_path = private / "long-horizon-development" / _CONSERVATION_DERIVATION_PROMPT_MEANING_FRONTIER
+    if derivation_prompt_path.exists() or derivation_prompt_path.is_symlink():
+        try:
+            derivation_prompt = verify_conservation_derivation_prompt_meaning_across_git_heads(private=private)
+            validate_independent_stage(
+                result=derivation_prompt, head=outcome["gitHead"],
+                expected_count=_CONSERVATION_DERIVATION_PROMPT_MEANING_COUNT,
+            )
+            ids = derivation_prompt["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA367_A78_CANNOT_BYPASS_A77_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_CONSERVATION_DERIVATION_PROMPT_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_CONSERVATION_DERIVATION_PROMPT_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":derivation_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":derivation_prompt["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicConservationDerivationPromptMeaningReceiptSha256":
+                derivation_prompt["conservationDerivationPromptMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE05_CONSERVATION_DERIVATION_EXPLANATION_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

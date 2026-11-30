@@ -329,6 +329,12 @@ from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_acade
     admit_conservation_derivation_answer_logic_meaning,
     verify_conservation_derivation_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_derivation_prompt_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_DERIVATION_PROMPT_MEANING_COUNT,
+    _FRONTIER as _CONSERVATION_DERIVATION_PROMPT_MEANING_FRONTIER,
+    admit_conservation_derivation_prompt_meaning,
+    verify_conservation_derivation_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_conservation_derivation_answer_logic_meaning_proof import (
     _CONTRAST_EXPLANATION_ISOLATION,
 )
@@ -1208,12 +1214,27 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA366_A77_CANNOT_BYPASS_A76_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A77_INTERACTIVE05_ANSWER_LOGIC_TRILINGUAL_MEANING")
+        derivation_prompt_path = (
+            private / "long-horizon-development" / _CONSERVATION_DERIVATION_PROMPT_MEANING_FRONTIER
+        )
+        needs_admission = not (derivation_prompt_path.exists() or derivation_prompt_path.is_symlink())
+        if needs_admission:
+            derivation_prompt = admit_conservation_derivation_prompt_meaning(private=private)
+        else:
+            derivation_prompt = verify_conservation_derivation_prompt_meaning_across_git_heads(private=private)
+        validate_independent_stage(
+            result=derivation_prompt, head=head, expected_count=_CONSERVATION_DERIVATION_PROMPT_MEANING_COUNT,
+        )
+        if derivation_prompt["acceptedAcademicTaskIds"][:-1] != derivation_logic["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA367_A78_CANNOT_BYPASS_A77_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A78_INTERACTIVE05_PROMPT_TRILINGUAL_MEANING")
         return {
-            "status":"BSA366_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA367_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":derivation_logic["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":derivation_logic["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":derivation_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":derivation_prompt["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1227,7 +1248,7 @@ def advance_all_eligible_academic_actions(
                 "INTERACTIVE04_EXPLANATION":_CONTRAST_EXPLANATION_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE05_CONSERVATION_DERIVATION_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE05_CONSERVATION_DERIVATION_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
