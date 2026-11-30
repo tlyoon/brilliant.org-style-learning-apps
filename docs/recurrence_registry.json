@@ -15853,6 +15853,120 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independently verified A79, reprove the original Serway explanation against signed V36 partition fifteen, admit A80 and independently read it at both heads. Evaluate Interactive 06 prompt equivalence after verified A80. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-370",
+      "class": "interactive06_prompt_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-369",
+        "BSA-20261201-367",
+        "BSA-20261201-366",
+        "BSA-20261129-327"
+      ],
+      "differenceFromLinkedIncident": "A81 interprets the full English, Malay and Chinese ranking instruction and the three glider labels. It derives the signed order for common positive kinetic energy and checks magnitude and reversed-axis counterexamples. It binds the separate canonical prompt row in signed V36 partition fifteen and requires independent A80 readback.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_signed_momentum_ranking_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA370_V36_SIGNED_MOMENTUM_RANKING_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_signed_momentum_ranking_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_signed_momentum_ranking_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_signed_momentum_ranking_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_signed_momentum_ranking_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_signed_momentum_ranking_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_prompt_and_labels_derive_signed_order_at_equal_energy"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_prompt_meaning_changes_are_rejected_in_each_locale"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_glider_label_meaning_is_checked_beyond_byte_binding"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_full_prompts_and_labels_require_all_locales"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_forged_momenta_fail"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_source_digest_is_rechecked_after_extraction_and_before_witness"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_equivalence_row_cannot_substitute_for_prompt"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_a80_is_required_and_interrupted_a81_restarts_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a81_and_reopens_a80"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_derived_meaning"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a81_and_horizon_requires_a80"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fifteenth_partition_reprove_ranking_prompt_meaning"
+        },
+        {
+          "path": "tests/test_v133_signed_momentum_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a81_equivalence_row"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI and independently verified A80, reprove the prompt from the original Serway PDF and signed V36 partition fifteen, admit A81 and independently read it at both heads. Evaluate the distinct Interactive 06 answer-logic equivalence task after verified A81. All 90 full activity gates stay open."
     }
   ]
 }

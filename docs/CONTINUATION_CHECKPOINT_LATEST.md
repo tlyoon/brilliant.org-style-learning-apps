@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-369 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-370 | ACTIVE
+
+> 1 DEC BSA370 implements A81 for the complete Interactive 06 prompt and all glider labels in English, Malay and Chinese. Exact equal-energy models distinguish signed x-momentum order from magnitude order and order along the opposite axis. The frozen owner candidate matched the prompt row in signed V36 partition fifteen. Windows denied the original PDF read. Exact hosted CI, independent A80 verification, original-source reproof and signed admission and readback remain pending. All 90 full activity gates stay open.
 
 > 1 DEC BSA369 implements A80 for the complete Interactive 06 explanation in English, Malay and Chinese. It derives the equal-energy magnitude relation and tests ranking by signed x-momentum when reversed motion has a larger magnitude. The frozen owner candidate matched the canonical row in signed V36 partition fifteen. Windows denied access to the original PDF. Exact hosted CI, independent A79 verification, original-source reproof and signed A80 admission and readback remain pending. All 90 full activity gates stay open.
 

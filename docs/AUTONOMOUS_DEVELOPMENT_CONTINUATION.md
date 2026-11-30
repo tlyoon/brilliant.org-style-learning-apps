@@ -1,3 +1,9 @@
+## BSA370 A81 Interactive 06 signed momentum ranking prompt equivalence
+
+The producer interprets the full English, Malay and Chinese prompt and all three glider labels. For a shared positive kinetic energy, the signed square of x-momentum preserves its order. Two exact models place the reverse glider at different positions by magnitude and last by signed x-momentum. Changing the axis sign reverses the order, and the forward gliders have unequal speeds.
+
+Normal admission requires independently reverified A80 and the separate canonical prompt row in signed V36 partition fifteen. The controller and independent horizon require the A80 task prefix. Readback recomputes the witness at the receipt's origin and current heads. The frozen V20 candidate matched the signed prompt row. The read-only owner reproof with `BOSLA_OWNER_ACADEMIC_TESTS=1` stopped at Windows access denial for the original PDF. Exact hosted CI, original-source reproof and signed A81 admission and readback remain pending. Interactive 06 answer-logic equivalence follows verified A81. All 90 full activity gates stay open.
+
 ## BSA369 A80 Interactive 06 signed momentum ranking explanation equivalence
 
 The producer interprets the complete English, Malay and Chinese explanations and derives the magnitude relation from linear momentum and quadratic kinetic energy. Two equal-energy models place the reverse glider last by signed x-momentum even when its magnitude is largest or intermediate. Fixed-mass scaling, direction reversal, rest and unequal-energy controls establish the scope of the explanation.
