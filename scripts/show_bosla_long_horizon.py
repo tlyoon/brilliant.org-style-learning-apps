@@ -190,6 +190,14 @@ from app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission i
     _FRONTIER as _CONTRAST_ANSWER_LOGIC_MEANING_FRONTIER,
     verify_contrast_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_COUNT,
+    _FRONTIER as _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_FRONTIER,
+    verify_conservation_derivation_answer_logic_meaning_across_git_heads,
+)
+from app_generator.validation.section91_conservation_derivation_answer_logic_meaning_proof import (
+    _CONTRAST_EXPLANATION_ISOLATION,
+)
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
 from app_generator.validation.section91_vector_option_meaning_proof import _PROMPT_ISOLATION
@@ -199,6 +207,15 @@ from app_generator.runtime.v3_momentum_properties_explanation_academic_admission
 from app_generator.runtime.v3_long_horizon_development import (
     read_long_horizon_development,
 )
+
+
+def _verify_signed_momentum_ranking_for_horizon(private: Path, outcome: dict) -> dict:
+    ranking = verify_signed_momentum_ranking_explanation_across_git_heads(private=private)
+    validate_independent_stage(result=ranking, head=outcome["gitHead"], expected_count=40)
+    if (outcome["academicProofTasksAccepted"] != 39
+            or ranking["acceptedAcademicTaskIds"][:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+        raise ValueError("BSA327_A41_CANNOT_BYPASS_PREDECESSOR_CHAIN")
+    return ranking
 
 
 def main() -> int:
@@ -1136,17 +1153,8 @@ def main() -> int:
     ranking_path = private / "long-horizon-development" / _SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER
     if ranking_path.exists() or ranking_path.is_symlink():
         try:
-            ranking = verify_signed_momentum_ranking_explanation_across_git_heads(private=private)
+            ranking = _verify_signed_momentum_ranking_for_horizon(private, outcome)
             ids = ranking["acceptedAcademicTaskIds"]
-            if (ranking["currentGitHead"] != outcome["gitHead"]
-                    or outcome["academicProofTasksAccepted"] != 39
-                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")
-                    or ranking["independentlyAcceptedAcademicTasks"] != 40
-                    or ranking["fullAcademicProofTasksStillOpen"] != 389
-                    or ranking["completeAcademicProofGatesStillOpen"] != 90
-                    or ranking["fullAcademicActivityPASS"] != 0
-                    or ranking["publicationAuthorized"] is not False):
-                raise ValueError("BSA327_A41_CANNOT_BYPASS_PREDECESSOR_CHAIN")
         except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
             print(json.dumps({
                 "status":"BOSLA_SIGNED_MOMENTUM_RANKING_EXPLANATION_FRONTIER_UNTRUSTED",
@@ -2193,7 +2201,43 @@ def main() -> int:
             "fullAcademicProofTasksStillOpen":contrast_logic["fullAcademicTasksStillOpen"],
             "verifiedAcademicProofTaskIds":ids,
             "academicContrastAnswerLogicMeaningReceiptSha256":contrast_logic["contrastAnswerLogicMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_EXPLANATION_TRILINGUAL_MEANING",
+            "isolatedTrilingualProofs":{
+                **outcome.get("isolatedTrilingualProofs", {}),
+                "INTERACTIVE04_EXPLANATION":_CONTRAST_EXPLANATION_ISOLATION,
+            },
+            "nextUnfinishedDevelopmentAction":"ADMIT_A77_SOURCE_BOUND_INTERACTIVE05_ANSWER_LOGIC_TRILINGUAL_MEANING",
+            "nextActionStatus":"A77_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    derivation_logic_path = private / "long-horizon-development" / _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_FRONTIER
+    if derivation_logic_path.exists() or derivation_logic_path.is_symlink():
+        try:
+            derivation_logic = verify_conservation_derivation_answer_logic_meaning_across_git_heads(private=private)
+            validate_independent_stage(
+                result=derivation_logic, head=outcome["gitHead"],
+                expected_count=_CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_COUNT,
+            )
+            ids = derivation_logic["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _CONTRAST_ANSWER_LOGIC_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA366_A77_CANNOT_BYPASS_A76_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":derivation_logic["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":derivation_logic["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicConservationDerivationAnswerLogicMeaningReceiptSha256":
+                derivation_logic["conservationDerivationAnswerLogicMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE05_CONSERVATION_DERIVATION_PROMPT_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

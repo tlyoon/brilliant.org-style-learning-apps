@@ -1,3 +1,11 @@
+## BSA366 owner horizon readback and A77 Interactive 05 conservation derivation answer logic
+
+The latest owner controller reported 75 accepted tasks and 354 pending. Its independent horizon child then stopped with a `KeyError` at A41. The horizon had requested its report's pending-count field from the A41 verifier. It now consumes the shared independent-stage contract and checks that the verified task IDs extend A40. The regression uses the actual A41 verifier with signed test fixtures and rejects a stale head or changed A40 prefix.
+
+The Interactive 04 explanation leaves equal mass ambiguous in Malay. Its separate equivalence row stays open because equal opposite speeds with unequal masses leave residual momentum. A77 checks the complete Interactive 05 answer logic in all three languages. It derives how the mutual forces cancel, how the acceleration terms become a time derivative and why a nonzero total momentum can stay constant. Exact varying-force, coasting and external-force models test the scope of the result.
+
+The frozen owner candidate matched the canonical A77 row in signed V36 partition fourteen. The read-only test `test_original_serway_and_signed_fourteenth_partition_reprove_conservation_derivation_answer_logic` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. It reached the producer and stopped when Windows denied access to the original PDF. Exact-head hosted CI, independent A76 verification, A77 owner admission and cross-head readback are pending. Interactive 05 prompt equivalence follows verified A77. All 90 full activity gates stay open.
+
 ## BSA365 A76 Interactive 04 momentum and kinetic energy answer-logic trilingual meaning
 
 The proof interprets each complete localized answer, including both formulas, vector and scalar roles, the possibility of cancellation, and energy conversion. Exact rotation and speed scaling test the formulas. An unequal-mass pair retains nonzero total momentum at equal opposite speeds and cancels at equal opposite momenta. Spring compression and a dissipative contact show kinetic-energy conversion while total momentum is conserved and individual momentum changes.

@@ -323,6 +323,15 @@ from app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission i
     admit_contrast_answer_logic_meaning,
     verify_contrast_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_COUNT,
+    _FRONTIER as _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_FRONTIER,
+    admit_conservation_derivation_answer_logic_meaning,
+    verify_conservation_derivation_answer_logic_meaning_across_git_heads,
+)
+from app_generator.validation.section91_conservation_derivation_answer_logic_meaning_proof import (
+    _CONTRAST_EXPLANATION_ISOLATION,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -1184,12 +1193,27 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA365_A76_CANNOT_BYPASS_A75_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A76_INTERACTIVE04_ANSWER_LOGIC_TRILINGUAL_MEANING")
+        derivation_logic_path = (
+            private / "long-horizon-development" / _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_FRONTIER
+        )
+        needs_admission = not (derivation_logic_path.exists() or derivation_logic_path.is_symlink())
+        if needs_admission:
+            derivation_logic = admit_conservation_derivation_answer_logic_meaning(private=private)
+        else:
+            derivation_logic = verify_conservation_derivation_answer_logic_meaning_across_git_heads(private=private)
+        validate_independent_stage(
+            result=derivation_logic, head=head, expected_count=_CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_COUNT,
+        )
+        if derivation_logic["acceptedAcademicTaskIds"][:-1] != contrast_logic["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA366_A77_CANNOT_BYPASS_A76_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A77_INTERACTIVE05_ANSWER_LOGIC_TRILINGUAL_MEANING")
         return {
-            "status":"BSA365_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA366_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":contrast_logic["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":contrast_logic["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":derivation_logic["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":derivation_logic["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1200,9 +1224,10 @@ def advance_all_eligible_academic_actions(
                 "MCQ04_PROMPT":_GLIDER_PROMPT_ISOLATION,
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
                 "INTERACTIVE03_EXPLANATION":_PROPERTIES_ISOLATION,
+                "INTERACTIVE04_EXPLANATION":_CONTRAST_EXPLANATION_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE05_CONSERVATION_DERIVATION_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

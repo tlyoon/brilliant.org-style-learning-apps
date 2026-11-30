@@ -15443,6 +15443,115 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, independently reverify A75 and reprove the A76 answer logic against the original Serway PDF and canonical row in signed V36 partition thirteen. The normal owner controller admits A76 and independently reads its receipt at the origin and current heads. Interactive 04 explanation equivalence follows verified A76. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-366",
+      "class": "signed_horizon_readback_field_mismatch_and_interactive05_answer_logic_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261129-324",
+        "BSA-20261129-327",
+        "BSA-20261129-322",
+        "BSA-20261201-365"
+      ],
+      "differenceFromLinkedIncident": "The owner controller reported 75 accepted tasks, then the independent horizon stopped at A41 with KeyError. The horizon read a report field from the verifier result. It now uses the existing independent-stage validator and exact A40 prefix. A77 checks the separate Interactive 05 answer-logic equivalence row in V36 partition fourteen. Oblique time-varying forces derive the total momentum rate, with zero-interaction and external-force controls. Interactive 04 explanation equivalence stays open because its Malay wording leaves equal mass ambiguous.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_conservation_derivation_answer_logic_meaning_academic_admission.py",
+        "triggerMarker": "BSA366_V36_CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_conservation_derivation_answer_logic_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_locales_and_exact_conservation_with_nonzero_total"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_law_operator_derivative_scope_and_conclusion_drift_fails"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_falsified_controls_are_rejected"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_source_is_rechecked_after_extraction_and_before_witness"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_interactive04_explanation_stays_open_for_ambiguous_mass"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_answer_logic_science_kind_cannot_substitute_for_equivalence"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_a76_required_and_interrupted_a77_admission_restarts_across_heads_read_only"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a77_and_reopens_a76"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_the_derived_model"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a77_and_horizon_requires_a76"
+        },
+        {
+          "path": "tests/test_v129_conservation_derivation_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fourteenth_partition_reprove_conservation_derivation_answer_logic"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_horizon_consumes_actual_a41_verifier_contract_and_checks_a40"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI, rerun the read-only original Serway test and the normal owner controller. Admit A77 after independently verified A76 and recheck the A41 through A77 horizon chain. Evaluate Interactive 05 prompt equivalence after A77. All 90 full activity gates stay open."
     }
   ]
 }

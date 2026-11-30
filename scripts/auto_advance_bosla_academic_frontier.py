@@ -158,6 +158,10 @@ from app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission i
     _COUNT as _CONTRAST_ANSWER_LOGIC_MEANING_COUNT,
     verify_contrast_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_COUNT,
+    verify_conservation_derivation_answer_logic_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -216,6 +220,8 @@ def main(argv:list[str]|None=None)->int:
                 verify_momentum_properties_answer_logic_meaning_across_git_heads,
             _CONTRAST_PROMPT_MEANING_COUNT: verify_contrast_prompt_meaning_across_git_heads,
             _CONTRAST_ANSWER_LOGIC_MEANING_COUNT: verify_contrast_answer_logic_meaning_across_git_heads,
+            _CONSERVATION_DERIVATION_ANSWER_LOGIC_MEANING_COUNT:
+                verify_conservation_derivation_answer_logic_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]

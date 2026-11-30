@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA366 owner horizon readback and Interactive 05 trilingual answer logic
+
+The owner controller reported 75 accepted tasks. The separate horizon reader stopped on the A41 verifier's pending-count field. The reader now uses the shared verifier contract and checks the A40 task prefix. A77 interprets the complete English, Malay and Chinese answer logic and derives conservation with exact time-varying forces. Admission requires independently verified A76 and the canonical equivalence row in signed V36 partition fourteen. The Interactive 04 explanation stays open because its Malay wording leaves equal mass ambiguous. Exact hosted CI and original-source A77 reproof are pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA365 Interactive 04 momentum and kinetic energy answer-logic trilingual meaning
 
 A76 checks the complete English, Malay and Chinese answer logic. Exact models derive momentum alignment, possible vector cancellation, and the quadratic dependence of kinetic energy on speed. Spring compression and dissipative contact account for kinetic-energy loss while conserving total momentum. Owner admission requires independently verified A75 and the original-source canonical answer-logic row in signed V36 partition thirteen. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
