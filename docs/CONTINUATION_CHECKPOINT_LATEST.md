@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-365 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-366 | ACTIVE
+
+> 1 DEC BSA366 fixes the A41 field mismatch that stopped the independent horizon after the owner controller reported 75 accepted tasks. A77 checks the complete Interactive 05 answer logic with exact Newtonian momentum models. The existing signed V36 partition fourteen row matched the frozen candidate. Windows denied access to the private original PDF during the opt-in test. Exact hosted CI, original-source reproof, A77 admission and independent horizon readback are pending. The Interactive 04 explanation remains open because Malay similarity does not establish equal mass. All 90 full activity gates stay open.
 
 > 1 DEC BSA365 implements A76 for the complete Interactive 04 answer logic in English, Malay and Chinese. Exact models distinguish equal opposite speeds from equal and opposite momenta, and derive quadratic kinetic energy and energy conversion alongside momentum transfer. The frozen owner candidate matched the canonical row in signed V36 partition thirteen. Windows denied the read-only test access to the original PDF. Exact hosted CI, independent A75 verification, original-source A76 admission and cross-head readback are pending. Interactive 04 explanation equivalence follows verified A76. All 90 full activity gates stay open.
 

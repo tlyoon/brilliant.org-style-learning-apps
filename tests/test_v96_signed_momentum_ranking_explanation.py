@@ -17,6 +17,7 @@ from app_generator.validation import section91_signed_momentum_ranking_explanati
 from app_generator.validation.full_semantic_proof_queue import plan_full_semantic_proofs
 from app_generator.validation.malay_conservation_lexicon import ROOTS, _replace_in_malay
 from scripts.check_regression_contract import _automatic_remedy_errors
+from scripts import show_bosla_long_horizon as horizon
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "content/chapter-9/section-9-1/package.json"
@@ -215,6 +216,22 @@ class SignedMomentumRanking(TestCase):
             admission.admit_signed_momentum_ranking_explanation(private=self.private)
         self.assertFalse(self.frontier.exists())
         self.assertFalse((self.folder / admission._RECEIPT).exists())
+
+    def test_horizon_consumes_actual_a41_verifier_contract_and_checks_a40(self):
+        self._admission_fixture()
+        admitted = admission.admit_signed_momentum_ranking_explanation(private=self.private)
+        predecessor_outcome = {
+            "gitHead": ORIGIN["gitHead"], "academicProofTasksAccepted": 39,
+            "verifiedAcademicProofTaskIds": self.ids,
+        }
+        self.assertEqual(horizon._verify_signed_momentum_ranking_for_horizon(self.private, predecessor_outcome),
+                         admitted)
+        for change, code in (
+            ({"gitHead": CURRENT["gitHead"]}, "SCIENCE_FRONTIER_NOT_INDEPENDENT"),
+            ({"verifiedAcademicProofTaskIds": list(reversed(self.ids))}, "CANNOT_BYPASS_PREDECESSOR_CHAIN"),
+        ):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, code):
+                horizon._verify_signed_momentum_ranking_for_horizon(self.private, {**predecessor_outcome, **change})
 
     def test_failed_a41_preserves_independently_verified_a40(self):
         self._admission_fixture()
