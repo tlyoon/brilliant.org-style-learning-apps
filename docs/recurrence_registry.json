@@ -15652,6 +15652,106 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "Require exact hosted CI, independently verify A77, rerun the original Serway proof against signed V36 partition fourteen, then admit A78 and independently read it at the origin and current code heads. Evaluate Interactive 05 explanation equivalence after verified A78. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-368",
+      "class": "interactive05_explanation_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-367",
+        "BSA-20261201-366",
+        "BSA-20261129-324"
+      ],
+      "differenceFromLinkedIncident": "A79 checks the complete Interactive 05 explanation in English, Malay and Chinese. Internal force cancellation gives equivalence between the net force on the system and the net external force. Exact controls distinguish momentary interaction, coasting and a nonzero external impulse. The explanation equivalence has its own canonical row in V36 partition fourteen and requires verified A78.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_conservation_derivation_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA368_V36_CONSERVATION_DERIVATION_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_conservation_derivation_explanation_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_conservation_derivation_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_conservation_derivation_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_full_explanations_derive_internal_exchange_and_external_force_scope"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_explanation_changes_are_rejected_in_every_locale"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_sentences_and_force_scope_are_required"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_falsified_impulse_models_fail"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_digest_is_checked_after_extraction_and_before_witness"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_science_row_cannot_substitute_for_equivalence"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_a78_is_required_and_interrupted_a79_restarts_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a79_and_reopens_a78"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_derived_meaning"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a79_and_horizon_requires_a78"
+        },
+        {
+          "path": "tests/test_v131_conservation_derivation_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fourteenth_partition_reprove_conservation_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI and independently verified A78, run the original Serway proof against signed V36 partition fourteen, admit A79 and recheck the predecessor chain and the receipt at both heads. Evaluate Interactive 06 explanation equivalence after verified A79. All 90 full activity gates stay open."
     }
   ]
 }

@@ -1,3 +1,9 @@
+## BSA368 A79 Interactive 05 conservation derivation explanation
+
+The producer derives the system momentum rate by summing the particle rates, which removes the internal force pair. This establishes why the Malay net force on the whole system has the same meaning as net external force in English and Chinese. Two exact isolated models exchange individual momentum while preserving a nonzero total. A coasting control limits the individual nonzero-force clause to the interaction, and an externally forced control changes the total by the net external impulse.
+
+Normal admission independently verifies A78, reopens the exact original Serway PDF and matches the separate explanation-equivalence row in signed V36 partition fourteen. The independent horizon recomputes the proof at the origin and current heads. A read-only check matched the frozen owner candidate to the signed row. The original PDF was outside the snapshot. The opt-in `test_original_serway_and_signed_fourteenth_partition_reprove_conservation_explanation_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1` on Yoga6. Exact hosted CI, private source reproof, signed admission and independent readback remain pending. Interactive 06 explanation equivalence follows verified A79. All 90 full activity gates stay open.
+
 ## BSA367 A78 Interactive 05 conservation derivation ordering prompt
 
 The complete English, Malay and Chinese prompts ask learners to order a derivation from Newton's third and second laws for an isolated two-particle system. The producer derives the order from mutual-force cancellation through the time derivative of total momentum to constancy. Exact models preserve a nonzero total while each particle exchanges momentum. Balanced external forces preserve the total and an unbalanced external impulse changes it by the exact impulse.

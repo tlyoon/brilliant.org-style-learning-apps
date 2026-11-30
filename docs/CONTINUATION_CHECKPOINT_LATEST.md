@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-367 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-368 | ACTIVE
+
+> 1 DEC BSA368 implements A79 for the complete Interactive 05 explanation in English, Malay and Chinese. It derives why the net force on the whole system equals the net external force and tests momentum exchange, coasting and a nonzero external impulse. Exact hosted CI, independent A78 verification, original Serway reproof and signed A79 admission and readback are pending. All 90 full activity gates stay open.
 
 > 1 DEC BSA367 implements A78 for the complete Interactive 05 ordering prompt in English, Malay and Chinese. It derives the four-step dependency order and tests the momentum result with isolated pairs and balanced and unbalanced external forces. The frozen owner candidate matched the canonical prompt row in signed V36 partition fourteen. Windows denied access to the private PDF path during the read-only reproof. Exact hosted CI, independent A77 verification, original Serway reproof and signed A78 admission and readback are pending. All 90 full activity gates stay open.
 

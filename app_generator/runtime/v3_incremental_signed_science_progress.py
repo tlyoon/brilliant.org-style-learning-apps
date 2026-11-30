@@ -22,6 +22,7 @@ _HEAD = re.compile(r"[0-9a-f]{40}\Z")
 TOTAL = 429
 # Descending: never replay/write proof producers here. Verifiers only.
 STAGES = (
+ (78,"app_generator.runtime.v3_conservation_derivation_explanation_meaning_academic_admission","_FRONTIER","verify_conservation_derivation_explanation_meaning_across_git_heads"),
  (77,"app_generator.runtime.v3_conservation_derivation_prompt_meaning_academic_admission","_FRONTIER","verify_conservation_derivation_prompt_meaning_across_git_heads"),
  (76,"app_generator.runtime.v3_conservation_derivation_answer_logic_meaning_academic_admission","_FRONTIER","verify_conservation_derivation_answer_logic_meaning_across_git_heads"),
  (75,"app_generator.runtime.v3_contrast_answer_logic_meaning_academic_admission","_FRONTIER","verify_contrast_answer_logic_meaning_across_git_heads"),
