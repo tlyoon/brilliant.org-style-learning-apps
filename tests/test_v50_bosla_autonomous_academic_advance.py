@@ -40,7 +40,7 @@ class AutonomousAcademicFlow(TestCase):
             owner.mkdir(parents=True)
             state={"head":"c"*40 if previous_head else HEAD}
             calls=[]
-            task_ids = [f"{i:064x}" for i in range(1, 80) if i != 39]
+            task_ids = [f"{i:064x}" for i in range(1, 81) if i != 39]
             def latest(path):
                 return {"gitHead":state["head"],"proposalSha256":PROPOSAL}
             def worker(repo, owner_private):
@@ -1038,7 +1038,7 @@ class AutonomousAcademicFlow(TestCase):
                 "status": "SYNTHETIC_CONSERVATION_DERIVATION_EXPLANATION_MEANING_REVERIFIED",
                 "independentlyAcceptedAcademicTasks": 78,
                 "fullAcademicTasksStillOpen": 351,
-                "acceptedAcademicTaskIds": task_ids,
+                "acceptedAcademicTaskIds": task_ids[:78],
             }
 
             def derivation_explanation_admit(private):
@@ -1051,6 +1051,24 @@ class AutonomousAcademicFlow(TestCase):
                                            side_effect=derivation_explanation_admit))
             self.enterContext(patch.object(auto, "verify_conservation_derivation_explanation_meaning_across_git_heads",
                                            return_value=derivation_explanation_readback))
+            ranking_explanation_readback = {
+                **derivation_explanation_readback,
+                "status": "SYNTHETIC_SIGNED_MOMENTUM_RANKING_EXPLANATION_MEANING_REVERIFIED",
+                "independentlyAcceptedAcademicTasks": 79,
+                "fullAcademicTasksStillOpen": 350,
+                "acceptedAcademicTaskIds": task_ids,
+            }
+
+            def ranking_explanation_admit(private):
+                calls.append("a80")
+                path = private / "long-horizon-development" / auto._SIGNED_MOMENTUM_RANKING_EXPLANATION_MEANING_FRONTIER
+                path.write_text("{}")
+                return ranking_explanation_readback
+
+            self.enterContext(patch.object(auto, "admit_signed_momentum_ranking_explanation_meaning",
+                                           side_effect=ranking_explanation_admit))
+            self.enterContext(patch.object(auto, "verify_signed_momentum_ranking_explanation_meaning_across_git_heads",
+                                           return_value=ranking_explanation_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -1134,9 +1152,9 @@ class AutonomousAcademicFlow(TestCase):
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
         self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 80) if i != 39)])
-        self.assertEqual(result["academicProofTasksAccepted"],78)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],351)
+            f"a{i}" for i in range(28, 81) if i != 39)])
+        self.assertEqual(result["academicProofTasksAccepted"],79)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],350)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
@@ -1150,15 +1168,15 @@ class AutonomousAcademicFlow(TestCase):
             "INTERACTIVE04_EXPLANATION": auto._CONTRAST_EXPLANATION_ISOLATION,
         })
         self.assertEqual(result["nextSafeDevelopmentFrontier"],
-                         "INTERACTIVE06_SIGNED_MOMENTUM_RANKING_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
+                         "INTERACTIVE06_SIGNED_MOMENTUM_RANKING_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
         self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 80) if i != 39)])
+            f"a{i}" for i in range(28, 81) if i != 39)])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],78)
-        self.assertEqual(second["academicProofTasksAccepted"],78)
+        self.assertEqual(first["academicProofTasksAccepted"],79)
+        self.assertEqual(second["academicProofTasksAccepted"],79)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):

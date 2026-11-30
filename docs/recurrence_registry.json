@@ -15752,6 +15752,107 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independently verified A78, run the original Serway proof against signed V36 partition fourteen, admit A79 and recheck the predecessor chain and the receipt at both heads. Evaluate Interactive 06 explanation equivalence after verified A79. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-369",
+      "class": "interactive06_explanation_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": ["BSA-20261201-368", "BSA-20261201-366", "BSA-20261129-327"],
+      "differenceFromLinkedIncident": "A80 derives the equal-energy magnitude relation and the signed x-component order from the original Serway source. It interprets every English, Malay and Chinese explanation sentence and binds a distinct equivalence row in signed V36 partition fifteen after independent A79 readback.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_signed_momentum_ranking_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA369_V36_SIGNED_MOMENTUM_RANKING_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_signed_momentum_ranking_explanation_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_signed_momentum_ranking_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_signed_momentum_ranking_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_signed_momentum_ranking_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_signed_momentum_ranking_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_explanations_derive_signed_order_and_magnitude_formula"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_wording_changes_are_rejected_in_each_locale"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_full_sentences_and_all_locales_are_required"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_falsified_signed_models_fail"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_digest_is_rechecked_after_extraction_and_before_witness"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_science_row_cannot_substitute_for_equivalence"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_a79_is_required_and_interrupted_a80_restarts_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a80_and_reopens_a79"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_derived_meaning"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a80_and_horizon_requires_a79"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a80_equivalence_row"
+        },
+        {
+          "path": "tests/test_v132_signed_momentum_ranking_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fifteenth_partition_reprove_ranking_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI and independently verified A79, reprove the original Serway explanation against signed V36 partition fifteen, admit A80 and independently read it at both heads. Evaluate Interactive 06 prompt equivalence after verified A80. All 90 full activity gates stay open."
     }
   ]
 }
