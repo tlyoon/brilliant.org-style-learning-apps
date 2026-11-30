@@ -1,4 +1,4 @@
-"""A70 exact models, real V36 row serialization, and read-only owner reproof."""
+"""Interactive 02 exact models, V36 row serialization, and read-only owner reproof."""
 from copy import deepcopy
 from hashlib import sha256
 import json
@@ -10,13 +10,22 @@ from unittest.mock import patch
 
 from app_generator.runtime import v3_classification_answer_logic_meaning_academic_admission as previous
 from app_generator.runtime import v3_classification_prompt_meaning_academic_admission as partition_binding
+from app_generator.runtime import v3_dimension_match_answer_logic_meaning_academic_admission as answer_admission
 from app_generator.runtime import v3_dimension_match_prompt_meaning_academic_admission as admission
 from app_generator.runtime import v3_first_academic_proof_admission as first
 from app_generator.runtime import v3_incremental_signed_science_progress as progress
 from app_generator.runtime import v3_post_v35_semantic_task_dispatch as dispatch
+from app_generator.validation import section91_dimension_match_answer_logic_meaning_proof as answer_science
 from app_generator.validation import section91_dimension_match_prompt_meaning_proof as science
 from app_generator.validation import section91_semantic_task_executor as executor
 from app_generator.validation.malay_conservation_lexicon import ROOTS, _replace_in_malay
+from scripts.check_regression_contract import (
+    LEDGER_RE,
+    _automatic_remedy_errors,
+    _checkpoint_freshness_errors,
+    _family_history_errors,
+    _python_has_test,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = {"gitHead": "a" * 40, "proposalSha256": "b" * 64}
@@ -44,7 +53,7 @@ class DimensionMatchPromptMeaning(TestCase):
         self.anchor = {"activityId": science._ACTIVITY, "physicalPage": 1, "passageSha256": "e" * 64,
                        "uniquePagePassageLocated": True}
         self.axioms = dict.fromkeys(science._PREMISES, 1)
-        for module in (science, executor, dispatch, first, admission, partition_binding):
+        for module in (science, answer_science, executor, dispatch, first, admission, answer_admission, partition_binding):
             self.enterContext(patch.object(module, "_SOURCE_SHA", self.source_sha))
         self.enterContext(patch.object(science, "_source_axioms", return_value=self.axioms))
         self.enterContext(patch.object(science, "extract_pages", return_value=("", "", "")))
@@ -54,6 +63,64 @@ class DimensionMatchPromptMeaning(TestCase):
         return science.independently_prove_dimension_match_prompt_meaning(
             source_pdf=self.source, candidate_path=self.candidate,
         )
+
+    def prove_answer_logic(self):
+        return answer_science.independently_prove_dimension_match_answer_logic_meaning(
+            source_pdf=self.source, candidate_path=self.candidate,
+        )
+
+    def test_answer_logic_rederives_all_locale_laws_and_exact_rate_controls(self):
+        proof = self.prove_answer_logic()
+        prompt = self.prove()
+        self.assertEqual((proof["kind"], proof["surfacePath"]), (science._KIND, "answerLogic"))
+        self.assertNotEqual(proof["taskId"], prompt["taskId"])
+        self.assertEqual(proof["localeMeanings"], dict.fromkeys(("en", "ms", "zh"), {
+            "product": True, "mass_dimension": True, "force_law": "dp/dt", "velocity_law": "dr/dt",
+            "momentum_dimension": "ML/T", "force_dimension": "ML/T²", "velocity_dimension": "L/T",
+            "momentum_unit": "kg·m/s", "force_unit": "N", "velocity_unit": "m/s",
+        }))
+        constant, varying = proof["exactModels"]["differentialControls"]
+        self.assertEqual(constant["positionRate"], "17/4")
+        self.assertEqual(constant["momentumRate"], "5")
+        self.assertEqual(constant["momentumPerTime"], "17")
+        self.assertEqual(varying["initialMomentum"], "-5")
+        self.assertEqual(varying["initialMomentumRate"], "0")
+        self.assertEqual(varying["momentumRate"], "15")
+        self.assertEqual(varying["oneSecondAverageMomentumRate"], "20")
+        self.assertFalse(proof["academicTaskAccepted"])
+        self.assertNotIn(self.package["activities"][POSITION]["answerLogic"]["en"], json.dumps(proof))
+
+    def test_answer_logic_rejects_rehashed_locale_meaning_mutations(self):
+        for locale, before, after in (
+            ("en", "dp/dt", "p/t"), ("ms", "jisim darab halaju", "jisim tambah halaju"),
+            ("zh", "dr/dt", "r/t"), ("ms", "unit N", "unit kg·m/s"),
+            ("en", "dimensions ML/T²", "dimensions ML/T"), ("zh", "质量乘以长度", "长度"),
+        ):
+            with self.subTest(locale=locale, after=after):
+                package = deepcopy(self.package)
+                surface = package["activities"][POSITION]["answerLogic"]
+                self.assertIn(before, surface[locale])
+                surface[locale] = surface[locale].replace(before, after)
+                raw = self.encode(package)
+                self.candidate.write_bytes(raw)
+                pin = sha256(raw).hexdigest()
+                with (patch.object(answer_science, "_CANDIDATE_SHA", pin),
+                      patch.object(science, "_CANDIDATE_SHA", pin),
+                      self.assertRaisesRegex(ValueError, "ANSWER_LOGIC_MEANING_DISAGREES_WITH_MOTION_LAWS")):
+                    self.prove_answer_logic()
+
+    def test_answer_logic_rejects_incorrect_derivative_and_source_drift(self):
+        with (patch.object(answer_science, "_derivative", side_effect=lambda coefficients: coefficients[1:]),
+              self.assertRaisesRegex(ValueError, "DIFFERENTIAL_LAWS_NOT_REDERIVED")):
+            self.prove_answer_logic()
+
+        def mutate_source(path):
+            path.write_bytes(b"changed synthetic identity")
+            return ("", "", "")
+
+        with (patch.object(science, "extract_pages", side_effect=mutate_source),
+              self.assertRaisesRegex(ValueError, "SOURCE_CHANGED_DURING_EXTRACTION")):
+            self.prove_answer_logic()
 
     def test_complete_prompt_derives_language_independent_dimension_matches(self):
         proof = self.prove()
@@ -161,12 +228,12 @@ class DimensionMatchPromptMeaning(TestCase):
         def audited_rows(**kwargs):
             evidence = executor.audit_semantic_backlog(**kwargs)
             rows = evidence["activityEvidenceRows"][POSITION]["evidenceRows"]
-            prompt, = (row for row in rows if row["taskId"] == self.task_id)
+            meaning, = (row for row in rows if row["taskId"] == self.task_id)
             scientific, = (row for row in rows if row["taskId"] == self.scientific_id)
-            self.assertNotIn("surfacePath", prompt)
-            self.assertEqual(prompt["surfaceSha256"], scientific["surfaceSha256"])
+            self.assertNotIn("surfacePath", meaning)
+            self.assertEqual(meaning["surfaceSha256"], scientific["surfaceSha256"])
             if substitute:
-                prompt["taskId"] = scientific["taskId"]
+                meaning["taskId"] = scientific["taskId"]
                 evidence["activityEvidenceRowsSha256"] = science._digest(evidence["activityEvidenceRows"])
             return evidence
 
@@ -191,12 +258,13 @@ class DimensionMatchPromptMeaning(TestCase):
         admission._v6_checkpoint(event, checkpoint)
         return folder, checkpoint, audit
 
-    def prepare_signed_inputs(self, *, origin_substitution=False, current_substitution=False):
-        self.task_id = self.prove()["taskId"]
+    def prepare_signed_inputs(self, *, surface="prompt", origin_substitution=False, current_substitution=False):
         (self.private / first._SOURCE_BINDING).write_text(json.dumps({"sourcePdf": str(self.source)}), encoding="utf8")
         tasks = science.plan_full_semantic_proofs(package=self.package, source_sha256=self.source_sha)["tasks"]
+        self.task_id, = (row["taskId"] for row in tasks if row["activityId"] == science._ACTIVITY
+                         and row["kind"] == science._KIND and row["surfacePath"] == surface)
         self.scientific_id, = (row["taskId"] for row in tasks if row["activityId"] == science._ACTIVITY
-                               and row["kind"] == "COMPLETE_SCIENTIFIC_MEANING" and row["surfacePath"] == "prompt")
+                               and row["kind"] == "COMPLETE_SCIENTIFIC_MEANING" and row["surfacePath"] == surface)
         a1 = next(row["taskId"] for row in tasks if row["activityId"] == "act-mcq-01-vector-nature"
                   and row["kind"] == "MCQ_DISTRACTOR_SCIENCE")
         self.enterContext(patch.object(first, "_ID", a1))
@@ -274,10 +342,114 @@ class DimensionMatchPromptMeaning(TestCase):
         self.assertEqual((result["acceptedCount"], result["pendingCount"]), (68, 361))
         self.assertEqual(result["higherFrontiersQuarantined"], [{"count": 69, "class": "ValueError"}])
 
+    def prepare_answer_logic_inputs(self, **kwargs):
+        self.prepare_signed_inputs(surface="answerLogic", **kwargs)
+        self.answer_receipt = self.receipt.with_name(answer_admission._RECEIPT)
+        self.answer_frontier = self.frontier.with_name(answer_admission._FRONTIER)
+        self.enterContext(patch.object(answer_admission, "read_long_horizon_development",
+                                       side_effect=lambda _: self.ready))
+        self.enterContext(patch.object(answer_admission, "verify_registry_audit", admission.verify_registry_audit))
+
+    def test_answer_logic_rejects_same_surface_science_row_in_signed_partition(self):
+        self.prepare_answer_logic_inputs(origin_substitution=True)
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        with self.assertRaisesRegex(ValueError, "V36_DIMENSION_MATCH_ANSWER_LOGIC_MEANING_TASK_NOT_REPROVEN"):
+            answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        self.assertFalse(self.answer_receipt.exists())
+        self.assertFalse(self.answer_frontier.exists())
+
+    def test_answer_logic_requires_a70_and_recovers_interrupted_admission_across_heads(self):
+        self.prepare_answer_logic_inputs()
+        with self.assertRaisesRegex(ValueError, "LONG_HORIZON_MISSING_OR_UNSAFE_STATE"):
+            answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        self.assertFalse(self.answer_receipt.exists())
+        prompt = admission.admit_dimension_match_prompt_meaning(private=self.private)
+        a70_receipt = self.receipt.read_bytes()
+        write = answer_admission._v6_checkpoint
+
+        def interrupt(path, body):
+            if path == self.answer_frontier:
+                raise OSError("interrupted before A71 frontier")
+            return write(path, body)
+
+        with (patch.object(answer_admission, "_v6_checkpoint", side_effect=interrupt),
+              self.assertRaisesRegex(OSError, "interrupted before A71 frontier")):
+            answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        original = self.answer_receipt.read_bytes()
+        self.assertFalse(self.answer_frontier.exists())
+        accepted = answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        self.assertEqual(accepted["acceptedAcademicTaskIds"], [*prompt["acceptedAcademicTaskIds"], self.task_id])
+        self.assertNotIn(self.scientific_id, accepted["acceptedAcademicTaskIds"])
+        self.assertEqual((accepted["independentlyAcceptedAcademicTasks"], accepted["fullAcademicTasksStillOpen"]), (70, 359))
+        self.assertEqual(json.loads(original)["previousDimensionMatchPromptMeaningReceiptSha256"],
+                         prompt["dimensionMatchPromptMeaningReceiptSha256"])
+
+        self.ready = self.current
+        with (patch.object(answer_admission, "_v6_checkpoint", side_effect=AssertionError("unexpected write")),
+              patch.object(answer_admission, "_original_proof", wraps=answer_admission._original_proof) as prove):
+            carried = answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        self.assertTrue(carried["carriedAcrossGitHead"])
+        self.assertEqual([(call.kwargs["ready"], call.kwargs["historical"]) for call in prove.call_args_list],
+                         [(ORIGIN, True), (CURRENT, False)])
+        self.assertEqual(self.answer_receipt.read_bytes(), original)
+        self.assertEqual(self.receipt.read_bytes(), a70_receipt)
+
+    def test_answer_logic_wrong_current_row_preserves_verified_a70(self):
+        self.prepare_answer_logic_inputs(current_substitution=True)
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        self.ready = self.current
+        result = progress.reconcile_independent_science(
+            private=self.private, state={}, head=CURRENT["gitHead"], now="2026-11-30T00:00:00+00:00", cycle=1,
+        )
+        self.assertEqual((result["acceptedCount"], result["pendingCount"]), (69, 360))
+        self.assertEqual(result["higherFrontiersQuarantined"], [{"count": 70, "class": "ValueError"}])
+
+    def test_answer_logic_replay_rejects_receipt_with_rehashed_locale_claim(self):
+        self.prepare_answer_logic_inputs()
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        body = json.loads(self.answer_receipt.read_bytes())
+        del body["integritySha256"]
+        body["newMeaningProof"]["localeMeanings"]["zh"]["force_law"] = "p/t"
+        # The envelope is internally consistent, so readback must reject the rederived proof mismatch.
+        self.answer_receipt.unlink()
+        answer_admission._v6_checkpoint(self.answer_receipt, body)
+        with self.assertRaisesRegex(ValueError, "SIGNED_DIMENSION_MATCH_ANSWER_LOGIC_MEANING_CHANGED"):
+            answer_admission.verify_dimension_match_answer_logic_meaning_across_git_heads(private=self.private)
+
+    def test_answer_logic_recovery_registry_reaches_the_normal_entrypoints(self):
+        incident = "BSA-20261130-360"
+        entries = json.loads((ROOT / "docs/recurrence_registry.json").read_bytes())["incidents"]
+        index, = (i for i, row in enumerate(entries) if row["id"] == incident)
+        entry = entries[index]
+        ledger = (ROOT / "docs/FAILURE_TO_FIX_LEDGER.md").read_text(encoding="utf8")
+        checkpoint = (ROOT / "docs/CONTINUATION_CHECKPOINT_LATEST.md").read_text(encoding="utf8")
+        self.assertEqual(LEDGER_RE.findall(ledger).count(incident), 1)
+        self.assertEqual(_family_history_errors(entry, incident, {row["id"]: row for row in entries[:index]}), [])
+        self.assertEqual(_automatic_remedy_errors(entry, incident, ROOT), [])
+        self.assertEqual(_checkpoint_freshness_errors(checkpoint, entries), [])
+        for case in entry["regressions"]:
+            self.assertTrue(_python_has_test((ROOT / case["path"]).read_text(encoding="utf8"), case["marker"]))
+
 
 @skipUnless(os.name == "nt" and os.environ.get("BOSLA_OWNER_ACADEMIC_TESTS") == "1",
             "Original Serway and signed eleventh V36 partition are owner-only")
 class OwnerDimensionMatchPromptMeaning(TestCase):
+    def test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_answer_logic(self):
+        private = Path(os.environ["LOCALAPPDATA"]) / "Microvid" / "BoslaV3ReviewYoga6"
+        checkpoint = answer_admission.read_long_horizon_development(private)
+        ready = {key: checkpoint[key] for key in ("gitHead", "proposalSha256")}
+        _, v36, partition, proof = answer_admission._original_proof(private=private, ready=ready, historical=False)
+        self.assertEqual(v36["integritySha256"], checkpoint["signedV36ReceiptSha256"])
+        self.assertEqual((proof["sourceSha256"], proof["candidateSha256"]),
+                         (answer_science._SOURCE_SHA, answer_science._CANDIDATE_SHA))
+        self.assertEqual((proof["kind"], proof["surfacePath"]), (answer_science._KIND, "answerLogic"))
+        self.assertFalse(proof["academicTaskAccepted"])
+        row, = (row for row in partition["activity"]["evidenceRows"] if row["taskId"] == proof["taskId"])
+        self.assertNotIn("surfacePath", row)
+        self.assertEqual(row["surfaceSha256"], proof["surfaceSha256"])
+
     def test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_prompt(self):
         private = Path(os.environ["LOCALAPPDATA"]) / "Microvid" / "BoslaV3ReviewYoga6"
         checkpoint = admission.read_long_horizon_development(private)

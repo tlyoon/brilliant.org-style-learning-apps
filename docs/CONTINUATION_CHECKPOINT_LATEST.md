@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-359 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-360 | ACTIVE
+
+> 30 NOV BSA360 implements A71 for the complete Interactive 02 answer logic in English, Malay and Chinese. Exact trajectories derive the time derivatives of position and momentum and distinguish instantaneous force from a time quotient and an interval average. Owner admission requires the original Serway PDF, the canonical answer-logic equivalence row in signed V36 partition eleven and independent A70 readback. Hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA359 implements A70 for the Interactive 02 prompt in English, Malay and Chinese. Exact motion and SI scaling derive the dimensions of velocity, momentum and net force for the matching task. The owner handler requires the original Serway PDF, the canonical prompt row in signed V36 partition eleven and independent A69 readback. Hosted CI, private source reproof and signed A70 readback are pending. All 90 full activity gates stay open.
 

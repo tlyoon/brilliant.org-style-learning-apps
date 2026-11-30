@@ -1,3 +1,9 @@
+## BSA360 A71 Interactive 02 dimension-match answer-logic trilingual meaning
+
+The producer interprets the complete English, Malay and Chinese answer logic for mass times velocity, Newton's second law in momentum form, the position derivative and all three SI dimension and unit statements. Exact polynomial motion checks `dr/dt` and independently differentiates `p(t)`. The varying-force control has nonzero momentum and zero force at the initial time, and its instantaneous force differs from the one-second average momentum rate later in the motion.
+
+Normal continuation independently reverifies A70 before signing a new A71 receipt. It rederives the canonical `answerLogic` equivalence task from the pinned candidate and matches it to signed V36 partition eleven. The read-only Yoga6 test `test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_answer_logic` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source reproof, signed admission and independent origin/current-head readback are pending. The next development task is Interactive 02 explanation equivalence. All 90 full activity gates stay open.
+
 ## BSA359 A70 Interactive 02 dimension-match prompt trilingual meaning
 
 The producer reads the complete English, Malay and Chinese prompt for a match of every quantity to both its physical definition and base SI dimensions. It interprets the item and target labels in each locale. Differentiation and multiplication give the dimensions for velocity, momentum and net force. Two exact trajectories test those exponents under independent base scaling, including a varying force.
