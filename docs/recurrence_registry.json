@@ -14836,6 +14836,82 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Require hosted CI on the exact committed head and run the ordinary owner V1 through V36 continuation. Reopen the private original Serway PDF, rederive all signed V36 rows and independently read back subsequent academic admission. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261130-359",
+      "class": "interactive02_dimension_match_prompt_trilingual_meaning_proof_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": ["BSA-20261129-321", "BSA-20261129-325", "BSA-20261130-356"],
+      "differenceFromLinkedIncident": "A70 checks the complete Interactive 02 prompts and the three matches for physical definition and base SI dimensions. The A37 explanation and the scientific task for the prompt have different canonical IDs. A70 uses the same production row schema as A69 in a different signed V36 partition.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_dimension_match_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA359_V36_DIMENSION_MATCH_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_dimension_match_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_dimension_match_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_dimension_match_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_dimension_match_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_dimension_match_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v124_dimension_match_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_prompt_derives_language_independent_dimension_matches"
+        },
+        {
+          "path": "tests/test_v124_dimension_match_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_prompt_and_context_mutations_fail_closed"
+        },
+        {
+          "path": "tests/test_v124_dimension_match_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_source_and_dimension_rate_faults_fail_closed"
+        },
+        {
+          "path": "tests/test_v124_dimension_match_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_science_row_with_same_surface_is_rejected"
+        },
+        {
+          "path": "tests/test_v124_dimension_match_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_predecessor_and_interrupted_admission_are_restart_safe"
+        },
+        {
+          "path": "tests/test_v124_dimension_match_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_current_head_substitution_quarantines_only_a70"
+        },
+        {
+          "path": "tests/test_v124_dimension_match_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_prompt"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-11-30",
+      "nextAction": "After exact hosted CI, reprove the original Serway source and canonical prompt row in signed V36 partition eleven. Normal continuation requires independent A69 readback before admitting A70 and independently rechecks the origin and current heads. Interactive 02 answer-logic equivalence is the next development task. All 90 full activity gates stay open."
     }
   ]
 }

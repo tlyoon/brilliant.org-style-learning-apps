@@ -281,6 +281,12 @@ from app_generator.runtime.v3_classification_answer_logic_meaning_academic_admis
     admit_classification_answer_logic_meaning,
     verify_classification_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_dimension_match_prompt_meaning_academic_admission import (
+    _COUNT as _DIMENSION_MATCH_PROMPT_MEANING_COUNT,
+    _FRONTIER as _DIMENSION_MATCH_PROMPT_MEANING_FRONTIER,
+    admit_dimension_match_prompt_meaning,
+    verify_dimension_match_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -1059,12 +1065,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA356_A69_CANNOT_BYPASS_A68_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A69_INTERACTIVE01_ANSWER_LOGIC_TRILINGUAL_MEANING")
+        dimension_path = private / "long-horizon-development" / _DIMENSION_MATCH_PROMPT_MEANING_FRONTIER
+        needs_admission = not (dimension_path.exists() or dimension_path.is_symlink())
+        if needs_admission:
+            dimension_prompt = admit_dimension_match_prompt_meaning(private=private)
+        else:
+            dimension_prompt = verify_dimension_match_prompt_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=dimension_prompt, head=head,
+                                   expected_count=_DIMENSION_MATCH_PROMPT_MEANING_COUNT)
+        if dimension_prompt["acceptedAcademicTaskIds"][:-1] != answer_logic["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA359_A70_CANNOT_BYPASS_A69_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A70_INTERACTIVE02_PROMPT_TRILINGUAL_MEANING")
         return {
-            "status":"BSA356_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA359_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":answer_logic["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":answer_logic["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":dimension_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":dimension_prompt["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1076,7 +1094,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE02_DIMENSION_MATCH_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE02_DIMENSION_MATCH_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

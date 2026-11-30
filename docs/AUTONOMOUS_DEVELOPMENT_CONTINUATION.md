@@ -1,3 +1,9 @@
+## BSA359 A70 Interactive 02 dimension-match prompt trilingual meaning
+
+The producer reads the complete English, Malay and Chinese prompt for a match of every quantity to both its physical definition and base SI dimensions. It interprets the item and target labels in each locale. Differentiation and multiplication give the dimensions for velocity, momentum and net force. Two exact trajectories test those exponents under independent base scaling, including a varying force.
+
+Normal continuation requires independently reverified A69 and binds A70 to the original Serway PDF, frozen V20 candidate and canonical prompt-equivalence row in signed V36 partition eleven. The read-only Yoga6 test `test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_prompt` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source execution and independently verified signed admission are pending. Interactive 02 answer-logic equivalence follows verified A70. All 90 full activity gates stay open.
+
 ## BSA358 HTTP response verification for the owner V36 rebuild
 
 The 17:07 owner rebuild stopped after V30 and before V31 wrote its proof request. Its log contains the V36 wrapper error without the child error. The 17:47 rebuild had a signed V13 receipt and stopped before V14, with the child reporting `V13_GH_COMMAND_FAILED`. The prior stderr-based retry patch passed local tests. Its host run stopped at `BSA279_CODEX_REMOTE_CI_HANDOFF_UNVERIFIED`, so the owner head had yet to exercise it.

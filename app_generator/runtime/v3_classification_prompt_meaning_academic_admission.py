@@ -71,21 +71,31 @@ def _original_proof(*, private: Path, ready: dict, historical: bool) -> tuple[Pa
 
 def _proof_in_signed_tenth_partition(*, private: Path, ready: dict, historical: bool,
                                      prove: Callable[..., dict], failure_code: str) -> tuple[Path, dict, dict, dict]:
+    return _proof_in_signed_meaning_partition(
+        private=private, ready=ready, historical=historical, position=_POSITION, activity_id=_ACTIVITY,
+        prove=prove, partition_error="BSA354_SIGNED_TENTH_V36_PARTITION_CHANGED", failure_code=failure_code,
+    )
+
+
+def _proof_in_signed_meaning_partition(
+    *, private: Path, ready: dict, historical: bool, position: int, activity_id: str,
+    prove: Callable[..., dict], partition_error: str, failure_code: str,
+) -> tuple[Path, dict, dict, dict]:
     folder, v36, _, source, candidate = _bound_inputs(private, ready, allow_historical=historical)
-    part = _signed(folder, f"{_PREFIX}{_POSITION:02}.json", ready)
+    part = _signed(folder, f"{_PREFIX}{position:02}.json", ready)
     activity = part["activity"]
     rows = activity["evidenceRows"]
     index = v36["signedPartitionHashes"]
-    if (len(index) != 18 or index[_POSITION - 1] != {
-            "activityId": _ACTIVITY, "taskCount": len(rows), "signedEvidenceSha256": part["integritySha256"],
+    if (len(index) != 18 or index[position - 1] != {
+            "activityId": activity_id, "taskCount": len(rows), "signedEvidenceSha256": part["integritySha256"],
             }
             or part.get("status") != "V36_PRIVATE_BOUNDED_ACTIVITY_TASK_EVIDENCE_NOT_ACADEMIC_PASS"
             or part.get("sourceV35ReceiptSha256") != v36["sourceV35ReceiptSha256"]
             or part.get("sourceSha256") != _SOURCE_SHA or part.get("candidateSha256") != _CANDIDATE_SHA
             or part.get("academicPASS") != 0 or part.get("publicationAuthorized") is not False
             or activity.get("completeAcademicPASS") is not False
-            or activity.get("activityId") != _ACTIVITY or activity.get("taskCount") != len(rows)):
-        raise ValueError("BSA354_SIGNED_TENTH_V36_PARTITION_CHANGED")
+            or activity.get("activityId") != activity_id or activity.get("taskCount") != len(rows)):
+        raise ValueError(partition_error)
     proof = prove(source_pdf=source, candidate_path=candidate)
     # The canonical ID in the V36 row binds the surface path and distinguishes
     # this task from the activity's other meaning rows.
