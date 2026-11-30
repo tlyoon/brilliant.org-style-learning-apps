@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA361 Interactive 02 explanation trilingual meaning
+
+A72 interprets the complete English, Malay and Chinese explanations. Exact vector trajectories show that instantaneous net force equals the momentum derivative and that dividing momentum by time can yield force units with a different physical value. Admission binds the original Serway PDF, the canonical explanation equivalence row in signed V36 partition eleven and independently reverified A71. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA360 Interactive 02 answer-logic trilingual meaning
 
 A71 interprets the complete English, Malay and Chinese answer logic for linear momentum, net force and velocity. Exact trajectories distinguish instantaneous rates from quotients and averages. Admission binds the original Serway PDF, the canonical answer-logic equivalence row in signed V36 partition eleven and independently reverified A70. Exact hosted CI, original-source reproof and signed owner readback are pending. All 90 full activity gates stay open.

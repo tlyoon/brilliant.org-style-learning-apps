@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-360 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-361 | ACTIVE
+
+> 30 NOV BSA361 implements A72 for the complete Interactive 02 explanations in English, Malay and Chinese. Exact vector trajectories derive instantaneous momentum rate and distinguish it from an interval average and the momentum quotient. Owner admission requires the original Serway PDF, the canonical explanation equivalence row in signed V36 partition eleven and independent A71 readback. Exact hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA360 implements A71 for the complete Interactive 02 answer logic in English, Malay and Chinese. Exact trajectories derive the time derivatives of position and momentum and distinguish instantaneous force from a time quotient and an interval average. Owner admission requires the original Serway PDF, the canonical answer-logic equivalence row in signed V36 partition eleven and independent A70 readback. Hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
 
