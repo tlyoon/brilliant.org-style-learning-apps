@@ -1,4 +1,10 @@
 
+## BSA352 A66 MCQ09 correct-answer trilingual meaning
+
+The producer interprets the complete English, Malay and Chinese correct answer. The fixed-rail spring model derives spring work and both contact impulses at the first turning point. Reversal changes the sign of the impulse. A softer spring compresses further under the same approach. A freely moving finite rail can leave the pod moving at peak compression, and damping can change the energy split while the impulse stays the same. Admission requires the original Serway PDF, the frozen V20 candidate, the canonical ninth signed V36 correct-answer row and independent A65 readback. Cross-head verification regenerates the result at the receipt's origin and current heads.
+
+The read-only Yoga6 test `test_original_serway_and_signed_ninth_partition_reprove_spring_buffer_option_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Hosted CI, original-source reproof and signed owner admission are pending. MCQ09 prompt equivalence follows verified A66. All 90 full activity gates stay open.
+
 ## BSA351 A65 MCQ09 explanation trilingual meaning
 
 The producer interprets the complete English, Malay and Chinese explanations. Exact models check energy conversion, vector momentum transfer and the effect of reversing the approach direction. An isolated finite receiver tests when the pod still moves at maximum compression, and a co-moving control has no impulse or conversion. Owner admission binds the original Serway PDF and frozen V20 candidate to the canonical ninth V36 explanation equivalence row after independent A64 readback. Cross-head verification rederives the models and compares their digest in the immutable receipt.
