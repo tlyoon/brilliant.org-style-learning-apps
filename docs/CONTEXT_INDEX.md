@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA359 Interactive 02 prompt trilingual meaning
+
+A70 checks that the complete English, Malay and Chinese prompts request a match for every quantity by both physical definition and base SI dimensions. Exact motion and scaling models distinguish velocity, momentum and net force and verify all three matches in each locale. Owner admission binds the original Serway PDF, the canonical prompt row in signed V36 partition eleven and independent A69 readback. Exact hosted CI, private source reproof and signed owner readback are pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA358 owner V36 GitHub read recovery
 
 The failed owner rebuild surfaced `V13_GH_COMMAND_FAILED` between signed V13 and V14. The normal reader now verifies fresh HTTP responses from the pinned GitHub host and retries one transient read before applying the exact PR identity and scope checks. The original Serway PDF was inaccessible to the snapshot, so hosted CI and the owner source recheck remain pending. All 90 full activity gates stay open.
