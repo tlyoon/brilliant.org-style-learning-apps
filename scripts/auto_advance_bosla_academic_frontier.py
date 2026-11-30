@@ -123,6 +123,9 @@ from app_generator.runtime.v3_spring_buffer_option_meaning_academic_admission im
 from app_generator.runtime.v3_spring_buffer_prompt_meaning_academic_admission import (
     _COUNT as _SPRING_BUFFER_PROMPT_MEANING_COUNT, verify_spring_buffer_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_classification_prompt_meaning_academic_admission import (
+    _COUNT as _CLASSIFICATION_PROMPT_MEANING_COUNT, verify_classification_prompt_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -171,6 +174,7 @@ def main(argv:list[str]|None=None)->int:
             _SPRING_BUFFER_EXPLANATION_MEANING_COUNT: verify_spring_buffer_explanation_meaning_across_git_heads,
             _SPRING_BUFFER_OPTION_MEANING_COUNT: verify_spring_buffer_option_meaning_across_git_heads,
             _SPRING_BUFFER_PROMPT_MEANING_COUNT: verify_spring_buffer_prompt_meaning_across_git_heads,
+            _CLASSIFICATION_PROMPT_MEANING_COUNT: verify_classification_prompt_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]
