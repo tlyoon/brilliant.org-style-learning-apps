@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-354 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-356 | ACTIVE
+
+> 30 NOV BSA355 addresses the failed normal owner V36 boundary. The child preserves a sanitized error code. Quarantine or a mismatch in the independently recomputed original Serway 429-task roster and its eighteen signed partitions stops the horizon update. BSA356 adds A69 for the complete Interactive 01 answer logic in English, Malay and Chinese, with exact momentum alignment, reversal and rest controls. Owner admission requires the original Serway PDF, the canonical tenth signed V36 partition row and independent A68 readback. Hosted CI, original-source testing and admission are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA354 implements A68 for the complete Interactive 01 classification prompt in English, Malay and Chinese. Exact rotation, reversal, speed and rest controls distinguish linear momentum and velocity from mass and kinetic energy. Admission requires the original Serway PDF, the canonical prompt equivalence row in signed V36 partition ten and independently verified A67. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
 

@@ -40,10 +40,11 @@ class AutonomousAcademicFlow(TestCase):
             owner.mkdir(parents=True)
             state={"head":"c"*40 if previous_head else HEAD}
             calls=[]
-            task_ids = [f"{i:064x}" for i in range(1, 69) if i != 39]
+            task_ids = [f"{i:064x}" for i in range(1, 70) if i != 39]
             def latest(path):
                 return {"gitHead":state["head"],"proposalSha256":PROPOSAL}
-            def worker(repo):
+            def worker(repo, owner_private):
+                self.assertEqual(owner_private, private)
                 calls.append("owner")
                 state["head"]=HEAD
             def audit_sign(private):
@@ -841,7 +842,7 @@ class AutonomousAcademicFlow(TestCase):
                 "status": "SYNTHETIC_CLASSIFICATION_PROMPT_MEANING_REVERIFIED",
                 "independentlyAcceptedAcademicTasks": 67,
                 "fullAcademicTasksStillOpen": 362,
-                "acceptedAcademicTaskIds": task_ids,
+                "acceptedAcademicTaskIds": task_ids[:67],
             }
 
             def classification_prompt_admit(private):
@@ -854,6 +855,24 @@ class AutonomousAcademicFlow(TestCase):
                                            side_effect=classification_prompt_admit))
             self.enterContext(patch.object(auto, "verify_classification_prompt_meaning_across_git_heads",
                                            return_value=classification_prompt_readback))
+            answer_logic_readback = {
+                **classification_prompt_readback,
+                "status": "SYNTHETIC_CLASSIFICATION_ANSWER_LOGIC_MEANING_REVERIFIED",
+                "independentlyAcceptedAcademicTasks": 68,
+                "fullAcademicTasksStillOpen": 361,
+                "acceptedAcademicTaskIds": task_ids,
+            }
+
+            def answer_logic_admit(private):
+                calls.append("a69")
+                frontier = private / "long-horizon-development" / auto._CLASSIFICATION_ANSWER_LOGIC_MEANING_FRONTIER
+                frontier.write_text("{}")
+                return answer_logic_readback
+
+            self.enterContext(patch.object(auto, "admit_classification_answer_logic_meaning",
+                                           side_effect=answer_logic_admit))
+            self.enterContext(patch.object(auto, "verify_classification_answer_logic_meaning_across_git_heads",
+                                           return_value=answer_logic_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -937,9 +956,9 @@ class AutonomousAcademicFlow(TestCase):
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
         self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 69) if i != 39)])
-        self.assertEqual(result["academicProofTasksAccepted"],67)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],362)
+            f"a{i}" for i in range(28, 70) if i != 39)])
+        self.assertEqual(result["academicProofTasksAccepted"],68)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],361)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
@@ -951,15 +970,15 @@ class AutonomousAcademicFlow(TestCase):
             "MCQ07_PROMPT": auto._MCQ07_PROMPT_ISOLATION,
         })
         self.assertEqual(result["nextSafeDevelopmentFrontier"],
-                         "INTERACTIVE01_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
+                         "INTERACTIVE02_DIMENSION_MATCH_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
         self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 69) if i != 39)])
+            f"a{i}" for i in range(28, 70) if i != 39)])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],67)
-        self.assertEqual(second["academicProofTasksAccepted"],67)
+        self.assertEqual(first["academicProofTasksAccepted"],68)
+        self.assertEqual(second["academicProofTasksAccepted"],68)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):

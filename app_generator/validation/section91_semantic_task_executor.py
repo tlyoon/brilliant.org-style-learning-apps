@@ -36,14 +36,15 @@ def audit_semantic_backlog(
     *,source_pdf:Path,candidate_path:Path,
     _injected_activity_failure:str|None=None,
 )->dict:
+    raw = candidate_path.read_bytes() if candidate_path.is_file() and not candidate_path.is_symlink() else b""
     if (source_pdf.is_symlink() or not source_pdf.is_file()
         or candidate_path.is_symlink() or not candidate_path.is_file()
         or sha256(source_pdf.read_bytes()).hexdigest()!=_SOURCE_SHA
-        or sha256(candidate_path.read_bytes()).hexdigest()!=_CANDIDATE_SHA):
+        or sha256(raw).hexdigest()!=_CANDIDATE_SHA):
         raise ValueError("BSA264_ORIGINAL_SOURCE_OR_FROZEN_PACKAGE_INTEGRITY")
     if len(_source_axioms(source_pdf,_SOURCE_SHA))!=9:
         raise ValueError("BSA264_ORIGINAL_TEXTBOOK_AXOIMS_UNAVAILABLE")
-    package=json.loads(candidate_path.read_text(encoding="utf8"))
+    package=json.loads(raw)
     activities=package.get("activities",[])
     if len(activities)!=18 or [a.get("id") for a in activities]!=list(_CASES):
         raise ValueError("BSA264_18_ACTIVITY_ROSTER_TAMPERED")
@@ -58,6 +59,8 @@ def audit_semantic_backlog(
     }:
         raise ValueError("BSA264_EXACT_VERSION_TASK_ROSTER_CHANGED")
     pages=extract_pages(source_pdf)
+    if sha256(source_pdf.read_bytes()).hexdigest()!=_SOURCE_SHA:
+        raise ValueError("BSA355_V36_SOURCE_HASH_MISMATCH_AFTER_EXTRACTION")
     source_anchors=_source_activity_anchors(pages=pages,activities=activities)
     if len(source_anchors)!=18 or not all(
         a.get("uniquePagePassageLocated") for a in source_anchors):
@@ -108,6 +111,8 @@ def audit_semantic_backlog(
         "completeAcademicPASS":False,
     } for aid in _CASES]
     counts=Counter(r["status"] for row in rows for r in row["evidenceRows"])
+    if sha256(candidate_path.read_bytes()).hexdigest()!=_CANDIDATE_SHA:
+        raise ValueError("BSA355_V36_FROZEN_CANDIDATE_HASH_MISMATCH_AFTER_AUDIT")
     return {
         "status":"BSA264_ALL_429_SOURCE_BOUND_TASKS_ATTEMPTED_ISOLATED_PENDING",
         "sourceSha256":_SOURCE_SHA,

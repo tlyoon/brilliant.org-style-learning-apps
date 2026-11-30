@@ -56,6 +56,10 @@ from app_generator.runtime.v3_provider_restoration import (
     plan_authorized_independent_recovery_trial,
     known_bsa196_source_claims_present,
 )
+from app_generator.runtime.v3_persistent_academic_failure_recovery import (
+    OWNER_V36_FAILURE_EVENT,
+    source_free_worker_failure_code,
+)
 from scripts.run_v3_yoga6_acceptance import (
     advance_real_candidate_browser_qa,
 )
@@ -65,6 +69,13 @@ COURSE = ROOT / "content" / "chapter-9"
 
 def _print(data: dict) -> None:
     print(json.dumps(data,sort_keys=True,separators=(",",":")))
+
+
+def _report_owner_v36_failure(code: str, *, error_class: str = "ValueError") -> None:
+    print(json.dumps({
+        "status": OWNER_V36_FAILURE_EVENT, "errorCode": code, "errorClass": error_class,
+        "academicAcceptanceAdvanced": False, "publicationAuthorized": False,
+    }, sort_keys=True), file=sys.stderr, flush=True)
 
 
 def _complete_source_free_with_browser(private: Path, result: dict) -> dict:
@@ -356,15 +367,18 @@ def main(argv: list[str] | None = None) -> int:
         if str(exc) == "V3_WORKER_ALREADY_RUNNING":
             _print({"status":"STOP_YOGA6_SOURCE_FREE_ALREADY_RUNNING",
                     "publicationAuthorized":False})
+            _report_owner_v36_failure("BSA355_OWNER_V36_LOCK_ALREADY_HELD")
             return 3
         _print({"status":"STOP_YOGA6_SOURCE_FREE_LOCK_ERROR",
                 "reasonClass":type(exc).__name__,
                 "publicationAuthorized":False})
+        _report_owner_v36_failure("BSA355_OWNER_V36_LOCK_ERROR", error_class=type(exc).__name__)
         return 3
     except (ValueError, OSError) as exc:
         _print({"status":"STOP_YOGA6_SOURCE_FREE_LOCK_ERROR",
                 "reasonClass":type(exc).__name__,
                 "publicationAuthorized":False})
+        _report_owner_v36_failure("BSA355_OWNER_V36_LOCK_ERROR", error_class=type(exc).__name__)
         return 3
 
 
@@ -879,6 +893,7 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                         "status":ready.get("status"),
                         "publicationAuthorized":False,"paidGeminiCalls":0}
                     _print(result)
+                    _report_owner_v36_failure("BSA355_OWNER_V36_EXACT_CI_UNVERIFIED")
                     return 3
                 from app_generator.runtime.v3_five_stage_completion import (
                     advance_five_stage_on_pinned_browser,
@@ -1201,7 +1216,7 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
             # BSA219: the previous worker unconditionally returned exit0
             # even after a real Chrome STOP. An unsuccessful browser check
             # is a live blocker, not a verified checkpoint for paid science.
-            return 0 if (result.get("paidGeminiCalls")==0
+            completed = (result.get("paidGeminiCalls")==0
                          and result.get("publicationAuthorized") is False
                          and (genuine if has_proposal else no_proposal)
                          and (
@@ -1668,7 +1683,13 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                             and result.get("autonomousDevelopmentContinuation",{}).get(
                                 "isolatedDevelopmentLanes",{}).get(
                                 "publicationAuthorized") is False
-                         )) else 3
+                         ))
+            if not completed:
+                _report_owner_v36_failure(
+                    "BSA355_OWNER_V36_COMPLETION_CONTRACT_UNVERIFIED" if genuine
+                    else "BSA355_OWNER_V36_BROWSER_UNVERIFIED")
+                return 3
+            return 0
         if args.auto_advance:
             ready = plan_v3_course_review(
                 COURSE, ROOT, private_root=private,
@@ -1852,6 +1873,9 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
         # No provider text, API secrets, user data or filenames from errors.
         _print({"status":"STOP_YOGA6_RECOVERY_WORKER",
                 "reasonClass":type(exc).__name__,"publicationAuthorized":False})
+        if args.source_free_advance:
+            _report_owner_v36_failure(source_free_worker_failure_code(exc),
+                                     error_class=type(exc).__name__)
         return 3
 
 
@@ -1889,6 +1913,7 @@ def _run_native_browser_entrypoint(
     if status != "REEXEC_PINNED_BROWSER_PYTHON" or candidate is None:
         _print({"status":"STOP_PINNED_BROWSER_RUNTIME_MISSING",
                 "publicationAuthorized":False})
+        _report_owner_v36_failure("BSA355_OWNER_V36_PINNED_BROWSER_RUNTIME_MISSING")
         return 3
     # Probe only the exact pinned interpreter, without a download, pip
     # installation, provider request, or any project checkpoint mutation.
@@ -1900,13 +1925,17 @@ def _run_native_browser_entrypoint(
         if probe.returncode != 0:
             raise RuntimeError("PINNED_BROWSER_IMPORT_UNAVAILABLE")
         result=subprocess.run(
-            [str(candidate),str(Path(__file__).resolve()),*args],
+            [str(candidate),"-u",str(Path(__file__).resolve()),*args],
             check=False,timeout=1200,
         )
         return result.returncode
-    except (OSError,RuntimeError,subprocess.TimeoutExpired):
+    except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
         _print({"status":"STOP_PINNED_BROWSER_RUNTIME_RELAUNCH_FAILED",
                 "publicationAuthorized":False})
+        _report_owner_v36_failure(
+            "BSA355_OWNER_V36_PINNED_BROWSER_TIMEOUTEXPIRED" if isinstance(exc, subprocess.TimeoutExpired)
+            else "BSA355_OWNER_V36_PINNED_BROWSER_RELAUNCH_FAILED",
+            error_class=type(exc).__name__)
         return 3
 
 

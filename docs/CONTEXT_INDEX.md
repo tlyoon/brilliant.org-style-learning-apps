@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA355 V36 owner recovery and BSA356 Interactive 01 answer-logic meaning
+
+The owner V36 worker now propagates bounded failure codes and holds the horizon at its previous head if an independent lane is quarantined or the independently recomputed 429-task roster disagrees with any signed partition. A69 separately checks the full English, Malay and Chinese answer logic against exact vector and scalar models. Admission requires the original Serway PDF, the canonical answer-logic row in signed V36 partition ten and independent A68 readback. Hosted CI, original-source verification and owner admission are pending. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA354 Interactive 01 classification prompt trilingual meaning
 
 A68 interprets the complete English, Malay and Chinese classification prompt. Exact models rotate and reverse velocity and momentum while mass and kinetic energy stay invariant at fixed speed. Speed scaling and rest test the distinction. Owner admission requires the original Serway PDF, the canonical prompt equivalence row in signed V36 partition ten and independent A67 readback. Exact hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.

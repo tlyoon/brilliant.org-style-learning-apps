@@ -275,6 +275,12 @@ from app_generator.runtime.v3_classification_prompt_meaning_academic_admission i
     admit_classification_prompt_meaning,
     verify_classification_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_classification_answer_logic_meaning_academic_admission import (
+    _COUNT as _CLASSIFICATION_ANSWER_LOGIC_MEANING_COUNT,
+    _FRONTIER as _CLASSIFICATION_ANSWER_LOGIC_MEANING_FRONTIER,
+    admit_classification_answer_logic_meaning,
+    verify_classification_answer_logic_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -285,17 +291,18 @@ from app_generator.runtime.v3_momentum_properties_explanation_academic_admission
 from app_generator.runtime.v3_outcome_driven_science_preflight import (
     preflight_next_a28_before_rebuild,
 )
+from app_generator.runtime.v3_persistent_academic_failure_recovery import OWNER_V36_WRAPPER_CODE
 
 
-def _owner_advance_worker(repo:Path)->None:
+def _owner_advance_worker(repo: Path, private: Path) -> None:
     """Existing bounded, idempotent *source-free* V1–V36 normal worker only."""
     result=subprocess.run(
-        [sys.executable,"scripts/run_v3_yoga6_recovery_worker.py",
-         "--source-free-advance"],
+        [sys.executable, "-u", "-m", "scripts.run_v3_yoga6_recovery_worker",
+         "--source-free-advance", "--private-root", str(private)],
         cwd=repo,check=False,timeout=1800,
     )
     if result.returncode!=0:
-        raise ValueError("BSA276_NORMAL_OWNER_V36_WORKER_NOT_SUCCESSFUL")
+        raise ValueError(OWNER_V36_WRAPPER_CODE)
 
 
 class _SignedStageTelemetry(list[str]):
@@ -357,7 +364,7 @@ def advance_all_eligible_academic_actions(
             print(preflight["status"],file=sys.stderr,flush=True)
             print("BSA283_OWNER_SIGNED_HEAD_REBUILD_STARTED "+
                   head[:12],file=sys.stderr,flush=True)
-            _owner_advance_worker(repo)
+            _owner_advance_worker(repo, private)
             print("BSA283_OWNER_SIGNED_HEAD_REBUILD_FINISHED "+
                   head[:12],file=sys.stderr,flush=True)
             newly=read_long_horizon_development(private)
@@ -1040,12 +1047,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA354_A68_CANNOT_BYPASS_A67_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A68_INTERACTIVE01_PROMPT_TRILINGUAL_MEANING")
+        answer_logic_path = private / "long-horizon-development" / _CLASSIFICATION_ANSWER_LOGIC_MEANING_FRONTIER
+        needs_admission = not (answer_logic_path.exists() or answer_logic_path.is_symlink())
+        if needs_admission:
+            answer_logic = admit_classification_answer_logic_meaning(private=private)
+        else:
+            answer_logic = verify_classification_answer_logic_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=answer_logic, head=head,
+                                   expected_count=_CLASSIFICATION_ANSWER_LOGIC_MEANING_COUNT)
+        if answer_logic["acceptedAcademicTaskIds"][:-1] != classification_prompt["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA356_A69_CANNOT_BYPASS_A68_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A69_INTERACTIVE01_ANSWER_LOGIC_TRILINGUAL_MEANING")
         return {
-            "status":"BSA354_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA356_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":classification_prompt["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":classification_prompt["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":answer_logic["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":answer_logic["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1057,7 +1076,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE01_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE02_DIMENSION_MATCH_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

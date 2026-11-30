@@ -1,6 +1,7 @@
 """Owner-only A68 admission and independent original/current-head readback."""
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 from app_generator.runtime.v3_academic_proof_registry_receipt import (
@@ -61,6 +62,15 @@ def _prior(private: Path, head: str) -> dict:
 
 
 def _original_proof(*, private: Path, ready: dict, historical: bool) -> tuple[Path, dict, dict, dict]:
+    return _proof_in_signed_tenth_partition(
+        private=private, ready=ready, historical=historical,
+        prove=independently_prove_classification_prompt_meaning,
+        failure_code="BSA354_V36_CLASSIFICATION_PROMPT_MEANING_TASK_NOT_REPROVEN",
+    )
+
+
+def _proof_in_signed_tenth_partition(*, private: Path, ready: dict, historical: bool,
+                                     prove: Callable[..., dict], failure_code: str) -> tuple[Path, dict, dict, dict]:
     folder, v36, _, source, candidate = _bound_inputs(private, ready, allow_historical=historical)
     part = _signed(folder, f"{_PREFIX}{_POSITION:02}.json", ready)
     activity = part["activity"]
@@ -76,15 +86,15 @@ def _original_proof(*, private: Path, ready: dict, historical: bool) -> tuple[Pa
             or activity.get("completeAcademicPASS") is not False
             or activity.get("activityId") != _ACTIVITY or activity.get("taskCount") != len(rows)):
         raise ValueError("BSA354_SIGNED_TENTH_V36_PARTITION_CHANGED")
-    proof = independently_prove_classification_prompt_meaning(source_pdf=source, candidate_path=candidate)
-    # The canonical ID in the V36 row binds the prompt path and distinguishes
+    proof = prove(source_pdf=source, candidate_path=candidate)
+    # The canonical ID in the V36 row binds the surface path and distinguishes
     # this task from the activity's other meaning rows.
     hits = [row for row in rows if row.get("taskId") == proof["taskId"]]
     if (activity.get("activitySha256") != proof["activitySha256"] or len(hits) != 1
             or hits[0].get("kind") != _KIND or hits[0].get("surfaceSha256") != proof["surfaceSha256"]
             or hits[0].get("status") != "BOUNDED_SUPPORT_ONLY_REVIEW_REQUIRED"
             or hits[0].get("evidenceClass") != "EXACT_TRILINGUAL_SURFACE_BOUND_NOT_TRANSLATION_EQUIVALENCE"):
-        raise ValueError("BSA354_V36_CLASSIFICATION_PROMPT_MEANING_TASK_NOT_REPROVEN")
+        raise ValueError(failure_code)
     return folder, v36, part, proof
 
 

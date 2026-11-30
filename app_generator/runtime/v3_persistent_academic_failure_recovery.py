@@ -11,6 +11,10 @@ import json
 import re
 from typing import Any
 
+OWNER_V36_FAILURE_EVENT = "BSA355_OWNER_V36_CHILD_UNVERIFIED"
+OWNER_V36_WRAPPER_CODE = "BSA276_NORMAL_OWNER_V36_WORKER_NOT_SUCCESSFUL"
+_SAFE_FAILURE_CODE = re.compile(r"(?:BSA[0-9]{3}|V[0-9]{1,3})_[A-Z0-9_]{5,95}")
+
 SAFETY_CODES=(
     "SOURCE_HASH_MISMATCH","SOURCE_SHA256_MISMATCH",
     "SOURCE_BINDING_MISMATCH","SOURCE_DOCUMENT_CHANGED",
@@ -18,12 +22,18 @@ SAFETY_CODES=(
     "ORIGINAL_SOURCE_UNAVAILABLE","UNTRUSTED_SOURCE",
     "FORGED_ACADEMIC","UNAUTHORIZED_PROVIDER_REPLAY",
     "BSA280_SOURCE_UNTRUSTED",
+    "BSA264_ORIGINAL_SOURCE_OR_FROZEN_PACKAGE_INTEGRITY",
+    "BSA264_SIGNED_ROOT_TASK_EVIDENCE_WRONG",
+    "BSA264_PRIVATE_SIGNED_PARTITION_INTEGRITY",
+    "BSA355_OWNER_V36_INDEPENDENT_READBACK_MISMATCH",
+    "V21_EXACT_SIGNED_PREVIOUS_STAGE_REQUIRED",
 )
 TRANSIENT_CODES=(
     "CONNECTIONRESETERROR","CONNECTION REFUSED",
     "NETWORK_UNREACHABLE","TIMED OUT","TIMEOUTEXPIRED",
     "SERVERERROR","HTTP 502","HTTP 503","HTTP 504",
     "GH_UNAVAILABLE","SELENIUM TIMEOUT","ERR_CONNECTION",
+    "BSA355_OWNER_V36_LOCK_ALREADY_HELD",
 )
 PROOF_CODES=(
     "PROOF_PRODUCER_REQUIRED","NOT_IMPLEMENTED",
@@ -45,6 +55,14 @@ CODEX_ENVIRONMENT_CODES=(
     "SANDBOX WRITE DENIED",
 )
 
+def source_free_worker_failure_code(exc: Exception) -> str:
+    if isinstance(exc, (ValueError, RuntimeError)) and len(exc.args) == 1:
+        code = exc.args[0]
+        if isinstance(code, str) and _SAFE_FAILURE_CODE.fullmatch(code):
+            return code
+    return "BSA355_OWNER_V36_CHILD_EXCEPTION_REDACTED"
+
+
 def exact_owner_failure_code(log_excerpt:str)->str|None:
     """Extract only a real bounded owner failure JSON marker, never private text.
 
@@ -56,6 +74,7 @@ def exact_owner_failure_code(log_excerpt:str)->str|None:
     if not isinstance(log_excerpt,str):
         return None
     marker=None
+    child_marker=None
     for line in log_excerpt[-1_000_000:].splitlines():
         line=line.strip()
         if (not line.startswith("{") or len(line)>3000
@@ -65,19 +84,24 @@ def exact_owner_failure_code(log_excerpt:str)->str|None:
             event=json.loads(line)
         except (ValueError,TypeError):
             continue
-        if (not isinstance(event,dict)
-            or event.get("status")!=
-               "BSA276_ELIGIBLE_ACADEMIC_STEP_UNVERIFIED"
-            or event.get("errorClass") not in ("ValueError","KeyError")):
+        if not isinstance(event, dict):
             continue
         code=event.get("errorCode")
-        if (event.get("errorClass")=="KeyError"
-            and (not isinstance(code,str)
-                 or not code.startswith("BSA303_KEY_ERROR_"))):
+        if not isinstance(code, str) or not _SAFE_FAILURE_CODE.fullmatch(code):
             continue
-        if isinstance(code,str) and re.fullmatch(
-            r"(?:BSA|V)[0-9]{3}_[A-Z0-9_]{5,95}",code):
-            marker=code
+        if (event.get("status") == OWNER_V36_FAILURE_EVENT
+                and event.get("academicAcceptanceAdvanced") is False
+                and event.get("publicationAuthorized") is False):
+            child_marker = code
+            continue
+        if (event.get("status") != "BSA276_ELIGIBLE_ACADEMIC_STEP_UNVERIFIED"
+                or event.get("errorClass") not in ("ValueError", "KeyError")):
+            continue
+        if (event.get("errorClass")=="KeyError"
+                and not code.startswith("BSA303_KEY_ERROR_")):
+            continue
+        marker = child_marker if code == OWNER_V36_WRAPPER_CODE and child_marker else code
+        child_marker = None
     return marker
 
 
@@ -91,13 +115,16 @@ def classify_owner_failure(*,exit_code:int,log_excerpt:str)->str:
         raise ValueError("BSA280_OWNER_EXIT_CODE_REQUIRED")
     if exit_code==0:
         return "OWNER_SUCCESS_VERIFY_SEPARATELY"
-    excerpt=log_excerpt[-20000:]
+    code = exact_owner_failure_code(log_excerpt)
+    excerpt = log_excerpt[-20000:] + "\n" + (code or "")
     if _matches(excerpt,SAFETY_CODES):
         return "SOURCE_OR_SIGNATURE_UNTRUSTED"
     if exit_code==125:
         # BSA283: parent heartbeat without child output is not progress.
         # This is an implementation/performance fault; never infer PASS.
         return "LOCAL_OWNER_IMPLEMENTATION_DEFECT"
+    if code and _matches(code, TRANSIENT_CODES):
+        return "TRANSIENT_OWNER_DEPENDENCY"
     if _matches(excerpt,PROOF_CODES):
         return "MISSING_SCIENCE_PRODUCER"
     if _matches(excerpt,LOCAL_DEFECT_CODES):
