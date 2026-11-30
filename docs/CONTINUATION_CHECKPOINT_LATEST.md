@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-349 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-350 | ACTIVE
+
+> 30 NOV BSA350 implements A64 for the complete MCQ08 questions in English, Malay and Chinese. Exact models distinguish Nadia's changing momentum during the push from the isolated pair's conserved total and check coasting, initial motion and external force. Admission requires independently verified A63, the original Serway PDF and the canonical prompt row in signed V36 partition eight. Exact hosted CI, original-source execution and signed readback are pending. MCQ09 explanation equivalence follows verified A64. All 90 full activity gates stay open.
 
 > 30 NOV BSA349 implements A63 for the MCQ08 correct answer label in English, Malay and Chinese. Exact models check the force on Nadia and the rate of her individual momentum with an isolated pair, zero push and an additional force on Nadia. Owner admission requires the original Serway PDF, the canonical eighth signed V36 correct-option row and independently verified A62. Hosted CI, owner admission and signed readback are pending. All 90 full activity gates stay open.
 

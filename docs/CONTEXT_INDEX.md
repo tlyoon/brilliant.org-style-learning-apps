@@ -1,5 +1,9 @@
 # Context index
 
+## 30 November 2026 - BSA350 MCQ08 question trilingual meaning
+
+A64 checks the complete English, Malay and Chinese MCQ08 questions. Each asks about Nadia's linear momentum during a horizontal push, starting from rest and treating the astronaut pair as isolated. Exact models derive Nadia's changing momentum during the push and the pair's conserved total. Coasting, initial motion and a net external force test the limits of those conclusions. Owner admission requires the original Serway PDF, the canonical prompt row in signed V36 partition eight and independent A63 readback. Exact hosted CI, original-source execution and signed admission are pending. MCQ09 explanation equivalence follows A64. All 90 full activity gates stay open.
+
 ## 30 November 2026 - BSA349 MCQ08 correct-answer trilingual meaning
 
 A63 interprets the complete English, Malay and Chinese correct-answer labels. Exact models derive the momentum rate of Nadia alone and cancel the mutual force in the isolated pair's total momentum rate. The owner controller requires the original Serway PDF, the canonical correct-answer equivalence row in signed V36 partition eight and independent A62 readback. Hosted CI, authentic source reproof and signed admission are pending. All 90 full activity gates stay open.

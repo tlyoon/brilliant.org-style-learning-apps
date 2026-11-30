@@ -1,4 +1,10 @@
 
+## BSA350 A64 MCQ08 question trilingual meaning
+
+The producer interprets the complete English, Malay and Chinese question for the initial rest state, horizontal push, isolated pair, push interval and Nadia's individual linear momentum. Exact vector models derive the momentum transfer and distinguish it from coasting, a moving isolated pair and an additional external force that cancels Leo's force on Nadia. The owner controller binds the original Serway PDF and frozen V20 candidate to the canonical prompt equivalence row in signed V36 partition eight and requires independently reverified A63. Independent readback reconstructs the proof at both code heads.
+
+On Yoga6, the read-only test `test_original_serway_and_signed_eighth_partition_reprove_isolated_pair_prompt_meaning` runs with `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source execution and admission are pending. MCQ09 explanation equivalence follows verified A64. All 90 full activity gates stay open.
+
 ## BSA349 A63 MCQ08 correct-answer trilingual meaning
 
 The producer interprets the complete English, Malay and Chinese correct labels. Newton's second and third laws give Nadia's individual momentum rate and cancel the mutual force in the pair's momentum rate. Two exact pushes from rest, a zero push and an extra external force on Nadia check the subsystem boundary and the difference between net and contact force. Admission requires the original Serway PDF, the exact V20 candidate, the canonical correct-option equivalence row from signed V36 partition eight and independent A62 readback.
