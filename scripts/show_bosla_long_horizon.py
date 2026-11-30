@@ -215,6 +215,14 @@ from app_generator.runtime.v3_signed_momentum_ranking_prompt_meaning_academic_ad
     _FRONTIER as _SIGNED_MOMENTUM_RANKING_PROMPT_MEANING_FRONTIER,
     verify_signed_momentum_ranking_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_momentum_magnitude_ranking_prompt_meaning_academic_admission import (
+    _COUNT as _MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_COUNT,
+    _FRONTIER as _MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_FRONTIER,
+    verify_momentum_magnitude_ranking_prompt_meaning_across_git_heads,
+)
+from app_generator.validation.section91_momentum_magnitude_ranking_prompt_meaning_proof import (
+    _SIGNED_RANKING_ANSWER_LOGIC_ISOLATION,
+)
 from app_generator.validation.section91_conservation_derivation_answer_logic_meaning_proof import (
     _CONTRAST_EXPLANATION_ISOLATION,
 )
@@ -2385,7 +2393,43 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicSignedMomentumRankingPromptMeaningReceiptSha256":
                 ranking_prompt["signedMomentumRankingPromptMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE06_SIGNED_MOMENTUM_RANKING_ANSWER_LOGIC_TRILINGUAL_MEANING",
+            "isolatedTrilingualProofs":{
+                **outcome["isolatedTrilingualProofs"],
+                "INTERACTIVE06_ANSWER_LOGIC":_SIGNED_RANKING_ANSWER_LOGIC_ISOLATION,
+            },
+            "nextUnfinishedDevelopmentAction":"ADMIT_A82_SOURCE_BOUND_INTERACTIVE07_PROMPT_TRILINGUAL_MEANING",
+            "nextActionStatus":"A82_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    magnitude_prompt_path = private / "long-horizon-development" / _MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_FRONTIER
+    if magnitude_prompt_path.exists() or magnitude_prompt_path.is_symlink():
+        try:
+            magnitude_prompt = verify_momentum_magnitude_ranking_prompt_meaning_across_git_heads(private=private)
+            validate_independent_stage(
+                result=magnitude_prompt, head=outcome["gitHead"],
+                expected_count=_MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_COUNT,
+            )
+            ids = magnitude_prompt["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _SIGNED_MOMENTUM_RANKING_PROMPT_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA371_A82_CANNOT_BYPASS_A81_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":magnitude_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":magnitude_prompt["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicMomentumMagnitudeRankingPromptMeaningReceiptSha256":
+                magnitude_prompt["momentumMagnitudeRankingPromptMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE07_MOMENTUM_MAGNITUDE_RANKING_EXPLANATION_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

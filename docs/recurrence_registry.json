@@ -15967,6 +15967,129 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independently verified A80, reprove the prompt from the original Serway PDF and signed V36 partition fifteen, admit A81 and independently read it at both heads. Evaluate the distinct Interactive 06 answer-logic equivalence task after verified A81. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-371",
+      "class": "interactive07_momentum_magnitude_prompt_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-370",
+        "BSA-20261201-366",
+        "BSA-20261129-328"
+      ],
+      "differenceFromLinkedIncident": "A82 checks Interactive 07 magnitude ranking with exact equal positive kinetic energy and explicit localized mass ratios. It binds the canonical prompt row in signed V36 partition sixteen after independent A81 readback. A near-equal-energy countermodel keeps Interactive 06 answer-logic equivalence open.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_momentum_magnitude_ranking_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA371_V36_MOMENTUM_MAGNITUDE_RANKING_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_momentum_magnitude_ranking_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_momentum_magnitude_ranking_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_momentum_magnitude_ranking_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_full_prompt_and_mass_labels_derive_magnitude_order"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_similar_energy_can_reverse_the_heavy_light_order"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_prompt_with_wrong_physics_is_rejected_in_each_locale"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_labels_with_wrong_ratio_or_energy_are_rejected"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_prompt_and_labels_must_have_all_locales_and_no_trailing_claims"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_source_premise_and_forged_magnitudes_fail"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_source_digest_is_rechecked_after_derivation_before_witness"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_answer_logic_equivalence_row_cannot_substitute_for_prompt"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_a81_is_required_and_interrupted_a82_restarts_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_row_fault_quarantines_a82_and_reopens_a81"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_derived_meaning"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a82_and_horizon_requires_a81"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_sixteenth_partition_reprove_ranking_prompt_meaning"
+        },
+        {
+          "path": "tests/test_v134_momentum_magnitude_ranking_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a82_equivalence_row"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI and independent A81 verification, reprove Interactive 07 prompt meaning from the original Serway PDF and signed V36 partition sixteen. Admit A82, independently read back both heads, and evaluate the distinct Interactive 07 explanation equivalence task. Interactive 06 answer-logic equivalence and all 90 full activity gates stay open."
     }
   ]
 }

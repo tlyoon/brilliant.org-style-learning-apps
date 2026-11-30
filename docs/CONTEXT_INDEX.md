@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA371 Interactive 07 momentum magnitude ranking prompt
+
+A82 interprets the complete English, Malay and Chinese prompt and all three mass labels. Exact models derive decreasing momentum magnitude and increasing speed for decreasing mass at common positive kinetic energy. Reversing a glider changes its signed rank while preserving magnitude. The Interactive 06 answer logic stays open because its Malay wording permits similar kinetic energies, which can reverse the forward gliders' rank. The frozen owner candidate matched the prompt row in signed V36 partition sixteen. Windows denied access to the original PDF in the snapshot. Exact hosted CI, independent A81 verification, original-source reproof and signed A82 readback remain pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA370 Interactive 06 signed momentum ranking prompt
 
 A81 interprets the complete English, Malay and Chinese instructions and glider labels. Exact equal-energy models establish signed x-momentum order and distinguish it from magnitude order and the order along the opposite axis. The frozen owner candidate matched the canonical prompt equivalence row in signed V36 partition fifteen. Windows denied the original PDF read. Exact hosted CI, independent A80 verification, original-source reproof and signed A81 admission and readback remain pending. All 90 full activity gates stay open.

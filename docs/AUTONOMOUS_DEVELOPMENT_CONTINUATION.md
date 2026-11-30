@@ -1,3 +1,9 @@
+## BSA371 A82 Interactive 07 momentum magnitude ranking prompt equivalence
+
+The producer interprets all three prompts and derives the mass ratios from every localized glider label. With exact common positive kinetic energy, the squared momentum magnitude grows with mass while squared speed decreases. The two exact models check both orders and show why reversing the heavy glider only changes the signed component order. An exact pair with arbitrarily close but unequal energies can reverse the heavy and light gliders' forward rank. The distinct Interactive 06 answer-logic equivalence row stays open because the Malay wording leaves exact equality ambiguous.
+
+Normal admission requires independent A81 readback, the original private Serway PDF and the canonical Interactive 07 prompt row in signed V36 partition sixteen. The receipt and independent horizon recompute the proof at the origin and current code heads. The frozen owner candidate matched the signed prompt row. The read-only reproof with `BOSLA_OWNER_ACADEMIC_TESTS=1` reached the producer, where Windows denied access to the original PDF before extraction. Exact hosted CI, original-source reproof, signed admission and independent readback remain pending. Interactive 07 explanation equivalence follows verified A82. All 90 full activity gates stay open.
+
 ## BSA370 A81 Interactive 06 signed momentum ranking prompt equivalence
 
 The producer interprets the full English, Malay and Chinese prompt and all three glider labels. For a shared positive kinetic energy, the signed square of x-momentum preserves its order. Two exact models place the reverse glider at different positions by magnitude and last by signed x-momentum. Changing the axis sign reverses the order, and the forward gliders have unequal speeds.
