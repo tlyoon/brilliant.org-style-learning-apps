@@ -1,4 +1,10 @@
 
+## BSA354 A68 Interactive 01 classification prompt trilingual meaning
+
+The producer interprets the complete EN/MS/ZH instructions to classify each supplied quantity. Exact models rotate and reverse velocity and momentum at fixed magnitude and derive the scalar invariance of mass and kinetic energy. Speed scaling and rest check the magnitude dependence. Admission requires the original selected Serway PDF, frozen V20 candidate, canonical prompt equivalence row of the tenth signed V36 partition and independently reverified A67. The verifier recomputes the source-bound proof at the origin and current heads.
+
+The read-only Yoga6 test `test_original_serway_and_signed_tenth_partition_reprove_classification_prompt_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source reproof and signed owner admission are pending. Interactive 01 answer-logic equivalence follows verified A68. Its separate explanation stays open because opposite motion at equal speeds only guarantees momentum cancellation for equal masses. All 90 full activity gates stay open.
+
 ## BSA353 A67 MCQ09 question trilingual meaning
 
 The producer interprets the complete English, Malay and Chinese questions for a coasting docking pod, straight guide rail, spring impact, temporary compression and the stop at maximum deflection. The exact contact trajectory checks the energy and impulse balances from first contact through rebound. A freely moving finite receiver shows why the stated stop matters. Admission requires the original Serway PDF, the frozen V20 candidate, the canonical ninth signed V36 prompt row and independent A66 readback. Independent verification regenerates the proof at the receipt's origin and current heads.
