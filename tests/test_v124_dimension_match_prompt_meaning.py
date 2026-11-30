@@ -1,6 +1,8 @@
 """Interactive 02 exact models, V36 row serialization, and read-only owner reproof."""
+from contextlib import redirect_stdout
 from copy import deepcopy
 from hashlib import sha256
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -11,14 +13,18 @@ from unittest.mock import patch
 from app_generator.runtime import v3_classification_answer_logic_meaning_academic_admission as previous
 from app_generator.runtime import v3_classification_prompt_meaning_academic_admission as partition_binding
 from app_generator.runtime import v3_dimension_match_answer_logic_meaning_academic_admission as answer_admission
+from app_generator.runtime import v3_dimension_match_explanation_meaning_academic_admission as explanation_admission
 from app_generator.runtime import v3_dimension_match_prompt_meaning_academic_admission as admission
 from app_generator.runtime import v3_first_academic_proof_admission as first
 from app_generator.runtime import v3_incremental_signed_science_progress as progress
 from app_generator.runtime import v3_post_v35_semantic_task_dispatch as dispatch
 from app_generator.validation import section91_dimension_match_answer_logic_meaning_proof as answer_science
+from app_generator.validation import section91_dimension_match_explanation_meaning_proof as explanation_science
 from app_generator.validation import section91_dimension_match_prompt_meaning_proof as science
 from app_generator.validation import section91_semantic_task_executor as executor
 from app_generator.validation.malay_conservation_lexicon import ROOTS, _replace_in_malay
+from scripts import auto_advance_bosla_academic_frontier as cli
+from scripts import show_bosla_long_horizon as horizon
 from scripts.check_regression_contract import (
     LEDGER_RE,
     _automatic_remedy_errors,
@@ -58,6 +64,8 @@ class DimensionMatchPromptMeaning(TestCase):
         self.enterContext(patch.object(science, "_source_axioms", return_value=self.axioms))
         self.enterContext(patch.object(science, "extract_pages", return_value=("", "", "")))
         self.enterContext(patch.object(science, "_source_activity_anchors", return_value=[self.anchor]))
+        self.enterContext(patch.object(explanation_science, "_SOURCE_SHA", self.source_sha))
+        self.enterContext(patch.object(explanation_admission, "_SOURCE_SHA", self.source_sha))
 
     def prove(self):
         return science.independently_prove_dimension_match_prompt_meaning(
@@ -68,6 +76,69 @@ class DimensionMatchPromptMeaning(TestCase):
         return answer_science.independently_prove_dimension_match_answer_logic_meaning(
             source_pdf=self.source, candidate_path=self.candidate,
         )
+
+    def prove_explanation(self):
+        return explanation_science.independently_prove_dimension_match_explanation_meaning(
+            source_pdf=self.source, candidate_path=self.candidate,
+        )
+
+    def test_explanation_derives_vector_force_and_si_meaning_in_all_locales(self):
+        proof = self.prove_explanation()
+        self.assertEqual((proof["kind"], proof["surfacePath"]), (science._KIND, "explanation"))
+        self.assertEqual(proof["localeMeanings"], dict.fromkeys(("en", "ms", "zh"), {
+            "netForceOnParticle": True, "instantaneousMomentumRate": True, "forceLaw": "dp/dt",
+            "forceChangesMomentum": True, "timeQuotientChangesMeaningAndUnits": True,
+            "momentumUnit": "kg·m/s", "timeQuotientUnit": "kg·m/s²", "namedUnit": "N",
+        }))
+        changing = proof["exactModels"]["acceleratingParticle"]
+        self.assertEqual(changing["netForce"], ["0", "-2"])
+        self.assertEqual(changing["intervalAverageForce"], ["1/4", "-11/4"])
+        self.assertEqual(changing["momentumPerTime"], ["2", "0"])
+        coasting = proof["exactModels"]["coastingParticle"]
+        self.assertEqual(coasting["netForce"], ["0", "0"])
+        self.assertEqual(coasting["momentumPerTime"], ["-3", "3/2"])
+        self.assertEqual(coasting["momentumPerShiftedTime"], ["-9/5", "9/10"])
+        self.assertFalse(proof["academicTaskAccepted"])
+        for passage in self.package["activities"][POSITION]["explanation"].values():
+            self.assertNotIn(passage, json.dumps(proof, ensure_ascii=False))
+
+    def test_explanation_rejects_rehashed_changes_to_each_locale(self):
+        for locale, before, after in (
+            ("en", "net force acting", "force acting"),
+            ("en", "time rate of change", "time quotient"),
+            ("ms", "dp/dt", "p/t"),
+            ("ms", "mengubah makna", "mengekalkan makna"),
+            ("zh", "变为 kg·m/s²", "变为 kg·m/s"),
+            ("zh", "（牛顿）", "（焦耳）"),
+        ):
+            with self.subTest(locale=locale, after=after):
+                package = deepcopy(self.package)
+                surface = package["activities"][POSITION]["explanation"]
+                self.assertIn(before, surface[locale])
+                surface[locale] = surface[locale].replace(before, after)
+                raw = self.encode(package)
+                self.candidate.write_bytes(raw)
+                pin = sha256(raw).hexdigest()
+                with (patch.object(explanation_science, "_CANDIDATE_SHA", pin),
+                      patch.object(science, "_CANDIDATE_SHA", pin),
+                      self.assertRaisesRegex(ValueError, "EXPLANATION_MEANING_DISAGREES_WITH_MOMENTUM_LAW")):
+                    self.prove_explanation()
+
+    def test_explanation_rejects_force_fault_and_source_drift(self):
+        with (patch.object(explanation_science, "_force", return_value=(0, 0)),
+              self.assertRaisesRegex(ValueError, "VECTOR_MOMENTUM_RATE_OR_IMPULSE_NOT_REDERIVED")):
+            self.prove_explanation()
+        with (patch.object(science, "_source_axioms", return_value={}),
+              self.assertRaisesRegex(ValueError, "ORIGINAL_DIMENSION_PREMISES_MISSING")):
+            self.prove_explanation()
+
+        def mutate_source(path):
+            path.write_bytes(b"changed synthetic identity")
+            return ("", "", "")
+
+        with (patch.object(science, "extract_pages", side_effect=mutate_source),
+              self.assertRaisesRegex(ValueError, "SOURCE_CHANGED_DURING_EXTRACTION")):
+            self.prove_explanation()
 
     def test_answer_logic_rederives_all_locale_laws_and_exact_rate_controls(self):
         proof = self.prove_answer_logic()
@@ -343,12 +414,130 @@ class DimensionMatchPromptMeaning(TestCase):
         self.assertEqual(result["higherFrontiersQuarantined"], [{"count": 69, "class": "ValueError"}])
 
     def prepare_answer_logic_inputs(self, **kwargs):
-        self.prepare_signed_inputs(surface="answerLogic", **kwargs)
+        self.prepare_signed_inputs(surface=kwargs.pop("surface", "answerLogic"), **kwargs)
         self.answer_receipt = self.receipt.with_name(answer_admission._RECEIPT)
         self.answer_frontier = self.frontier.with_name(answer_admission._FRONTIER)
         self.enterContext(patch.object(answer_admission, "read_long_horizon_development",
                                        side_effect=lambda _: self.ready))
         self.enterContext(patch.object(answer_admission, "verify_registry_audit", admission.verify_registry_audit))
+
+    def prepare_explanation_inputs(self, **kwargs):
+        self.prepare_answer_logic_inputs(surface="explanation", **kwargs)
+        self.explanation_receipt = self.receipt.with_name(explanation_admission._RECEIPT)
+        self.explanation_frontier = self.frontier.with_name(explanation_admission._FRONTIER)
+        self.enterContext(patch.object(explanation_admission, "read_long_horizon_development",
+                                       side_effect=lambda _: self.ready))
+        self.enterContext(patch.object(explanation_admission, "verify_registry_audit", admission.verify_registry_audit))
+
+    def test_explanation_rejects_substituted_scientific_row(self):
+        self.prepare_explanation_inputs(origin_substitution=True)
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        with self.assertRaisesRegex(ValueError, "V36_DIMENSION_MATCH_EXPLANATION_MEANING_TASK_NOT_REPROVEN"):
+            explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+        self.assertFalse(self.explanation_receipt.exists())
+        self.assertFalse(self.explanation_frontier.exists())
+
+    def test_explanation_requires_a71_and_recovers_interrupted_admission_across_heads(self):
+        self.prepare_explanation_inputs()
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        with self.assertRaisesRegex(ValueError, "LONG_HORIZON_MISSING_OR_UNSAFE_STATE"):
+            explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+        self.assertFalse(self.explanation_receipt.exists())
+        prior = answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        a71_bytes = self.answer_receipt.read_bytes()
+        write = explanation_admission._v6_checkpoint
+
+        def interrupt(path, body):
+            if path == self.explanation_frontier:
+                raise OSError("interrupted before A72 frontier")
+            return write(path, body)
+
+        with (patch.object(explanation_admission, "_v6_checkpoint", side_effect=interrupt),
+              self.assertRaisesRegex(OSError, "interrupted before A72 frontier")):
+            explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+        original = self.explanation_receipt.read_bytes()
+        self.assertFalse(self.explanation_frontier.exists())
+        accepted = explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+        body = json.loads(original)
+        self.assertEqual(body["previousDimensionMatchAnswerLogicMeaningReceiptSha256"],
+                         prior["dimensionMatchAnswerLogicMeaningReceiptSha256"])
+        self.assertEqual(body["newMeaningProof"]["exactModelsSha256"],
+                         science._digest(self.prove_explanation()["exactModels"]))
+        self.assertEqual(accepted["acceptedAcademicTaskIds"], [*prior["acceptedAcademicTaskIds"], self.task_id])
+        self.assertNotIn(self.scientific_id, accepted["acceptedAcademicTaskIds"])
+        self.assertEqual((accepted["independentlyAcceptedAcademicTasks"], accepted["fullAcademicTasksStillOpen"]), (71, 358))
+
+        self.ready = self.current
+        with (patch.object(explanation_admission, "_v6_checkpoint", side_effect=AssertionError("unexpected write")),
+              patch.object(explanation_admission, "_original_proof", wraps=explanation_admission._original_proof) as prove):
+            carried = explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+        self.assertTrue(carried["carriedAcrossGitHead"])
+        self.assertEqual([(call.kwargs["ready"], call.kwargs["historical"]) for call in prove.call_args_list],
+                         [(ORIGIN, True), (CURRENT, False)])
+        self.assertEqual(self.explanation_receipt.read_bytes(), original)
+        self.assertEqual(self.answer_receipt.read_bytes(), a71_bytes)
+
+    def test_explanation_invalid_current_row_preserves_verified_a71(self):
+        self.prepare_explanation_inputs(current_substitution=True)
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+        self.ready = self.current
+        result = progress.reconcile_independent_science(
+            private=self.private, state={}, head=CURRENT["gitHead"], now="2026-11-30T00:00:00+00:00", cycle=1,
+        )
+        self.assertEqual((result["acceptedCount"], result["pendingCount"]), (70, 359))
+        self.assertEqual(result["higherFrontiersQuarantined"], [{"count": 71, "class": "ValueError"}])
+
+    def test_explanation_cli_requires_readback_and_horizon_requires_a71(self):
+        self.prepare_explanation_inputs()
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        claim = {"currentGitHead": ORIGIN["gitHead"], "academicProofTasksAccepted": 71, "fullAcademicProofTasksStillOpen": 358}
+        with (patch.dict(os.environ, {"LOCALAPPDATA": str(self.private)}),
+              patch.object(cli, "advance_all_eligible_academic_actions", return_value=claim),
+              patch("app_generator.runtime.v3_long_horizon_development.read_long_horizon_development", return_value=self.origin),
+              patch.object(cli, "verify_dimension_match_explanation_meaning_across_git_heads",
+                           side_effect=lambda **_: explanation_admission.verify_dimension_match_explanation_meaning_across_git_heads(
+                               private=self.private,
+                           )),
+              redirect_stdout(StringIO()) as output):
+            self.assertEqual(cli.main([]), 2)
+            self.assertFalse(json.loads(output.getvalue())["academicAcceptanceAdvanced"])
+            accepted = explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+            output.seek(0)
+            output.truncate()
+            self.assertEqual(cli.main([]), 0)
+            self.assertEqual(json.loads(output.getvalue()), claim)
+
+        frontier = self.private / "Microvid" / "BoslaV3ReviewYoga6" / "long-horizon-development" / explanation_admission._FRONTIER
+        frontier.parent.mkdir(parents=True)
+        frontier.write_bytes(self.explanation_frontier.read_bytes())
+        checkpoint = {
+            **self.origin, "consecutiveZeroProofCodeHeads": 0, "nextUnfinishedDevelopmentAction": "TEST",
+            "nextActionStatus": "TEST", "sourceFreeRecoveryMayContinue": True,
+            "unboundedCodeWritingAgentConfiguredHere": False, "publicationAuthorized": False,
+        }
+        with (patch.dict(os.environ, {"LOCALAPPDATA": str(self.private)}),
+              patch.object(horizon, "read_long_horizon_development", return_value=checkpoint),
+              patch.object(horizon, "verify_dimension_match_explanation_meaning_across_git_heads", return_value=accepted),
+              redirect_stdout(StringIO()) as output):
+            self.assertEqual(horizon.main(), 2)
+        self.assertEqual(json.loads(output.getvalue())["status"], "BOSLA_DIMENSION_MATCH_EXPLANATION_MEANING_FRONTIER_UNTRUSTED")
+
+    def test_explanation_rejects_rehashed_receipt_with_wrong_model_digest(self):
+        self.prepare_explanation_inputs()
+        admission.admit_dimension_match_prompt_meaning(private=self.private)
+        answer_admission.admit_dimension_match_answer_logic_meaning(private=self.private)
+        explanation_admission.admit_dimension_match_explanation_meaning(private=self.private)
+        forged = json.loads(self.explanation_receipt.read_bytes())
+        del forged["integritySha256"]
+        forged["newMeaningProof"]["exactModelsSha256"] = "0" * 64
+        self.explanation_receipt.unlink()
+        explanation_admission._v6_checkpoint(self.explanation_receipt, forged)
+        with self.assertRaisesRegex(ValueError, "SIGNED_DIMENSION_MATCH_EXPLANATION_MEANING_CHANGED"):
+            explanation_admission.verify_dimension_match_explanation_meaning_across_git_heads(private=self.private)
 
     def test_answer_logic_rejects_same_surface_science_row_in_signed_partition(self):
         self.prepare_answer_logic_inputs(origin_substitution=True)
@@ -436,6 +625,20 @@ class DimensionMatchPromptMeaning(TestCase):
 @skipUnless(os.name == "nt" and os.environ.get("BOSLA_OWNER_ACADEMIC_TESTS") == "1",
             "Original Serway and signed eleventh V36 partition are owner-only")
 class OwnerDimensionMatchPromptMeaning(TestCase):
+    def test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_explanation(self):
+        private = Path(os.environ["LOCALAPPDATA"]) / "Microvid" / "BoslaV3ReviewYoga6"
+        checkpoint = explanation_admission.read_long_horizon_development(private)
+        ready = {key: checkpoint[key] for key in ("gitHead", "proposalSha256")}
+        _, v36, partition, proof = explanation_admission._original_proof(private=private, ready=ready, historical=False)
+        self.assertEqual(v36["integritySha256"], checkpoint["signedV36ReceiptSha256"])
+        self.assertEqual((proof["sourceSha256"], proof["candidateSha256"]),
+                         (explanation_science._SOURCE_SHA, explanation_science._CANDIDATE_SHA))
+        self.assertEqual((proof["kind"], proof["surfacePath"]), (explanation_science._KIND, "explanation"))
+        self.assertFalse(proof["academicTaskAccepted"])
+        row, = (row for row in partition["activity"]["evidenceRows"] if row["taskId"] == proof["taskId"])
+        self.assertNotIn("surfacePath", row)
+        self.assertEqual(row["surfaceSha256"], proof["surfaceSha256"])
+
     def test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_answer_logic(self):
         private = Path(os.environ["LOCALAPPDATA"]) / "Microvid" / "BoslaV3ReviewYoga6"
         checkpoint = answer_admission.read_long_horizon_development(private)

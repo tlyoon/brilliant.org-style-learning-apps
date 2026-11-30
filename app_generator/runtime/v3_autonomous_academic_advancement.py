@@ -293,6 +293,12 @@ from app_generator.runtime.v3_dimension_match_answer_logic_meaning_academic_admi
     admit_dimension_match_answer_logic_meaning,
     verify_dimension_match_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_dimension_match_explanation_meaning_academic_admission import (
+    _COUNT as _DIMENSION_MATCH_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _DIMENSION_MATCH_EXPLANATION_MEANING_FRONTIER,
+    admit_dimension_match_explanation_meaning,
+    verify_dimension_match_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -1095,12 +1101,24 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA360_A71_CANNOT_BYPASS_A70_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A71_INTERACTIVE02_ANSWER_LOGIC_TRILINGUAL_MEANING")
+        dimension_explanation_path = private / "long-horizon-development" / _DIMENSION_MATCH_EXPLANATION_MEANING_FRONTIER
+        needs_admission = not (dimension_explanation_path.exists() or dimension_explanation_path.is_symlink())
+        if needs_admission:
+            dimension_explanation = admit_dimension_match_explanation_meaning(private=private)
+        else:
+            dimension_explanation = verify_dimension_match_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=dimension_explanation, head=head,
+                                   expected_count=_DIMENSION_MATCH_EXPLANATION_MEANING_COUNT)
+        if dimension_explanation["acceptedAcademicTaskIds"][:-1] != dimension_logic["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA361_A72_CANNOT_BYPASS_A71_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A72_INTERACTIVE02_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA360_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA361_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":dimension_logic["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":dimension_logic["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":dimension_explanation["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":dimension_explanation["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1112,7 +1130,7 @@ def advance_all_eligible_academic_actions(
                 "MCQ07_PROMPT":_MCQ07_PROMPT_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE02_DIMENSION_MATCH_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE03_MOMENTUM_PROPERTIES_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

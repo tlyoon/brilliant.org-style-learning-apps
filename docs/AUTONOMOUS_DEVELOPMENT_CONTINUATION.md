@@ -1,3 +1,9 @@
+## BSA361 A72 Interactive 02 dimension-match explanation trilingual meaning
+
+The proof interprets the full English, Malay and Chinese explanations. Exact vector trajectories recover the instantaneous momentum derivative and interval impulse. A coasting particle retains nonzero momentum with zero net force, and changing the clock origin changes its momentum quotient. The quotient and net force share SI dimensions.
+
+The normal owner controller independently reverifies A71 before admitting A72. It binds the original Serway PDF, frozen V20 candidate and canonical explanation equivalence row in signed V36 partition eleven. Independent readback recomputes the proof at the receipt's origin and current heads. The read-only Yoga6 test `test_original_serway_and_signed_eleventh_partition_reprove_dimension_match_explanation` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source reproof and signed readback are pending. The Interactive 03 prompt is the next trilingual meaning task to evaluate. All 90 full activity gates stay open.
+
 ## BSA360 A71 Interactive 02 dimension-match answer-logic trilingual meaning
 
 The producer interprets the complete English, Malay and Chinese answer logic for mass times velocity, Newton's second law in momentum form, the position derivative and all three SI dimension and unit statements. Exact polynomial motion checks `dr/dt` and independently differentiates `p(t)`. The varying-force control has nonzero momentum and zero force at the initial time, and its instantaneous force differs from the one-second average momentum rate later in the motion.

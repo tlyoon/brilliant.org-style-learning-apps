@@ -138,6 +138,10 @@ from app_generator.runtime.v3_dimension_match_answer_logic_meaning_academic_admi
     _COUNT as _DIMENSION_MATCH_ANSWER_LOGIC_MEANING_COUNT,
     verify_dimension_match_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_dimension_match_explanation_meaning_academic_admission import (
+    _COUNT as _DIMENSION_MATCH_EXPLANATION_MEANING_COUNT,
+    verify_dimension_match_explanation_meaning_across_git_heads,
+)
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -190,6 +194,7 @@ def main(argv:list[str]|None=None)->int:
             _CLASSIFICATION_ANSWER_LOGIC_MEANING_COUNT: verify_classification_answer_logic_meaning_across_git_heads,
             _DIMENSION_MATCH_PROMPT_MEANING_COUNT: verify_dimension_match_prompt_meaning_across_git_heads,
             _DIMENSION_MATCH_ANSWER_LOGIC_MEANING_COUNT: verify_dimension_match_answer_logic_meaning_across_git_heads,
+            _DIMENSION_MATCH_EXPLANATION_MEANING_COUNT: verify_dimension_match_explanation_meaning_across_git_heads,
         }[result["academicProofTasksAccepted"]]
         verified = readback(private=private)
         if (state["gitHead"]!=result["currentGitHead"]
