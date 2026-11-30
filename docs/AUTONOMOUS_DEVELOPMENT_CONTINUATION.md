@@ -1,4 +1,10 @@
 
+## BSA348 A62 MCQ08 explanation trilingual meaning
+
+The producer interprets the complete EN/MS/ZH explanations and rederives the instantaneous momentum rates for Nadia and Leo. Exact vector controls cover a nonzero internal push from rest, a zero push, conserved nonzero pair momentum and an external force on Leo. The owner controller requires verified A61 and the original Serway PDF with the canonical explanation equivalence row in signed V36 partition eight. Cross-head readback recomputes the models and the receipt binds their digest within the existing size limit.
+
+The read-only Yoga6 test `test_original_serway_and_signed_eighth_partition_reprove_isolated_pair_explanation_meaning` uses `BOSLA_OWNER_ACADEMIC_TESTS=1`. Exact hosted CI, original-source admission and independent readback are pending. MCQ07 prompt equivalence stays open because the Malay wording leaves exact energy equality ambiguous. The MCQ08 correct-answer label is the next eligible proof after verified A62. All 90 full activity gates stay open.
+
 ## BSA347 A61 MCQ07 correct-answer trilingual meaning
 
 The producer interprets each complete EN/MS/ZH correct answer label and derives the momentum magnitude ordering from `|p|² = 2mK` at common positive kinetic energy. Exact models cover opposite headings, equal mass, stationary motion and an unequal-energy reversal. Admission requires the original Serway PDF, frozen V20 candidate, canonical correct-option task in the seventh signed V36 partition and independently verified A60. The controller reruns the proof at the origin and current heads, and the progress verifier can retain A60 if A61 fails.

@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261130-347 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261130-348 | ACTIVE
+
+> 30 NOV BSA348 implements A62 for the complete MCQ08 explanations in English, Malay and Chinese. Exact vector models check individual momentum change under an internal push and conservation of the isolated pair's zero total momentum from rest. Owner admission requires the original Serway PDF, the canonical eighth signed V36 equivalence row and independent A61 readback. MCQ07 prompt equivalence stays open because its Malay energy wording is ambiguous. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates stay open.
 
 > 30 NOV BSA347 implements A61 for the complete MCQ07 correct answer label in English, Malay and Chinese. Exact models derive the heavier transport's greater momentum magnitude at equal positive kinetic energy and test direction, equal mass, zero energy and unequal energy. Owner admission requires the original Serway PDF, the canonical seventh signed V36 option row and independent A60 readback. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.
 
