@@ -311,6 +311,12 @@ from app_generator.runtime.v3_momentum_properties_answer_logic_meaning_academic_
     admit_momentum_properties_answer_logic_meaning,
     verify_momentum_properties_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_contrast_prompt_meaning_academic_admission import (
+    _COUNT as _CONTRAST_PROMPT_MEANING_COUNT,
+    _FRONTIER as _CONTRAST_PROMPT_MEANING_FRONTIER,
+    admit_contrast_prompt_meaning,
+    verify_contrast_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_glider_option_meaning_proof import _GLIDER_PROMPT_ISOLATION
 from app_generator.validation.section91_isolated_pair_explanation_meaning_proof import _MCQ07_PROMPT_ISOLATION
 from app_generator.validation.section91_si_explanation_meaning_proof import _MCQ01_EXPLANATION_ISOLATION
@@ -1149,12 +1155,23 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA363_A74_CANNOT_BYPASS_A73_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A74_INTERACTIVE03_ANSWER_LOGIC_TRILINGUAL_MEANING")
+        contrast_prompt_path = private / "long-horizon-development" / _CONTRAST_PROMPT_MEANING_FRONTIER
+        needs_admission = not (contrast_prompt_path.exists() or contrast_prompt_path.is_symlink())
+        if needs_admission:
+            contrast_prompt = admit_contrast_prompt_meaning(private=private)
+        else:
+            contrast_prompt = verify_contrast_prompt_meaning_across_git_heads(private=private)
+        validate_independent_stage(result=contrast_prompt, head=head, expected_count=_CONTRAST_PROMPT_MEANING_COUNT)
+        if contrast_prompt["acceptedAcademicTaskIds"][:-1] != properties_logic["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA364_A75_CANNOT_BYPASS_A74_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A75_INTERACTIVE04_PROMPT_TRILINGUAL_MEANING")
         return {
-            "status":"BSA363_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA364_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":properties_logic["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":properties_logic["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":contrast_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":contrast_prompt["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1167,7 +1184,7 @@ def advance_all_eligible_academic_actions(
                 "INTERACTIVE03_EXPLANATION":_PROPERTIES_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

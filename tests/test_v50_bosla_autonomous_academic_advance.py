@@ -40,7 +40,7 @@ class AutonomousAcademicFlow(TestCase):
             owner.mkdir(parents=True)
             state={"head":"c"*40 if previous_head else HEAD}
             calls=[]
-            task_ids = [f"{i:064x}" for i in range(1, 75) if i != 39]
+            task_ids = [f"{i:064x}" for i in range(1, 76) if i != 39]
             def latest(path):
                 return {"gitHead":state["head"],"proposalSha256":PROPOSAL}
             def worker(repo, owner_private):
@@ -950,7 +950,7 @@ class AutonomousAcademicFlow(TestCase):
                 "status": "SYNTHETIC_MOMENTUM_PROPERTIES_ANSWER_LOGIC_MEANING_REVERIFIED",
                 "independentlyAcceptedAcademicTasks": 73,
                 "fullAcademicTasksStillOpen": 356,
-                "acceptedAcademicTaskIds": task_ids,
+                "acceptedAcademicTaskIds": task_ids[:73],
             }
 
             def properties_logic_admit(private):
@@ -963,6 +963,23 @@ class AutonomousAcademicFlow(TestCase):
                                            side_effect=properties_logic_admit))
             self.enterContext(patch.object(auto, "verify_momentum_properties_answer_logic_meaning_across_git_heads",
                                            return_value=properties_logic_readback))
+            contrast_prompt_readback = {
+                **properties_logic_readback,
+                "status": "SYNTHETIC_CONTRAST_PROMPT_MEANING_REVERIFIED",
+                "independentlyAcceptedAcademicTasks": 74,
+                "fullAcademicTasksStillOpen": 355,
+                "acceptedAcademicTaskIds": task_ids,
+            }
+
+            def contrast_prompt_admit(private):
+                calls.append("a75")
+                frontier = private / "long-horizon-development" / auto._CONTRAST_PROMPT_MEANING_FRONTIER
+                frontier.write_text("{}")
+                return contrast_prompt_readback
+
+            self.enterContext(patch.object(auto, "admit_contrast_prompt_meaning", side_effect=contrast_prompt_admit))
+            self.enterContext(patch.object(auto, "verify_contrast_prompt_meaning_across_git_heads",
+                                           return_value=contrast_prompt_readback))
             # Keep the existing synthetic flow test from touching owner-only
             # Serway. Real BSA314 preflight and negative tests are separate.
             preflight_patch=patch.object(
@@ -1046,9 +1063,9 @@ class AutonomousAcademicFlow(TestCase):
     def test_all_four_missing_boundaries_automatically_advance_in_one_run(self):
         result,actions=self.case(previous_head=True)
         self.assertEqual(actions,["owner","audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 75) if i != 39)])
-        self.assertEqual(result["academicProofTasksAccepted"],73)
-        self.assertEqual(result["fullAcademicProofTasksStillOpen"],356)
+            f"a{i}" for i in range(28, 76) if i != 39)])
+        self.assertEqual(result["academicProofTasksAccepted"],74)
+        self.assertEqual(result["fullAcademicProofTasksStillOpen"],355)
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         self.assertEqual(result["academicActivityPASS"],0)
         self.assertFalse(result["publicationAuthorized"])
@@ -1061,15 +1078,15 @@ class AutonomousAcademicFlow(TestCase):
             "INTERACTIVE03_EXPLANATION": auto._PROPERTIES_ISOLATION,
         })
         self.assertEqual(result["nextSafeDevelopmentFrontier"],
-                         "INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
+                         "INTERACTIVE04_ENERGY_MOMENTUM_CONTRAST_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED")
 
     def test_idempotent_restart_does_not_reissue_old_proofs(self):
         result,actions=self.case(auto_run="twice")
         self.assertEqual(actions,["audit","a3","a4_a6","a7_a9","a10_a12","a13_a15","a16_a18","a19_a21","a22_a24","a25_a27",*(
-            f"a{i}" for i in range(28, 75) if i != 39)])
+            f"a{i}" for i in range(28, 76) if i != 39)])
         first,second=result
-        self.assertEqual(first["academicProofTasksAccepted"],73)
-        self.assertEqual(second["academicProofTasksAccepted"],73)
+        self.assertEqual(first["academicProofTasksAccepted"],74)
+        self.assertEqual(second["academicProofTasksAccepted"],74)
         self.assertEqual(second["actionsExecuted"],[])
 
     def test_failed_exact_head_ci_stops_unsafe_admission(self):

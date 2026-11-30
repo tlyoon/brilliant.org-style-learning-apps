@@ -1,3 +1,9 @@
+## BSA364 A75 Interactive 04 momentum and kinetic energy prompt trilingual meaning
+
+The producer interprets the complete classification instruction in English, Malay and Chinese and evaluates all four placements. Exact rational controls rotate momentum at fixed kinetic energy, include rest, and account for the kinetic energy converted in spring compression and sticking. The equal-mass example establishes that cancellation is possible at equal opposite speeds, and the unequal-mass example tests the limit of that claim.
+
+The normal owner controller requires independently reverified A74 and matches the canonical prompt equivalence row in signed V36 partition thirteen. Readback recomputes the proof at the origin and current heads. The frozen owner candidate matched the canonical signed row in a read-only check. The opt-in `test_original_serway_and_signed_thirteenth_partition_reprove_contrast_prompt` uses `BOSLA_OWNER_ACADEMIC_TESTS=1` and reached the new producer, where Windows denied access to the original PDF. Exact hosted CI, original-source reproof and signed admission are pending. The next task after verified A75 is Interactive 04 answer-logic equivalence. All 90 full activity gates stay open.
+
 ## BSA363 A74 Interactive 03 momentum properties answer-logic trilingual meaning
 
 The proof interprets the complete English, Malay and Chinese answer logic. It derives momentum as the product of mass and velocity, checks direction and SI dimensions, and compares spring compression with an inelastic collision. Exact isolated pairs with zero and nonzero total momentum show that the bulk kinetic loss becomes spring potential energy or internal energy while each system conserves its total linear momentum.
