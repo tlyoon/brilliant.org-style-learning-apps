@@ -48,6 +48,11 @@ def decide_next(status:str,*,pending_branch:str|None,
     """Explicit recovery decision; no uncontrolled model retry loop."""
     if not isinstance(status,str):
         return "BSA311_STOP_UNTRUSTED_CYCLE_RESULT"
+    # An optional code-generation provider being rate-limited is not a
+    # failure of all deterministic scheduled work. Exit this bounded cycle
+    # cleanly; a later trigger can promote an independently reviewed branch.
+    if status=="BSA377_REVIEWED_CODE_OR_MODEL_REQUIRED" and not pending_branch:
+        return "BSA377_PROVIDER_INDEPENDENT_CHECKPOINT"
     if status in CI_WAIT or pending_branch:
         return "BSA311_WAIT_EXACT_GIT_COMMIT_CI"
     if status in REPAIR_READY:
