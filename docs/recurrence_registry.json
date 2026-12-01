@@ -16488,6 +16488,66 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independently verified A84, reopen the original Serway PDF and reprove the canonical answer-logic row in signed V36 partition seventeen. Admit A85 and independently read back both code heads. Continue with Interactive 08 explanation equivalence. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-376",
+      "class": "v8_public_read_transient_git_transport_fail_closed_and_owner_stall",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261201-373",
+        "BSA-20261130-358"
+      ],
+      "differenceFromLinkedIncident": "BSA373 addressed V6 hosted CI GET and child error propagation; this is the separate V8 authenticated public destination audit, where one transient GitHub API/clone/ls-remote read collapsed into V8_PUBLIC_SCOPE_REMOTE_READ_FAILED. The precise originally failing subcommand was not recorded; later independent reads all succeeded.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_public_deployment_scope.py",
+        "triggerMarker": "V8_PUBLIC_SCOPE_REMOTE_READ_FAILED",
+        "remedyMarker": "V8_PUBLIC_READ_RETRY op=",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_public_deployment_scope.py",
+            "marker": "def verify_public_deployment_scope("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa_v8_remote_read_recovery.py",
+          "kind": "python",
+          "marker": "test_transient_dns_failure_recovers_after_one_retry"
+        },
+        {
+          "path": "tests/test_bsa_v8_remote_read_recovery.py",
+          "kind": "python",
+          "marker": "test_timeout_recovers_after_one_retry"
+        },
+        {
+          "path": "tests/test_bsa_v8_remote_read_recovery.py",
+          "kind": "python",
+          "marker": "test_repeated_transient_stops_after_three_reads"
+        },
+        {
+          "path": "tests/test_bsa_v8_remote_read_recovery.py",
+          "kind": "python",
+          "marker": "test_authentication_denied_does_not_retry"
+        },
+        {
+          "path": "tests/test_bsa_v8_remote_read_recovery.py",
+          "kind": "python",
+          "marker": "test_writing_operation_is_never_executed"
+        },
+        {
+          "path": "tests/test_v3_public_deployment_scope.py",
+          "kind": "python",
+          "marker": "test_public_head_moves_during_read_only_audit"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After hosted exact-head CI, guarded owner promotion and normal owner original-source rebuild, verify V8 and signed scientific advancement beyond 83/429. Retain the SHA, publication and permissions hard stops and do not retry provider authorization denial. All 90 complete academic gates remain open."
     }
   ]
 }
