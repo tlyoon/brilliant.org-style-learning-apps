@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA373 owner V6 failure recovery
+
+The V36 rebuild stopped after V5 with a masked native child failure. The worker now forwards the safe error code. V6 checks the required hosted workflow on the exact clean head with one retry for a recognized transient read. The previous completed owner head's 429 canonical tasks and 18 deterministic models matched all 18 signed V36 partitions. Windows denied access to the original PDF during the read-only reproof. Exact hosted CI and normal owner verification remain pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA372 Interactive 07 momentum magnitude ranking explanation
 
 A83 checks the complete English, Malay and Chinese explanations in the context of the positive equal-energy magnitude prompt. Exact models establish why the lighter glider moves faster and still has less momentum magnitude. Owner admission binds independently verified A82 and the distinct explanation equivalence row in signed V36 partition sixteen. The frozen owner candidate matched that row. Windows denied PDF access during the read-only reproof. The Interactive 07 answer logic leaves exact energy equality ambiguous in Malay. Original-source reproof, hosted CI and signed admission and readback remain pending. All 90 full activity gates stay open.

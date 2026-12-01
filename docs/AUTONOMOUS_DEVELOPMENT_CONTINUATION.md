@@ -1,3 +1,9 @@
+## BSA373 owner V6 failure recovery before V36
+
+The failed owner run on `99ddb9013216` passed the 698 Chrome checks and saved V1–V5. It stopped before the first native V6 attestation. The child reported `ValueError` and suppressed its code, so the cause of that individual failure is unavailable. The normal worker now forwards sanitized native error codes to the owner recovery controller. V6 reuses the BSA358 HTTP verification and bounded retry for a fresh read of the required hosted workflow. It verifies the completed successful run against the exact commit and rechecks local head, branch and cleanliness before native attestation.
+
+On the last completed owner head, the frozen candidate rederived all 429 canonical tasks and 18 deterministic answer models. They matched all 18 existing signed V36 partitions. A changed task ID, kind and status each broke the signed row digest in memory. The read-only original-source reproof reached the PDF and stopped at Windows access denial. After exact hosted CI, normal Yoga6 continuation must finish V6 through V36 and reverify the original Serway source and canonical partitions before signed academic admission. All 90 full activity gates stay open.
+
 ## BSA372 A83 Interactive 07 momentum magnitude ranking explanation equivalence
 
 The producer interprets each complete explanation in the context of the frozen magnitude prompt. From the quadratic kinetic energy and linear momentum laws, squared speed varies inversely with mass at common positive kinetic energy, while squared momentum magnitude varies directly with mass. Two exact models check the speed and magnitude ratios for every adjacent pair. Fixed-mass speed doubling, direction reversal and rest test the scope of the claim. The Malay answer logic uses a term that permits similar energies. An exact control with close unequal energies shows why that wording cannot establish the common-energy rule.

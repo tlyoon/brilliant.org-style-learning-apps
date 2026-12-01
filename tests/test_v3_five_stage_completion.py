@@ -3,8 +3,9 @@
 No mock results here are real Chapter9 science, institutional permission,
 Genuine CI, Chrome release acceptance or production publication authority.
 """
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from copy import deepcopy
+from io import StringIO
 from pathlib import Path
 import json
 import os
@@ -25,6 +26,9 @@ from app_generator.runtime import v3_public_nonmerging_draft_pr as v13_stage
 from app_generator.runtime import v3_public_pr_independent_browser_acceptance as v14_stage
 from app_generator.runtime import v3_global_post_pr_readonly_roadmap as v15_stage
 from app_generator.runtime import v3_public_pr_security_accessibility as v16_stage
+from app_generator.runtime import v3_persistent_academic_failure_recovery as recovery
+from scripts import run_v3_yoga6_acceptance as acceptance
+from scripts import run_v3_yoga6_five_stage as child_worker
 from scripts import run_v3_yoga6_recovery_worker as worker
 
 
@@ -739,11 +743,29 @@ class FiveStageSyntheticTests(unittest.TestCase):
         self.assertFalse(observed[-1]["publicationAuthorized"])
 
     def test_real_normal_worker_refuses_fake_five_stage_success(self):
+        for error, expected in (
+            ("V6_GH_READ_TRANSIENT_HTTP_503", "V6_GH_READ_TRANSIENT_HTTP_503"),
+            ("V3_NATIVE_ADAPTER_STAGED_PACKAGE_CHANGED", "V3_NATIVE_ADAPTER_STAGED_PACKAGE_CHANGED"),
+            ("V3_FIVE_STAGE_BAD private source location", "BSA373_OWNER_V36_FIVE_STAGE_CHILD_UNVERIFIED"),
+        ):
+            with self.subTest(expected=expected):
+                self.assert_five_stage_stop(error, expected)
+
+    def assert_five_stage_stop(self, error, expected):
+        def run_child(args, **_kwargs):
+            output = StringIO()
+            with redirect_stdout(output):
+                code = child_worker.main(args[2:])
+            return CompletedProcess(args, code, output.getvalue(), "")
+
         with ExitStack() as stack:
             stack.enter_context(patch.dict(os.environ,
                 {"LOCALAPPDATA":str(self.local)}))
             stack.enter_context(patch.object(
                 worker,"checked_private_root",return_value=self.private))
+            stack.enter_context(patch.object(worker, "ROOT", self.repo))
+            stack.enter_context(patch.object(acceptance, "_supported_python", return_value=True))
+            stack.enter_context(patch.object(acceptance, "_browser_python", return_value=Path("pinned-python")))
             stack.enter_context(patch.object(
                 worker,"require_authorized_native_review_host"))
             stack.enter_context(patch.object(
@@ -767,14 +789,30 @@ class FiveStageSyntheticTests(unittest.TestCase):
                 readiness_mod,"evaluate_current_versioned_evidence",
                 return_value=self.readiness))
             stack.enter_context(patch.object(
-                v,"advance_five_stage_on_pinned_browser",
-                return_value={
-                    "status":"STOP_FIVE_STAGE_NORMAL_PIPELINE",
-                    "publicationAuthorized":False,
-                }))
-            stack.enter_context(patch.object(worker,"_print"))
-            status=worker.main(["--source-free-advance"])
-        self.assertEqual(status,3)
+                v, "run_five_stage_completion", side_effect=ValueError(error)))
+            child = stack.enter_context(patch.object(v.subprocess, "run", side_effect=run_child))
+            v7 = stack.enter_context(patch.object(bundle_handoff, "dispatch_private_public_bundle_build"))
+            output = stack.enter_context(redirect_stdout(StringIO()))
+            events = stack.enter_context(redirect_stderr(StringIO()))
+            self.assertEqual(worker._main_unlocked(["--source-free-advance"]), 3)
+
+        child.assert_called_once()
+        v7.assert_not_called()
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["fiveStageAutonomousCompletion"]["status"], "STOP_FIVE_STAGE_NORMAL_PIPELINE")
+        self.assertNotIn("private source location", output.getvalue() + events.getvalue())
+        wrapper = json.dumps({
+            "status": "BSA276_ELIGIBLE_ACADEMIC_STEP_UNVERIFIED", "errorClass": "ValueError",
+            "errorCode": recovery.OWNER_V36_WRAPPER_CODE,
+        })
+        log = events.getvalue() + wrapper
+        self.assertEqual(recovery.exact_owner_failure_code(log), expected)
+        if expected == "V6_GH_READ_TRANSIENT_HTTP_503":
+            self.assertEqual(recovery.classify_owner_failure(exit_code=2, log_excerpt=log),
+                             "TRANSIENT_OWNER_DEPENDENCY")
+        if expected == "V3_NATIVE_ADAPTER_STAGED_PACKAGE_CHANGED":
+            self.assertEqual(recovery.classify_owner_failure(exit_code=2, log_excerpt=log),
+                             "SOURCE_OR_SIGNATURE_UNTRUSTED")
 
     def test_semantic_privacy_source_error_never_retried(self):
         denied={"status":"STOP_FIVE_STAGE_AUTONOMOUS_COMPLETION",
