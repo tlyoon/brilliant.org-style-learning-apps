@@ -16734,6 +16734,110 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independent A85 verification, reopen the pinned Serway PDF and Pitfall Prevention 9.1. Verify the A43 task identity and the separate explanation equivalence row in signed V36 partition seventeen, admit A86 and independently read it back. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-379",
+      "class": "interactive09_mechanics_models_matching_prompt_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261128-312",
+        "BSA-20261129-330",
+        "BSA-20261201-378"
+      ],
+      "differenceFromLinkedIncident": "A44 verifies the scientific explanation. A87 independently interprets the complete matching prompt, uses exact motion controls to distinguish the named quantities, and verifies the distinct canonical prompt equivalence row in signed V36 partition eighteen.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA379_V36_MECHANICS_MODELS_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_mechanics_models_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_prompt_rederives_three_distinct_quantities"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_prompt_quantity_and_instruction_drift_fail"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_average_rate_cannot_replace_instantaneous_force"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_premises_and_stable_source_required"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_prompt_science_row_cannot_substitute_for_trilingual_row"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessors_and_interrupted_restart_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_current_signed_answer_logic_substitution_preserves_a86"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_meaning"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_a87_readback_and_horizon_requires_a86"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_partition_reprove_a87"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a87_equivalence_row"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI, verify A86 and the canonical prompt row in signed V36 partition eighteen, reopen the original Serway source and match the A44 scientific task identity. Admit A87 and independently reread it across code heads. Continue with Interactive 09 explanation equivalence. All 90 full activity gates stay open."
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA379 Interactive 09 matching prompt equivalence
+
+A87 derives the distinction between net force, linear momentum and kinetic energy for the complete matching prompt in English, Malay and Chinese. Owner admission binds the original Serway PDF, the A44 scientific explanation task, independently verified A86 and signed V36 partition eighteen. A87 requires original-source reproof, exact hosted CI and signed cross-head readback. All 90 activity gates remain open.
+
 ## 1 December 2026 - BSA378 Interactive 08 explanation equivalence A86
 
 GPT-6 selectively recovered an earlier unadopted A86 proof from the protected local snapshot, while preserving the newer BSA377 provider-independent scheduler code. The original Serway and canonical V36 partition are the acceptance basis. The complete three-language explanation is checked against exact independent conservation and external-force models and A85 prerequisite receipts. Hosted CI and authentic owner source-bound signed admission remain pending; baseline remains 84/429 accepted with 0/90 complete activity gates.
