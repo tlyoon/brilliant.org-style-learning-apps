@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-372 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-373 | ACTIVE
+
+> 1 DEC BSA373 repairs the V6 boundary behind `BSA355_OWNER_V36_COMPLETION_CONTRACT_UNVERIFIED`. The worker forwards the sanitized native child failure and verifies a fresh exact-head hosted workflow response, with one retry for a recognized transient read. Read-only comparison matched the frozen candidate to all 429 rows across the prior owner's 18 signed V36 partitions. Three in-memory row mutations were rejected. Windows denied the original PDF read. The normal owner rebuild, original-source readback and academic admission remain pending after exact hosted CI. All 90 full activity gates stay open.
 
 > 1 DEC BSA372 implements A83 for the Interactive 07 explanation in English, Malay and Chinese. Exact models derive the square-root magnitude formula and show that the lighter glider's speed gain cannot offset its lower mass at common positive kinetic energy. Admission requires independently verified A82 and the canonical explanation equivalence row in signed V36 partition sixteen. The frozen owner candidate matched the signed row. Windows denied PDF access during the read-only reproof. Exact hosted CI, original-source reproof and signed admission and readback remain pending. The ambiguous Interactive 07 answer logic and all 90 full activity gates stay open.
 

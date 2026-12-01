@@ -27,6 +27,9 @@ SAFETY_CODES=(
     "BSA264_PRIVATE_SIGNED_PARTITION_INTEGRITY",
     "BSA355_OWNER_V36_INDEPENDENT_READBACK_MISMATCH",
     "V21_EXACT_SIGNED_PREVIOUS_STAGE_REQUIRED",
+    "V3_NATIVE_ADAPTER_PREVIEW_HASH_NOT_VERIFIED",
+    "V3_NATIVE_ADAPTER_STAGED_PACKAGE_CHANGED",
+    "V3_STALE_OR_FORGED_REVIEW_PROMPT",
 )
 TRANSIENT_CODES=(
     "CONNECTIONRESETERROR","CONNECTION REFUSED",
@@ -35,6 +38,7 @@ TRANSIENT_CODES=(
     "GH_UNAVAILABLE","SELENIUM TIMEOUT","ERR_CONNECTION",
     "BSA355_OWNER_V36_LOCK_ALREADY_HELD",
     "V13_GH_READ_TRANSIENT_","V13_GH_READ_RATE_LIMITED",
+    "V6_GH_READ_TRANSIENT_", "V6_GH_READ_RATE_LIMITED",
 )
 PROOF_CODES=(
     "PROOF_PRODUCER_REQUIRED","NOT_IMPLEMENTED",
@@ -56,10 +60,15 @@ CODEX_ENVIRONMENT_CODES=(
     "SANDBOX WRITE DENIED",
 )
 
+def safe_owner_failure_code(value: object) -> str | None:
+    if isinstance(value, str) and _SAFE_FAILURE_CODE.fullmatch(value):
+        return value
+    return None
+
+
 def source_free_worker_failure_code(exc: Exception) -> str:
     if isinstance(exc, (ValueError, RuntimeError)) and len(exc.args) == 1:
-        code = exc.args[0]
-        if isinstance(code, str) and _SAFE_FAILURE_CODE.fullmatch(code):
+        if code := safe_owner_failure_code(exc.args[0]):
             return code
     return "BSA355_OWNER_V36_CHILD_EXCEPTION_REDACTED"
 
@@ -87,8 +96,8 @@ def exact_owner_failure_code(log_excerpt:str)->str|None:
             continue
         if not isinstance(event, dict):
             continue
-        code=event.get("errorCode")
-        if not isinstance(code, str) or not _SAFE_FAILURE_CODE.fullmatch(code):
+        code = safe_owner_failure_code(event.get("errorCode"))
+        if code is None:
             continue
         if (event.get("status") == OWNER_V36_FAILURE_EVENT
                 and event.get("academicAcceptanceAdvanced") is False

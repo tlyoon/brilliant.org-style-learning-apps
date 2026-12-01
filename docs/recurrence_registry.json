@@ -14793,7 +14793,7 @@
       "differenceFromLinkedIncident": "BSA355 exposed V13_GH_COMMAND_FAILED during V14 on a head carrying a signed V13. That wrapper discarded the HTTP status for the read. The prior stderr-based patch passed local tests and stopped at the remote CI handoff. The owner head still ran the original transport. The preceding wrapper failure stopped after V30 and has no child error record.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_public_nonmerging_draft_pr.py",
-        "triggerMarker": "V13_GH_READ_RESPONSE_UNVERIFIED",
+        "triggerMarker": "failure_prefix=\"V13_GH_READ\"",
         "remedyMarker": "def _read_github_response(endpoint: str, *, timeout: int) -> str:",
         "normalEntryPoints": [
           {
@@ -16208,6 +16208,60 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independent A82 verification, reprove all three explanations using the original Serway PDF and signed V36 partition sixteen, admit A83 and independently read both heads. Continue with Interactive 08 conservation-selection prompt equivalence. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-373",
+      "class": "owner_v36_five_stage_child_masked_native_release_gate_failure",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": ["BSA-20261127-294", "BSA-20261130-355", "BSA-20261130-358"],
+      "differenceFromLinkedIncident": "The failure on 99ddb9013216 emitted BSA355_OWNER_V36_COMPLETION_CONTRACT_UNVERIFIED after writing V1 through V5 and before creating V6 attestations. The pinned child discarded the native ValueError code and the normal worker did not forward the nested stop. BSA358 covered a later GitHub GET on the public draft, while V6 used a separate read that flattened transport errors and missing runs. The original child code cannot be recovered from the saved log.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/run_v3_yoga6_recovery_worker.py",
+        "triggerMarker": "BSA355_OWNER_V36_COMPLETION_CONTRACT_UNVERIFIED",
+        "remedyMarker": "safe_owner_failure_code(completed.get(\"childErrorCode\"))",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "if completed.get(\"status\") == \"STOP_FIVE_STAGE_NORMAL_PIPELINE\":"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v3_native_release_adapter.py",
+          "kind": "python",
+          "marker": "test_v6_retries_one_transient_exact_workflow_read_before_adapting"
+        },
+        {
+          "path": "tests/test_v3_native_release_adapter.py",
+          "kind": "python",
+          "marker": "test_v6_refuses_failed_malformed_or_exhausted_workflow_reads"
+        },
+        {
+          "path": "tests/test_v3_native_release_adapter.py",
+          "kind": "python",
+          "marker": "test_v6_rechecks_local_head_after_github_read"
+        },
+        {
+          "path": "tests/test_v3_native_release_adapter.py",
+          "kind": "python",
+          "marker": "test_direct_adapter_refuses_wrong_hosted_head"
+        },
+        {
+          "path": "tests/test_v3_five_stage_completion.py",
+          "kind": "python",
+          "marker": "test_real_normal_worker_refuses_fake_five_stage_success"
+        },
+        {
+          "path": "tests/test_v36_semantic_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_original_serway_rechecks_signed_429_task_roster_and_rejects_mutated_partition"
+        }
+      ],
+      "applicableEnvironments": ["yoga6", "github-ci"],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI, rerun the normal Yoga6 rebuild through V6 and V36. Reopen the original Serway PDF and compare all eighteen current-head signed partitions before continuing independent academic admission. Preserve the classified child code if the live gate still stops. The separate A83 proof and all 90 full activity gates remain open."
     }
   ]
 }

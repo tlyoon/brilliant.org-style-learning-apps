@@ -16,6 +16,7 @@ import tempfile
 
 from app_generator.runtime.v3_versioned_acceptance_scope import _encoded
 from app_generator.runtime.v3_versioned_readiness import _read_previous
+from app_generator.runtime.v3_persistent_academic_failure_recovery import safe_owner_failure_code
 from scripts.check_v3_real_chapter9_browser import (
     _source_bound_packages, _stage_site, _exercise,
 )
@@ -534,9 +535,15 @@ def advance_five_stage_on_pinned_browser(
             raise ValueError("V3_FIVE_STAGE_CHILD_NON_JSON_OUTPUT") from None
         if not isinstance(report,dict):
             raise ValueError("V3_FIVE_STAGE_CHILD_NOT_JSON_OBJECT")
-        if (attempt==1 and child.returncode!=0
-                and report.get("status")=="STOP_FIVE_STAGE_AUTONOMOUS_COMPLETION"
-                and report.get("errorClass") in retry_classes):
+        stopped = (child.returncode != 0
+                   and report.get("status") == "STOP_FIVE_STAGE_AUTONOMOUS_COMPLETION")
+        child_code = safe_owner_failure_code(report.get("errorCode")) if stopped else None
+        child_class = report.get("errorClass") if stopped else None
+        if (not isinstance(child_class, str) or len(child_class) > 64
+                or not child_class.isascii() or not child_class.isidentifier()):
+            child_class = "ValueError"
+        if (attempt == 1 and stopped and report.get("errorCode") is None
+                and child_class in retry_classes):
             continue
         if (child.returncode!=0
                 or report.get("status")!=
@@ -551,9 +558,10 @@ def advance_five_stage_on_pinned_browser(
                 or report.get("privateNativeV3Attestations")!=6):
             return {
                 "status":"STOP_FIVE_STAGE_NORMAL_PIPELINE",
-                "childStatus":report.get("status"),
-                "childErrorClass":report.get("errorClass"),
-                "childErrorCode":report.get("errorCode"),
+                "childStatus":("STOP_FIVE_STAGE_AUTONOMOUS_COMPLETION" if stopped
+                               else "V3_FIVE_STAGE_CHILD_COMPLETION_UNVERIFIED"),
+                "childErrorClass":child_class,
+                "childErrorCode":child_code,
                 "browserChildAttempts":attempt,
                 "publicationAuthorized":False,
                 "paidGeminiCalls":0,

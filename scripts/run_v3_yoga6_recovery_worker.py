@@ -58,6 +58,7 @@ from app_generator.runtime.v3_provider_restoration import (
 )
 from app_generator.runtime.v3_persistent_academic_failure_recovery import (
     OWNER_V36_FAILURE_EVENT,
+    safe_owner_failure_code,
     source_free_worker_failure_code,
 )
 from scripts.run_v3_yoga6_acceptance import (
@@ -905,6 +906,14 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                 # exact-HMAC packages privately, in THIS same normal run.
                 # Never call public Git/Pages publisher or model/PDF API.
                 completed=result["fiveStageAutonomousCompletion"]
+                if completed.get("status") == "STOP_FIVE_STAGE_NORMAL_PIPELINE":
+                    _print(result)
+                    _report_owner_v36_failure(
+                        safe_owner_failure_code(completed.get("childErrorCode"))
+                        or "BSA373_OWNER_V36_FIVE_STAGE_CHILD_UNVERIFIED",
+                        error_class=completed.get("childErrorClass", "ValueError"),
+                    )
+                    return 3
                 if completed.get("status")==(
                         "FIVE_STAGE_PRIVATE_TECHNICAL_PATH_COMPLETE_NO_PUBLICATION"):
                     from app_generator.runtime.v3_public_bundle_handoff import (

@@ -15,6 +15,10 @@ ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
 
+from app_generator.runtime.v3_persistent_academic_failure_recovery import (
+    source_free_worker_failure_code,
+)
+
 
 def main(argv:list[str]|None=None)->int:
     parser=argparse.ArgumentParser(description=__doc__)
@@ -41,25 +45,16 @@ def main(argv:list[str]|None=None)->int:
         readiness=evaluate_current_versioned_evidence(ROOT,private)
         result=run_five_stage_completion(
             ROOT,private,readiness,exercise_candidate=True)
-    except (OSError,ValueError,TypeError,KeyError,
-            ImportError,RuntimeError) as error:
-        code=str(error)
-        print(json.dumps({
-            "status":"STOP_FIVE_STAGE_AUTONOMOUS_COMPLETION",
-            "errorClass":type(error).__name__,
-            "errorCode":code if code.startswith("V3_FIVE_STAGE_")
-                        and len(code)<128 else None,
-            "publicationAuthorized":False,"paidGeminiCalls":0,
-        },sort_keys=True))
-        return 3
     except Exception as error:
-        # Selenium transient failures are classified by class only, not raw
-        # URL/error text. Parent may retry at most one browser-only attempt.
-        print(json.dumps({
+        code = source_free_worker_failure_code(error)
+        report = {
             "status":"STOP_FIVE_STAGE_AUTONOMOUS_COMPLETION",
             "errorClass":type(error).__name__,
             "publicationAuthorized":False,"paidGeminiCalls":0,
-        },sort_keys=True))
+        }
+        if code != "BSA355_OWNER_V36_CHILD_EXCEPTION_REDACTED":
+            report["errorCode"] = code
+        print(json.dumps(report,sort_keys=True))
         return 3
     print(json.dumps(result,sort_keys=True))
     return 0
