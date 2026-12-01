@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA374 Interactive 08 conservation selection prompt
+
+A84 interprets the complete prompt and all four choices in English, Malay and Chinese. Exact vector models derive internal force cancellation, constancy of nonzero total momentum, and changing individual momenta. A nonzero contact force on a puck initially at rest and the differing SI dimensions disprove force–momentum equivalence. Admission requires independently verified A83 and the canonical prompt equivalence row in signed V36 partition seventeen. The frozen owner candidate matched that row. Windows denied access during the original-source reproof. Hosted CI and signed owner admission and readback are pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA373 owner V6 failure recovery
 
 The V36 rebuild stopped after V5 with a masked native child failure. The worker now forwards the safe error code. V6 checks the required hosted workflow on the exact clean head with one retry for a recognized transient read. The previous completed owner head's 429 canonical tasks and 18 deterministic models matched all 18 signed V36 partitions. Windows denied access to the original PDF during the read-only reproof. Exact hosted CI and normal owner verification remain pending. All 90 full activity gates stay open.

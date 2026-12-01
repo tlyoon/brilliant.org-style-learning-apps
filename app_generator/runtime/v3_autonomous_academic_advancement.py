@@ -365,6 +365,12 @@ from app_generator.runtime.v3_momentum_magnitude_ranking_explanation_meaning_aca
     admit_momentum_magnitude_ranking_explanation_meaning,
     verify_momentum_magnitude_ranking_explanation_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_selection_prompt_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_SELECTION_PROMPT_MEANING_COUNT,
+    _FRONTIER as _CONSERVATION_SELECTION_PROMPT_MEANING_FRONTIER,
+    admit_conservation_selection_prompt_meaning,
+    verify_conservation_selection_prompt_meaning_across_git_heads,
+)
 from app_generator.validation.section91_momentum_magnitude_ranking_explanation_meaning_proof import (
     _MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
 )
@@ -1340,12 +1346,25 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA372_A83_CANNOT_BYPASS_A82_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A83_INTERACTIVE07_EXPLANATION_TRILINGUAL_MEANING")
+        selection_prompt_path = private / "long-horizon-development" / _CONSERVATION_SELECTION_PROMPT_MEANING_FRONTIER
+        needs_admission = not (selection_prompt_path.exists() or selection_prompt_path.is_symlink())
+        if needs_admission:
+            selection_prompt = admit_conservation_selection_prompt_meaning(private=private)
+        else:
+            selection_prompt = verify_conservation_selection_prompt_meaning_across_git_heads(private=private)
+        validate_independent_stage(
+            result=selection_prompt, head=head, expected_count=_CONSERVATION_SELECTION_PROMPT_MEANING_COUNT,
+        )
+        if selection_prompt["acceptedAcademicTaskIds"][:-1] != magnitude_explanation["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA374_A84_CANNOT_BYPASS_A83_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A84_INTERACTIVE08_PROMPT_TRILINGUAL_MEANING")
         return {
-            "status":"BSA372_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA374_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":magnitude_explanation["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":magnitude_explanation["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":selection_prompt["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":selection_prompt["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1361,7 +1380,7 @@ def advance_all_eligible_academic_actions(
                 "INTERACTIVE07_ANSWER_LOGIC":_MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE08_CONSERVATION_SELECTION_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE08_CONSERVATION_SELECTION_ANSWER_LOGIC_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,

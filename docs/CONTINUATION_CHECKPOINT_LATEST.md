@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-373 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-374 | ACTIVE
+
+> 1 DEC BSA374 implements A84 for Interactive 08 prompt equivalence in English, Malay and Chinese. Exact momentum models derive both correct selections and disprove both alternatives. Admission requires independently verified A83, the original Serway PDF and the canonical prompt row in signed V36 partition seventeen. The frozen owner candidate matched that row. Windows denied access during the original-source reproof. Exact hosted CI and signed owner admission and readback are pending. Interactive 08 answer-logic equivalence follows verified A84. All 90 full activity gates stay open.
 
 > 1 DEC BSA373 repairs the V6 boundary behind `BSA355_OWNER_V36_COMPLETION_CONTRACT_UNVERIFIED`. The worker forwards the sanitized native child failure and verifies a fresh exact-head hosted workflow response, with one retry for a recognized transient read. Read-only comparison matched the frozen candidate to all 429 rows across the prior owner's 18 signed V36 partitions. Three in-memory row mutations were rejected. Windows denied the original PDF read. The normal owner rebuild, original-source readback and academic admission remain pending after exact hosted CI. All 90 full activity gates stay open.
 

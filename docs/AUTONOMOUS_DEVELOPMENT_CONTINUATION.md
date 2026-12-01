@@ -1,3 +1,9 @@
+## BSA374 A84 Interactive 08 conservation selection prompt equivalence
+
+The producer checks each complete localized instruction and the four choices it refers to. It derives the rate of total momentum from Newton's second and third laws. Exact isolated, reversed, coasting and externally forced models distinguish the momenta of individual pucks from the total. The force at contact can be nonzero when the puck's instantaneous momentum is zero, and the two quantities have different SI dimensions.
+
+The owner controller requires independently verified A83 and the canonical prompt equivalence row in signed V36 partition seventeen. The verifier recomputes the proof at both the origin and current heads. The frozen owner candidate matched the signed prompt row. The read-only Yoga6 original-source test uses `BOSLA_OWNER_ACADEMIC_TESTS=1` and stopped at Windows access denial in the snapshot. Exact hosted CI, original-source reproof, signed admission and independent readback are pending. Interactive 08 answer logic is the next distinct task. All 90 full activity gates stay open.
+
 ## BSA373 owner V6 failure recovery before V36
 
 The failed owner run on `99ddb9013216` passed the 698 Chrome checks and saved V1–V5. It stopped before the first native V6 attestation. The child reported `ValueError` and suppressed its code, so the cause of that individual failure is unavailable. The normal worker now forwards sanitized native error codes to the owner recovery controller. V6 reuses the BSA358 HTTP verification and bounded retry for a fresh read of the required hosted workflow. It verifies the completed successful run against the exact commit and rechecks local head, branch and cleanliness before native attestation.
