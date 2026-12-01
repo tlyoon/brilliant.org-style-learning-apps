@@ -1,8 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> 1 DEC BSA376 V8 public-scope read recovery: read-only gh API, git clone and ls-remote have bounded transient-transport retries with sanitized stage diagnostics. Bad permission, changed public SHA, wrong bytes and public write remain hard stops. Ten new fault-injection tests and 14 existing V8 tests passed; the exact pinned public GitHub branch live read succeeded. Hosted CI, normal owner Serway reproof and signed science admission beyond 83 remain pending. All 90 complete activity gates OPEN.
-
 > CURRENT RECOVERY CHECKPOINT: BSA-20261201-376 | ACTIVE
+
+> 1 DEC BSA376 V8 public-scope read recovery: read-only gh API, git clone and ls-remote have bounded transient-transport retries with sanitized stage diagnostics. Bad permission, changed public SHA, wrong bytes and public write remain hard stops. Ten new fault-injection tests and 14 existing V8 tests passed; the exact pinned public GitHub branch live read succeeded. Hosted CI, normal owner Serway reproof and signed science admission beyond 83 remain pending. All 90 complete activity gates OPEN.
 
 > 1 DEC BSA375 implements A85 for Interactive 08 answer-logic equivalence in English, Malay and Chinese. Exact varying-contact models and an external-force control distinguish individual momentum change, conservation of a nonzero pair total and the instantaneous momentum derivative. The frozen owner candidate matched the canonical answer-logic row in signed V36 partition seventeen. Windows denied the original PDF read. Exact hosted CI, independently verified A84, original-source reproof and signed A85 admission and readback are pending. All 90 full activity gates stay open.
 
