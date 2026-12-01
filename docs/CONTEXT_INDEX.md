@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 — BSA380 independent Interactive 09 prompt meaning A87
+
+A87 science has been authored independently with GPT-6 on Yoga6 (separate worktree from the active optional Codex attempt). It binds the eighteenth signed V36 partition to exact original Serway A44 science and the signed A86 predecessor, with full EN/MS/ZH matching-command interpretation, force/p/KE dimensions and independent rational dynamic tests. Engineering tests are not signed acceptance. Baseline is 85/429, 0/90 whole activities. The next stage is exact hosted CI then guarded reviewed-code integration, real original-source owner reproof and cross-head readback. No public deployment or private textbook bytes committed.
+
 ## 1 December 2026 - BSA378 Interactive 08 explanation equivalence A86
 
 GPT-6 selectively recovered an earlier unadopted A86 proof from the protected local snapshot, while preserving the newer BSA377 provider-independent scheduler code. The original Serway and canonical V36 partition are the acceptance basis. The complete three-language explanation is checked against exact independent conservation and external-force models and A85 prerequisite receipts. Hosted CI and authentic owner source-bound signed admission remain pending; baseline remains 84/429 accepted with 0/90 complete activity gates.

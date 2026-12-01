@@ -16734,6 +16734,94 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independent A85 verification, reopen the pinned Serway PDF and Pitfall Prevention 9.1. Verify the A43 task identity and the separate explanation equivalence row in signed V36 partition seventeen, admit A86 and independently read it back. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-380",
+      "class": "interactive09_mechanics_models_prompt_trilingual_semantic_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-378",
+        "BSA-20261129-330",
+        "BSA-20261129-329"
+      ],
+      "differenceFromLinkedIncident": "A44 independently proves the Interactive 09 force, momentum and energy science but its prompt digest is only a frozen surface identity. The new A87 independently interprets the complete EN/MS/ZH matching instruction, distinguishes force from momentum and kinetic energy using exact rational particle controls, and binds its unique prompt-meaning ID to signed V36 eighteenth partition after A86.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA380_V36_MECHANICS_MODELS_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_mechanics_models_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_english_malay_chinese_are_semantically_identical"
+        },
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_semantic_corruptions_rejected_in_each_locale"
+        },
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_exact_controls_distinguish_force_momentum_and_energy"
+        },
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_language_extra_claim_or_inverted_pair_fails"
+        },
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_unsafe_original_or_candidate_binding_rejected"
+        },
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_task_and_matching_roster_not_self_attesting"
+        },
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_a86_predecessor_and_a44_source_identity_required"
+        },
+        {
+          "path": "tests/test_bsa380_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_signed_v36_and_serway_reprove"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After an exact-hosted-CI-green isolated branch has been safely promoted and the owner has independently reverified A86, reopen the original pinned Serway source and signed V36 eighteenth partition; execute A87 real owner-only source proof and independent cross-head receipt readback before updating 85/429 to 86/429. Keep complete activity gates 0/90 and no public deployment. The next independent task is Interactive 09 matching answer logic."
     }
   ]
 }
