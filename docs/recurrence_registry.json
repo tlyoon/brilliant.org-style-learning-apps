@@ -16262,6 +16262,124 @@
       "applicableEnvironments": ["yoga6", "github-ci"],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, rerun the normal Yoga6 rebuild through V6 and V36. Reopen the original Serway PDF and compare all eighteen current-head signed partitions before continuing independent academic admission. Preserve the classified child code if the live gate still stops. The separate A83 proof and all 90 full activity gates remain open."
+    },
+    {
+      "id": "BSA-20261201-374",
+      "class": "interactive08_conservation_selection_prompt_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-372",
+        "BSA-20261129-329",
+        "BSA-20261201-367"
+      ],
+      "differenceFromLinkedIncident": "A43 proves the Interactive 08 explanation's science. A84 checks the separate complete prompt in all three languages, including what the instruction selects and how all four choices evaluate. It uses the canonical prompt equivalence row in signed V36 partition seventeen.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_conservation_selection_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA374_V36_CONSERVATION_SELECTION_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_conservation_selection_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_conservation_selection_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_full_localized_prompt_derives_all_true_choices"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_exact_vector_impulses_separate_puck_rates_from_the_system_rate"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_prompt_scope_polarity_and_quantity_drift_are_rejected"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_locale_trailing_prompt_and_changed_choice_meaning_are_rejected"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_selection_key_and_faulted_force_model_are_rejected"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_premise_anchor_and_source_drift_fail_closed"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_wrong_evidence_kind_with_canonical_id_and_surface_cannot_substitute"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_a83_is_required_and_interrupted_a84_restarts_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_current_answer_logic_substitution_quarantines_a84_and_reopens_a83"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_receipt_rehash_cannot_change_derived_selections"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_independent_a84_and_horizon_requires_a83"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_seventeenth_partition_reprove_selection_prompt_meaning"
+        },
+        {
+          "path": "tests/test_v136_conservation_selection_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a84_equivalence_row"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI, rebuild signed V36 if required, verify A83 and reprove the original Serway prompt against signed partition seventeen. Admit A84 and independently read back both code heads. Continue with Interactive 08 answer-logic equivalence. All 90 full activity gates stay open."
     }
   ]
 }
