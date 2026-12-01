@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA375 Interactive 08 conservation selection answer logic
+
+A85 interprets the complete English, Malay and Chinese answer logic. Exact varying-contact models derive cancellation of the mutual forces and conservation of the isolated pair's nonzero total. Individual momentum changes during contact. Coasting and external-force controls test the scope of conservation. SI dimensions and the exact trajectories distinguish force from the momentum value and the mean momentum rate. The frozen candidate matched the canonical answer-logic row in signed V36 partition seventeen. Windows denied the original PDF read. Exact hosted CI, independently verified A84, source reproof and signed owner admission remain pending. All 90 full activity gates stay open.
+
 ## 1 December 2026 - BSA374 Interactive 08 conservation selection prompt
 
 A84 interprets the complete prompt and all four choices in English, Malay and Chinese. Exact vector models derive internal force cancellation, constancy of nonzero total momentum, and changing individual momenta. A nonzero contact force on a puck initially at rest and the differing SI dimensions disprove force–momentum equivalence. Admission requires independently verified A83 and the canonical prompt equivalence row in signed V36 partition seventeen. The frozen owner candidate matched that row. Windows denied access during the original-source reproof. Hosted CI and signed owner admission and readback are pending. All 90 full activity gates stay open.
