@@ -245,6 +245,11 @@ from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission
     _FRONTIER as _MECHANICS_MODELS_PROMPT_MEANING_FRONTIER,
     verify_mechanics_models_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import (
+    _COUNT as _MECHANICS_MODELS_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _MECHANICS_MODELS_EXPLANATION_MEANING_FRONTIER,
+    verify_mechanics_models_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_momentum_magnitude_ranking_explanation_meaning_proof import (
     _MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
 )
@@ -2620,6 +2625,38 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicMechanicsModelsPromptMeaningReceiptSha256":prompt["mechanicsModelsPromptMeaningReceiptSha256"],
             "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE09_MECHANICS_MODELS_EXPLANATION_TRILINGUAL_MEANING",
+            "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    mechanics_explanation_path = private / "long-horizon-development" / _MECHANICS_MODELS_EXPLANATION_MEANING_FRONTIER
+    if mechanics_explanation_path.exists() or mechanics_explanation_path.is_symlink():
+        try:
+            explanation = verify_mechanics_models_explanation_meaning_across_git_heads(private=private)
+            validate_independent_stage(
+                result=explanation, head=outcome["gitHead"],
+                expected_count=_MECHANICS_MODELS_EXPLANATION_MEANING_COUNT,
+            )
+            ids = explanation["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _MECHANICS_MODELS_PROMPT_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA381_A88_CANNOT_BYPASS_SIGNED_A87_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_MECHANICS_MODELS_EXPLANATION_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            },sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_MECHANICS_MODELS_EXPLANATION_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":explanation["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":explanation["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicMechanicsModelsExplanationMeaningReceiptSha256":
+                explanation["mechanicsModelsExplanationMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE09_MECHANICS_MODELS_HINTS_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

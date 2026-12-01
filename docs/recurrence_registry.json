@@ -16838,6 +16838,89 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, verify A86 and the canonical prompt row in signed V36 partition eighteen, reopen the original Serway source and match the A44 scientific task identity. Admit A87 and independently reread it across code heads. Continue with Interactive 09 explanation equivalence. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261202-381",
+      "class": "dell115_nocodex_migration_and_interactive09_explanation_meaning_producer",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-379",
+        "BSA-20261201-378",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "A87 accepts the matching prompt; A88 is the distinct complete explanation-equivalence task. The user explicitly moved Bosla code development from Yoga6 to Dell-115 on 2 December and prohibited Codex. GPT-6 authored source-specific A88 directly on Dell during this chat.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA381_V36_MECHANICS_MODELS_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_mechanics_models_explanation_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import ("
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_scoped_full_trilingual_meaning_and_unique_task"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_semantic_reversals_in_english_malay_chinese_fail"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_two_differential_newtonian_and_energy_conversion_models"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_locale_truncated_and_extra_science_claim_fail"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_candidate_and_original_identity_are_mandatory"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_mismatched_prior_sci_and_prompt_not_admitted"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_real_serway_exact_candidate_readonly"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "dell115",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "Without using Codex, run Dell local original-Serway A88 checks and exact-head GitHub CI; migrate and reverify Yoga6 signed 86/429 receipts without regenerating evidence, then perform independent A88 signature admission and readback on Dell. Until signed, report 86/429 and 0/90, no public deployment."
     }
   ]
 }

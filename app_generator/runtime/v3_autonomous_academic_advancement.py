@@ -389,6 +389,12 @@ from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission
     admit_mechanics_models_prompt_meaning,
     verify_mechanics_models_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import (
+    _COUNT as _MECHANICS_MODELS_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _MECHANICS_MODELS_EXPLANATION_MEANING_FRONTIER,
+    admit_mechanics_models_explanation_meaning,
+    verify_mechanics_models_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_mechanics_models_prompt_meaning_proof import (
     _ANSWER_LOGIC_ISOLATION as _MECHANICS_MODELS_ANSWER_LOGIC_ISOLATION,
 )
@@ -1417,12 +1423,28 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA379_A87_CANNOT_BYPASS_A86_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A87_INTERACTIVE09_PROMPT_TRILINGUAL_MEANING")
+        mechanics_explanation_path = private / "long-horizon-development" / _MECHANICS_MODELS_EXPLANATION_MEANING_FRONTIER
+        needs_admission = not (
+            mechanics_explanation_path.exists() or mechanics_explanation_path.is_symlink()
+        )
+        if needs_admission:
+            mechanics_explanation = admit_mechanics_models_explanation_meaning(private=private)
+        else:
+            mechanics_explanation = verify_mechanics_models_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(
+            result=mechanics_explanation, head=head,
+            expected_count=_MECHANICS_MODELS_EXPLANATION_MEANING_COUNT,
+        )
+        if mechanics_explanation["acceptedAcademicTaskIds"][:-1] != mechanics_prompt["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA381_A88_CANNOT_BYPASS_SIGNED_A87_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A88_INTERACTIVE09_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA379_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA381_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":mechanics_prompt["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":mechanics_prompt["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":mechanics_explanation["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":mechanics_explanation["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1439,7 +1461,7 @@ def advance_all_eligible_academic_actions(
                 "INTERACTIVE09_ANSWER_LOGIC":_MECHANICS_MODELS_ANSWER_LOGIC_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE09_MECHANICS_MODELS_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE09_MECHANICS_MODELS_HINTS_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
