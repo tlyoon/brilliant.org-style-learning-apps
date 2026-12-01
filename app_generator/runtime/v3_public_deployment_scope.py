@@ -11,7 +11,9 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
+import time
 import tomllib
 
 from app_generator.runtime.v3_five_stage_completion import (
@@ -41,19 +43,58 @@ _STATUS="EXISTING_PUBLIC_SIX_SECTION_SCOPE_AND_PERMISSION_VERIFIED_NO_DEPLOY"
 _SHA40=re.compile(r"^[0-9a-f]{40}$")
 
 
+# Retry only known transient *read* transport errors; never retry a changed
+# public SHA, malformed evidence, permissions mismatch, or unknown command error.
+_TRANSIENT_REMOTE_READ = (
+    "could not resolve host", "temporary failure in name resolution",
+    "failed to connect", "connection timed out", "operation timed out",
+    "connection reset", "connection aborted", "tls handshake timeout",
+    "early eof", "unexpected disconnect", "remote end hung up",
+    "http 429", "http 500", "http 502", "http 503", "http 504",
+    "502 bad gateway", "503 service unavailable", "504 gateway timeout",
+    "secondary rate limit", "api rate limit exceeded",
+    "curl 7", "curl 18", "curl 28", "curl 56",
+)
+
+
+def _transient_remote_read_error(stderr: str) -> bool:
+    error = stderr.lower()
+    return any(marker in error for marker in _TRANSIENT_REMOTE_READ)
+
+
 def _proc(argv:list[str], *,cwd:Path|None=None,timeout:int=120)->str:
-    """Only callers' fixed read-only git/gh commands; never print credentials."""
+    """Bounded read-only retry; fail closed on unknown/auth/content errors."""
     if (argv[:2] not in ([ "git", "clone" ],[ "git", "ls-remote" ],
                           [ "git", "rev-parse" ],[ "gh", "api" ])):
         raise ValueError("V8_PUBLIC_SCOPE_WRITING_COMMAND_FORBIDDEN")
-    try:
-        done=subprocess.run(argv,cwd=cwd,text=True,capture_output=True,
-                            check=False,timeout=timeout)
-    except (OSError,subprocess.TimeoutExpired) as exc:
-        raise ValueError("V8_PUBLIC_SCOPE_REMOTE_READ_FAILED") from None
-    if done.returncode!=0 or len(done.stdout)>20000:
-        raise ValueError("V8_PUBLIC_SCOPE_REMOTE_READ_FAILED")
-    return done.stdout.strip()
+    operation = "gh-api" if argv[0] == "gh" else "git-" + argv[1]
+    for attempt in range(3):
+        try:
+            done = subprocess.run(argv, cwd=cwd, text=True,
+                                  capture_output=True, check=False,
+                                  timeout=timeout)
+        except subprocess.TimeoutExpired:
+            failure = "timeout"
+        except OSError as exc:
+            if not isinstance(exc, (TimeoutError, ConnectionError)):
+                raise ValueError("V8_PUBLIC_SCOPE_REMOTE_READ_FAILED") from None
+            failure = "connection"
+        else:
+            if done.returncode == 0:
+                if len(done.stdout) > 20000:
+                    raise ValueError("V8_PUBLIC_SCOPE_REMOTE_READ_FAILED")
+                return done.stdout.strip()
+            if not _transient_remote_read_error(done.stderr or ""):
+                raise ValueError("V8_PUBLIC_SCOPE_REMOTE_READ_FAILED")
+            failure = "transient-remote"
+        if attempt == 2:
+            raise ValueError("V8_PUBLIC_SCOPE_REMOTE_READ_FAILED")
+        # Log only command *category*, never argv, credentials, or response text.
+        print("V8_PUBLIC_READ_RETRY op=" + operation +
+              " attempt=" + str(attempt + 1) + "/3 cause=" + failure,
+              file=sys.stderr, flush=True)
+        time.sleep(0.4 * (2 ** attempt))
+    raise AssertionError("unreachable")
 
 
 def _config(repo:Path)->dict:
