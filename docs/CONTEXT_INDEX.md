@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA377 non-Codex Bosla development handoff
+
+GPT-6 in this active ChatGPT conversation can author Bosla code directly on Yoga6 and register a separately reviewed, immutable, exact-CI-green branch for the scheduler to integrate. The unattended owner handles deterministic proofs, reviewed code, CI and known repairs without Codex. It cannot obtain background GPT-6 work merely from this chat. A genuine new proof handler without a model is recorded as pending, never as a false PASS or an unsafe Codex quota override. At authoring, 84/429 accepted and 0/90 full gates; exact hosted CI and normal owner acceptance pending.
+
 ## 1 December 2026 - BSA375 Interactive 08 conservation selection answer logic
 
 A85 interprets the complete English, Malay and Chinese answer logic. Exact varying-contact models derive cancellation of the mutual forces and conservation of the isolated pair's nonzero total. Individual momentum changes during contact. Coasting and external-force controls test the scope of conservation. SI dimensions and the exact trajectories distinguish force from the momentum value and the mean momentum rate. The frozen candidate matched the canonical answer-logic row in signed V36 partition seventeen. Windows denied the original PDF read. Exact hosted CI, independently verified A84, source reproof and signed owner admission remain pending. All 90 full activity gates stay open.

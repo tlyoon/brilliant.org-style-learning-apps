@@ -16548,6 +16548,84 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After hosted exact-head CI, guarded owner promotion and normal owner original-source rebuild, verify V8 and signed scientific advancement beyond 83/429. Retain the SHA, publication and permissions hard stops and do not retry provider authorization denial. All 90 complete academic gates remain open."
+    },
+    {
+      "id": "BSA-20261201-377",
+      "class": "unattended_bosla_development_treated_codex_auth_backoff_as_global_stall",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261201-376",
+        "BSA-20261128-313",
+        "BSA-20261201-373"
+      ],
+      "differenceFromLinkedIncident": "BSA376 fixed the V8 remote read blocker and yielded 84 signed tasks. The subsequent 15-minute scheduler cycles still returned exit 2 on Codex AUTHORIZATION_DENIED although independent CI, source verification and reviewed code integration do not require Codex. This incident separates model-only coding dependency from independently verifiable owner work and allows explicitly ChatGPT-authored code to enter the existing guarded CI queue.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_persistent_development.py",
+        "triggerMarker": "BSA288_OBSERVED_PROVIDER_BACKOFF",
+        "remedyMarker": "BSA377_REVIEWED_CODE_OR_MODEL_REQUIRED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_persistent_development.py",
+            "marker": "def _development_stage("
+          },
+          {
+            "path": "scripts/bosla_persistent_development.py",
+            "marker": "def register_reviewed_candidate("
+          },
+          {
+            "path": "scripts/bosla_persistent_development.py",
+            "marker": "_development_stage(state)"
+          },
+          {
+            "path": "app_generator/runtime/v3_long_horizon_ci_continuation.py",
+            "marker": "BSA377_PROVIDER_INDEPENDENT_CHECKPOINT"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa377_provider_independent_chat_handoff.py",
+          "kind": "python",
+          "marker": "test_model_backoff_does_not_report_failed_scheduled_work"
+        },
+        {
+          "path": "tests/test_bsa377_provider_independent_chat_handoff.py",
+          "kind": "python",
+          "marker": "test_pending_branch_stays_ci_gated_before_model_call"
+        },
+        {
+          "path": "tests/test_bsa377_provider_independent_chat_handoff.py",
+          "kind": "python",
+          "marker": "test_valid_chat_reviewed_candidate_queued_not_deployed"
+        },
+        {
+          "path": "tests/test_bsa377_provider_independent_chat_handoff.py",
+          "kind": "python",
+          "marker": "test_unverified_hosted_ci_never_queues"
+        },
+        {
+          "path": "tests/test_bsa377_provider_independent_chat_handoff.py",
+          "kind": "python",
+          "marker": "test_changed_sha_dirty_worktree_or_pending_work_refused"
+        },
+        {
+          "path": "tests/test_bsa377_provider_independent_chat_handoff.py",
+          "kind": "python",
+          "marker": "test_nonexistent_or_public_worktree_rejected_before_remote_io"
+        },
+        {
+          "path": "tests/test_bsa377_provider_independent_chat_handoff.py",
+          "kind": "python",
+          "marker": "test_changed_reviewed_commit_cannot_be_promoted"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact GitHub CI and guarded active-owner promotion, exercise normal Yoga6 --long-horizon with Codex AUTHORIZATION_DENIED, confirming scheduler checkpoint exit 0 and 84 signed science unchanged. Use this conversation to author a new source-bound proof producer, subject to independently verified CI, original Serway and cross-head admission. No ChatGPT session is an unattended model service; the scheduler cannot generate novel proof handlers with GPT-6 unless a supported authorized runtime is connected."
     }
   ]
 }

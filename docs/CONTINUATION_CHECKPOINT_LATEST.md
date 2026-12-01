@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-376 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-377 | ACTIVE
+> 1 DEC BSA377 provider-independent Bosla development: GPT-6 in this ChatGPT session authored a guarded verified-branch queue for use by the normal Yoga6 owner; Codex backoff no longer marks deterministic checks as a failed development run. Only a clean same-Git descendant, explicit SHA, approved diff and exact green hosted CI can be queued. No fabricated science, paid model bypass, ChatGPT background worker or public deployment. At authoring, signed science remains 84/429; complete activity gates 0/90. Hosted CI, owner promotion and normal restart pending.
+
 
 > 1 DEC BSA376 V8 public-scope read recovery: read-only gh API, git clone and ls-remote have bounded transient-transport retries with sanitized stage diagnostics. Bad permission, changed public SHA, wrong bytes and public write remain hard stops. Ten new fault-injection tests and 14 existing V8 tests passed; the exact pinned public GitHub branch live read succeeded. Hosted CI, normal owner Serway reproof and signed science admission beyond 83 remain pending. All 90 complete activity gates OPEN.
 

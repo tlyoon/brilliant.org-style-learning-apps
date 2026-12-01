@@ -4,13 +4,18 @@ Invoked by two owner-approved *new* Windows triggers (logon and 15-minute
 recovery tick). Both call the SAME single-flight bounded --long-horizon worker.
 The scheduler advances through hosted-CI and code-acceptance handoffs inside
 its bounded execution horizon rather than stopping after one obvious step.
-Unlike source-free status polling, each invocation executes actual eligible
+Unlike source-free status polling, each invocation executes eligible
 development: exact CI-gated feature-branch promotion, genuine Yoga6 owner
-scientific acceptance, or a bounded Codex workspace-write CODE-DEVELOPMENT
-session with independent tests and hosted CI handoff. New scientific academic
-PASS is only the output of pre-existing independent source-bound owner
-verifiers; a Codex patch, unittest or GitHub CI never self-admits scientific
-correctness. No outside PDF or automatic public merge/deployment.
+scientific acceptance, or existing deterministic repair. Reviewed code authored
+by GPT-6 through an active ChatGPT conversation can be queued with a verified
+branch/SHA and reused at the next owner cycle. Codex is an OPTIONAL generator
+of novel proof code, never a prerequisite for deterministic owner work.
+When no authenticated generator or reviewed code is available, the bounded
+scheduler explicitly records model-required work and does not fabricate
+academic progress. GPT-6 chat is not an unattended background model endpoint.
+New scientific academic PASS requires independent original-source verifiers;
+no patch, unit test or CI check self-admits scientific correctness.
+No outside PDF or automatic public merge/deployment.
 
 The old BoslaYoga6V3Recovery scheduler is retired and is NEVER recreated.
 Do not run on Dell-115 / MicroGen_AI_Web. Status/journal are local-only.
@@ -424,6 +429,18 @@ def _promote_candidate(state:dict[str,Any],branch:str)->bool:
     if remote.returncode:
         return False
     source_head=remote.stdout.strip()
+    if (state.get("pendingBranch")==branch and
+        state.get("developmentSource")=="GPT6_CHAT_REVIEWED"):
+        candidate=state.get("devWorktree")
+        if (state.get("pendingHead")!=source_head
+            or not isinstance(candidate,str)
+            or not Path(candidate).is_dir()
+            or _branch(Path(candidate))!=branch
+            or _head(Path(candidate))!=source_head
+            or not _clean(Path(candidate))):
+            _update(state,"BSA377_CHANGED_REVIEWED_CANDIDATE_REFUSED",
+                    rejectedBranch=branch)
+            return False
     main_head=_head()
     # The main feature branch may already contain a pre-certified candidate
     # (for example BSA278 integrated before this persistent runner existed).
@@ -476,11 +493,68 @@ def _promote_candidate(state:dict[str,Any],branch:str)->bool:
 
 
 def _promote_known(state:dict[str,Any])->bool:
-    # Any approved pending Codex change goes before the prebuilt BSA278 batch.
+    # Both model-authored and explicitly reviewed ChatGPT development
+    # candidates use the same exact-head CI and non-public promotion gate.
     pending=state.get("pendingBranch")
     if pending:
         return _promote_candidate(state,pending)
     return _promote_candidate(state,FIXED_READY_BRANCH)
+
+
+def register_reviewed_candidate(*,branch:str,worktree:Path,head:str)->dict[str,Any]:
+    """Queue a reviewed code branch; the NORMAL owner cycle performs promotion.
+
+    ChatGPT may author code through the user's connected Yoga6 computer.
+    This is not an unattended ChatGPT API and does not generate model output.
+    Worktree, immutable commit, Git provenance, allowlist and hosted CI must
+    already be independently verified. No public merge/deploy is authorized.
+    """
+    if os.environ.get("COMPUTERNAME","").upper()!="YOGA6":
+        raise ValueError("BSA377_YOGA6_ONLY")
+    if (not isinstance(branch,str) or len(branch)>128
+        or not re.fullmatch(r"feature/[A-Za-z0-9_.-]{4,120}",branch)
+        or not isinstance(head,str) or
+        not re.fullmatch(r"[0-9a-f]{40}",head)):
+        raise ValueError("BSA377_UNTRUSTED_CANDIDATE_IDENTITY")
+    if not isinstance(worktree,Path):
+        raise ValueError("BSA377_UNTRUSTED_CANDIDATE_PATH")
+    location=worktree.resolve()
+    if (not location.is_relative_to((PRIVATE/"worktrees").resolve())
+        or location.is_symlink() or not location.is_dir()):
+        raise ValueError("BSA377_CANDIDATE_OUTSIDE_ISOLATED_WORKTREES")
+    with LongHorizonFlight():
+        with SingleFlight():
+            state=_read_state()
+            if (state.get("pendingBranch") or
+                state.get("ownerChildLifecycle")=="RUNNING"):
+                raise ValueError("BSA377_OWNER_ALREADY_HAS_PENDING_WORK")
+            base=_head()
+            if (_branch()!=MAIN_BRANCH or not _clean()
+                or _branch(location)!=branch or not _clean(location)
+                or _head(location)!=head or head==base):
+                raise ValueError("BSA377_UNCLEAN_OR_CHANGED_CANDIDATE")
+            owner_git=_ok(["git","rev-parse","--git-common-dir"])
+            candidate_git=_ok(["git","rev-parse","--git-common-dir"],
+                              cwd=location)
+            if Path(owner_git).resolve()!=Path(candidate_git).resolve():
+                raise ValueError("BSA377_FOREIGN_GIT_REPOSITORY_REJECTED")
+            if _run(["git","merge-base","--is-ancestor",base,head]).returncode:
+                raise ValueError("BSA377_REVIEWED_BRANCH_DIVERGED")
+            if not _approved_diff(base,head):
+                raise ValueError("BSA377_REVIEWED_DIFF_NOT_APPROVED")
+            if _hosted_ci(head,branch,min_runs=1)!="CI_SUCCESS":
+                raise ValueError("BSA377_EXACT_HOSTED_CI_NOT_GREEN")
+            # Recheck after remote I/O before checkpointing an immutable handoff.
+            if (_head()!=base or _head(location)!=head
+                or not _clean() or not _clean(location)):
+                raise ValueError("BSA377_CANDIDATE_CHANGED_DURING_REVIEW")
+            _update(state,"BSA377_CHAT_REVIEWED_CODE_QUEUED",
+                    pendingBranch=branch,pendingHead=head,
+                    devWorktree=str(location),
+                    developmentSource="GPT6_CHAT_REVIEWED",
+                    publicationAuthorized=False,
+                    reviewedBaseHead=base)
+            return state
 
 
 def _safe_last_log(state:dict[str,Any])->str:
@@ -1097,6 +1171,26 @@ def _codex_stage(state:dict[str,Any],*,repair:bool=False)->bool:
     return _finalize_staged_patch(state,branch=branch,worktree=worktree)
 
 
+def _development_stage(state:dict[str,Any],*,repair:bool=False)->bool:
+    """Keep non-model owner work separate from the optional Codex provider.
+
+    Recovery of known staged changes happens before model admission within
+    _codex_stage. If a new proof producer genuinely requires coding but the
+    optional model is rate-limited, record that dependency without treating
+    routine unattended verification as a failed job. A ChatGPT-reviewed
+    branch may still be registered and CI-promoted by the owner separately.
+    """
+    result=_codex_stage(state,repair=repair)
+    if (not result and
+        state.get("status")=="BSA288_OBSERVED_PROVIDER_BACKOFF"):
+        _update(state,"BSA377_REVIEWED_CODE_OR_MODEL_REQUIRED",
+                academicAcceptanceAdvanced=False,
+                nextEngineeringPath="REGISTER_VERIFIED_CHAT_CODE_OR_WAIT_PROVIDER",
+                providerRequiredForNewUnattendedProofProducer=True,
+                preexistingDeterministicRecoveryAttempted=True)
+    return result
+
+
 def cycle(*,codegen:bool=True)->dict[str,Any]:
     if os.environ.get("COMPUTERNAME","").upper()!="YOGA6":
         raise ValueError("BSA279_BOSLA_OWNER_YOGA6_ONLY")
@@ -1153,7 +1247,7 @@ def cycle(*,codegen:bool=True)->dict[str,Any]:
                 if ci=="CI_FAILED" and codegen:
                     _update(state,"BSA279_FAILED_CI_TARGETED_REPAIR_DISPATCHED",
                             pendingBranch=branch,failedCandidateHead=candidate)
-                    _codex_stage(state,repair=True)
+                    _development_stage(state,repair=True)
                 else:
                     _update(state,"BSA279_CANDIDATE_"+ci,
                             pendingBranch=branch)
@@ -1171,10 +1265,10 @@ def cycle(*,codegen:bool=True)->dict[str,Any]:
                     _update(state,
                         "BSA280_ACADEMIC_FAILURE_ISOLATED_CODE_REPAIR_DISPATCH",
                         academicFailure=issue)
-                    _codex_stage(state)
+                    _development_stage(state)
                 return state
             if codegen:
-                _codex_stage(state)
+                _development_stage(state)
             else:
                 _update(state,"BSA279_PERSISTENCE_SELFTEST_OWNER_OK",
                         lastOwnerHead=state.get("lastOwnerHead"))
@@ -1313,8 +1407,29 @@ def main(argv:list[str]|None=None)->int:
     group.add_argument("--long-horizon",action="store_true")
     group.add_argument("--status",action="store_true")
     group.add_argument("--lock-probe",action="store_true")
+    group.add_argument("--queue-reviewed-branch",metavar="BRANCH")
+    parser.add_argument("--reviewed-worktree")
+    parser.add_argument("--reviewed-head")
     parser.add_argument("--skip-codegen",action="store_true")
     args=parser.parse_args(argv)
+    if args.queue_reviewed_branch:
+        if not args.reviewed_worktree or not args.reviewed_head:
+            print(json.dumps({"status":"BSA377_MISSING_REVIEW_EVIDENCE"}))
+            return 2
+        try:
+            queued=register_reviewed_candidate(
+                branch=args.queue_reviewed_branch,
+                worktree=Path(args.reviewed_worktree),
+                head=args.reviewed_head)
+            print(json.dumps({
+                "status":queued["status"],
+                "reviewedHead":queued["pendingHead"],
+                "publicationAuthorized":False},sort_keys=True))
+            return 0
+        except (ValueError,OSError,subprocess.TimeoutExpired) as exc:
+            print(json.dumps({"status":"BSA377_REVIEWED_HANDOFF_REFUSED",
+                              "errorCode":str(exc)[:200]}))
+            return 2
     if args.status:
         print(json.dumps({"taskNames":PERSISTENT_TASKS,
                           "state":_read_state()},sort_keys=True))
@@ -1332,8 +1447,9 @@ def main(argv:list[str]|None=None)->int:
         if args.long_horizon:
             result=run_long_horizon(codegen=not args.skip_codegen)
             print(json.dumps(result,sort_keys=True))
-            return (0 if result["status"]==
-                    "BSA311_BOUNDED_HORIZON_CHECKPOINTED_FOR_NEXT_TRIGGER"
+            return (0 if result["status"] in (
+                    "BSA311_BOUNDED_HORIZON_CHECKPOINTED_FOR_NEXT_TRIGGER",
+                    "BSA377_PROVIDER_INDEPENDENT_CHECKPOINT")
                     else 2)
         outcome=cycle(codegen=not args.skip_codegen)
         print(json.dumps({"status":outcome.get("status"),
@@ -1344,7 +1460,9 @@ def main(argv:list[str]|None=None)->int:
                           "heartbeatAt":outcome.get("heartbeatAt")},sort_keys=True))
         # A retryable owner/CI block should not be silently reported as
         # scientific success. Task Scheduler will safely re-enter next tick.
-        return 0 if outcome.get("status","").startswith("BSA279_") else 2
+        return 0 if (outcome.get("status","").startswith("BSA279_")
+                     or outcome.get("status")==
+                        "BSA377_REVIEWED_CODE_OR_MODEL_REQUIRED") else 2
     except (ValueError,OSError,subprocess.TimeoutExpired) as exc:
         print(json.dumps({"status":"BSA279_PERSISTENCE_LAUNCH_FAILURE",
                           "errorCode":str(exc)[:400],
