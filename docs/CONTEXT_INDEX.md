@@ -1,5 +1,9 @@
 # Context index
 
+## 1 December 2026 - BSA378 Interactive 08 explanation equivalence A86
+
+GPT-6 selectively recovered an earlier unadopted A86 proof from the protected local snapshot, while preserving the newer BSA377 provider-independent scheduler code. The original Serway and canonical V36 partition are the acceptance basis. The complete three-language explanation is checked against exact independent conservation and external-force models and A85 prerequisite receipts. Hosted CI and authentic owner source-bound signed admission remain pending; baseline remains 84/429 accepted with 0/90 complete activity gates.
+
 ## 1 December 2026 - BSA377 non-Codex Bosla development handoff
 
 GPT-6 in this active ChatGPT conversation can author Bosla code directly on Yoga6 and register a separately reviewed, immutable, exact-CI-green branch for the scheduler to integrate. The unattended owner handles deterministic proofs, reviewed code, CI and known repairs without Codex. It cannot obtain background GPT-6 work merely from this chat. A genuine new proof handler without a model is recorded as pending, never as a false PASS or an unsafe Codex quota override. At authoring, 84/429 accepted and 0/90 full gates; exact hosted CI and normal owner acceptance pending.

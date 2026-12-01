@@ -377,6 +377,12 @@ from app_generator.runtime.v3_conservation_selection_answer_logic_meaning_academ
     admit_conservation_selection_answer_logic_meaning,
     verify_conservation_selection_answer_logic_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_selection_explanation_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_SELECTION_EXPLANATION_MEANING_COUNT,
+    _FRONTIER as _CONSERVATION_SELECTION_EXPLANATION_MEANING_FRONTIER,
+    admit_conservation_selection_explanation_meaning,
+    verify_conservation_selection_explanation_meaning_across_git_heads,
+)
 from app_generator.validation.section91_momentum_magnitude_ranking_explanation_meaning_proof import (
     _MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
 )
@@ -1378,12 +1384,25 @@ def advance_all_eligible_academic_actions(
             raise ValueError("BSA375_A85_CANNOT_BYPASS_A84_PREDECESSOR_CHAIN")
         if needs_admission:
             journal.append("SIGNED_AND_INDEPENDENTLY_READ_A85_INTERACTIVE08_ANSWER_LOGIC_TRILINGUAL_MEANING")
+        selection_explanation_path = private / "long-horizon-development" / _CONSERVATION_SELECTION_EXPLANATION_MEANING_FRONTIER
+        needs_admission = not (selection_explanation_path.exists() or selection_explanation_path.is_symlink())
+        if needs_admission:
+            selection_explanation = admit_conservation_selection_explanation_meaning(private=private)
+        else:
+            selection_explanation = verify_conservation_selection_explanation_meaning_across_git_heads(private=private)
+        validate_independent_stage(
+            result=selection_explanation, head=head, expected_count=_CONSERVATION_SELECTION_EXPLANATION_MEANING_COUNT,
+        )
+        if selection_explanation["acceptedAcademicTaskIds"][:-1] != selection_logic["acceptedAcademicTaskIds"]:
+            raise ValueError("BSA378_A86_CANNOT_BYPASS_A85_PREDECESSOR_CHAIN")
+        if needs_admission:
+            journal.append("SIGNED_AND_INDEPENDENTLY_READ_A86_INTERACTIVE08_EXPLANATION_TRILINGUAL_MEANING")
         return {
-            "status":"BSA375_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
+            "status":"BSA378_ALL_CURRENTLY_ELIGIBLE_ACADEMIC_ACTIONS_EXECUTED",
             "currentGitHead":head,
             "actionsExecuted":journal,
-            "academicProofTasksAccepted":selection_logic["independentlyAcceptedAcademicTasks"],
-            "fullAcademicProofTasksStillOpen":selection_logic["fullAcademicTasksStillOpen"],
+            "academicProofTasksAccepted":selection_explanation["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":selection_explanation["fullAcademicTasksStillOpen"],
             "pendingMcqDistractorScienceTasks":0,
             "completeAcademicProofGatesStillOpen":90,
             "academicActivityPASS":0,
@@ -1399,7 +1418,7 @@ def advance_all_eligible_academic_actions(
                 "INTERACTIVE07_ANSWER_LOGIC":_MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
             },
             "nextSafeDevelopmentFrontier":
-                "INTERACTIVE08_CONSERVATION_SELECTION_EXPLANATION_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
+                "INTERACTIVE09_MECHANICS_MODELS_PROMPT_TRILINGUAL_MEANING_PROOF_PRODUCER_REQUIRED",
             "nextFrontierRequiresNewReviewedExecutableScienceProducers":True,
             "newProviderCalls":0,
             "newOutsideSourcePdfs":0,
