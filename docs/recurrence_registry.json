@@ -16380,6 +16380,114 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, rebuild signed V36 if required, verify A83 and reprove the original Serway prompt against signed partition seventeen. Admit A84 and independently read back both code heads. Continue with Interactive 08 answer-logic equivalence. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-375",
+      "class": "interactive08_conservation_selection_answer_logic_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-374",
+        "BSA-20261129-329",
+        "BSA-20261201-366"
+      ],
+      "differenceFromLinkedIncident": "A84 proves prompt equivalence. A85 interprets the distinct complete answer logic, including the Newton law substitutions, the isolated pair versus individual scope, and the difference between the momentum value and its instantaneous derivative. It requires the canonical answer-logic row in signed V36 partition seventeen.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_conservation_selection_answer_logic_meaning_academic_admission.py",
+        "triggerMarker": "BSA375_V36_CONSERVATION_SELECTION_ANSWER_LOGIC_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_conservation_selection_answer_logic_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_conservation_selection_answer_logic_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_conservation_selection_answer_logic_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_localized_logic_derives_all_four_claims"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_variable_contact_separates_force_value_rate_and_total_conservation"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_localized_law_equation_and_polarity_drift_fail"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_extraction_premises_and_exact_dynamics_cannot_be_substituted"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_source_drift_after_prompt_reproof_fails_closed"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_prompt_alias_cannot_substitute_for_answer_logic"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_a84_identity_and_interrupted_restart_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_current_signed_explanation_substitution_falls_back_to_a84"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_receipt_rehash_cannot_change_derived_force_claim"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_a85_readback_and_horizon_requires_a84"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_partition_reprove_a85"
+        },
+        {
+          "path": "tests/test_v137_conservation_selection_answer_logic_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a85_equivalence_row"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI and independently verified A84, reopen the original Serway PDF and reprove the canonical answer-logic row in signed V36 partition seventeen. Admit A85 and independently read back both code heads. Continue with Interactive 08 explanation equivalence. All 90 full activity gates stay open."
     }
   ]
 }

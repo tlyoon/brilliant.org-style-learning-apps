@@ -230,6 +230,11 @@ from app_generator.runtime.v3_conservation_selection_prompt_meaning_academic_adm
     _FRONTIER as _CONSERVATION_SELECTION_PROMPT_MEANING_FRONTIER,
     verify_conservation_selection_prompt_meaning_across_git_heads,
 )
+from app_generator.runtime.v3_conservation_selection_answer_logic_meaning_academic_admission import (
+    _COUNT as _CONSERVATION_SELECTION_ANSWER_LOGIC_MEANING_COUNT,
+    _FRONTIER as _CONSERVATION_SELECTION_ANSWER_LOGIC_MEANING_FRONTIER,
+    verify_conservation_selection_answer_logic_meaning_across_git_heads,
+)
 from app_generator.validation.section91_momentum_magnitude_ranking_explanation_meaning_proof import (
     _MAGNITUDE_RANKING_ANSWER_LOGIC_ISOLATION,
 )
@@ -2512,7 +2517,39 @@ def main() -> int:
             "verifiedAcademicProofTaskIds":ids,
             "academicConservationSelectionPromptMeaningReceiptSha256":
                 selection_prompt["conservationSelectionPromptMeaningReceiptSha256"],
-            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE08_CONSERVATION_SELECTION_ANSWER_LOGIC_TRILINGUAL_MEANING",
+            "nextUnfinishedDevelopmentAction":"ADMIT_A85_SOURCE_BOUND_INTERACTIVE08_ANSWER_LOGIC_TRILINGUAL_MEANING",
+            "nextActionStatus":"A85_ORIGINAL_SOURCE_OWNER_ADMISSION_REQUIRED",
+            "publicationAuthorized":False,
+        })
+    selection_logic_path = private / "long-horizon-development" / _CONSERVATION_SELECTION_ANSWER_LOGIC_MEANING_FRONTIER
+    if selection_logic_path.exists() or selection_logic_path.is_symlink():
+        try:
+            selection_logic = verify_conservation_selection_answer_logic_meaning_across_git_heads(private=private)
+            validate_independent_stage(
+                result=selection_logic, head=outcome["gitHead"],
+                expected_count=_CONSERVATION_SELECTION_ANSWER_LOGIC_MEANING_COUNT,
+            )
+            ids = selection_logic["acceptedAcademicTaskIds"]
+            if (outcome["academicProofTasksAccepted"] != _CONSERVATION_SELECTION_PROMPT_MEANING_COUNT
+                    or ids[:-1] != outcome.get("verifiedAcademicProofTaskIds")):
+                raise ValueError("BSA375_A85_CANNOT_BYPASS_A84_PREDECESSOR_CHAIN")
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
+            print(json.dumps({
+                "status":"BOSLA_CONSERVATION_SELECTION_ANSWER_LOGIC_MEANING_FRONTIER_UNTRUSTED",
+                "errorClass":type(exc).__name__,
+                "academicProofAcceptanceEstablished":False,
+                "publicationAuthorized":False,
+            }, sort_keys=True))
+            return 2
+        outcome.update({
+            "status":"BOSLA_LONG_HORIZON_CONSERVATION_SELECTION_ANSWER_LOGIC_MEANING_REVERIFIED",
+            "academicAcceptancesSource":"SOURCE_BOUND_INDEPENDENT_ORIGINAL_SERWAY_TASK_RECEIPTS",
+            "academicProofTasksAccepted":selection_logic["independentlyAcceptedAcademicTasks"],
+            "fullAcademicProofTasksStillOpen":selection_logic["fullAcademicTasksStillOpen"],
+            "verifiedAcademicProofTaskIds":ids,
+            "academicConservationSelectionAnswerLogicMeaningReceiptSha256":
+                selection_logic["conservationSelectionAnswerLogicMeaningReceiptSha256"],
+            "nextUnfinishedDevelopmentAction":"PROVE_INTERACTIVE08_CONSERVATION_SELECTION_EXPLANATION_TRILINGUAL_MEANING",
             "nextActionStatus":"NEW_SOURCE_SPECIFIC_PROOF_PRODUCER_REQUIRED",
             "publicationAuthorized":False,
         })

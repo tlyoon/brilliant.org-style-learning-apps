@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-374 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-375 | ACTIVE
+
+> 1 DEC BSA375 implements A85 for Interactive 08 answer-logic equivalence in English, Malay and Chinese. Exact varying-contact models and an external-force control distinguish individual momentum change, conservation of a nonzero pair total and the instantaneous momentum derivative. The frozen owner candidate matched the canonical answer-logic row in signed V36 partition seventeen. Windows denied the original PDF read. Exact hosted CI, independently verified A84, original-source reproof and signed A85 admission and readback are pending. All 90 full activity gates stay open.
 
 > 1 DEC BSA374 implements A84 for Interactive 08 prompt equivalence in English, Malay and Chinese. Exact momentum models derive both correct selections and disprove both alternatives. Admission requires independently verified A83, the original Serway PDF and the canonical prompt row in signed V36 partition seventeen. The frozen owner candidate matched that row. Windows denied access during the original-source reproof. Exact hosted CI and signed owner admission and readback are pending. Interactive 08 answer-logic equivalence follows verified A84. All 90 full activity gates stay open.
 

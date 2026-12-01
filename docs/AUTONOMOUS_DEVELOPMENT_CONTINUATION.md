@@ -1,3 +1,9 @@
+## BSA375 A85 Interactive 08 conservation selection answer-logic equivalence
+
+The producer interprets each complete English, Malay and Chinese answer. It reopens the original Serway source and rederives the isolated-pair scenario bound to A84. Symbolic momentum-rate coefficients and exact varying-contact trajectories derive mutual-force cancellation and the conservation of a nonzero system total while both individual momenta change. Coasting and an external-force control test the scope of conservation. The exact instantaneous and mean rates differ, and the SI dimensions distinguish force from momentum.
+
+Normal admission independently verifies A84 and the canonical answer-logic equivalence row in signed V36 partition seventeen. It recomputes the witness at the origin and current code heads. The frozen owner candidate matched the signed row. The opt-in read-only original-source test `test_original_serway_and_signed_partition_reprove_a85` uses `BOSLA_OWNER_ACADEMIC_TESTS=1` on Yoga6. Windows denied the PDF read in the snapshot. Exact hosted CI, original-source reproof, signed admission and independent readback are pending. Interactive 08 explanation equivalence is the next distinct task. All 90 full activity gates stay open.
+
 ## BSA374 A84 Interactive 08 conservation selection prompt equivalence
 
 The producer checks each complete localized instruction and the four choices it refers to. It derives the rate of total momentum from Newton's second and third laws. Exact isolated, reversed, coasting and externally forced models distinguish the momenta of individual pucks from the total. The force at contact can be nonzero when the puck's instantaneous momentum is zero, and the two quantities have different SI dimensions.
