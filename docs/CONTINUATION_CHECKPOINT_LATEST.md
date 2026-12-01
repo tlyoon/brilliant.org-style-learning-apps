@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-377 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261201-378 | ACTIVE
+> 1 DEC BSA378 recovers the independently source-bound A86 Interactive 08 explanation equivalence producer for EN/MS/ZH from the previously unadopted coding snapshot, with exact contact-force/impulse models and original Serway Pitfall Prevention 9.1. Only the three new source/test files and four reviewed A86 wiring files were selectively adopted; all BSA377 provider-independent scheduler safety remains. Local fault-injection, exact hosted CI, owner original-textbook reproof and independent 85/429 admission pending. Full activity gates 0/90.
+
 > 1 DEC BSA377 provider-independent Bosla development: GPT-6 in this ChatGPT session authored a guarded verified-branch queue for use by the normal Yoga6 owner; Codex backoff no longer marks deterministic checks as a failed development run. Only a clean same-Git descendant, explicit SHA, approved diff and exact green hosted CI can be queued. No fabricated science, paid model bypass, ChatGPT background worker or public deployment. At authoring, signed science remains 84/429; complete activity gates 0/90. Hosted CI, owner promotion and normal restart pending.
 
 
