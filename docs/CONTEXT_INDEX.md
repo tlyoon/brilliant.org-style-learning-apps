@@ -1,5 +1,9 @@
 # Context index
 
+## 2 December 2026 - BSA384 Dell autonomous recovery and integration
+
+The distinct Dell-only scheduled controller upgrades to scripts.bosla_dell115_recovery_runner. After exact-head core evidence/CI verification, the reviewed static source SHA-pinned recipe repairs missing original Serway A88 preflight wiring in an isolated Git worktree; runs tests, recurrence contract, lint and content; opens a private PR, requires green push and PR hosted CI plus unchanged development base before merging. Non-Codex, no public release, no false signed acceptance. Unknown source-specific code must be genuinely authored then independently checked, not converted into PASS by a scheduler. Safe tasks continue after isolated failures.
+
 ## 2 December 2026 - BSA383 Dell-115 CI waiting and signed history liveness
 
 The new Dell-115 no-Codex scheduled task was installed and run. Its first attempt found new exact-head CI in progress, not a failed coding operation. BSA383 makes CI-pending an exit-zero scheduled state and extends bounded long-source verification with a 35-minute task limit. A successful historical 86-task scientific readback can only be reused for the same exact green code head if all 165 signed-frontier JSON bytes remain unchanged; the true old owner proof head is preserved, not falsely assigned current development SHA. No independent A88 owner admission yet, 86/429 accepted and 0/90 full activity gates.
