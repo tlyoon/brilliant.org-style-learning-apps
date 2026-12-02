@@ -42,7 +42,7 @@ _ALLOWED_REVIEWED_PATHS = (
     "scripts/", "tests/", "docs/",
 )
 _FORBIDDEN_NAMES = (".env", "token", "credential", "secret", ".key", "source.pdf")
-_RUNNING_TIMEOUT = 170
+_RUNNING_TIMEOUT = 1500
 
 
 class SafetyStop(Exception):
@@ -252,7 +252,28 @@ def _owner_evidence_preflight() -> str:
     return "BSA382_SIGNED_OWNER_HISTORY_PRESENT"
 
 
-def _run_science_readback() -> tuple[str, int | None]:
+def _history_fingerprint() -> str:
+    """Bounded read-only digest of durable signed-frontier inventory.
+
+    This caches an *already successful* independent readback on the same
+    reviewed code head. Any edit, addition or deletion in the signed frontier
+    invalidates the cache and forces a new full original-Serway verification.
+    """
+    from hashlib import sha256
+    root = PRIVATE / "long-horizon-development"
+    paths = sorted(root.glob("*.json"))
+    if not 100 <= len(paths) <= 300 or root.is_symlink():
+        raise SafetyStop("BSA383_SIGNED_FRONTIER_INVENTORY_INCOMPLETE")
+    digest = sha256()
+    for file in paths:
+        if file.is_symlink() or not file.is_file() or file.stat().st_size > 16000:
+            raise SafetyStop("BSA383_UNSAFE_SIGNED_FRONTIER_FILE")
+        digest.update(file.name.encode("utf8"))
+        digest.update(file.read_bytes())
+    return digest.hexdigest()
+
+
+def _run_science_readback() -> tuple[str, int, str]:
     # The existing tool is a verifier, NOT the owner signer. Its source+SHA
     # evidence must never be treated as accepted if the CLI returns nonzero.
     raw = _run([sys.executable, "-B", "-m", "scripts.show_bosla_long_horizon"],
@@ -275,7 +296,10 @@ def _run_science_readback() -> tuple[str, int | None]:
         or payload.get("academicActivityPASS") != 0
         or payload.get("publicationAuthorized") is not False):
         raise SafetyStop("BSA382_INDEPENDENT_SIGNED_READBACK_NOT_TRUSTED")
-    return ("BSA382_INDEPENDENT_OWNER_SCIENCE_READBACK_PASS", count)
+    verified_head = payload.get("gitHead")
+    if not isinstance(verified_head, str) or not SHA40.fullmatch(verified_head):
+        raise SafetyStop("BSA383_ACADEMIC_READBACK_HEAD_UNVERIFIED")
+    return ("BSA382_INDEPENDENT_OWNER_SCIENCE_READBACK_PASS", count, verified_head)
 
 
 def _run_code_regressions() -> str:
@@ -392,12 +416,24 @@ def _one_cycle() -> dict:
             evidence = _owner_evidence_preflight() if source == "BSA382_ORIGINAL_SOURCE_VERIFIED" else source
             signed = state.get("academicCountConfirmedOnDell")
             if evidence == "BSA382_SIGNED_OWNER_HISTORY_PRESENT":
-                science, actual_count = _run_science_readback()
-                if (signed is not None and actual_count < signed):
-                    raise SafetyStop("BSA382_SIGNED_PROGRESS_REGRESSED")
-                signed = actual_count
-                state["academicCountConfirmedOnDell"] = actual_count
-                state["lastSignedHead"] = head
+                receipt_fingerprint = _history_fingerprint()
+                prior_verified = (
+                    state.get("lastSignedReadbackForCodeHead") == head
+                    and state.get("lastSignedEvidenceFingerprint") == receipt_fingerprint
+                    and type(state.get("academicCountConfirmedOnDell")) is int
+                )
+                if prior_verified:
+                    science = "BSA383_PREVIOUS_INDEPENDENT_READBACK_UNCHANGED"
+                else:
+                    science, actual_count, signed_head = _run_science_readback()
+                    if signed is not None and actual_count < signed:
+                        raise SafetyStop("BSA382_SIGNED_PROGRESS_REGRESSED")
+                    signed = actual_count
+                    state["academicCountConfirmedOnDell"] = actual_count
+                    state["lastSignedHead"] = signed_head
+                    state["lastSignedReadbackForCodeHead"] = head
+                    state["lastSignedEvidenceFingerprint"] = receipt_fingerprint
+                    state["lastDeepSignedReadbackAt"] = utcnow()
             else:
                 science = evidence
             state.update({
@@ -408,6 +444,8 @@ def _one_cycle() -> dict:
                 "nextAction": (
                     "TRANSFER_AND_INDEPENDENTLY_VERIFY_86_SIGNED_RECEIPTS"
                     if signed is None else
+                    "REBUILD_ORIGINAL_SOURCE_OWNER_AT_CURRENT_GIT_HEAD_FOR_A88"
+                    if state.get("lastSignedHead") != head else
                     "EXECUTE_EXACT_HEAD_SOURCE_BOUND_OWNER_ADMISSION_IF_ELIGIBLE"
                 ),
                 "unattendedModelCodingActive": False, "codexAllowed": False,
@@ -442,7 +480,12 @@ def main(argv: list[str] | None = None) -> int:
         result = {"contract": "BSA382_DELL115_NO_CODEX", "state": exc.code,
                   "codexAllowed": False, "unattendedModelCodingActive": False}
     print(json.dumps(result, sort_keys=True))
-    return 0 if result["state"] == "BSA382_ACTIVE_DETERMINISTIC_ENGINEERING_NO_CODEX" else 2
+    # CI running is an expected dependency, not a failed scheduler cycle.
+    return 0 if result["state"] in (
+        "BSA382_ACTIVE_DETERMINISTIC_ENGINEERING_NO_CODEX",
+        "BSA382_EXACT_HOSTED_CI_RUNNING",
+        "BSA382_EXACT_HOSTED_CI_NOT_YET_OBSERVED",
+    ) else 2
 
 
 if __name__ == "__main__":

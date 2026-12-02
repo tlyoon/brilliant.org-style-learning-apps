@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261202-382 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261202-383 | ACTIVE
+
+> 2 DEC BSA383 after real Dell scheduled launch: expected hosted-CI pending is a nonfailure exit-zero state; signed 86-task original source readback can run longer than earlier 170-s child timeout and is now bounded up to 1500 s. Cache one successful independent original-Serway proof readback only for same exact CI-green code SHA and unchanged digest of every signed frontier JSON, preserving original source-proof head rather than relabelling it as the newer development head. 86/429 and 0/90 remain authoritative pending genuine A88 current-head admission; no Codex or public release.
 
 > 2 DEC BSA382: Dell-115 owner explicitly requires unattended Bosla engineering without Codex. Bounded scripts.bosla_dell115_no_codex_controller plus separate Dell logon/15-minute scheduled task; exact Dell host, clean local Git, both CI required, deterministic regression, original SHA source, independent scientific readback and explicitly approved private PR integration. Durable cycle history/singleflight, no Codex or public deployment, no fabricated model coding. Existing 86/429 remains pending source-bound history migration and owner A88 readback; all 90 complete gates open.
 

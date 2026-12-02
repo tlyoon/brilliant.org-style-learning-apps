@@ -19,3 +19,7 @@ No Codex, external PDF downloading, unapproved paid provider, fabricated model r
 ## BSA382 unattended engineering activation
 
 Install separate Dell task via scripts/install_bosla_dell115_no_codex.ps1 -Install. Use -RunNow and -Status to inspect. Logs under local app data Microvid/BoslaDell115NoCodex/state.json, history.jsonl and next-work.json. Every 15 minutes and at logon; singleflight. No Codex or unattended GPT-6 coding API is used. Deterministic owner can validate already eligible science and merge explicitly reviewed code after both CI checks. No new academic acceptance without original signed evidence. Yoga6 86/429 remains authoritative until authenticated migration.
+
+## BSA383 live task and source-check liveness
+
+Task installed and first launched on Dell-115 at 09:35 MYT 2 Dec 2026. Exact hosted CI was still running, correctly blocking scientific admission. BSA383 recognizes ordinary CI-pending as nonfailure and bounds full original 86-task source proof readback to 1500 s; signed evidence digest cache only after independent readback success, never invents the latest code-head signature. Historical 86/429 held, no Codex, no release.
