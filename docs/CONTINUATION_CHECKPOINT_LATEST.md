@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261202-384 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261203-385 | ACTIVE
+
+> BSA385 (3 Dec): A completed BSA384 fix is now followed by a bounded source-bound next-task dispatcher instead of a permanent idle loop. It independently reproduces exact A88 and both Interactive09 EN/MS/ZH hint-science previews at original Serway SHA, preserves authenticated previous 86/429 receipts, records durable head+frontier fingerprint, tests negative physics and translation mutations, and continues independent eligible work. Formal admission requires fresh signed V36 owner readback; unattended non-Codex model author is not configured on Dell, so novel proof code is an explicit dependency. No Codex, paid provider, public release or false academic PASS.
 
 > BSA384 2 DEC: Dell-115 long-horizon controller now incorporates history-first repair runner. Core verifies original source, signed science, clean git and exact CI; reviewed SHA-pinned A88 code repair recipe auto creates isolated worktree, runs tests and recurrence/lint/content, pushes private PR, waits for BOTH exact CI checks, merges only with unchanged base, then resumes postmerge verification. Known failures fingerprinted, independent lanes continue, source failures quarantined. No Codex, paid provider or public deployment; 86/429 unchanged until new-head authentic admission. Novel source-specific proof producers need genuine authoring, not invented model output.
 

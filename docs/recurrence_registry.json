@@ -17106,6 +17106,71 @@
       ],
       "lastValidatedDate": "2026-12-02",
       "nextAction": "After source tests and exact-hosted CI, integrate BSA384 in private development branch and guarded -Upgrade Dell task. The runner produces a pinned A88 code-repair PR using an isolated worktree, real tests, exact push+PR hosted CI and unchanged base, then merges non-public development only and verifies post-merge CI. Preserve signed 86/429, 0/90 complete gates until separate exact-head V36 rebuild and A88 admission. Unknown proofs still require genuine non-Codex author and independent source verification."
+    },
+    {
+      "id": "BSA-20261203-385",
+      "class": "unattended_dell_successful_auto_repair_becomes_terminal_no_next_source_task",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-384",
+        "BSA-20261202-383",
+        "BSA-20261202-381"
+      ],
+      "differenceFromLinkedIncident": "The initial Dell BSA384 approved A88 source preflight patch was automatically prepared, tested and integrated as PR231, but after terminal REPAIR_COMPLETED the core owner ran more than fifty verification-only cycles and the signed count remained 86/429. Introduce persistent next-task selection after every successful cycle. Execute independently proved original-Serway hint science; save a per-head per-evidence checkpoint and avoid repeated false progress. Continue independent tasks while V36 and non-Codex model backend are unavailable; never bypass science signatures.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_next_task_dispatch.py",
+        "triggerMarker": "BSA385_PERSISTENT_NEXT_TASK_QUEUE_V1",
+        "remedyMarker": "BSA385_NEW_SOURCE_BOUND_PROOFS_REPRODUCED_NO_ACADEMIC_ADMISSION",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_recovery_runner.py",
+            "marker": "next_result=dispatch_next_tasks()"
+          },
+          {
+            "path": "scripts/bosla_dell115_next_task_dispatch.py",
+            "marker": "def dispatch_next_tasks() -> dict[str,Any]:"
+          },
+          {
+            "path": "app_generator/validation/section91_mechanics_models_hints_meaning_proof.py",
+            "marker": "def independently_prove_mechanics_models_hints_meaning("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa385_interactive09_hints_meaning.py",
+          "kind": "python",
+          "marker": "test_negative_meaning_mutations_rejected_for_every_language"
+        },
+        {
+          "path": "tests/test_bsa385_interactive09_hints_meaning.py",
+          "kind": "python",
+          "marker": "test_source_bound_independent_rational_newton_and_energy_model"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_executes_three_and_resumes_without_faking_progress"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_a88_failure_isolates_only_dependent_work"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_authoritative_source_and_readback_preflight_is_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_recovery_runner_runs_dispatch_after_approved_repair"
+        }
+      ],
+      "lastValidatedDate": "2026-12-03",
+      "nextAction": "Run GitHub exact head push+PR CI on BSA385 and integrate into existing nonpublic Dell development branch only if independently verified. Already-upgraded scheduled runner automatically dispatches three genuine original-source not-admitted proof previews (A88 and Interactive09 hints/0 and hints/1) at the verified code head; persist fingerprints to avoid re-reporting them as new. Formal scientific task count stays at independently signed 86/429 until exact current-head V36 signed owner reconstruction and A88 admission. Unbounded GPT-6 code authorship while ChatGPT is not running is not operational: no authorized non-Codex model backend or key is configured."
     }
   ]
 }

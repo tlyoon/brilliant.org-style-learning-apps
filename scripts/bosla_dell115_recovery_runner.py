@@ -14,6 +14,7 @@ import sys
 
 from scripts import bosla_dell115_no_codex_controller as owner
 from scripts.bosla_dell115_autorepair import RepairStop, tick, isolate_unresolved_blocker
+from scripts.bosla_dell115_next_task_dispatch import DispatchStop, dispatch_next_tasks
 
 
 def main() -> int:
@@ -35,6 +36,21 @@ def main() -> int:
         result = tick()
         owner._atomic_json(owner.STATUS_DIR/"bsa384-last-repair.json",result)
         print(json.dumps(result,sort_keys=True))
+        # BSA385: completed repair is NOT the end of development. Execute
+        # all independently eligible scientific proof producers immediately;
+        # quarantine only unavailable owner/model-dependent acceptance.
+        try:
+            next_result=dispatch_next_tasks()
+            owner._atomic_json(owner.STATUS_DIR/"bsa385-last-dispatch.json",next_result)
+            print(json.dumps(next_result,sort_keys=True))
+        except (DispatchStop,owner.SafetyStop) as exc:
+            owner._atomic_json(owner.STATUS_DIR/"bsa385-last-dispatch.json",{
+                "status":"BSA385_DISPATCH_BLOCKER_ISOLATED",
+                "errorCode":exc.code,
+                "academicAcceptanceAdvanced":False,
+                "publicationAuthorized":False,
+            })
+            return 3
         return 0
     except (RepairStop, owner.SafetyStop) as exc:
         code = exc.code

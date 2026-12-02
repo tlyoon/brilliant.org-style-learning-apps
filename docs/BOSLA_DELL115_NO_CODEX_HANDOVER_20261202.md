@@ -27,3 +27,7 @@ Task installed and first launched on Dell-115 at 09:35 MYT 2 Dec 2026. Exact hos
 ## BSA384 automatic reviewed repair
 
 After BSA384 has two green hosted CI checks and is privately merged, installer -Upgrade replaces only the scheduled task action with python -B -m scripts.bosla_dell115_recovery_runner. Other task triggers unchanged. It uses the immutable reviewed SHA-pinned A88 proof wiring recipe, separate worktree, local fault/regression tests, GitHub push+PR CI and unmodified-base merge guard. Private states: bsa384-repair.json, bsa384-last-repair.json, bsa384-blocker.json and bsa384-repair-history.jsonl. Never invoke Codex, paid provider, public main or academic acceptance without signed source proof.
+
+## BSA385 verified continuation (3 December)
+
+BSA384 PR231 closed, but no subsequent science task was automatically selected. The upgraded Dell runner now invokes BSA385 next-task dispatch after core owner and repair, using original Serway, exact V20 candidate and signed 86 history. Current independent eligible tasks: A88 source reproof and two Interactive09 localized hints (separate IDs). Per-head signed-inventory-scoped checkpoints; never repeat completed tasks as new progress, quarantine failed proofs and continue unrelated work. Formal acceptance requires full exact-head V36 owner rebuild. No configured non-Codex AI coding backend exists; scientific new-code creativity remains blocked until an authorized generator is connected.
