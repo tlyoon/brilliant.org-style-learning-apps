@@ -23,3 +23,7 @@ Install separate Dell task via scripts/install_bosla_dell115_no_codex.ps1 -Insta
 ## BSA383 live task and source-check liveness
 
 Task installed and first launched on Dell-115 at 09:35 MYT 2 Dec 2026. Exact hosted CI was still running, correctly blocking scientific admission. BSA383 recognizes ordinary CI-pending as nonfailure and bounds full original 86-task source proof readback to 1500 s; signed evidence digest cache only after independent readback success, never invents the latest code-head signature. Historical 86/429 held, no Codex, no release.
+
+## BSA384 automatic reviewed repair
+
+After BSA384 has two green hosted CI checks and is privately merged, installer -Upgrade replaces only the scheduled task action with python -B -m scripts.bosla_dell115_recovery_runner. Other task triggers unchanged. It uses the immutable reviewed SHA-pinned A88 proof wiring recipe, separate worktree, local fault/regression tests, GitHub push+PR CI and unmodified-base merge guard. Private states: bsa384-repair.json, bsa384-last-repair.json, bsa384-blocker.json and bsa384-repair-history.jsonl. Never invoke Codex, paid provider, public main or academic acceptance without signed source proof.

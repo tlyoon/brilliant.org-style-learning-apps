@@ -17031,6 +17031,81 @@
       ],
       "lastValidatedDate": "2026-12-02",
       "nextAction": "On CI-green Dell development head run bounded full independent signed Serway readback, cache only on exact code head plus changed-file-detecting signed frontier digest, preserve original owner proof head and 86/429 baseline, and do not count A88 until separate current-head signing. Expected CI running is not a scheduled task failure. The verified long horizon remains non-Codex and requires explicit non-Codex model backend for new code authoring."
+    },
+    {
+      "id": "BSA-20261202-384",
+      "class": "dell115_known_blocker_auto_fix_fault_injection_verification_reviewed_code_pr_and_private_integration",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-382",
+        "BSA-20261202-383",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "The BSA382/BSA383 unattended Dell controller recovered from transient failures and checked the same green Git SHA 20 times but passively reported exact-head A88 rebuilding without dispatching a verified repair producer, generating a tested code patch or reconciling a CI-green PR. This fix includes an immutable source-bound code-repair recipe and a separate runner with automatic private PR integration. Unknown scientific code remains explicitly unresolved until independently authored and verified.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_autorepair.py",
+        "triggerMarker": "BSA384_A88_INDEPENDENT_PREFLIGHT_WIRING",
+        "remedyMarker": "BSA384_REPAIR_COMPLETED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_autorepair.py",
+            "marker": "def tick() -> dict[str,Any]:"
+          },
+          {
+            "path": "scripts/bosla_dell115_recovery_runner.py",
+            "marker": "result = tick()"
+          },
+          {
+            "path": "scripts/install_bosla_dell115_no_codex.ps1",
+            "marker": "BSA384_CONTROLLER_AUTOREPAIR_TASK_UPGRADED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_pinned_reviewed_code_change_exact_and_only_one_hunk"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_failure_to_test_never_pushes_or_merges_patch"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_ci_not_complete_cannot_merge_even_if_pr_is_mergeable"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_private_merge_succeeds_only_after_both_green_and_base_exact"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_same_transient_is_one_bounded_family_and_other_lanes_continue"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_quarantined_source_never_claims_other_lanes_or_academic_acceptance"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_resume_exact_previously_interrupted_patch_retests_before_commit"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_resume_tampered_patch_is_quarantined_without_resetting_worktree"
+        }
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "After source tests and exact-hosted CI, integrate BSA384 in private development branch and guarded -Upgrade Dell task. The runner produces a pinned A88 code-repair PR using an isolated worktree, real tests, exact push+PR hosted CI and unchanged base, then merges non-public development only and verifies post-merge CI. Preserve signed 86/429, 0/90 complete gates until separate exact-head V36 rebuild and A88 admission. Unknown proofs still require genuine non-Codex author and independent source verification."
     }
   ]
 }

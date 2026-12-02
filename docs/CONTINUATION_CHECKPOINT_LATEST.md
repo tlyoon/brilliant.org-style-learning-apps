@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261202-383 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261202-384 | ACTIVE
+
+> BSA384 2 DEC: Dell-115 long-horizon controller now incorporates history-first repair runner. Core verifies original source, signed science, clean git and exact CI; reviewed SHA-pinned A88 code repair recipe auto creates isolated worktree, runs tests and recurrence/lint/content, pushes private PR, waits for BOTH exact CI checks, merges only with unchanged base, then resumes postmerge verification. Known failures fingerprinted, independent lanes continue, source failures quarantined. No Codex, paid provider or public deployment; 86/429 unchanged until new-head authentic admission. Novel source-specific proof producers need genuine authoring, not invented model output.
 
 > 2 DEC BSA383 after real Dell scheduled launch: expected hosted-CI pending is a nonfailure exit-zero state; signed 86-task original source readback can run longer than earlier 170-s child timeout and is now bounded up to 1500 s. Cache one successful independent original-Serway proof readback only for same exact CI-green code SHA and unchanged digest of every signed frontier JSON, preserving original source-proof head rather than relabelling it as the newer development head. 86/429 and 0/90 remain authoritative pending genuine A88 current-head admission; no Codex or public release.
 
