@@ -1,5 +1,9 @@
 # Context index
 
+## 2 December 2026 - BSA383 Dell-115 CI waiting and signed history liveness
+
+The new Dell-115 no-Codex scheduled task was installed and run. Its first attempt found new exact-head CI in progress, not a failed coding operation. BSA383 makes CI-pending an exit-zero scheduled state and extends bounded long-source verification with a 35-minute task limit. A successful historical 86-task scientific readback can only be reused for the same exact green code head if all 165 signed-frontier JSON bytes remain unchanged; the true old owner proof head is preserved, not falsely assigned current development SHA. No independent A88 owner admission yet, 86/429 accepted and 0/90 full activity gates.
+
 ## 2 December 2026 - BSA382 unattended Dell-115 engineering controller
 
 Separate Dell-only no-Codex Windows scheduled task dispatches scripts.bosla_dell115_no_codex_controller --once. Exact host/path, clean Git, green push+PR CI, deterministic tests, source SHA, original signed readback and explicitly reviewed private development PR integration; durable JSON checkpoint/log and singleflight lock. It records missing scientific code producers, never fabricates an unattended GPT-6 coding session. Accepted science remains 86/429 until signed evidence migration, all complete gates 0/90.

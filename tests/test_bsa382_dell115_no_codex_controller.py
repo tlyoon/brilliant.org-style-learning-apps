@@ -134,6 +134,61 @@ class GuardedDellNoCodex(TestCase):
             self.assertEqual(len((self.temp/"history.jsonl").read_text().splitlines()),2)
 
 
+    def test_ci_running_is_normal_zero_exit_status(self):
+        with patch.object(owner,"_one_cycle",return_value={
+            "state":"BSA382_EXACT_HOSTED_CI_RUNNING",
+            "codexAllowed":False
+        }):
+            self.assertEqual(owner.main(["--once"]),0)
+    def test_verified_legacy_head_is_not_relabelled_as_current(self):
+        previous="a"*40
+        current="b"*40
+        with (patch.object(owner,"STATUS_DIR",self.temp),
+              patch.object(owner,"_host_guard"),
+              patch.object(owner,"SingleFlight",return_value=nullcontext()),
+              patch.object(owner,"_repo_guard",return_value=current),
+              patch.object(owner,"_maybe_fast_forward",return_value=current),
+              patch.object(owner,"_ci_state",return_value="BSA382_EXACT_HOSTED_CI_PASSED"),
+              patch.object(owner,"_run_code_regressions",return_value="BSA382_EXACT_HEAD_CODE_REGRESSION_PASSED"),
+              patch.object(owner,"_source_preflight",return_value="BSA382_ORIGINAL_SOURCE_VERIFIED"),
+              patch.object(owner,"_owner_evidence_preflight",return_value="BSA382_SIGNED_OWNER_HISTORY_PRESENT"),
+              patch.object(owner,"_history_fingerprint",return_value="c"*64),
+              patch.object(owner,"_process_reviewed_pr",return_value="BSA382_NO_REVIEWED_CODE_INTEGRATION_PENDING"),
+              patch.object(owner,"_run_science_readback",
+                return_value=("BSA382_INDEPENDENT_OWNER_SCIENCE_READBACK_PASS",86,previous)) as readback):
+            first=owner._one_cycle()
+            second=owner._one_cycle()
+            self.assertEqual(readback.call_count,1)
+            self.assertEqual(first["academicCountConfirmedOnDell"],86)
+            self.assertEqual(first["lastSignedHead"],previous)
+            self.assertEqual(first["lastSignedReadbackForCodeHead"],current)
+            self.assertEqual(second["lastScience"],"BSA383_PREVIOUS_INDEPENDENT_READBACK_UNCHANGED")
+            self.assertEqual(second["nextAction"],"REBUILD_ORIGINAL_SOURCE_OWNER_AT_CURRENT_GIT_HEAD_FOR_A88")
+    def test_valid_71_signed_frontier_inventory_and_precise_error_code(self):
+        h = self.temp / "long-horizon-development"
+        h.mkdir()
+        for i in range(71):
+            (h / f"historical-{i:03}.json").write_text("{}")
+        with patch.object(owner, "PRIVATE", self.temp):
+            self.assertEqual(len(owner._history_fingerprint()), 64)
+            for f in sorted(h.glob("*.json"))[:12]:
+                f.unlink()
+            with self.assertRaisesRegex(owner.SafetyStop, "BSA383_SIGNED_FRONTIER_INVENTORY_INCOMPLETE"):
+                owner._history_fingerprint()
+
+    def test_history_digest_changes_when_any_receipt_changes(self):
+        h=self.temp/"long-horizon-development"
+        h.mkdir()
+        for i in range(110):
+            (h/f"proof-{i:03}.json").write_text('{"count":86}')
+        with patch.object(owner,"PRIVATE",self.temp):
+            first=owner._history_fingerprint()
+            (h/"proof-091.json").write_text('{"count":85}')
+            self.assertNotEqual(first,owner._history_fingerprint())
+            (h/"proof-091.json").unlink()
+            self.assertNotEqual(first,owner._history_fingerprint())
+
+
 if __name__ == "__main__":
     import unittest
     unittest.main()

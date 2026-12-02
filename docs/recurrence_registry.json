@@ -16985,6 +16985,52 @@
       ],
       "lastValidatedDate": "2026-12-02",
       "nextAction": "Install distinct Dell task with logon and 15-minute recurrence; real launch and inspect independent state/log. Preserve Yoga6 signed 86/429, migrate history with integrity protection and original source validation before new A88 acceptance. Unattended model code authoring needs separately configured authorized non-Codex model provider; never invoke Codex or count source-free checks as academic PASS."
+    },
+    {
+      "id": "BSA-20261202-383",
+      "class": "dell115_signed_readback_liveness_ci_wait_and_head_integrity",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-382",
+        "BSA-20261202-381",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "Real scheduled task was installed and executed; it returned error code 2 when exact hosted CI was merely running, which is an expected wait. Full independent source-bound 86-task readback uses many PDF computations and can exceed the original 170-second bound. Original owner signed proof head must not be overwritten with the current code head when they differ.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_no_codex_controller.py",
+        "triggerMarker": "BSA383_SIGNED_FRONTIER_INVENTORY_INCOMPLETE",
+        "remedyMarker": "BSA383_PREVIOUS_INDEPENDENT_READBACK_UNCHANGED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_no_codex_controller.py",
+            "marker": "def _history_fingerprint() -> str:"
+          },
+          {
+            "path": "scripts/install_bosla_dell115_no_codex.ps1",
+            "marker": "-ExecutionTimeLimit (New-TimeSpan -Minutes 35)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_ci_running_is_normal_zero_exit_status"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_verified_legacy_head_is_not_relabelled_as_current"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_history_digest_changes_when_any_receipt_changes"
+        }
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "On CI-green Dell development head run bounded full independent signed Serway readback, cache only on exact code head plus changed-file-detecting signed frontier digest, preserve original owner proof head and 86/429 baseline, and do not count A88 until separate current-head signing. Expected CI running is not a scheduled task failure. The verified long horizon remains non-Codex and requires explicit non-Codex model backend for new code authoring."
     }
   ]
 }
