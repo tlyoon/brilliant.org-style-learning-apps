@@ -1,0 +1,17 @@
+# Bosla Dell-115 no-Codex handover ? 2 December 2026
+
+The explicit user instruction supersedes Yoga6-only development and prohibits Codex for Bosla. This does not affect MicroGen or unrelated Dell-115 scheduled jobs.
+
+## Proven migration conditions
+
+- Yoga6 BoslaPersistentDevelopment-Yoga6 disabled, previously signed 86/429 preserved and 0/90 full gates.
+- Clean independent Dell local Git clone under the user profile BoslaDevelopment/repo; branch feature/bsa381-dell115-gpt6-a88-no-codex at verified base SHA 06c96a74a20c02811f7726abeb6c7d66695626dc.
+- Do not edit the Google Drive?synced Git folder; Dell reported that folder as deleted/untracked in Git.
+- Exactly the same original single Serway 9.1 PDF: SHA cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50; deterministic V20 candidate reconstructed from tracked package and Malay lexicon: SHA 454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38.
+- GPT-6 directly authored A88 on Dell: complete EN/MS/ZH explanation semantics with generalized Newton force/dp/dt exact models and kinetic/potential/internal conversion controls. Original source read-only verification passed. Independent signed acceptance is not established by coding/tests.
+
+## Required next acceptance sequence
+
+Keep old owner signed evidence unchanged; transfer through strict SHA-verified source-bound owner-only migration. Verify exact green GitHub CI and clean new head. Re-open original source and signed V36 eighteenth partition, independently verify A44 and A87 predecessors, sign A88 on Dell only using existing owner primitives, and verify cross-head readback. Only then advance from 86 to 87 tasks. Remain fail-closed for any missing signature or conflicting head. All 90 full activity gates stay open.
+
+No Codex, external PDF downloading, unapproved paid provider, fabricated model review, public merge/deployment, or claim of unattended GPT-6 coding. Next candidate family after A88 is Interactive09 hints; answer-logic equivalence remains isolated because the literal scalar-multiplication language is ambiguous.

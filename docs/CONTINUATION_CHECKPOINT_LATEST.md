@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261201-379 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261202-381 | ACTIVE
+
+> 2 DEC BSA381: explicit user override moves Bosla development to Dell-115 and prohibits Codex. Yoga6 Bosla scheduler disabled; signed 86/429 preserved. Clean Dell LOCAL checkout at 06c96a7; original Serway SHA cdbea066... and frozen candidate SHA 454715ec... exactly match. GPT-6 authored source-bound A88 full EN/MS/ZH explanation physics and guarded admission; real source read-only test and fault injection passed. Signed acceptance, hosted CI and migration of old owner receipts pending. All 90 complete activity gates OPEN; no public deployment.
 > 1 DEC BSA379 implements A87 for the Interactive 09 matching prompt in English, Malay and Chinese. Exact controls distinguish instantaneous net force, vector linear momentum and scalar kinetic energy. Owner admission requires independently verified A86, matching A44 source science and the canonical prompt row in signed V36 partition eighteen. Original Serway reproof, hosted CI and signed admission and readback remain pending. All 90 full activity gates stay open.
 
 > 1 DEC BSA378 recovers the independently source-bound A86 Interactive 08 explanation equivalence producer for EN/MS/ZH from the previously unadopted coding snapshot, with exact contact-force/impulse models and original Serway Pitfall Prevention 9.1. Only the three new source/test files and four reviewed A86 wiring files were selectively adopted; all BSA377 provider-independent scheduler safety remains. Local fault-injection, exact hosted CI, owner original-textbook reproof and independent 85/429 admission pending. Full activity gates 0/90.
