@@ -108,7 +108,17 @@ class NoCodexAutonomousRepair(unittest.TestCase):
     def test_failure_to_test_never_pushes_or_merges_patch(self):
         before="a"*40
         approved=(owner.ROOT/repair._TARGET).read_bytes()
-        with (patch.object(owner,"_repo_guard",return_value=before),
+        # This regression must also work AFTER the automatic fix has been
+        # merged into a new source checkout, not only on the original base.
+        source=approved.decode("utf8")
+        if repair._AFTER in source:
+            approved=source.replace(repair._AFTER,repair._BEFORE,1).encode("utf8")
+        isolated_root=self.tmp/"original-repo"
+        original=isolated_root/repair._TARGET
+        original.parent.mkdir(parents=True)
+        original.write_bytes(approved)
+        with (patch.object(owner,"ROOT",isolated_root),
+              patch.object(owner,"_repo_guard",return_value=before),
               patch.object(owner,"_ci_state",return_value="BSA382_EXACT_HOSTED_CI_PASSED"),
               patch.object(owner,"_source_preflight",return_value="BSA382_ORIGINAL_SOURCE_VERIFIED"),
               patch.object(owner,"_load_state",return_value={
