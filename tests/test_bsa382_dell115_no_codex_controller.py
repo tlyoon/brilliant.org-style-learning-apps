@@ -1,6 +1,7 @@
 """BSA382 Dell-115 no-Codex unattended controller fault injection."""
 from __future__ import annotations
 
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -115,6 +116,7 @@ class GuardedDellNoCodex(TestCase):
     def test_controller_does_not_fake_academic_pass_during_migration(self):
         with (patch.object(owner,"STATUS_DIR",self.temp),
               patch.object(owner,"_host_guard"),
+              patch.object(owner,"SingleFlight",return_value=nullcontext()),
               patch.object(owner,"_repo_guard",return_value="b"*40),
               patch.object(owner,"_maybe_fast_forward",return_value="b"*40),
               patch.object(owner,"_ci_state",return_value="BSA382_EXACT_HOSTED_CI_PASSED"),
