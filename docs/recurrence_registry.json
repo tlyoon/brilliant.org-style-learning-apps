@@ -17092,6 +17092,16 @@
           "path": "tests/test_bsa384_dell115_autorepair.py",
           "kind": "python",
           "marker": "test_quarantined_source_never_claims_other_lanes_or_academic_acceptance"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_resume_exact_previously_interrupted_patch_retests_before_commit"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_resume_tampered_patch_is_quarantined_without_resetting_worktree"
         }
       ],
       "lastValidatedDate": "2026-12-02",

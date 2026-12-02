@@ -162,7 +162,9 @@ def _run_checked(argv: list[str], *, cwd: Path, timeout: int = 240) -> str:
     if v.returncode:
         # No provider/PII raw stderr, or checkout path, in persisted state.
         raise RepairStop("BSA384_REPAIR_SUBPROCESS_NONZERO")
-    return v.stdout.strip()
+    # Preserve leading Git porcelain status columns; stripping spaces would
+    # erase the staged/unstaged identity and break safe crash recovery.
+    return v.stdout.rstrip("\r\n")
 
 
 def _git(*a: str, cwd: Path = owner.ROOT, timeout: int = 90) -> str:
@@ -245,24 +247,50 @@ def _prepare_verified_branch(base: str) -> dict:
     patch = approved_code_patch(original.read_bytes())
     worktree = _path_for(base)
     branch = _branch_for(base)
-    if worktree.exists():
-        # An interrupted action is never silently reset or deleted.
-        raise RepairStop("BSA384_PREVIOUS_REPAIR_WORKTREE_MUST_BE_RECONCILED")
-    worktree.parent.mkdir(parents=True, exist_ok=True)
-    _git("worktree", "add", "-b", branch, str(worktree), base, timeout=180)
+    if worktree.is_symlink():
+        raise RepairStop("BSA384_REPAIR_WORKTREE_SYMLINK_UNTRUSTED")
+    if not worktree.exists():
+        worktree.parent.mkdir(parents=True, exist_ok=True)
+        _git("worktree", "add", "-b", branch, str(worktree), base, timeout=180)
+        dest = worktree / _TARGET
+        if _sha(dest.read_bytes()) != _BASE_CONTROLLER_SHA:
+            raise RepairStop("BSA384_NEW_WORKTREE_SOURCE_SHA_CHANGED")
+        dest.write_bytes(patch)
+    # Resume an interrupted PRE_COMMIT or COMMITTED patch, but never reset,
+    # delete or import arbitrary edits. Keep only the exact static approved
+    # single-file result. This is the historical patch-repair defect fix.
     dest = worktree / _TARGET
-    if _sha(dest.read_bytes()) != _BASE_CONTROLLER_SHA:
-        raise RepairStop("BSA384_NEW_WORKTREE_SOURCE_SHA_CHANGED")
-    dest.write_bytes(patch)
-    _tests_and_gates(worktree)
-    _git("-C",str(worktree),"add","--",_TARGET)
-    _git("-C",str(worktree),"diff","--cached","--check")
-    changed = _git("-C",str(worktree),"diff","--cached","--name-only").splitlines()
-    if changed != [_TARGET]:
-        raise RepairStop("BSA384_REPAIR_HAS_OTHER_CHANGED_FILES")
-    _git("-C",str(worktree),"commit","-m",
-         "BSA384: automatic verified A88 original-source preflight wiring")
-    head = _git("-C",str(worktree),"rev-parse","HEAD")
+    if dest.is_symlink() or not dest.is_file() or dest.read_bytes()!=patch:
+        raise RepairStop("BSA384_RESUMED_REPAIR_PATCH_BYTES_CHANGED")
+    if Path(_git("-C",str(worktree),"rev-parse","--show-toplevel")).resolve()!=worktree.resolve():
+        raise RepairStop("BSA384_RESUMED_REPAIR_REPOSITORY_IDENTITY_CHANGED")
+    if _git("-C",str(worktree),"branch","--show-current")!=branch:
+        raise RepairStop("BSA384_RESUMED_REPAIR_BRANCH_CHANGED")
+    head=_git("-C",str(worktree),"rev-parse","HEAD")
+    if head==base:
+        changes=_git("-C",str(worktree),"status","--porcelain").splitlines()
+        if (len(changes)!=1 or changes[0][3:]!=_TARGET or
+                changes[0][:2] not in (" M","M ","MM")):
+            raise RepairStop("BSA384_RESUMED_REPAIR_HAS_UNTRUSTED_CHANGES")
+        _tests_and_gates(worktree)
+        _git("-C",str(worktree),"add","--",_TARGET)
+        _git("-C",str(worktree),"diff","--cached","--check")
+        changed = _git("-C",str(worktree),"diff","--cached","--name-only").splitlines()
+        if changed != [_TARGET]:
+            raise RepairStop("BSA384_REPAIR_HAS_OTHER_CHANGED_FILES")
+        _git("-C",str(worktree),"commit","-m",
+             "BSA384: automatic verified A88 original-source preflight wiring")
+        head=_git("-C",str(worktree),"rev-parse","HEAD")
+    else:
+        if not owner.SHA40.fullmatch(head):
+            raise RepairStop("BSA384_RESUMED_COMMITTED_SHA_UNTRUSTED")
+        _git("-C",str(worktree),"merge-base","--is-ancestor",base,head)
+        if _git("-C",str(worktree),"status","--porcelain"):
+            raise RepairStop("BSA384_RESUMED_COMMIT_UNCOMMITTED_CHANGES")
+        changed=_git("-C",str(worktree),"diff","--name-only",base,head).splitlines()
+        if changed != [_TARGET]:
+            raise RepairStop("BSA384_RESUMED_COMMIT_UNTRUSTED_FILES")
+        _tests_and_gates(worktree)
     if not owner.SHA40.fullmatch(head):
         raise RepairStop("BSA384_COMMITTED_REPAIR_HEAD_INVALID")
     return _save({

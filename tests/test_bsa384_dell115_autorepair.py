@@ -128,9 +128,19 @@ class NoCodexAutonomousRepair(unittest.TestCase):
               patch.object(repair,"_git") as git,
               patch.object(repair,"_tests_and_gates",side_effect=repair.RepairStop("BSA384_REGRESSION_FAILED")),
               patch.object(repair,"_publish_prepared") as pub):
-            git.side_effect=lambda *a,**kw: (
-                self._make_worktree(self.tmp/"worktree",approved)
-                if a[:3]==("worktree","add","-b") else "unused")
+            def fake_git(*args,**kw):
+                if args[:3]==("worktree","add","-b"):
+                    return self._make_worktree(self.tmp/"worktree",approved)
+                if args[-2:]==("rev-parse","--show-toplevel"):
+                    return str(self.tmp/"worktree")
+                if args[-2:]==("branch","--show-current"):
+                    return repair._branch_for(before)
+                if args[-2:]==("rev-parse","HEAD"):
+                    return before
+                if args[-2:]==("status","--porcelain"):
+                    return " M "+repair._TARGET
+                return ""
+            git.side_effect=fake_git
             with self.assertRaisesRegex(repair.RepairStop,"REGRESSION_FAILED"):
                 repair._prepare_verified_branch(before)
             pub.assert_not_called()
@@ -274,6 +284,73 @@ class NoCodexAutonomousRepair(unittest.TestCase):
             self.assertEqual(runner.main(),2)
             self.assertEqual(json.loads((self.tmp/"bsa384-last-repair.json").read_text())["status"],
                              "BSA384_BLOCKED_OPERATION_ISOLATED")
+
+
+    def test_resume_exact_previously_interrupted_patch_retests_before_commit(self):
+        base="a"*40
+        original=(owner.ROOT/repair._TARGET).read_bytes()
+        if repair._AFTER in original.decode():
+            original=original.decode().replace(repair._AFTER,repair._BEFORE).encode()
+        old_root=self.tmp/"source"
+        path=old_root/repair._TARGET
+        path.parent.mkdir(parents=True)
+        path.write_bytes(original)
+        work=self.tmp/"previous-unfinished"
+        self._make_worktree(work,repair.approved_code_patch(original))
+        calls=[]
+        def fake_git(*args,**kwargs):
+            calls.append(args)
+            if args[-2:]==("rev-parse","--show-toplevel"):
+                return str(work)
+            if args[-2:]==("branch","--show-current"):
+                return repair._branch_for(base)
+            if args[-2:]==("rev-parse","HEAD"):
+                return base if not any("commit" in a for action in calls for a in action) else "b"*40
+            if args[-2:]==("status","--porcelain"):
+                return " M "+repair._TARGET
+            if args[-3:]==("diff","--cached","--name-only"):
+                return repair._TARGET
+            return ""
+        with (patch.object(owner,"ROOT",old_root),
+              patch.object(owner,"_repo_guard",return_value=base),
+              patch.object(owner,"_ci_state",return_value="BSA382_EXACT_HOSTED_CI_PASSED"),
+              patch.object(owner,"_source_preflight",return_value="BSA382_ORIGINAL_SOURCE_VERIFIED"),
+              patch.object(owner,"_load_state",return_value={
+                "lastSignedHead":"c"*40,"academicCountConfirmedOnDell":86}),
+              patch.object(repair,"a88_preflight",return_value={"status":"REPROVEN"}),
+              patch.object(repair,"_path_for",return_value=work),
+              patch.object(repair,"_git",side_effect=fake_git),
+              patch.object(repair,"_tests_and_gates") as tested,
+              patch.object(repair,"_save",side_effect=lambda x:x)):
+            r=repair._prepare_verified_branch(base)
+            self.assertEqual(r["status"],"REPAIR_PREPARED")
+            tested.assert_called_once()
+            self.assertTrue(any(a[-3:-1]==("commit","-m") for a in calls))
+            self.assertFalse(any(a[:2]==("worktree","add") for a in calls))
+
+    def test_resume_tampered_patch_is_quarantined_without_resetting_worktree(self):
+        base="a"*40
+        original=(owner.ROOT/repair._TARGET).read_bytes()
+        if repair._AFTER in original.decode():
+            original=original.decode().replace(repair._AFTER,repair._BEFORE).encode()
+        old_root=self.tmp/"repo"
+        path=old_root/repair._TARGET
+        path.parent.mkdir(parents=True)
+        path.write_bytes(original)
+        work=self.tmp/"unfinished"
+        self._make_worktree(work,repair.approved_code_patch(original)+b"\n# tampered\n")
+        with (patch.object(owner,"ROOT",old_root),
+              patch.object(owner,"_repo_guard",return_value=base),
+              patch.object(owner,"_ci_state",return_value="BSA382_EXACT_HOSTED_CI_PASSED"),
+              patch.object(owner,"_source_preflight",return_value="BSA382_ORIGINAL_SOURCE_VERIFIED"),
+              patch.object(owner,"_load_state",return_value={
+                "lastSignedHead":"c"*40,"academicCountConfirmedOnDell":86}),
+              patch.object(repair,"a88_preflight",return_value={"status":"REPROVEN"}),
+              patch.object(repair,"_path_for",return_value=work),
+              patch.object(repair,"_git") as git,
+              self.assertRaisesRegex(repair.RepairStop,"RESUMED_REPAIR_PATCH_BYTES_CHANGED")):
+            repair._prepare_verified_branch(base)
+            git.assert_not_called()
 
 
 if __name__=="__main__":
