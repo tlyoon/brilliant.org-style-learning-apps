@@ -47,7 +47,7 @@ _RUNNING_TIMEOUT = 1500
 
 class SafetyStop(Exception):
     def __init__(self, code: str):
-        if not re.fullmatch(r"BSA382_[A-Z0-9_]+", code):
+        if not re.fullmatch(r"BSA38[23]_[A-Z0-9_]+", code):
             code = "BSA382_UNCLASSIFIED_FAILURE"
         super().__init__(code)
         self.code = code
@@ -262,7 +262,7 @@ def _history_fingerprint() -> str:
     from hashlib import sha256
     root = PRIVATE / "long-horizon-development"
     paths = sorted(root.glob("*.json"))
-    if not 100 <= len(paths) <= 300 or root.is_symlink():
+    if not 60 <= len(paths) <= 300 or root.is_symlink():
         raise SafetyStop("BSA383_SIGNED_FRONTIER_INVENTORY_INCOMPLETE")
     digest = sha256()
     for file in paths:

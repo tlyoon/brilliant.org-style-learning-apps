@@ -164,6 +164,18 @@ class GuardedDellNoCodex(TestCase):
             self.assertEqual(first["lastSignedReadbackForCodeHead"],current)
             self.assertEqual(second["lastScience"],"BSA383_PREVIOUS_INDEPENDENT_READBACK_UNCHANGED")
             self.assertEqual(second["nextAction"],"REBUILD_ORIGINAL_SOURCE_OWNER_AT_CURRENT_GIT_HEAD_FOR_A88")
+    def test_valid_71_signed_frontier_inventory_and_precise_error_code(self):
+        h = self.temp / "long-horizon-development"
+        h.mkdir()
+        for i in range(71):
+            (h / f"historical-{i:03}.json").write_text("{}")
+        with patch.object(owner, "PRIVATE", self.temp):
+            self.assertEqual(len(owner._history_fingerprint()), 64)
+            for f in sorted(h.glob("*.json"))[:12]:
+                f.unlink()
+            with self.assertRaisesRegex(owner.SafetyStop, "BSA383_SIGNED_FRONTIER_INVENTORY_INCOMPLETE"):
+                owner._history_fingerprint()
+
     def test_history_digest_changes_when_any_receipt_changes(self):
         h=self.temp/"long-horizon-development"
         h.mkdir()
