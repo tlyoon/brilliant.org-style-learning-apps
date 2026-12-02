@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261202-381 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261202-382 | ACTIVE
+
+> 2 DEC BSA382: Dell-115 owner explicitly requires unattended Bosla engineering without Codex. Bounded scripts.bosla_dell115_no_codex_controller plus separate Dell logon/15-minute scheduled task; exact Dell host, clean local Git, both CI required, deterministic regression, original SHA source, independent scientific readback and explicitly approved private PR integration. Durable cycle history/singleflight, no Codex or public deployment, no fabricated model coding. Existing 86/429 remains pending source-bound history migration and owner A88 readback; all 90 complete gates open.
 
 > 2 DEC BSA381: explicit user override moves Bosla development to Dell-115 and prohibits Codex. Yoga6 Bosla scheduler disabled; signed 86/429 preserved. Clean Dell LOCAL checkout at 06c96a7; original Serway SHA cdbea066... and frozen candidate SHA 454715ec... exactly match. GPT-6 authored source-bound A88 full EN/MS/ZH explanation physics and guarded admission; real source read-only test and fault injection passed. Signed acceptance, hosted CI and migration of old owner receipts pending. All 90 complete activity gates OPEN; no public deployment.
 > 1 DEC BSA379 implements A87 for the Interactive 09 matching prompt in English, Malay and Chinese. Exact controls distinguish instantaneous net force, vector linear momentum and scalar kinetic energy. Owner admission requires independently verified A86, matching A44 source science and the canonical prompt row in signed V36 partition eighteen. Original Serway reproof, hosted CI and signed admission and readback remain pending. All 90 full activity gates stay open.
