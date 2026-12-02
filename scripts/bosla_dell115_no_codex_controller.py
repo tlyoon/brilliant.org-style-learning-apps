@@ -451,6 +451,24 @@ def _one_cycle() -> dict:
                 "unattendedModelCodingActive": False, "codexAllowed": False,
             })
             _write_next_work(head, code, science, signed)
+            # Reviewed BSA384 deterministic repair: independently reprove the
+            # original-source A88 science before attempting new-head admission.
+            if signed is not None and evidence == "BSA382_SIGNED_OWNER_HISTORY_PRESENT":
+                from scripts.bosla_dell115_autorepair import a88_preflight, RepairStop
+                try:
+                    state["a88OriginalSourcePreflight"] = a88_preflight(
+                        current_head=head,
+                        previous_signed_head=state.get("lastSignedHead"),
+                        independently_signed_count=signed,
+                        previous=state.get("a88OriginalSourcePreflight"),
+                    )
+                except RepairStop as exc:
+                    # Quarantine only the proof step. Preserve independently
+                    # verified previous receipts and keep other lanes working.
+                    state["a88OriginalSourcePreflight"] = {
+                        "status": exc.code, "academicAcceptanceAdvanced": False,
+                        "publicationAuthorized": False,
+                    }
             return state
         except SafetyStop as exc:
             state["state"] = exc.code
