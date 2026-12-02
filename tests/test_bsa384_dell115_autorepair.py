@@ -271,6 +271,9 @@ class NoCodexAutonomousRepair(unittest.TestCase):
               patch.object(owner,"main",return_value=0),
               patch.object(runner,"tick",return_value={"status":"BSA384_NO_ELIGIBLE_APPROVED_REPAIR",
                                                        "academicAcceptanceAdvanced":False}),
+              patch.object(runner,"dispatch_next_tasks",return_value={
+                  "status":"BSA385_NO_NEW_ELIGIBLE_PROOF_AUTHORIZED_OWNER_OR_MODEL_REQUIRED",
+                  "academicAcceptanceAdvanced":False}),
               patch.object(owner,"STATUS_DIR",self.tmp)):
             self.assertEqual(runner.main(),0)
             receipt=json.loads((self.tmp/"bsa384-last-repair.json").read_text())

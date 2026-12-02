@@ -1,5 +1,9 @@
 # Context index
 
+## 3 December 2026 - BSA385 persistent next-task progression
+
+Dell-only scripts.bosla_dell115_recovery_runner dispatches scripts.bosla_dell115_next_task_dispatch after a verified owner/repair cycle, even if the BSA384 repair manifest is already REPAIR_COMPLETED. It runs a bounded source-bound A88 recheck plus two original Serway Interactive09 trilingual hint meaning tasks in app_generator/validation/section91_mechanics_models_hints_meaning_proof.py; negative tests reject dp/dt -> p, negation errors, unphysical energy conversion and locale corruption. Checkpoints are durable with per-exact-code-and-signed-evidence SHA. Both current-head V36 reconstruction and genuinely new non-Codex model generation remain explicit dependencies. Never fake academic PASS, run Codex or alter GitHub main.
+
 ## 2 December 2026 - BSA384 Dell autonomous recovery and integration
 
 The distinct Dell-only scheduled controller upgrades to scripts.bosla_dell115_recovery_runner. After exact-head core evidence/CI verification, the reviewed static source SHA-pinned recipe repairs missing original Serway A88 preflight wiring in an isolated Git worktree; runs tests, recurrence contract, lint and content; opens a private PR, requires green push and PR hosted CI plus unchanged development base before merging. It resumes an exact pre-reviewed interrupted patch after restart, quarantines tampered repair artifacts, and never resets original work. Non-Codex, no public release, no false signed acceptance. Unknown source-specific code must be genuinely authored then independently checked, not converted into PASS by a scheduler. Safe tasks continue after isolated failures.
