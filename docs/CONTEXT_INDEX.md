@@ -1,5 +1,9 @@
 # Context index
 
+## 2 December 2026 - BSA382 unattended Dell-115 engineering controller
+
+Separate Dell-only no-Codex Windows scheduled task dispatches scripts.bosla_dell115_no_codex_controller --once. Exact host/path, clean Git, green push+PR CI, deterministic tests, source SHA, original signed readback and explicitly reviewed private development PR integration; durable JSON checkpoint/log and singleflight lock. It records missing scientific code producers, never fabricates an unattended GPT-6 coding session. Accepted science remains 86/429 until signed evidence migration, all complete gates 0/90.
+
 ## 2 December 2026 - BSA381 Dell-115 no-Codex development
 
 The user explicitly moved BOSLA (not MicroGen) development to Dell-115 and prohibited Codex. Yoga6 Bosla scheduler disabled, signed 86/429 preserved. A clean Dell local Git checkout at 06c96a7 avoids the corrupted-looking Drive index. Original selected Serway PDF matches SHA cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50. Reconstructed V20 candidate SHA 454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38. GPT-6 authored A88 complete explanation EN/MS/ZH proof and chained signed-admission code on Dell, with real source read-only verification. Do not count 87 until exact hosted CI and independent owner signature/readback. Current accepted 86/429 and 0/90 complete gates.

@@ -15,3 +15,7 @@ The explicit user instruction supersedes Yoga6-only development and prohibits Co
 Keep old owner signed evidence unchanged; transfer through strict SHA-verified source-bound owner-only migration. Verify exact green GitHub CI and clean new head. Re-open original source and signed V36 eighteenth partition, independently verify A44 and A87 predecessors, sign A88 on Dell only using existing owner primitives, and verify cross-head readback. Only then advance from 86 to 87 tasks. Remain fail-closed for any missing signature or conflicting head. All 90 full activity gates stay open.
 
 No Codex, external PDF downloading, unapproved paid provider, fabricated model review, public merge/deployment, or claim of unattended GPT-6 coding. Next candidate family after A88 is Interactive09 hints; answer-logic equivalence remains isolated because the literal scalar-multiplication language is ambiguous.
+
+## BSA382 unattended engineering activation
+
+Install separate Dell task via scripts/install_bosla_dell115_no_codex.ps1 -Install. Use -RunNow and -Status to inspect. Logs under local app data Microvid/BoslaDell115NoCodex/state.json, history.jsonl and next-work.json. Every 15 minutes and at logon; singleflight. No Codex or unattended GPT-6 coding API is used. Deterministic owner can validate already eligible science and merge explicitly reviewed code after both CI checks. No new academic acceptance without original signed evidence. Yoga6 86/429 remains authoritative until authenticated migration.

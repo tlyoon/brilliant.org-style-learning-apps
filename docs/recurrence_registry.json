@@ -16921,6 +16921,70 @@
       ],
       "lastValidatedDate": "2026-12-02",
       "nextAction": "Without using Codex, run Dell local original-Serway A88 checks and exact-head GitHub CI; migrate and reverify Yoga6 signed 86/429 receipts without regenerating evidence, then perform independent A88 signature admission and readback on Dell. Until signed, report 86/429 and 0/90, no public deployment."
+    },
+    {
+      "id": "BSA-20261202-382",
+      "class": "dell115_no_codex_unattended_owner_engineering_controller",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-381",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "User requires recurring unattended Bosla development on Dell-115 without Codex. Earlier Yoga6 controller invoked Codex and refused Dell host. This owner handles bounded approved executable engineering, exact reviewed private PR integration and independent signed evidence readback; model provider is unconfigured on Dell.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_no_codex_controller.py",
+        "triggerMarker": "BSA382_SIGNED_OWNER_EVIDENCE_MIGRATION_REQUIRED",
+        "remedyMarker": "BSA382_ACTIVE_DETERMINISTIC_ENGINEERING_NO_CODEX",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_no_codex_controller.py",
+            "marker": "def _one_cycle() -> dict:"
+          },
+          {
+            "path": "scripts/install_bosla_dell115_no_codex.ps1",
+            "marker": "BoslaPersistentDevelopment-Dell115-NoCodex"
+          },
+          {
+            "path": "docs/BOSLA_DELL115_NO_CODEX_HANDOVER_20261202.md",
+            "marker": "Dell-115 no-Codex"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_argv_rejects_codex_and_unapproved_commands"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_only_exact_green_push_and_pr_are_admissible"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_dirty_worktree_must_be_quarantined_not_reset"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_no_automatic_remote_fast_forward_until_ci_passes"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_controller_does_not_fake_academic_pass_during_migration"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_restart_state_preserves_monotonic_guard"
+        }
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "Install distinct Dell task with logon and 15-minute recurrence; real launch and inspect independent state/log. Preserve Yoga6 signed 86/429, migrate history with integrity protection and original source validation before new A88 acceptance. Unattended model code authoring needs separately configured authorized non-Codex model provider; never invoke Codex or count source-free checks as academic PASS."
     }
   ]
 }
