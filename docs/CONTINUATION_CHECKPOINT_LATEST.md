@@ -1386,3 +1386,8 @@ Root cause: a local fixed 12-invocation limit stopped source-safe engineering re
 - Original Windows archive SHA against current Git LF checkout caused `V3_BROWSER_SOURCE_SHA_NOT_PROPOSED_VERSION` in the legacy preview source loader. Repaired using only the independently authenticated BSA386 frozen two-hash source identity. No fallback for changed candidates or unverified source. Added positive and adversarial tests.
 - Genuine Dell Selenium 4.47 test after repair: 6 sections, 108 actual activities, 648 EN/MS/ZH checks across 2 viewport widths, 698 real browser checks, no model request, no historical verdict or source modification; exact proposal `738a612d...` unchanged and publication false.
 - More detail: `docs/BSA388_DELL_VERIFIED_108_BROWSER_ARCHIVE_RECOVERY_20261203.md`. Scientific count is still 86/429 until genuine current-Git-head V36 and independent A88 signing.
+
+## BSA389 — Dell-115-only source-free V36 owner authority (3 Dec 2026)
+- The legacy Yoga6 paid-Gemini native-host guard blocked the no-model owner `--source-free-advance` on newly authorized Dell-115. Source-free-only now accepts the existing strict Dell no-Codex local owner guard, retaining legacy restrictions on every paid/model reviewer mode and all other computers.
+- Safety/foreign-host/failed-guard/mode-exclusive tests validate no unauthorized model calls or publication. Source-bound 698 browser proof and current Git head CI remain necessary for a new genuine V36 signature.
+- Exact rollback and tests: `docs/BSA389_DELL_SOURCEFREE_OWNER_AUTHORITY_20261203.md`; no scientific acceptance yet, 86/429.

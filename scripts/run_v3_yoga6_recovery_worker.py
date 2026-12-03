@@ -72,6 +72,20 @@ def _print(data: dict) -> None:
     print(json.dumps(data,sort_keys=True,separators=(",",":")))
 
 
+def _require_authorized_source_free_owner_host() -> None:
+    """Allow ONLY no-model original-source recovery on the designated Dell.
+
+    This does not relax the separate Yoga6 Gemini-native review host
+    authority. --source-free-advance is mode-exclusive and cannot request
+    provider submission, generated text transfer or academic publication.
+    """
+    if os.name == "nt" and os.environ.get("COMPUTERNAME","").upper() == "DELL-115":
+        from scripts.bosla_dell115_no_codex_controller import _host_guard
+        _host_guard()
+    else:
+        require_authorized_native_review_host(AUTHORITY)
+
+
 def _report_owner_v36_failure(code: str, *, error_class: str = "ValueError") -> None:
     print(json.dumps({
         "status": OWNER_V36_FAILURE_EVENT, "errorCode": code, "errorClass": error_class,
@@ -441,7 +455,8 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                 "publicationAuthorized":False})
         return 2
     if args.source_free_advance and (
-            args.execute or args.diagnose_only or args.auto_advance):
+            args.execute or args.diagnose_only or args.auto_advance
+            or args.allow_generated_text_transfer):
         _print({"status":"STOP_SOURCE_FREE_MODE_MUST_NOT_REQUEST_PROVIDER",
                 "publicationAuthorized":False})
         return 2
@@ -827,7 +842,7 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                     "REVISED96_AUTOMATICALLY_ADVANCED_TO_108_BROWSER_PASS"
             ) else 3
         if args.source_free_advance:
-            require_authorized_native_review_host(AUTHORITY)
+            _require_authorized_source_free_owner_host()
             result=_complete_source_free_with_browser(
                 private,advance_source_free_until_boundary(COURSE,ROOT,private))
             qa=result.get("realCandidateBrowserAcceptance",{})
