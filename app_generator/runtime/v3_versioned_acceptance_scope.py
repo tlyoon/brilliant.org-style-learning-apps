@@ -253,8 +253,20 @@ def prepare_versioned_course_proposal(
         f = course / label / "package.json"
         if f.is_symlink() or not f.is_file() or f.stat().st_size > 2_000_000:
             raise ValueError("V3_PROPOSAL_UNSAFE_ORIGINAL_PACKAGE")
-        raw = f.read_bytes()
+        checkout_raw = f.read_bytes()
+        raw = checkout_raw
         digest, activities = package_identity(raw)
+        if digest != section["packageSha256"]:
+            if section.get("frozenIdentityBasis") != "EOL_NORMALIZED_GIT_BLOB":
+                raise ValueError("V3_PROPOSAL_SOURCE_CHANGED_DURING_READ")
+            # Readiness independently required original archive SHA + Git
+            # blob equivalence. Recover only that archival byte form in
+            # memory so historical reviewer hashes stay attached to the
+            # actual input that was submitted, never to a new checkout SHA.
+            raw = (checkout_raw.replace(b"\r\n", b"\n")
+                   if b"\r\n" in checkout_raw else
+                   checkout_raw.replace(b"\n", b"\r\n"))
+            digest, activities = package_identity(raw)
         if digest != section["packageSha256"] or len(activities) != 18:
             raise ValueError("V3_PROPOSAL_SOURCE_CHANGED_DURING_READ")
         replacement_digest = digest

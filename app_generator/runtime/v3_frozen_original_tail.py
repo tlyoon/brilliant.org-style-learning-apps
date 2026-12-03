@@ -53,8 +53,20 @@ def _source(course: Path, repo: Path, private: Path, section: str) -> tuple[dict
     file = course / section / "package.json"
     if file.is_symlink() or not file.is_file():
         raise ValueError("V3_TAIL_UNSAFE_SOURCE")
-    source = file.read_bytes()
+    checkout_source = file.read_bytes()
+    source = checkout_source
     digest, activities = package_identity(source)
+    if digest != row["packageSha256"]:
+        if row.get("frozenIdentityBasis") != "EOL_NORMALIZED_GIT_BLOB":
+            raise ValueError("V3_TAIL_SOURCE_CHANGED")
+        # The frozen scope verifier has bound the checkout to both archival
+        # SHA256 and Git blob. Reopen existing private assessments by their
+        # original archival bytes only, without rewriting Git or replaying
+        # any historical model request.
+        source = (checkout_source.replace(b"\r\n", b"\n")
+                  if b"\r\n" in checkout_source else
+                  checkout_source.replace(b"\n", b"\r\n"))
+        digest, activities = package_identity(source)
     if digest != row["packageSha256"] or len(activities) != row["activitiesTotal"]:
         raise ValueError("V3_TAIL_SOURCE_CHANGED")
     if (row["modelUncertainActivities"] < 1
