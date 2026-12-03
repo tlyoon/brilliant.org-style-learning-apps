@@ -277,25 +277,50 @@ def course_readiness(
             raise ValueError("V3_DUPLICATE_COURSE_PACKAGE")
         digests.add(digest)
         assessment=None
+        evidence_digest=digest
+        evidence_raw=raw
         if private is not None:
             state_dir=private/("v3-generated-"+digest)
             batches=state_dir/"batches"
             stage=batches/("v3-assessment-"+digest+".json")
             if any(path.is_symlink() for path in (state_dir,batches,stage)):
                 raise ValueError("V3_UNSAFE_PRIVATE_COURSE_EVIDENCE")
+            # Read old model evidence from its ORIGINAL immutable archive
+            # identity when the checkout is only a dual-hash-verified EOL
+            # equivalent and there is no exact checkout-byte assessment.
+            # Do not rebind an old response to new byte IDs, infer a PASS, or
+            # ignore malformed records under the current checkout identity.
+            if (not stage.exists() and identity_basis=="EOL_NORMALIZED_GIT_BLOB"
+                    and frozen is not None):
+                archive_sha=frozen[number][0]
+                archive_bytes=(raw.replace(b"\r\n",b"\n")
+                               if b"\r\n" in raw else raw.replace(b"\n",b"\r\n"))
+                if sha256(archive_bytes).hexdigest()!=archive_sha:
+                    raise ValueError("V3_FROZEN_ARCHIVE_BYTE_RECOVERY_FAILED")
+                archive_dir=private/("v3-generated-"+archive_sha)
+                archive_batches=archive_dir/"batches"
+                archive_stage=archive_batches/("v3-assessment-"+archive_sha+".json")
+                if any(path.is_symlink() for path in
+                       (archive_dir,archive_batches,archive_stage)):
+                    raise ValueError("V3_UNSAFE_PRIVATE_COURSE_EVIDENCE")
+                if archive_stage.exists():
+                    evidence_digest=archive_sha
+                    evidence_raw=archive_bytes
+                    batches=archive_batches
+                    stage=archive_stage
             if stage.exists():
                 if not stage.is_file() or stage.stat().st_size > 8_000_000:
                     raise ValueError("V3_UNSAFE_PRIVATE_COURSE_EVIDENCE")
                 assessment=json.loads(stage.read_text(encoding="utf-8"))
         # This pre-existing validator rejects stale, forged, mismatched,
         # incomplete and inconsistent model checkpoint aggregates.
-        progress=assessment_progress(raw,assessment)
+        progress=assessment_progress(evidence_raw,assessment)
         pending_claims = (_unreconciled_next_role_claims(
-            batches,digest,activities,progress["activitiesAssessed"])
+            batches,evidence_digest,activities,progress["activitiesAssessed"])
             if private is not None else 0)
         rows.append({
             "section":section.name,
-            "packageSha256":digest,
+            "packageSha256":evidence_digest,
             "frozenIdentityBasis":identity_basis,
             "activitiesTotal":len(activities),
             "activitiesAssessedRows":progress["activitiesAssessed"],
