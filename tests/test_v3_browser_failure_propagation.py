@@ -26,7 +26,7 @@ class BrowserFailurePropagationTests(unittest.TestCase):
         stack.enter_context(patch.object(
             worker,"checked_private_root",return_value=Path(temp.name)))
         stack.enter_context(patch.object(
-            worker,"require_authorized_native_review_host"))
+            worker,"_require_authorized_source_free_owner_host"))
         stack.enter_context(patch.object(
             worker,"advance_source_free_until_boundary",return_value={}))
         render=stack.enter_context(patch.object(
