@@ -108,6 +108,44 @@ class FinalTwoBrowserTests(unittest.TestCase):
         self.assertEqual(package_identity(packages[-1][1])[0],
                          self.sources["section-9-6"])
 
+    def test_verified_archive_eol_source_restored_for_unmodified_browser_sections(self):
+        # Original reviewer evidence is indexed by archived CRLF bytes, not
+        # by a safe LF Git checkout. This test does not simulate reviewer PASS.
+        label="section-9-3"
+        file=self.root/"content"/"chapter-9"/label/"package.json"
+        checkout=file.read_bytes()
+        archive=checkout.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")
+        self.assertNotEqual(archive,checkout)
+        archival_sha=sha256(archive).hexdigest()
+        for row in self.doc["sections"]:
+            if row["section"]==label:
+                row["originalPackageSha256"]=archival_sha
+                row["proposedPackageSha256"]=archival_sha
+        digest=self.snapshot()
+        evidence={"sectionProgress":[{
+            "section":label,"packageSha256":archival_sha,
+            "frozenIdentityBasis":"EOL_NORMALIZED_GIT_BLOB",
+        }]}
+        with patch.object(browser,"ROOT",self.root),patch.object(
+             browser,"read_source_free_checkpoint",return_value={
+                 "publicationAuthorized":False,"proposalSha256":digest}),patch(
+             "app_generator.runtime.v3_final_two_science.verified_final_two_science",
+             return_value=self.fake_verifier),patch.object(
+             browser,"course_readiness",return_value=evidence):
+            observed,packages=browser._source_bound_packages(self.private)
+            self.assertEqual(observed,digest)
+            self.assertEqual(packages[2][1],archive)
+            self.assertEqual(file.read_bytes(),checkout)
+            # A record that does not authenticate EOL-equivalent original
+            # bytes cannot authorize archive substitution.
+            evidence["sectionProgress"][0]["frozenIdentityBasis"]="EXACT_BYTES"
+            with self.assertRaisesRegex(ValueError,"ORIGINAL_ARCHIVE_NOT_VERIFIED"):
+                browser._source_bound_packages(self.private)
+            evidence["sectionProgress"][0]["frozenIdentityBasis"]="EOL_NORMALIZED_GIT_BLOB"
+            file.write_bytes(checkout+b" ")
+            with self.assertRaisesRegex(ValueError,"SOURCE_SHA_NOT_PROPOSED_VERSION"):
+                browser._source_bound_packages(self.private)
+
     def test_no_genuine_saved_role_evidence_rejects_forged_proposal(self):
         digest=self.snapshot()
         with patch.object(browser,"ROOT",self.root),patch.object(
