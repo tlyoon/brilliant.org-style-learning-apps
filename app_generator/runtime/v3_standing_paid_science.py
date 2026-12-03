@@ -95,8 +95,17 @@ def section91_evidence(course:Path,repo:Path,private:Path)->dict:
     file=course/CURRENT_SECTION/"package.json"
     if file.is_symlink() or not file.is_file():
         raise ValueError("V3_STANDING_FROZEN_SOURCE_MISSING")
-    raw=file.read_bytes()
+    checkout_raw=file.read_bytes()
+    raw=checkout_raw
     parent,items=package_identity(raw)
+    if (isinstance(row,dict) and parent!=row["packageSha256"]
+            and row.get("frozenIdentityBasis")=="EOL_NORMALIZED_GIT_BLOB"):
+        # The central frozen-source manifest independently verified both the
+        # original archive SHA and Git blob of this EOL-only checkout.
+        # Retain the actual historical request/receipt identity in memory.
+        raw=(checkout_raw.replace(b"\r\n",b"\n") if b"\r\n" in checkout_raw
+             else checkout_raw.replace(b"\n",b"\r\n"))
+        parent,items=package_identity(raw)
     if (not isinstance(row,dict) or progress["scopeSource"]!="FROZEN_CANDIDATE_MANIFEST"
             or progress["sectionsTotal"]!=6 or progress["publicationAuthorized"] is not False
             or row["packageSha256"]!=parent or len(items)!=18
@@ -129,7 +138,7 @@ def section91_evidence(course:Path,repo:Path,private:Path)->dict:
         rows.append({"index":index,"activityId":item["id"],"sha":sha,
                      "raw":raw_slice,"manifest":receipt,
                      "originalReviewState":state})
-    if file.read_bytes()!=raw:
+    if file.read_bytes()!=checkout_raw:
         raise ValueError("V3_STANDING_SOURCE_CHANGED_DURING_READ")
     return {"parentSha256":parent,"originalAssessedUnchanged":1,
             "oldUncertainIndex":0,"items":rows}
