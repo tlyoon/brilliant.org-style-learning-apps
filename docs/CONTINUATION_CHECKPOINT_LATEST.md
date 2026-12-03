@@ -1381,3 +1381,8 @@ Root cause: a local fixed 12-invocation limit stopped source-safe engineering re
 - Follow-on BSA387 recovers Section9.1 original 17 genuine standing two-reviewer records, independently verifies both historical Section9.6 corrected-content two-role reviews, and re-verifies both separately submitted final-two reviews, without model I/O or source rewriting.
 - Full historical 108-activity proposal is now reproducible on Dell: SHA `738a612d6d192cae715858c226bf0f952ceeb0a2df823502d15a387448b968b0`, `finalTwoScienceIntegrated=true`, not admitted and no publication.
 - Code and test evidence: `docs/BSA387_DELL_COMPLETE_HISTORICAL_108_RECOVERY_20261203.md`. A fresh exact-new-Git-head native V36 signed owner and A88 admission remain pending; formal scientific count is unchanged at 86/429.
+
+## BSA388 — exact-source Dell real Chrome 108/698 browser evidence (3 Dec 2026)
+- Original Windows archive SHA against current Git LF checkout caused `V3_BROWSER_SOURCE_SHA_NOT_PROPOSED_VERSION` in the legacy preview source loader. Repaired using only the independently authenticated BSA386 frozen two-hash source identity. No fallback for changed candidates or unverified source. Added positive and adversarial tests.
+- Genuine Dell Selenium 4.47 test after repair: 6 sections, 108 actual activities, 648 EN/MS/ZH checks across 2 viewport widths, 698 real browser checks, no model request, no historical verdict or source modification; exact proposal `738a612d...` unchanged and publication false.
+- More detail: `docs/BSA388_DELL_VERIFIED_108_BROWSER_ARCHIVE_RECOVERY_20261203.md`. Scientific count is still 86/429 until genuine current-Git-head V36 and independent A88 signing.
