@@ -1,6 +1,6 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261203-385 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261203-390 | ACTIVE
 
 > BSA385 (3 Dec): A completed BSA384 fix is now followed by a bounded source-bound next-task dispatcher instead of a permanent idle loop. It independently reproduces exact A88 and both Interactive09 EN/MS/ZH hint-science previews at original Serway SHA, preserves authenticated previous 86/429 receipts, records durable head+frontier fingerprint, tests negative physics and translation mutations, and continues independent eligible work. Formal admission requires fresh signed V36 owner readback; unattended non-Codex model author is not configured on Dell, so novel proof code is an explicit dependency. No Codex, paid provider, public release or false academic PASS.
 
@@ -1391,3 +1391,8 @@ Root cause: a local fixed 12-invocation limit stopped source-safe engineering re
 - The legacy Yoga6 paid-Gemini native-host guard blocked the no-model owner `--source-free-advance` on newly authorized Dell-115. Source-free-only now accepts the existing strict Dell no-Codex local owner guard, retaining legacy restrictions on every paid/model reviewer mode and all other computers.
 - Safety/foreign-host/failed-guard/mode-exclusive tests validate no unauthorized model calls or publication. Source-bound 698 browser proof and current Git head CI remain necessary for a new genuine V36 signature.
 - Exact rollback and tests: `docs/BSA389_DELL_SOURCEFREE_OWNER_AUTHORITY_20261203.md`; no scientific acceptance yet, 86/429.
+
+## BSA390 — genuine signed V17 C3 quarantine isolated from independent Serway V18 (3 Dec 2026)
+- Dell current-head `54fa709` passed 2 hosted CI, 698 real Chrome, V1–V16, but V17 recorded 2 genuine quarantined historical Nov 4 C3 tasks after source evidence absent at the expected project predecessor root. V18 incorrectly made this independent C3 success mandatory and stopped `V18_GENUINE_SIGNED_V17_REQUIRED`.
+- BSA390 adds rigorous per-task SHA, current head/proposal/V16 linkage and error/acceptance/publication checks to allow **only** the separate original Section 9.1 source audit to proceed with a signed quarantined upstream V17. C3 remains FAILED/QUARANTINED; six fault/restart tests pass.
+- Actual one-original-Serway V18 read-only source re-verification on Dell: 18 source passages, six exact arithmetic witnesses, no new provider requests, formal QA gates remain open. Code/tests/limitations: `docs/BSA390_ISOLATED_SIGNED_C3_FAILURE_SERWAY_CONTINUATION_20261203.md`. Scientific count remains 86/429 until new current-head signed V36 and independent A88 admission.

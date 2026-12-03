@@ -17171,6 +17171,60 @@
       ],
       "lastValidatedDate": "2026-12-03",
       "nextAction": "Run GitHub exact head push+PR CI on BSA385 and integrate into existing nonpublic Dell development branch only if independently verified. Already-upgraded scheduled runner automatically dispatches three genuine original-source not-admitted proof previews (A88 and Interactive09 hints/0 and hints/1) at the verified code head; persist fingerprints to avoid re-reporting them as new. Formal scientific task count stays at independently signed 86/429 until exact current-head V36 signed owner reconstruction and A88 admission. Unbounded GPT-6 code authorship while ChatGPT is not running is not operational: no authorized non-Codex model backend or key is configured."
+    },
+    {
+      "id": "BSA-20261203-390",
+      "class": "independent_original_serway_v18_blocked_by_unavailable_frozen_c3_historical_task",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261203-385",
+        "BSA-20261202-384"
+      ],
+      "differenceFromLinkedIncident": "After four original-source archive recovery PRs and two exact-head CI successes, Dell native 108/698 Chrome and V1-V16 ran, but V17 correctly signed quarantine for missing frozen Nov 4 C3 read-only audit records. A fully independent Serway Section 9.1 V18 audit was then blocked by insisting that C3 historical execution had zero quarantined tasks. C3 data not available at expected predecessor roots; must not forge its success.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_selected_textbook_scientific_provenance.py",
+        "triggerMarker": "V17_SCIENCE_C3_READONLY_TASKS_QUARANTINED_NO_RELEASE",
+        "remedyMarker": "def _verified_isolated_v17_c3_failure(",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "run_post_v17_selected_textbook("
+          },
+          {
+            "path": "app_generator/runtime/v3_selected_textbook_scientific_provenance.py",
+            "marker": "_verified_isolated_v17_c3_failure("
+          },
+          {
+            "path": "app_generator/runtime/v3_science_c3_independent_dispatch.py",
+            "marker": "READONLY_TASK_QUARANTINED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_both_genuinely_quarantined_task_receipts_allow_only_independent_v18"
+        },
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_forged_c3_acceptance_claim_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_missing_signed_c3_task_receipt_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_false_quarantine_roster_or_untrusted_provider_flag_rejected"
+        }
+      ],
+      "lastValidatedDate": "2026-12-03",
+      "nextAction": "Re-run two hosted exact-head private GitHub validation checks, merge guarded only on PASS. Independently source-reverify original Serway V18 and run current-head V36 owner. C3 remains failed/quarantined and 86/429 scientific acceptances remain until real signed A88; forbid publication and model/provider fallbacks."
     }
   ]
 }
