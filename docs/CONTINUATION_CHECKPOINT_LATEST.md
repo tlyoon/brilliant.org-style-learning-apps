@@ -1375,3 +1375,9 @@ Root cause: a local fixed 12-invocation limit stopped source-safe engineering re
 - On Dell-115, deterministic recovered corrected Section 9.2 package and 4 exact prior Section 9.2 reviews were reverified; 10 historical successful 9.6 source-only slices also reconstructed without any new model requests. Other failed/ambiguous 9.6 roles remain untouched.
 - Academic count remains 86/429. Reconstructed proposal has `finalTwoScienceIntegrated=false`; current-head signed V36, A87→A88 validation, and durable non-Codex proof authoring are not completed. Neither publication nor full academic gate PASS is claimed.
 - Detailed records and exact tests: `docs/BSA386_DELL_ARCHIVAL_EVIDENCE_RECOVERY_20261203.md`. Continue from latest evidence-bound scientific owner, not from a synthetic or copied receipt.
+
+## BSA387 — Dell native reconstruction of full historic 108-activity science (3 Dec 2026)
+- BSA386 code was successfully merged as GitHub PR233 into private Bosla development branch and FF-integrated on Dell-115, commit `62dbc9c`, after two exact-head GitHub validate PASS runs.
+- Follow-on BSA387 recovers Section9.1 original 17 genuine standing two-reviewer records, independently verifies both historical Section9.6 corrected-content two-role reviews, and re-verifies both separately submitted final-two reviews, without model I/O or source rewriting.
+- Full historical 108-activity proposal is now reproducible on Dell: SHA `738a612d6d192cae715858c226bf0f952ceeb0a2df823502d15a387448b968b0`, `finalTwoScienceIntegrated=true`, not admitted and no publication.
+- Code and test evidence: `docs/BSA387_DELL_COMPLETE_HISTORICAL_108_RECOVERY_20261203.md`. A fresh exact-new-Git-head native V36 signed owner and A88 admission remain pending; formal scientific count is unchanged at 86/429.

@@ -15,6 +15,7 @@ from app_generator.validation.autonomous_completion import (
     assessment_progress, make_prompt, package_identity,
 )
 from app_generator.validation.v3_locale_script_integrity import script_findings
+from app_generator.validation.v3_course_readiness import course_readiness
 from app_generator.validation.v3_versioned_text_repair import store_private_repair
 
 _SECTION = "section-9-6"
@@ -56,10 +57,21 @@ def stage_known_unrecoverable_section96(
     source = course / _SECTION / "package.json"
     if source.is_symlink() or not source.is_file():
         return {"status": "NO_REGISTERED_HISTORICAL_ROLE_REMEDY"}
-    raw = source.read_bytes()
+    checkout_raw = source.read_bytes()
+    raw = checkout_raw
     digest, activities = package_identity(raw)
     if digest != _PARENT:
-        return {"status": "NO_REGISTERED_HISTORICAL_ROLE_REMEDY"}
+        progress = course_readiness(course,repo,private_root=private)
+        row = next((x for x in progress["sectionProgress"]
+                    if x["section"] == _SECTION), None)
+        if (not isinstance(row,dict) or row["packageSha256"] != _PARENT
+                or row.get("frozenIdentityBasis") != "EOL_NORMALIZED_GIT_BLOB"):
+            return {"status": "NO_REGISTERED_HISTORICAL_ROLE_REMEDY"}
+        raw = (checkout_raw.replace(b"\r\n",b"\n") if b"\r\n" in checkout_raw
+               else checkout_raw.replace(b"\n",b"\r\n"))
+        digest, activities = package_identity(raw)
+        if digest != _PARENT:
+            return {"status": "NO_REGISTERED_HISTORICAL_ROLE_REMEDY"}
     if len(activities) != 18 or activities[_INDEX]["id"] != _ACTIVITY:
         raise ValueError("V3_ROLLFORWARD_FROZEN_ORIGINAL_IDENTITY_CHANGED")
     if (not private.is_absolute() or private.is_symlink()
