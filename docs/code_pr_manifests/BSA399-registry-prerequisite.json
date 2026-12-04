@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA399-registry-prerequisite",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "A new exact-head source-free V36 report succeeded but A89/A90 academic admission stopped at V3_PUBLIC_BUILD_UNSAFE_CHECKPOINT because current-head BSA274 signed registry was not recreated; replaying V36 did not address the missing downstream prerequisite.",
+  "rootCause": "The normal source-bound A89/A90 admission flow assumed a current-head BSA274 registry receipt was already present, although portable V36 only creates the signed academic task partitions.",
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261204-399",
+  "tests": [
+    "tests/test_bsa399_registry_prerequisite.py",
+    "tests/test_bsa397_hints_admission.py",
+    "tests/test_bsa398_portable_sourcefree_v36.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa399_registry_prerequisite.py"
+  ],
+  "independentVerifiedOutcome": {
+    "historicalPreviouslyAccepted": 87,
+    "newVerifiedAcademicAcceptances": 2,
+    "verifiedTotalAcademicAcceptances": 89,
+    "pendingScientificTasks": 340,
+    "completeAcademicActivityPASS": 0,
+    "academicProofReceiptShas": [
+      "182865093742728543a630ddb936c4f1b28b9859b32f036067986d3d1f5c588f",
+      "98708a802d021de7c8c3c0361110ec91cf1d9b8129f830c25ef42b85f28f013d"
+    ],
+    "sourceFreeEvidenceHead": "35a67263039a8d640039d4dc65ee4a856df596dd",
+    "publicationAuthorized": false
+  },
+  "safetyBoundary": "Only missing signed registry is rebuilt after exact source-bound V36 and hosted CI; invalid existing registry is never overwritten, independently rechecks source and previous signed receipts, no provider calls or public course deployment."
+}

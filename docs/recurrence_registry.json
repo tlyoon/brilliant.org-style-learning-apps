@@ -17569,6 +17569,58 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "After exact-head push and PR CI and reviewed protected main integration, run the source-bound portable sourcefree V36 one-cycle from clean feature branch with authenticated live master, original source/candidate SHA and singleflight; if new signed V36 for exact head arises, verify A88 predecessor and admit/recheck A89/A90 in bounded no-provider mode. Preserve 87 as historical signed only, 90 complete gates open, and no Codex or unattended scheduler."
+    },
+    {
+      "id": "BSA-20261204-399",
+      "class": "missing-current-head-source-bound-academic-registry",
+      "status": "resolved",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261105-114",
+        "BSA-20261204-397",
+        "BSA-20261204-398"
+      ],
+      "differenceFromLinkedIncident": "Earlier V36 owner proof and A89/A90 admission handlers were individually tested, but the new exact-head source-free worker omitted the BSA274 signed two-prior-task registry prerequisite; academic admission then failed through a misleading V3_PUBLIC_BUILD_UNSAFE_CHECKPOINT read error. BSA399 checks the actual missing file after current-head CI/source validation, invokes the existing independent registry signer only when missing, and never overwrites corrupted receipts.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_hints_admission.py",
+        "triggerMarker": "registry = ensure_current_head_registry(",
+        "remedyMarker": "audit = (sign_registry_audit(",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_portable_hints_admission.py",
+            "marker": "registry = ensure_current_head_registry("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa399_registry_prerequisite.py",
+          "kind": "python",
+          "marker": "test_missing_current_head_registry_invokes_original_independent_signer"
+        },
+        {
+          "path": "tests/test_bsa399_registry_prerequisite.py",
+          "kind": "python",
+          "marker": "test_existing_registry_verified_not_overwritten"
+        },
+        {
+          "path": "tests/test_bsa399_registry_prerequisite.py",
+          "kind": "python",
+          "marker": "test_invalid_existing_receipt_is_quarantined_not_replaced"
+        },
+        {
+          "path": "tests/test_bsa399_registry_prerequisite.py",
+          "kind": "python",
+          "marker": "test_unverified_current_head_or_source_cannot_trigger_signer"
+        },
+        {
+          "path": "tests/test_bsa399_registry_prerequisite.py",
+          "kind": "python",
+          "marker": "test_recovery_failure_does_not_call_hint_admission"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "After hosted exact-head CI and protected main integration, verify fresh signed V36 on new feature heads and recheck the historical 89-task scientific frontier; do not count code merges as scientific admission or launch unapproved schedulers."
     }
   ]
 }
