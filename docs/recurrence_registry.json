@@ -17372,6 +17372,59 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "Verify BSA394 Dell-only guard, exact source A88 admission, independent signed receipts, both hosted CI and reviewed integration to private development and canonical main. Keep all scheduler jobs retired; never use Codex, other PCs, paid implicit fallback or unsourced acceptance."
+    },
+    {
+      "id": "BSA-20261204-396",
+      "class": "fixed_PC_code_development_restriction_universal_contract_and_main_repair_handoff_gap",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-394"
+      ],
+      "differenceFromLinkedIncident": "Earlier BSA394 limited Bosla code development to Dell-115 and merged only to staging. Latest owner directive lifts host limits and requires current master, reusable repairs and protected main.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_development_governor.py",
+        "triggerMarker": "def bootstrap(",
+        "remedyMarker": "\"status\": \"BSA396_PORTABLE_FIVE_GATE_BOOTSTRAP_VERIFIED\"",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_portable_development_governor.py",
+            "marker": "def bootstrap("
+          },
+          {
+            "path": "scripts/bosla_portable_main_integrator.py",
+            "marker": "def merge_verified_pr("
+          },
+          {
+            "path": ".github/workflows/validate.yml",
+            "marker": "scripts/bosla_portable_review_gate.py"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_no_machine_name_lock_across_dell_hp_yoga_and_unknown"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_tampered_policy_or_contract_rejected_by_reviewed_pin"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_draft_conflicting_or_unreviewed_pr_cannot_merge"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_ci_source_change_without_review_manifest_fails_closed"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Load latest authenticated master and protected main, reconcile full PR inventory, integrate only reviewed exact-head CI-green code changes into main, reuse tested repairs and issue durable next-task handoff without inventing a model worker."
     }
   ]
 }

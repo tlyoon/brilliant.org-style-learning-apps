@@ -1,13 +1,13 @@
-{
-  "schemaVersion": 1,
-  "authorityType": "project-independent-global-master",
-  "sourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
-  "sourceFileName": "7auto_cont_dev_prompt_v7.1.md",
-  "sourceLocalPath": "G:/My Drive/Projects/working_codes/7auto_cont_dev_prompt_v7.1.md",
-  "verifiedSourceSha256": "779782600b6e0ba22aefd50a76d9641d78c8b371d15650b682aa9155d34b0e2c",
-  "liveSourceVerifiedAt": "2026-12-04T05:31:52.363Z",
-  "projectSpecificPolicy": "docs/bosla_universal_contract_pin.json",
-  "scope": "global contract does not authorize any development PC or tool; each project restricts its own execution",
-  "futureAmendments": "verify live Drive latest revision and update this pin via reviewed PR; never silently trust an old local cache",
-  "schedulerAuthorizedByThisPin": false
+﻿{
+    "schemaVersion":  1,
+    "authorityType":  "project-independent-global-master",
+    "sourceFileId":  "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+    "sourceFileName":  "7auto_cont_dev_prompt_v7.1.md",
+    "sourceLocalPath":  "G:/My Drive/Projects/working_codes/7auto_cont_dev_prompt_v7.1.md",
+    "verifiedSourceSha256":  "2b71855d5a8d606c7249c1852ee8352b89601e01338b3bcd9c34ecc516e3abe8",
+    "liveSourceVerifiedAt":  "2026-12-04T06:47:37.971Z",
+    "projectSpecificPolicy":  "docs/bosla_universal_contract_pin.json",
+    "scope":  "global contract does not authorize any development PC or tool; each project restricts its own execution",
+    "futureAmendments":  "reviewed SHA rotation required after authenticated latest Drive source verification; no fixed host is authorized or imposed by this pin",
+    "schedulerAuthorizedByThisPin":  false
 }

@@ -1,0 +1,12 @@
+# BSA396: canonical LF for SHA-pinned contracts and policies on every Git host.
+docs/BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md text eol=lf
+docs/bosla_universal_contract_pin.json text eol=lf
+docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md text eol=lf
+docs/bosla_portable_development_policy_v9.json text eol=lf
+docs/bosla_portable_contract_pin_v9.json text eol=lf
+docs/universal_master_source_pin.json text eol=lf
+scripts/bosla_dell115_session_gate.py text eol=lf
+scripts/bosla_portable_development_governor.py text eol=lf
+scripts/bosla_portable_main_integrator.py text eol=lf
+scripts/bosla_portable_review_gate.py text eol=lf
+tests/test_bsa396_portable_five_gates.py text eol=lf

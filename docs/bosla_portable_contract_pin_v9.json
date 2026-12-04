@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "contractVersion": "9.0",
+  "fileSha256": {
+    "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md": "cfb34871b4457f7f5b88a3c7a12bc432517f9cc75e723af8c0c68b62d2784039",
+    "docs/bosla_portable_development_policy_v9.json": "c97006733c4f9b616285ceaa5e18903e782d235b5be047aa52ff0304034a4696"
+  },
+  "hostRestriction": "none",
+  "codexAllowed": false,
+  "schedulerAuthorized": false,
+  "canonicalIntegrationBranch": "main",
+  "masterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev"
+}

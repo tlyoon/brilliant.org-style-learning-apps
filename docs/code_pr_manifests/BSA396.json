@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA396",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261204-396",
+  "failureMode": "Chrome chat context loss, fixed Dell-only development authorization, stale universal contract, stranded staging PRs, and repeated blocker rediscovery.",
+  "rootCause": "Prior text contract and legacy native worker lacked portable source-development bootstrap, protected main merge gate and tested repair PR evidence.",
+  "reusableHandler": "scripts/bosla_portable_development_governor.py",
+  "integrationHandler": "scripts/bosla_portable_main_integrator.py",
+  "reviewGate": "scripts/bosla_portable_review_gate.py",
+  "preconditions": [
+    "authenticated live Drive SHA and revision",
+    "clean repo matching origin",
+    "reviewed policy SHA pin",
+    "exact-head reviewed PR and protected main CI"
+  ],
+  "tests": [
+    "tests/test_bsa396_portable_five_gates.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa396_portable_five_gates.py"
+  ],
+  "historicalCase": "BSA-20261204-394",
+  "artifactScope": "Versioned code/policy only; no public course release or paid model calls.",
+  "actualAcademicAcceptanceAdvanced": false,
+  "unattendedSchedulerEnabled": false
+}

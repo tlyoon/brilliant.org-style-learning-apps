@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "contractVersion": "9.0",
+  "contractFile": "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md",
+  "masterSourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "masterSha256": "2b71855d5a8d606c7249c1852ee8352b89601e01338b3bcd9c34ecc516e3abe8",
+  "developmentHostPolicy": "any-local-authorized-host",
+  "authorizedHosts": [],
+  "codexAllowed": false,
+  "unattendedSchedulerAuthorized": false,
+  "mainCodePRIntegrationAuthorized": true,
+  "publicCoursePublicationAuthorized": false,
+  "academicAcceptanceRequiresSignedEvidence": true,
+  "mainBranch": "main",
+  "allowedRemote": "https://github.com/tlyoon/brilliant.org-style-learning-apps.git",
+  "oldHostPoliciesSuperseded": [
+    "DELL-115_ONLY",
+    "YOGA6_ONLY",
+    "HP_ONLY"
+  ],
+  "legacyOwnerWorkflowsMayHaveHostScopedSourceEvidence": true,
+  "requiredBootstrapModule": "scripts.bosla_portable_development_governor",
+  "forcePushAllowed": false,
+  "blindOldDraftMergeAllowed": false
+}
