@@ -1,6 +1,6 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261203-390 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261204-392 | ACTIVE
 
 > BSA385 (3 Dec): A completed BSA384 fix is now followed by a bounded source-bound next-task dispatcher instead of a permanent idle loop. It independently reproduces exact A88 and both Interactive09 EN/MS/ZH hint-science previews at original Serway SHA, preserves authenticated previous 86/429 receipts, records durable head+frontier fingerprint, tests negative physics and translation mutations, and continues independent eligible work. Formal admission requires fresh signed V36 owner readback; unattended non-Codex model author is not configured on Dell, so novel proof code is an explicit dependency. No Codex, paid provider, public release or false academic PASS.
 

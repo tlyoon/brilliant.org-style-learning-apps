@@ -17225,6 +17225,56 @@
       ],
       "lastValidatedDate": "2026-12-03",
       "nextAction": "Re-run two hosted exact-head private GitHub validation checks, merge guarded only on PASS. Independently source-reverify original Serway V18 and run current-head V36 owner. C3 remains failed/quarantined and 86/429 scientific acceptances remain until real signed A88; forbid publication and model/provider fallbacks."
+    },
+    {
+      "id": "BSA-20261204-392",
+      "class": "signed_v18_git_lf_checkout_vs_v19_original_crlf_archive_byte_identity",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261203-390",
+        "BSA-20261104-109"
+      ],
+      "differenceFromLinkedIncident": "BSA390 recovered the missing V17 historical source and allowed genuine independent Serway V18, but V19 still equated the original archive's CRLF package hash with V18's LF Git checkout hash. Existing standing reviewer and frozen manifest logic already understood EOL-only identities; the V19 comparison alone lacked that independently verified bridge.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_original_reviewer_evidence_reuse.py",
+        "triggerMarker": "_verified_original_review_source_identity(",
+        "remedyMarker": "\"basis\": \"EOL_NORMALIZED_GIT_BLOB\"",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "app_generator.runtime.v3_original_reviewer_evidence_reuse"
+          },
+          {
+            "path": "app_generator/runtime/v3_original_reviewer_evidence_reuse.py",
+            "marker": "verified_package_identity = _verified_original_review_source_identity("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa392_original_review_eol_rebind.py",
+          "kind": "python",
+          "marker": "test_real_lf_checkout_exact_crlf_archive_proven_without_rewriting"
+        },
+        {
+          "path": "tests/test_bsa392_original_review_eol_rebind.py",
+          "kind": "python",
+          "marker": "test_changed_checkout_bytes_are_not_accepted_by_old_signed_v18"
+        },
+        {
+          "path": "tests/test_bsa392_original_review_eol_rebind.py",
+          "kind": "python",
+          "marker": "test_forged_frozen_manifest_basis_cannot_rebind_old_review"
+        },
+        {
+          "path": "tests/test_v3_original_reviewer_evidence_reuse.py",
+          "kind": "python",
+          "marker": "test_original_activity_or_review_digest_swap_fails"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "After exact reviewed private PR and both hosted CI green, fast-forward Dell-115 no-Codex owner, rerun genuine source-free V36 from fresh head, and independently read A87/A88 receipts before reporting an increase beyond 86/429; retain all 90 unaccepted full academic activity gates."
     }
   ]
 }
