@@ -19,7 +19,7 @@ class NoCodexAutonomousRepair(unittest.TestCase):
         self.tmp = Path(self.enterContext(TemporaryDirectory()))
 
     def test_pinned_reviewed_code_change_exact_and_only_one_hunk(self):
-        old = (owner.ROOT / repair._TARGET).read_bytes()
+        old = repair._normalized_source_checkout((owner.ROOT / repair._TARGET).read_bytes())
         if sha256(old).hexdigest()==repair._BASE_CONTROLLER_SHA:
             changed=repair.approved_code_patch(old)
             self.assertNotEqual(old,changed)
@@ -107,7 +107,7 @@ class NoCodexAutonomousRepair(unittest.TestCase):
 
     def test_failure_to_test_never_pushes_or_merges_patch(self):
         before="a"*40
-        approved=(owner.ROOT/repair._TARGET).read_bytes()
+        approved=repair._normalized_source_checkout((owner.ROOT/repair._TARGET).read_bytes())
         # This regression must also work AFTER the automatic fix has been
         # merged into a new source checkout, not only on the original base.
         source=approved.decode("utf8")
@@ -299,7 +299,7 @@ class NoCodexAutonomousRepair(unittest.TestCase):
 
     def test_resume_exact_previously_interrupted_patch_retests_before_commit(self):
         base="a"*40
-        original=(owner.ROOT/repair._TARGET).read_bytes()
+        original=repair._normalized_source_checkout((owner.ROOT/repair._TARGET).read_bytes())
         if repair._AFTER in original.decode():
             original=original.decode().replace(repair._AFTER,repair._BEFORE).encode()
         old_root=self.tmp/"source"
@@ -341,7 +341,7 @@ class NoCodexAutonomousRepair(unittest.TestCase):
 
     def test_resume_tampered_patch_is_quarantined_without_resetting_worktree(self):
         base="a"*40
-        original=(owner.ROOT/repair._TARGET).read_bytes()
+        original=repair._normalized_source_checkout((owner.ROOT/repair._TARGET).read_bytes())
         if repair._AFTER in original.decode():
             original=original.decode().replace(repair._AFTER,repair._BEFORE).encode()
         old_root=self.tmp/"repo"

@@ -236,6 +236,23 @@ class DellOnlyUniversalContractTests(unittest.TestCase):
         self.assertEqual(result["verifiedHead"],"a"*40)
         self.assertNotEqual(result["verifiedHead"],"b"*40)
 
+    def test_old_bsa384_reviewed_patch_survives_exact_windows_crlf_twin(self):
+        from scripts import bosla_dell115_autorepair as repair
+        raw=(ROOT/repair._TARGET).read_bytes()
+        normalized=repair._normalized_source_checkout(raw)
+        source=normalized.decode("utf8")
+        self.assertEqual(source.count(repair._AFTER),1)
+        unpatched=source.replace(repair._AFTER,repair._BEFORE,1).encode("utf8")
+        self.assertEqual(sha256(unpatched).hexdigest(),repair._BASE_CONTROLLER_SHA)
+        eol_twin=unpatched.replace(b"\n",b"\r\n")
+        self.assertNotEqual(sha256(eol_twin).hexdigest(),repair._BASE_CONTROLLER_SHA)
+        approved=repair.approved_code_patch(eol_twin)
+        self.assertEqual(approved,normalized)
+        with self.assertRaisesRegex(repair.RepairStop,"SOURCE_SHA_CHANGED"):
+            repair.approved_code_patch(eol_twin+b"\r\n# forged")
+        with self.assertRaisesRegex(repair.RepairStop,"SOURCE_SHA_CHANGED"):
+            repair.approved_code_patch(unpatched.replace(b"Bosla",b"Bosla\r"))
+
     def test_retired_installer_cannot_recreate_scheduled_task(self):
         source=(ROOT/"scripts/install_bosla_dell115_no_codex.ps1").read_text(encoding="utf8")
         self.assertIn("DEVELOPMENT_SUSPENDED_BY_USER_20261204.json",source)

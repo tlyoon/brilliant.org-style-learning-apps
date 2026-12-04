@@ -17383,7 +17383,7 @@
         "BSA-20261204-392",
         "BSA-20261204-393"
       ],
-      "differenceFromLinkedIncident": "After BSA394 PR241 passed hosted CI and merged into the development branch, an isolated fresh Windows checkout of its normal main-integration candidate failed the mandatory contract preflight: the original SHA pin was computed over LF bytes (347664...) but Git core.autocrlf=true checked out 114 CRLF lines (raw SHA 462060...), even though the whole text after LF-normalization was exactly the pinned original. BSA392/BSA393 fixed the same EOL-identity family for historical review science, but not for the new Universal Contract gate.",
+      "differenceFromLinkedIncident": "After BSA394 PR241 passed hosted CI and merged into the development branch, an isolated fresh Windows checkout of its normal main-integration candidate failed the mandatory contract preflight: the original SHA pin was computed over LF bytes (347664...) but Git core.autocrlf=true checked out 114 CRLF lines (raw SHA 462060...), even though the whole text after LF-normalization was exactly the pinned original. BSA392/BSA393 fixed the same EOL-identity family for historical review science, but not for the new Universal Contract gate. On fresh Windows source checkouts, the old SHA-bound BSA384 deterministic patch also failed to recognize an exact CRLF twin of the original approved LF source. Its archived reverted canonical SHA remains e2106aed, requiring another local EOL-only admission repair.",
       "automaticRemedy": {
         "runtimePath": "scripts/bosla_dell115_session_gate.py",
         "triggerMarker": "eol_normalized = raw.replace(",
@@ -17414,10 +17414,15 @@
           "path": "tests/test_bsa394_dell_universal_restart.py",
           "kind": "python",
           "marker": "test_injected_unpaired_carriage_return_is_not_whitelisted"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_old_bsa384_reviewed_patch_survives_exact_windows_crlf_twin"
         }
       ],
       "lastValidatedDate": "2026-12-04",
-      "nextAction": "Run real fresh Windows clone check plus targeted hostile, registry, lint and documentation CI; protected PR to development branch and exact verified main integration. Preserve code/dev/main history, original Serway receipts and 86/429 until original-source academic A88 signs."
+      "nextAction": "Run real fresh Windows clone check plus targeted hostile, registry, lint and documentation CI; protected PR to development branch and exact verified main integration. Preserve code/dev/main history, original Serway receipts and 86/429 until original-source academic A88 signs. The normal BSA384 deterministic patch now reuses strict EOL-only normalization with historical SHA and hostile tests; preserve its original approved patch semantics."
     }
   ]
 }
