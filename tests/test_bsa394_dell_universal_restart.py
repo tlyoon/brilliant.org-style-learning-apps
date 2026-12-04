@@ -201,6 +201,17 @@ class DellOnlyUniversalContractTests(unittest.TestCase):
         self.assertLess(source.index("gate=preflight()"),
                         source.index("archive = None"))
 
+    def test_previous_git_head_stall_does_not_quarantine_fresh_verified_head(self):
+        source=(ROOT/"scripts/bosla_dell115_recovery_runner.py").read_text(encoding="utf8")
+        self.assertIn('no_gain.get("verifiedHead") == gate["developmentHead"]',source)
+        # The existing Zeno detector must keep old historical evidence;
+        # only runner dispatch is gated by that head's applicability.
+        stale=[{"lastHead":"a"*40,"academicCountConfirmedOnDell":86,
+                "lastFinishedAt":str(i)} for i in (1,2,3)]
+        result=g.assess_no_gain_cycles(stale)
+        self.assertEqual(result["verifiedHead"],"a"*40)
+        self.assertNotEqual(result["verifiedHead"],"b"*40)
+
     def test_retired_installer_cannot_recreate_scheduled_task(self):
         source=(ROOT/"scripts/install_bosla_dell115_no_codex.ps1").read_text(encoding="utf8")
         self.assertIn("DEVELOPMENT_SUSPENDED_BY_USER_20261204.json",source)

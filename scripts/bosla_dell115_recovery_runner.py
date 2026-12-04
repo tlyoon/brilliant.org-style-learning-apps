@@ -35,7 +35,8 @@ def main() -> int:
                           "noCodex":True,"publicationAuthorized":False},sort_keys=True))
         return 3
     no_gain=gate["progressDiagnosis"]
-    if no_gain["state"] == "BSA394_STALLED_SCIENTIFIC_FRONTIER_ARCHITECTURE_REVIEW_REQUIRED":
+    if (no_gain["state"] == "BSA394_STALLED_SCIENTIFIC_FRONTIER_ARCHITECTURE_REVIEW_REQUIRED"
+            and no_gain.get("verifiedHead") == gate["developmentHead"]):
         owner._atomic_json(owner.STATUS_DIR/"bsa394-last-stall.json",no_gain)
         state=owner._load_state()
         # Act on the *different* next step instead of repeating V36.
