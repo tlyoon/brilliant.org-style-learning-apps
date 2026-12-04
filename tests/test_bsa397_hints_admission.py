@@ -311,6 +311,7 @@ class HintsSignedAdmission(TestCase):
                 "newProviderCalls":0,
                 "mechanicsModelsHintMeaningReceiptSha256":"9"*64}
         with patch.object(cli,"eligible_source_bound_hints",return_value=prev),\
+             patch.object(cli,"ensure_current_head_registry",return_value={"missingRegistryRebuilt":False}) as registry,\
              patch.object(cli,"admit_hint_meaning",side_effect=lambda private,index:output(index)) as admit,\
              patch.object(cli,"verify_hint_across_git_heads",side_effect=lambda private,index:output(index)) as check:
             result=cli.advance_hints(root=self.private,private=self.private,
