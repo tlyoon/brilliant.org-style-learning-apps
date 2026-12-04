@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:
 from app_generator.runtime.v3_source_free_forward import read_source_free_checkpoint
 from app_generator.runtime.v3_versioned_acceptance_scope import _encoded
 from app_generator.validation.autonomous_completion import package_identity
+from app_generator.validation.v3_course_readiness import course_readiness
 from app_generator.domains import resolve_package_domain
 
 
@@ -119,8 +120,29 @@ def _source_bound_packages(private: Path) -> tuple[str, list[tuple[int, bytes, l
             raise ValueError("V3_BROWSER_UNREGISTERED_CHANGED_SECTION")
         if source.is_symlink() or not source.is_file() or source.stat().st_size>2_000_000:
             raise ValueError("V3_BROWSER_MISSING_SOURCE_PACKAGE")
-        raw=source.read_bytes()
+        checkout_raw=source.read_bytes()
+        raw=checkout_raw
         digest,items=package_identity(raw)
+        if digest!=target and source==ROOT/"content"/"chapter-9"/label/"package.json":
+            # The source-free preview must use the exact immutable archive
+            # bytes against which the real historical two-reviewer claims
+            # were recorded. A Windows checkout may only differ by CRLF/LF.
+            # Never apply this conversion to an unverified/changed candidate.
+            frozen=course_readiness(
+                ROOT/"content"/"chapter-9",ROOT,private_root=private)
+            section=next((r for r in frozen["sectionProgress"]
+                          if r["section"]==label),None)
+            if (not isinstance(section,dict)
+                    or section["packageSha256"]!=target
+                    or section.get("frozenIdentityBasis")
+                    != "EOL_NORMALIZED_GIT_BLOB"):
+                raise ValueError("V3_BROWSER_ORIGINAL_ARCHIVE_NOT_VERIFIED")
+            raw=(checkout_raw.replace(b"\r\n",b"\n")
+                 if b"\r\n" in checkout_raw else
+                 checkout_raw.replace(b"\n",b"\r\n"))
+            digest,items=package_identity(raw)
+            if source.read_bytes()!=checkout_raw:
+                raise ValueError("V3_BROWSER_SOURCE_CHANGED_DURING_READ")
         if digest!=target or len(items)!=18:
             raise ValueError("V3_BROWSER_SOURCE_SHA_NOT_PROPOSED_VERSION")
         payload.append((index,raw,items))

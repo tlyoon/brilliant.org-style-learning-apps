@@ -19,6 +19,7 @@ from app_generator.runtime.v3_section96_authorized_revised_qa import (
 from app_generator.validation.autonomous_completion import (
     package_identity, assessment_progress,
 )
+from app_generator.validation.v3_course_readiness import course_readiness
 
 
 def validated_section96_two_science_revision(
@@ -48,7 +49,18 @@ def validated_section96_two_science_revision(
     oldfile=course/"section-9-6"/"package.json"
     if oldfile.is_symlink() or not oldfile.is_file():
         raise ValueError("V3_2REV_SCIENCE_FROZEN_SOURCE_MISSING")
-    old_sha,original=package_identity(oldfile.read_bytes())
+    checkout_original=oldfile.read_bytes()
+    old_sha,original=package_identity(checkout_original)
+    if old_sha!=state["originalPackageSha256"]:
+        rows=course_readiness(course,repo,private_root=private)["sectionProgress"]
+        old_row=next((r for r in rows if r["section"]=="section-9-6"),None)
+        if (isinstance(old_row,dict)
+                and old_row["packageSha256"]==state["originalPackageSha256"]
+                and old_row.get("frozenIdentityBasis")=="EOL_NORMALIZED_GIT_BLOB"):
+            archived=(checkout_original.replace(b"\r\n",b"\n")
+                      if b"\r\n" in checkout_original else
+                      checkout_original.replace(b"\n",b"\r\n"))
+            old_sha,original=package_identity(archived)
     if (verified_sha!=current_sha
             or old_sha!=state["originalPackageSha256"]
             or len(previous_items)!=18 or len(activities)!=18

@@ -16734,6 +16734,697 @@
       ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independent A85 verification, reopen the pinned Serway PDF and Pitfall Prevention 9.1. Verify the A43 task identity and the separate explanation equivalence row in signed V36 partition seventeen, admit A86 and independently read it back. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261201-379",
+      "class": "interactive09_mechanics_models_matching_prompt_equivalence_producer_missing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261128-312",
+        "BSA-20261129-330",
+        "BSA-20261201-378"
+      ],
+      "differenceFromLinkedIncident": "A44 verifies the scientific explanation. A87 independently interprets the complete matching prompt, uses exact motion controls to distinguish the named quantities, and verifies the distinct canonical prompt equivalence row in signed V36 partition eighteen.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_prompt_meaning_academic_admission.py",
+        "triggerMarker": "BSA379_V36_MECHANICS_MODELS_PROMPT_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_mechanics_models_prompt_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission import ("
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_prompt_rederives_three_distinct_quantities"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_prompt_quantity_and_instruction_drift_fail"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_average_rate_cannot_replace_instantaneous_force"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_premises_and_stable_source_required"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_prompt_science_row_cannot_substitute_for_trilingual_row"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessors_and_interrupted_restart_with_cross_head_readback"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_current_signed_answer_logic_substitution_preserves_a86"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_receipt_cannot_change_meaning"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_cli_requires_a87_readback_and_horizon_requires_a86"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_partition_reprove_a87"
+        },
+        {
+          "path": "tests/test_v139_mechanics_models_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_frozen_owner_candidate_matches_signed_a87_equivalence_row"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-01",
+      "nextAction": "After exact hosted CI, verify A86 and the canonical prompt row in signed V36 partition eighteen, reopen the original Serway source and match the A44 scientific task identity. Admit A87 and independently reread it across code heads. Continue with Interactive 09 explanation equivalence. All 90 full activity gates stay open."
+    },
+    {
+      "id": "BSA-20261202-381",
+      "class": "dell115_nocodex_migration_and_interactive09_explanation_meaning_producer",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261201-379",
+        "BSA-20261201-378",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "A87 accepts the matching prompt; A88 is the distinct complete explanation-equivalence task. The user explicitly moved Bosla code development from Yoga6 to Dell-115 on 2 December and prohibited Codex. GPT-6 authored source-specific A88 directly on Dell during this chat.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_explanation_meaning_academic_admission.py",
+        "triggerMarker": "BSA381_V36_MECHANICS_MODELS_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
+        "remedyMarker": "prove=independently_prove_mechanics_models_explanation_meaning",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import ("
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission import ("
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_scoped_full_trilingual_meaning_and_unique_task"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_rehashed_semantic_reversals_in_english_malay_chinese_fail"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_two_differential_newtonian_and_energy_conversion_models"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_locale_truncated_and_extra_science_claim_fail"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_candidate_and_original_identity_are_mandatory"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_mismatched_prior_sci_and_prompt_not_admitted"
+        },
+        {
+          "path": "tests/test_v140_mechanics_models_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_real_serway_exact_candidate_readonly"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
+      ],
+      "applicableEnvironments": [
+        "dell115",
+        "github-ci"
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "Without using Codex, run Dell local original-Serway A88 checks and exact-head GitHub CI; migrate and reverify Yoga6 signed 86/429 receipts without regenerating evidence, then perform independent A88 signature admission and readback on Dell. Until signed, report 86/429 and 0/90, no public deployment."
+    },
+    {
+      "id": "BSA-20261202-382",
+      "class": "dell115_no_codex_unattended_owner_engineering_controller",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-381",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "User requires recurring unattended Bosla development on Dell-115 without Codex. Earlier Yoga6 controller invoked Codex and refused Dell host. This owner handles bounded approved executable engineering, exact reviewed private PR integration and independent signed evidence readback; model provider is unconfigured on Dell.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_no_codex_controller.py",
+        "triggerMarker": "BSA382_SIGNED_OWNER_EVIDENCE_MIGRATION_REQUIRED",
+        "remedyMarker": "BSA382_ACTIVE_DETERMINISTIC_ENGINEERING_NO_CODEX",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_no_codex_controller.py",
+            "marker": "def _one_cycle() -> dict:"
+          },
+          {
+            "path": "scripts/install_bosla_dell115_no_codex.ps1",
+            "marker": "BoslaPersistentDevelopment-Dell115-NoCodex"
+          },
+          {
+            "path": "docs/BOSLA_DELL115_NO_CODEX_HANDOVER_20261202.md",
+            "marker": "Dell-115 no-Codex"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_argv_rejects_codex_and_unapproved_commands"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_only_exact_green_push_and_pr_are_admissible"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_dirty_worktree_must_be_quarantined_not_reset"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_no_automatic_remote_fast_forward_until_ci_passes"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_controller_does_not_fake_academic_pass_during_migration"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_restart_state_preserves_monotonic_guard"
+        }
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "Install distinct Dell task with logon and 15-minute recurrence; real launch and inspect independent state/log. Preserve Yoga6 signed 86/429, migrate history with integrity protection and original source validation before new A88 acceptance. Unattended model code authoring needs separately configured authorized non-Codex model provider; never invoke Codex or count source-free checks as academic PASS."
+    },
+    {
+      "id": "BSA-20261202-383",
+      "class": "dell115_signed_readback_liveness_ci_wait_and_head_integrity",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-382",
+        "BSA-20261202-381",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "Real scheduled task was installed and executed; it returned error code 2 when exact hosted CI was merely running, which is an expected wait. Full independent source-bound 86-task readback uses many PDF computations and can exceed the original 170-second bound. Original owner signed proof head must not be overwritten with the current code head when they differ.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_no_codex_controller.py",
+        "triggerMarker": "BSA383_SIGNED_FRONTIER_INVENTORY_INCOMPLETE",
+        "remedyMarker": "BSA383_PREVIOUS_INDEPENDENT_READBACK_UNCHANGED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_no_codex_controller.py",
+            "marker": "def _history_fingerprint() -> str:"
+          },
+          {
+            "path": "scripts/install_bosla_dell115_no_codex.ps1",
+            "marker": "-ExecutionTimeLimit (New-TimeSpan -Minutes 35)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_ci_running_is_normal_zero_exit_status"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_verified_legacy_head_is_not_relabelled_as_current"
+        },
+        {
+          "path": "tests/test_bsa382_dell115_no_codex_controller.py",
+          "kind": "python",
+          "marker": "test_history_digest_changes_when_any_receipt_changes"
+        }
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "On CI-green Dell development head run bounded full independent signed Serway readback, cache only on exact code head plus changed-file-detecting signed frontier digest, preserve original owner proof head and 86/429 baseline, and do not count A88 until separate current-head signing. Expected CI running is not a scheduled task failure. The verified long horizon remains non-Codex and requires explicit non-Codex model backend for new code authoring."
+    },
+    {
+      "id": "BSA-20261202-384",
+      "class": "dell115_known_blocker_auto_fix_fault_injection_verification_reviewed_code_pr_and_private_integration",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-382",
+        "BSA-20261202-383",
+        "BSA-20261201-377"
+      ],
+      "differenceFromLinkedIncident": "The BSA382/BSA383 unattended Dell controller recovered from transient failures and checked the same green Git SHA 20 times but passively reported exact-head A88 rebuilding without dispatching a verified repair producer, generating a tested code patch or reconciling a CI-green PR. This fix includes an immutable source-bound code-repair recipe and a separate runner with automatic private PR integration. Unknown scientific code remains explicitly unresolved until independently authored and verified.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_autorepair.py",
+        "triggerMarker": "BSA384_A88_INDEPENDENT_PREFLIGHT_WIRING",
+        "remedyMarker": "BSA384_REPAIR_COMPLETED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_autorepair.py",
+            "marker": "def tick() -> dict[str,Any]:"
+          },
+          {
+            "path": "scripts/bosla_dell115_recovery_runner.py",
+            "marker": "result = tick()"
+          },
+          {
+            "path": "scripts/install_bosla_dell115_no_codex.ps1",
+            "marker": "BSA384_CONTROLLER_AUTOREPAIR_TASK_UPGRADED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_pinned_reviewed_code_change_exact_and_only_one_hunk"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_failure_to_test_never_pushes_or_merges_patch"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_ci_not_complete_cannot_merge_even_if_pr_is_mergeable"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_private_merge_succeeds_only_after_both_green_and_base_exact"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_same_transient_is_one_bounded_family_and_other_lanes_continue"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_quarantined_source_never_claims_other_lanes_or_academic_acceptance"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_resume_exact_previously_interrupted_patch_retests_before_commit"
+        },
+        {
+          "path": "tests/test_bsa384_dell115_autorepair.py",
+          "kind": "python",
+          "marker": "test_resume_tampered_patch_is_quarantined_without_resetting_worktree"
+        }
+      ],
+      "lastValidatedDate": "2026-12-02",
+      "nextAction": "After source tests and exact-hosted CI, integrate BSA384 in private development branch and guarded -Upgrade Dell task. The runner produces a pinned A88 code-repair PR using an isolated worktree, real tests, exact push+PR hosted CI and unchanged base, then merges non-public development only and verifies post-merge CI. Preserve signed 86/429, 0/90 complete gates until separate exact-head V36 rebuild and A88 admission. Unknown proofs still require genuine non-Codex author and independent source verification."
+    },
+    {
+      "id": "BSA-20261203-385",
+      "class": "unattended_dell_successful_auto_repair_becomes_terminal_no_next_source_task",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261202-384",
+        "BSA-20261202-383",
+        "BSA-20261202-381"
+      ],
+      "differenceFromLinkedIncident": "The initial Dell BSA384 approved A88 source preflight patch was automatically prepared, tested and integrated as PR231, but after terminal REPAIR_COMPLETED the core owner ran more than fifty verification-only cycles and the signed count remained 86/429. Introduce persistent next-task selection after every successful cycle. Execute independently proved original-Serway hint science; save a per-head per-evidence checkpoint and avoid repeated false progress. Continue independent tasks while V36 and non-Codex model backend are unavailable; never bypass science signatures.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_next_task_dispatch.py",
+        "triggerMarker": "BSA385_PERSISTENT_NEXT_TASK_QUEUE_V1",
+        "remedyMarker": "BSA385_NEW_SOURCE_BOUND_PROOFS_REPRODUCED_NO_ACADEMIC_ADMISSION",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_recovery_runner.py",
+            "marker": "next_result=dispatch_next_tasks()"
+          },
+          {
+            "path": "scripts/bosla_dell115_next_task_dispatch.py",
+            "marker": "def dispatch_next_tasks() -> dict[str,Any]:"
+          },
+          {
+            "path": "app_generator/validation/section91_mechanics_models_hints_meaning_proof.py",
+            "marker": "def independently_prove_mechanics_models_hints_meaning("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa385_interactive09_hints_meaning.py",
+          "kind": "python",
+          "marker": "test_negative_meaning_mutations_rejected_for_every_language"
+        },
+        {
+          "path": "tests/test_bsa385_interactive09_hints_meaning.py",
+          "kind": "python",
+          "marker": "test_source_bound_independent_rational_newton_and_energy_model"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_executes_three_and_resumes_without_faking_progress"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_a88_failure_isolates_only_dependent_work"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_authoritative_source_and_readback_preflight_is_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa385_next_task_dispatch.py",
+          "kind": "python",
+          "marker": "test_recovery_runner_runs_dispatch_after_approved_repair"
+        }
+      ],
+      "lastValidatedDate": "2026-12-03",
+      "nextAction": "Run GitHub exact head push+PR CI on BSA385 and integrate into existing nonpublic Dell development branch only if independently verified. Already-upgraded scheduled runner automatically dispatches three genuine original-source not-admitted proof previews (A88 and Interactive09 hints/0 and hints/1) at the verified code head; persist fingerprints to avoid re-reporting them as new. Formal scientific task count stays at independently signed 86/429 until exact current-head V36 signed owner reconstruction and A88 admission. Unbounded GPT-6 code authorship while ChatGPT is not running is not operational: no authorized non-Codex model backend or key is configured."
+    },
+    {
+      "id": "BSA-20261203-390",
+      "class": "independent_original_serway_v18_blocked_by_unavailable_frozen_c3_historical_task",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261203-385",
+        "BSA-20261202-384"
+      ],
+      "differenceFromLinkedIncident": "After four original-source archive recovery PRs and two exact-head CI successes, Dell native 108/698 Chrome and V1-V16 ran, but V17 correctly signed quarantine for missing frozen Nov 4 C3 read-only audit records. A fully independent Serway Section 9.1 V18 audit was then blocked by insisting that C3 historical execution had zero quarantined tasks. C3 data not available at expected predecessor roots; must not forge its success.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_selected_textbook_scientific_provenance.py",
+        "triggerMarker": "V17_SCIENCE_C3_READONLY_TASKS_QUARANTINED_NO_RELEASE",
+        "remedyMarker": "def _verified_isolated_v17_c3_failure(",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "run_post_v17_selected_textbook("
+          },
+          {
+            "path": "app_generator/runtime/v3_selected_textbook_scientific_provenance.py",
+            "marker": "_verified_isolated_v17_c3_failure("
+          },
+          {
+            "path": "app_generator/runtime/v3_science_c3_independent_dispatch.py",
+            "marker": "READONLY_TASK_QUARANTINED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_both_genuinely_quarantined_task_receipts_allow_only_independent_v18"
+        },
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_forged_c3_acceptance_claim_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_missing_signed_c3_task_receipt_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa390_v17_isolation.py",
+          "kind": "python",
+          "marker": "test_false_quarantine_roster_or_untrusted_provider_flag_rejected"
+        }
+      ],
+      "lastValidatedDate": "2026-12-03",
+      "nextAction": "Re-run two hosted exact-head private GitHub validation checks, merge guarded only on PASS. Independently source-reverify original Serway V18 and run current-head V36 owner. C3 remains failed/quarantined and 86/429 scientific acceptances remain until real signed A88; forbid publication and model/provider fallbacks."
+    },
+    {
+      "id": "BSA-20261204-392",
+      "class": "signed_v18_git_lf_checkout_vs_v19_original_crlf_archive_byte_identity",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261203-390",
+        "BSA-20261104-109"
+      ],
+      "differenceFromLinkedIncident": "BSA390 recovered the missing V17 historical source and allowed genuine independent Serway V18, but V19 still equated the original archive's CRLF package hash with V18's LF Git checkout hash. Existing standing reviewer and frozen manifest logic already understood EOL-only identities; the V19 comparison alone lacked that independently verified bridge.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_original_reviewer_evidence_reuse.py",
+        "triggerMarker": "_verified_original_review_source_identity(",
+        "remedyMarker": "\"basis\": \"EOL_NORMALIZED_GIT_BLOB\"",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "app_generator.runtime.v3_original_reviewer_evidence_reuse"
+          },
+          {
+            "path": "app_generator/runtime/v3_original_reviewer_evidence_reuse.py",
+            "marker": "verified_package_identity = _verified_original_review_source_identity("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa392_original_review_eol_rebind.py",
+          "kind": "python",
+          "marker": "test_real_lf_checkout_exact_crlf_archive_proven_without_rewriting"
+        },
+        {
+          "path": "tests/test_bsa392_original_review_eol_rebind.py",
+          "kind": "python",
+          "marker": "test_changed_checkout_bytes_are_not_accepted_by_old_signed_v18"
+        },
+        {
+          "path": "tests/test_bsa392_original_review_eol_rebind.py",
+          "kind": "python",
+          "marker": "test_forged_frozen_manifest_basis_cannot_rebind_old_review"
+        },
+        {
+          "path": "tests/test_v3_original_reviewer_evidence_reuse.py",
+          "kind": "python",
+          "marker": "test_original_activity_or_review_digest_swap_fails"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "After exact reviewed private PR and both hosted CI green, fast-forward Dell-115 no-Codex owner, rerun genuine source-free V36 from fresh head, and independently read A87/A88 receipts before reporting an increase beyond 86/429; retain all 90 unaccepted full academic activity gates."
+    },
+    {
+      "id": "BSA-20261204-393",
+      "class": "v22_repeated_historical_original_crlf_vs_signed_checkout_lf_identity_mismatch",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-392",
+        "BSA-20261203-390"
+      ],
+      "differenceFromLinkedIncident": "BSA392 repaired V19's exact signed V18 versus historical original package SHA gate. But V22's revised-history normal dispatch separately compared the same genuine archival original CRLF SHA to the signed V21 LF checkout SHA, causing the same known EOL-only identity mismatch later in the signed pipeline.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_exact_revised_review_reconciliation.py",
+        "triggerMarker": "verified_original_identity = _verified_original_review_source_identity(",
+        "remedyMarker": "\"verifiedFrozenOriginalReviewPackageIdentity\": verified_original_identity",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "app_generator.runtime.v3_exact_revised_review_reconciliation"
+          },
+          {
+            "path": "app_generator/runtime/v3_exact_revised_review_reconciliation.py",
+            "marker": "_verified_original_review_source_identity("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v3_exact_revised_review_reconciliation.py",
+          "kind": "python",
+          "marker": "test_frozen_crlf_review_pairs_reconcile_only_as_advisory_on_lf_checkout"
+        },
+        {
+          "path": "tests/test_v3_exact_revised_review_reconciliation.py",
+          "kind": "python",
+          "marker": "test_one_forged_frozen_original_review_hash_blocks_v22_plan"
+        },
+        {
+          "path": "tests/test_v3_exact_revised_review_reconciliation.py",
+          "kind": "python",
+          "marker": "test_v22_normal_owner_calls_signed_eol_proof_before_plan_and_staging"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Only integrate after BSA392 ancestor is CI-green and merged. Run both exact hosted CI events for BSA393 and merge the private PR; controller must independently rebuild new-head signed V36 and A87-A88 readback before increasing the verified 86/429 count."
+    },
+    {
+      "id": "BSA-20261204-394",
+      "class": "universal_contract_dell_only_a88_zeno_main_integration_not_enforced",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-393",
+        "BSA-20261203-385",
+        "BSA-20261104-109"
+      ],
+      "differenceFromLinkedIncident": "Dell controller completed 210 cycles at 86/429, but the normal runner did not call formal A87/A88 admission. Universal contract lacked executable session enforcement, native reviewer still specified Yoga6, and private branch changes were not in main. User stopped all Bosla schedules and authorized Dell-only/no-Codex fresh development; previous BSA385/BSA393 science and EOL repairs did not prevent unchanged science cycles.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_recovery_runner.py",
+        "triggerMarker": "gate=preflight()",
+        "remedyMarker": "admission=_admit_explicitly()",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_recovery_runner.py",
+            "marker": "admission=_admit_explicitly()"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_actual_repository_contract_and_pin_valid"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_three_identical_no_gain_cycles_trigger_architecture_switch"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_runner_normal_entry_has_both_gate_and_real_admission"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_retired_installer_cannot_recreate_scheduled_task"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_wrong_host_never_falls_back_to_another_pc"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Verify BSA394 Dell-only guard, exact source A88 admission, independent signed receipts, both hosted CI and reviewed integration to private development and canonical main. Keep all scheduler jobs retired; never use Codex, other PCs, paid implicit fallback or unsourced acceptance."
+    },
+    {
+      "id": "BSA-20261204-396",
+      "class": "fixed_PC_code_development_restriction_universal_contract_and_main_repair_handoff_gap",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-394"
+      ],
+      "differenceFromLinkedIncident": "Earlier BSA394 limited Bosla code development to Dell-115 and merged only to staging. Latest owner directive lifts host limits and requires current master, reusable repairs and protected main.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_development_governor.py",
+        "triggerMarker": "def bootstrap(",
+        "remedyMarker": "\"status\": \"BSA396_PORTABLE_FIVE_GATE_BOOTSTRAP_VERIFIED\"",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_portable_development_governor.py",
+            "marker": "def bootstrap("
+          },
+          {
+            "path": "scripts/bosla_portable_main_integrator.py",
+            "marker": "def merge_verified_pr("
+          },
+          {
+            "path": ".github/workflows/validate.yml",
+            "marker": "scripts/bosla_portable_review_gate.py"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_no_machine_name_lock_across_dell_hp_yoga_and_unknown"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_tampered_policy_or_contract_rejected_by_reviewed_pin"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_draft_conflicting_or_unreviewed_pr_cannot_merge"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_ci_source_change_without_review_manifest_fails_closed"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Load latest authenticated master and protected main, reconcile full PR inventory, integrate only reviewed exact-head CI-green code changes into main, reuse tested repairs and issue durable next-task handoff without inventing a model worker."
     }
   ]
 }

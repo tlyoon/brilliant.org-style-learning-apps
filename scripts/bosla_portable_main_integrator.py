@@ -1,0 +1,139 @@
+"""BSA396: protected, exact-head GitHub main PR integration and readback.
+
+Normal execution may call merge_verified_pr after portable bootstrap.
+No blind PR merges, force-push, public course publication, or pending-CI bypass.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+
+from scripts import bosla_portable_development_governor as g
+
+
+def get_pr(root: Path, number: int) -> dict:
+    out = g._gh_json(root, ["pr", "view", str(number), "--repo", g.REPO, "--json",
+                            "number,state,isDraft,headRefOid,headRefName,baseRefOid,"
+                            "baseRefName,mergeStateStatus,reviewDecision"])
+    if not isinstance(out, dict) or out.get("number") != number:
+        raise g.GateStop("BSA396_PR_IDENTITY_UNVERIFIED")
+    return out
+
+
+def verify_protected_main(root: Path) -> dict:
+    details = g._gh_json(root, ["api", "repos/" + g.REPO + "/branches/main/protection"])
+    required = details.get("required_status_checks") or {}
+    checks = required.get("contexts") or []
+    if ("validate" not in checks
+            or (details.get("enforce_admins") or {}).get("enabled") is not True
+            or (details.get("allow_force_pushes") or {}).get("enabled") is not False):
+        raise g.GateStop("BSA396_PROTECTED_MAIN_POLICY_UNVERIFIED")
+    return {"status": "BSA396_MAIN_PROTECTION_VERIFIED", "contexts": checks}
+
+
+def exact_hosted_ci(root: Path, branch: str, sha: str) -> dict:
+    runs = g._gh_json(root, ["run", "list", "--repo", g.REPO, "--branch", branch,
+                             "--limit", "100", "--json",
+                             "headSha,event,status,conclusion"])
+    if not isinstance(runs, list) or not g.SHA40.fullmatch(sha):
+        raise g.GateStop("BSA396_HOSTED_CI_LIST_UNVERIFIED")
+    statuses = {}
+    for r in runs:
+        if (r.get("headSha") == sha and r.get("event") in ("push", "pull_request")
+                and r.get("status") == "completed"
+                and r.get("conclusion") == "success"):
+            statuses[r["event"]] = True
+    if set(statuses) != {"push", "pull_request"}:
+        raise g.GateStop("BSA396_EXACT_HEAD_PUSH_AND_PR_CI_REQUIRED")
+    return {"status": "BSA396_EXACT_TWO_CI_GREEN", "commit": sha,
+            "events": sorted(statuses)}
+
+
+def premerge_review(root: Path, number: int, expected_sha: str) -> dict:
+    if not g.SHA40.fullmatch(expected_sha):
+        raise g.GateStop("BSA396_EXPECTED_PR_SHA_REQUIRED")
+    g.validate_project_policy(root)
+    git = g.git_reconcile(root)
+    verify_protected_main(root)
+    pr = get_pr(root, number)
+    if (pr.get("state") != "OPEN" or pr.get("isDraft") is True
+            or pr.get("headRefOid") != expected_sha
+            or pr.get("baseRefName") != "main"
+            or pr.get("baseRefOid") != git["mainSha"]
+            or pr.get("mergeStateStatus") != "CLEAN"):
+        raise g.GateStop("BSA396_PR_NOT_REVIEWED_READY_AT_EXACT_MAIN_BASE")
+    if pr.get("reviewDecision") in ("CHANGES_REQUESTED", "REVIEW_REQUIRED"):
+        raise g.GateStop("BSA396_REQUIRED_PR_APPROVAL_MISSING")
+    ci = exact_hosted_ci(root, pr["headRefName"], expected_sha)
+    return {"status": "BSA396_GUARDED_MAIN_MERGE_ELIGIBLE", "pr": number,
+            "headSha": expected_sha, "mainBefore": git["mainSha"], "ci": ci}
+
+
+def confirm_merged(root: Path, number: int, head_sha: str, old_main: str) -> dict:
+    view = get_pr(root, number)
+    if view.get("state") != "MERGED":
+        raise g.GateStop("BSA396_PR_MERGE_NOT_CONFIRMED")
+    new_main = g.git_reconcile(root)["mainSha"]
+    if old_main == new_main:
+        raise g.GateStop("BSA396_MAIN_HEAD_DID_NOT_ADVANCE")
+    g._call(["git", "fetch", "--no-tags", "origin", "main"], cwd=root, timeout=180)
+    fetched = g._call(["git", "rev-parse", "FETCH_HEAD"], cwd=root)
+    if fetched != new_main:
+        raise g.GateStop("BSA396_UNSTABLE_MAIN_READBACK")
+    # An exact merged feature HEAD must be reachable from the updated main.
+    result = subprocess.run(["git", "merge-base", "--is-ancestor", head_sha, fetched],
+                            cwd=root, capture_output=True, text=True, timeout=30,
+                            check=False)
+    if result.returncode != 0:
+        raise g.GateStop("BSA396_MERGED_SOURCE_ANCESTRY_NOT_VERIFIED")
+    return {"status": "BSA396_PROTECTED_MAIN_INTEGRATION_VERIFIED",
+            "pr": number, "mergedHeadSha": head_sha,
+            "mainBefore": old_main, "mainAfter": new_main,
+            "codeIntegrated": True, "coursePublicationAuthorized": False}
+
+
+def merge_verified_pr(root: Path, number: int, expected_sha: str, *,
+                      execute: bool = False) -> dict:
+    proof = premerge_review(root, number, expected_sha)
+    if not execute:
+        return {**proof, "merged": False,
+                "nextAction": "REVIEW_AND_EXECUTE_AUTHORIZED_MERGE"}
+    try:
+        g._call(["gh", "pr", "merge", str(number), "--repo", g.REPO,
+                 "--merge", "--match-head-commit", expected_sha], cwd=root,
+                timeout=120)
+    except g.GateStop:
+        # Never replay an ambiguous mutation; reconcile authoritative outcome.
+        p = get_pr(root, number)
+        if p.get("state") != "MERGED":
+            raise g.GateStop("BSA396_MERGE_OUTCOME_UNCERTAIN_RECONCILE_MANUALLY")
+    return confirm_merged(root, number, expected_sha, proof["mainBefore"])
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--pr", required=True, type=int)
+    p.add_argument("--head", required=True)
+    p.add_argument("--master", type=Path, required=True)
+    p.add_argument("--live-sha", required=True)
+    p.add_argument("--live-revision", required=True)
+    p.add_argument("--execute", action="store_true")
+    a = p.parse_args(argv)
+    try:
+        # Main mutation is impossible without the same fresh-session contract,
+        # Git/source and complete PR inventory gate as ordinary code authoring.
+        g.bootstrap(g.ROOT, a.master, live_sha=a.live_sha,
+                    live_revision=a.live_revision)
+        out = merge_verified_pr(g.ROOT, a.pr, a.head, execute=a.execute)
+        print(json.dumps(out, sort_keys=True))
+        return 0
+    except g.GateStop as exc:
+        print(json.dumps({"status":"BSA396_MAIN_MERGE_BLOCKED","errorCode":exc.code,
+                          "codeIntegrated":False}, sort_keys=True))
+        return 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

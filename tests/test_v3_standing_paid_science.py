@@ -3,6 +3,7 @@
 All review callbacks here are fake. No external provider call is made by tests.
 """
 from contextlib import ExitStack
+from hashlib import sha256
 import json
 from pathlib import Path
 import tempfile
@@ -107,6 +108,41 @@ class StandingPaidScienceTests(unittest.TestCase):
                          ["UNREVIEWED_ELIGIBLE"]*17)
         self.assertEqual(before,
                          (self.course/"section-9-1"/"package.json").read_bytes())
+
+    def test_approved_crlf_archive_standing_proof_survives_lf_git_checkout(self):
+        # Simulate the historically verified archival SHA / Git-checkout EOL
+        # distinction. No source is modified; fake old reviewer stays unknown.
+        self.fixtures()
+        checkout=(self.course/"section-9-1"/"package.json").read_bytes()
+        archive=checkout.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")
+        self.assertNotEqual(archive,checkout)
+        archived_sha=sha256(archive).hexdigest()
+        self.assertNotEqual(archived_sha,self.parent)
+        old=(self.private/("v3-generated-"+self.parent)/"batches"/
+             ("v3-assessment-"+self.parent+".json"))
+        saved=old.read_bytes()
+        destination=(self.private/("v3-generated-"+archived_sha)/"batches"/
+                     ("v3-assessment-"+archived_sha+".json"))
+        destination.parent.mkdir(parents=True)
+        destination.write_bytes(saved)
+        row=self.fake_progress["sectionProgress"][0]
+        row["packageSha256"]=archived_sha
+        row["frozenIdentityBasis"]="EOL_NORMALIZED_GIT_BLOB"
+        result=standing.section91_evidence(self.course,self.repo,self.private)
+        self.assertEqual(result["parentSha256"],archived_sha)
+        self.assertEqual(len(result["items"]),17)
+        self.assertEqual((self.course/"section-9-1"/"package.json").read_bytes(),
+                         checkout)
+        # Current checkout no longer yields the same archival bytes; fail.
+        (self.course/"section-9-1"/"package.json").write_bytes(
+            checkout.replace(b'"section-9-1"',b'"section-9-9"'))
+        # Use an exact one-byte tamper even if the text fragment was absent.
+        if (self.course/"section-9-1"/"package.json").read_bytes()==checkout:
+            (self.course/"section-9-1"/"package.json").write_bytes(
+                checkout+b" ")
+        with self.assertRaisesRegex(ValueError,
+                                    "SECTION91_ORIGINAL_EVIDENCE_CHANGED"):
+            standing.section91_evidence(self.course,self.repo,self.private)
 
     def test_historical_original_uncertainty_change_is_rejected(self):
         self.fixtures()

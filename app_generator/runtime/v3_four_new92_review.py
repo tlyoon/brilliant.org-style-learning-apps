@@ -7,6 +7,7 @@ immutable two-role evidence uses the BSA206 assessor verifier.
 """
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 import os
 import shutil
@@ -18,6 +19,7 @@ from typing import Callable
 from app_generator.runtime.v3_frozen_original_tail import (
     _slice, _safe_evidence, _bytes,
 )
+from app_generator.runtime.v3_auto_repair import _approved_parent_bytes
 from app_generator.runtime.v3_paid_review_authorization import (
     load_paid_review_contract,
 )
@@ -118,18 +120,34 @@ def exact_four_unreviewed(course: Path, repo: Path, private: Path) -> list[dict]
     source_file = course / SECTION / "package.json"
     if source_file.is_symlink() or not source_file.is_file():
         raise ValueError("V3_NEW4_UNSAFE_FROZEN_SOURCE")
-    raw_parent = source_file.read_bytes()
+    checkout_bytes = source_file.read_bytes()
+    checkout_sha = sha256(checkout_bytes).hexdigest()
+    if checkout_sha != PARENT and not _approved_parent_bytes(checkout_bytes):
+        raise ValueError("V3_NEW4_FROZEN_ORIGINAL_INVENTORY_CHANGED")
+    # Genuine historical model receipts and four one-activity slice identities
+    # were produced from the CRLF archive. Git's safe LF checkout is equivalent
+    # only after the strong frozen archive+Git-blob dual identity test above.
+    # Normalize *in memory*; never rewrite the checked-out source or retroactively
+    # relabel a reviewer response with the checkout's different byte digest.
+    raw_parent = checkout_bytes
+    if checkout_sha != PARENT:
+        raw_parent = checkout_bytes.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        if sha256(raw_parent).hexdigest() != PARENT:
+            raise ValueError("V3_NEW4_FROZEN_ORIGINAL_INVENTORY_CHANGED")
     sha, items = package_identity(raw_parent)
+    legacy_counts = (
+        row.get("activitiesAssessedRows") == 14
+        and row.get("modelConsensusPassActivities") == 13
+        and row.get("modelRepairRequiredActivities") == 1
+        and row.get("modelUncertainActivities") == 0
+    )
     if (progress.get("scopeSource") != "FROZEN_CANDIDATE_MANIFEST"
             or progress.get("sectionsTotal") != 6
             or progress.get("publicationAuthorized") is not False
             or sha != PARENT or not isinstance(row, dict)
             or row.get("packageSha256") != PARENT
             or row.get("activitiesTotal") != 18
-            or len(items) != 18 or row.get("activitiesAssessedRows") != 14
-            or row.get("modelConsensusPassActivities") != 13
-            or row.get("modelRepairRequiredActivities") != 1
-            or row.get("modelUncertainActivities") != 0
+            or len(items) != 18 or not legacy_counts
             or row.get("unreconciledRoleClaims") != 0):
         raise ValueError("V3_NEW4_FROZEN_ORIGINAL_INVENTORY_CHANGED")
     saved_file = (private / ("v3-generated-" + sha) / "batches" /
@@ -162,7 +180,7 @@ def exact_four_unreviewed(course: Path, repo: Path, private: Path) -> list[dict]
         rows.append({"index": index, "activityId": activity_id,
                      "sha": slice_sha, "raw": raw, "manifest": receipt,
                      "originalReviewState": status})
-    if source_file.read_bytes() != raw_parent:
+    if source_file.read_bytes() != checkout_bytes:
         raise ValueError("V3_NEW4_SOURCE_CHANGED_DURING_READ")
     return rows
 

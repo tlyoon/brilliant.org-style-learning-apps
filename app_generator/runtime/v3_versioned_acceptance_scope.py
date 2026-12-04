@@ -143,8 +143,20 @@ def prepare_versioned_course_proposal(
             raise ValueError("V3_PROPOSAL_MISSING_NEW_SECTION96_CONTENT")
         revised_96_raw = candidate_file.read_bytes()
         revised_sha, revised_96_items = package_identity(revised_96_raw)
-        old_96_raw = (course / "section-9-6" / "package.json").read_bytes()
+        checkout_96 = (course / "section-9-6" / "package.json").read_bytes()
+        old_96_raw = checkout_96
         old_96_sha, old_96_items = package_identity(old_96_raw)
+        if old_96_sha != recovered_96["parentPackageSha256"]:
+            original_row=next(r for r in progress["sectionProgress"]
+                              if r["section"]=="section-9-6")
+            if (original_row["packageSha256"]
+                    == recovered_96["parentPackageSha256"]
+                    and original_row.get("frozenIdentityBasis")
+                    == "EOL_NORMALIZED_GIT_BLOB"):
+                old_96_raw=(checkout_96.replace(b"\r\n",b"\n")
+                            if b"\r\n" in checkout_96 else
+                            checkout_96.replace(b"\n",b"\r\n"))
+                old_96_sha,old_96_items=package_identity(old_96_raw)
         if (revised_sha != new_sha
                 or old_96_sha != recovered_96["parentPackageSha256"]
                 or len(revised_96_items) != 18
@@ -253,8 +265,20 @@ def prepare_versioned_course_proposal(
         f = course / label / "package.json"
         if f.is_symlink() or not f.is_file() or f.stat().st_size > 2_000_000:
             raise ValueError("V3_PROPOSAL_UNSAFE_ORIGINAL_PACKAGE")
-        raw = f.read_bytes()
+        checkout_raw = f.read_bytes()
+        raw = checkout_raw
         digest, activities = package_identity(raw)
+        if digest != section["packageSha256"]:
+            if section.get("frozenIdentityBasis") != "EOL_NORMALIZED_GIT_BLOB":
+                raise ValueError("V3_PROPOSAL_SOURCE_CHANGED_DURING_READ")
+            # Readiness independently required original archive SHA + Git
+            # blob equivalence. Recover only that archival byte form in
+            # memory so historical reviewer hashes stay attached to the
+            # actual input that was submitted, never to a new checkout SHA.
+            raw = (checkout_raw.replace(b"\r\n", b"\n")
+                   if b"\r\n" in checkout_raw else
+                   checkout_raw.replace(b"\n", b"\r\n"))
+            digest, activities = package_identity(raw)
         if digest != section["packageSha256"] or len(activities) != 18:
             raise ValueError("V3_PROPOSAL_SOURCE_CHANGED_DURING_READ")
         replacement_digest = digest

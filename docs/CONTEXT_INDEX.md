@@ -1,5 +1,29 @@
 # Context index
 
+## 3 December 2026 - BSA385 persistent next-task progression
+
+Dell-only scripts.bosla_dell115_recovery_runner dispatches scripts.bosla_dell115_next_task_dispatch after a verified owner/repair cycle, even if the BSA384 repair manifest is already REPAIR_COMPLETED. It runs a bounded source-bound A88 recheck plus two original Serway Interactive09 trilingual hint meaning tasks in app_generator/validation/section91_mechanics_models_hints_meaning_proof.py; negative tests reject dp/dt -> p, negation errors, unphysical energy conversion and locale corruption. Checkpoints are durable with per-exact-code-and-signed-evidence SHA. Both current-head V36 reconstruction and genuinely new non-Codex model generation remain explicit dependencies. Never fake academic PASS, run Codex or alter GitHub main.
+
+## 2 December 2026 - BSA384 Dell autonomous recovery and integration
+
+The distinct Dell-only scheduled controller upgrades to scripts.bosla_dell115_recovery_runner. After exact-head core evidence/CI verification, the reviewed static source SHA-pinned recipe repairs missing original Serway A88 preflight wiring in an isolated Git worktree; runs tests, recurrence contract, lint and content; opens a private PR, requires green push and PR hosted CI plus unchanged development base before merging. It resumes an exact pre-reviewed interrupted patch after restart, quarantines tampered repair artifacts, and never resets original work. Non-Codex, no public release, no false signed acceptance. Unknown source-specific code must be genuinely authored then independently checked, not converted into PASS by a scheduler. Safe tasks continue after isolated failures.
+
+## 2 December 2026 - BSA383 Dell-115 CI waiting and signed history liveness
+
+The new Dell-115 no-Codex scheduled task was installed and run. Its first attempt found new exact-head CI in progress, not a failed coding operation. BSA383 makes CI-pending an exit-zero scheduled state and extends bounded long-source verification with a 35-minute task limit. A successful historical 86-task scientific readback can only be reused for the same exact green code head if all 165 signed-frontier JSON bytes remain unchanged; the true old owner proof head is preserved, not falsely assigned current development SHA. No independent A88 owner admission yet, 86/429 accepted and 0/90 full activity gates.
+
+## 2 December 2026 - BSA382 unattended Dell-115 engineering controller
+
+Separate Dell-only no-Codex Windows scheduled task dispatches scripts.bosla_dell115_no_codex_controller --once. Exact host/path, clean Git, green push+PR CI, deterministic tests, source SHA, original signed readback and explicitly reviewed private development PR integration; durable JSON checkpoint/log and singleflight lock. It records missing scientific code producers, never fabricates an unattended GPT-6 coding session. Accepted science remains 86/429 until signed evidence migration, all complete gates 0/90.
+
+## 2 December 2026 - BSA381 Dell-115 no-Codex development
+
+The user explicitly moved BOSLA (not MicroGen) development to Dell-115 and prohibited Codex. Yoga6 Bosla scheduler disabled, signed 86/429 preserved. A clean Dell local Git checkout at 06c96a7 avoids the corrupted-looking Drive index. Original selected Serway PDF matches SHA cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50. Reconstructed V20 candidate SHA 454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38. GPT-6 authored A88 complete explanation EN/MS/ZH proof and chained signed-admission code on Dell, with real source read-only verification. Do not count 87 until exact hosted CI and independent owner signature/readback. Current accepted 86/429 and 0/90 complete gates.
+
+## 1 December 2026 - BSA379 Interactive 09 matching prompt equivalence
+
+A87 derives the distinction between net force, linear momentum and kinetic energy for the complete matching prompt in English, Malay and Chinese. Owner admission binds the original Serway PDF, the A44 scientific explanation task, independently verified A86 and signed V36 partition eighteen. A87 requires original-source reproof, exact hosted CI and signed cross-head readback. All 90 activity gates remain open.
+
 ## 1 December 2026 - BSA378 Interactive 08 explanation equivalence A86
 
 GPT-6 selectively recovered an earlier unadopted A86 proof from the protected local snapshot, while preserving the newer BSA377 provider-independent scheduler code. The original Serway and canonical V36 partition are the acceptance basis. The complete three-language explanation is checked against exact independent conservation and external-force models and A85 prerequisite receipts. Hosted CI and authentic owner source-bound signed admission remain pending; baseline remains 84/429 accepted with 0/90 complete activity gates.

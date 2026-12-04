@@ -19,6 +19,7 @@ from app_generator.runtime.v3_historical_role_rollforward import (
 )
 from app_generator.runtime.v3_frozen_original_tail import plan_frozen_original_tail
 from app_generator.validation.autonomous_completion import package_identity
+from app_generator.validation.v3_course_readiness import course_readiness
 from app_generator.validation.v3_locale_script_integrity import script_findings
 from app_generator.validation.v3_versioned_text_repair import store_private_repair
 
@@ -111,9 +112,20 @@ def stage_known_section96_scientific_failure(
             or not private.is_absolute()
             or private.resolve().is_relative_to(repo.resolve())):
         raise ValueError("V3_SCIENCE96_UNSAFE_SOURCE_OR_PRIVATE")
-    original_raw=original_path.read_bytes()
+    checkout_original=original_path.read_bytes()
+    original_raw=checkout_original
     previous_raw=revised_path.read_bytes()
     old_sha, old_items=package_identity(original_raw)
+    if old_sha!=_PARENT:
+        progress=course_readiness(course,repo,private_root=private)
+        row=next((x for x in progress["sectionProgress"]
+                  if x["section"]==_SECTION),None)
+        if (isinstance(row,dict) and row["packageSha256"]==_PARENT
+                and row.get("frozenIdentityBasis")=="EOL_NORMALIZED_GIT_BLOB"):
+            original_raw=(checkout_original.replace(b"\r\n",b"\n")
+                          if b"\r\n" in checkout_original else
+                          checkout_original.replace(b"\n",b"\r\n"))
+            old_sha,old_items=package_identity(original_raw)
     previous_sha, previous_items=package_identity(previous_raw)
     if (old_sha!=_PARENT or previous_sha!=parent_sha
             or len(old_items)!=18 or len(previous_items)!=18
@@ -254,7 +266,7 @@ def stage_known_section96_scientific_failure(
         review_raw,review_receipt)
     if ((folder/"package.json").read_bytes()!=content or
             (review_folder/"package.json").read_bytes()!=review_raw or
-            (course/_SECTION/"package.json").read_bytes()!=original_raw):
+            (course/_SECTION/"package.json").read_bytes()!=checkout_original):
         raise ValueError("V3_SCIENCE96_REPAIRED_CONTENT_CHANGED")
     return {
         "status":"NEW_SECTION96_SCIENCE_REPAIR_STAGED_REVIEW_NOT_AUTHORIZED",

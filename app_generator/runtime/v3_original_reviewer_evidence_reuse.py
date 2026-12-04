@@ -17,11 +17,67 @@ from app_generator.runtime.v3_selected_textbook_scientific_provenance import _V1
 from app_generator.runtime.v3_standing_paid_science import (
     section91_evidence, verified_section91_standing_passes,
 )
+from app_generator.validation.v3_course_readiness import course_readiness
 
 _V19 = "V19_EXISTING_91_ORIGINAL_REVIEW_REUSE.json"
 _PRE = "V19_PRIOR_REVIEW_RECONCILIATION_PRE_CALL.json"
 _RESULT = "V19_PRIOR_REVIEW_RECONCILIATION_RESULT.json"
 _STATUS19 = "V19_17_EXISTING_REVIEW_PAIRS_RECONCILED_ACADEMIC_PROOFS_STILL_OPEN"
+
+
+def _verified_original_review_source_identity(
+    *, course: Path, repo: Path, private: Path,
+    original_sha: str, audited_checkout_sha: str,
+) -> dict:
+    """Verify a frozen archival CRLF package is only the audited Git LF bytes.
+
+    A historical reviewer claim must stay bound to its *original* archive
+    SHA, not silently be transferred to a different science package. The
+    already signed V18 receipt binds the exact checkout byte SHA. The frozen
+    manifest independently requires an EOL-only equivalence to the original
+    archive, including the old reviewer state. No content, provider request
+    or review result is rewritten or reclassified as academic PASS.
+    """
+    if original_sha == audited_checkout_sha:
+        return {
+            "basis": "EXACT_PACKAGE_BYTES",
+            "auditedCheckoutPackageSha256": audited_checkout_sha,
+            "frozenOriginalReviewPackageSha256": original_sha,
+        }
+    file = course / "section-9-1" / "package.json"
+    if (file.is_symlink() or not file.is_file()
+            or not isinstance(original_sha,str) or len(original_sha)!=64
+            or not isinstance(audited_checkout_sha,str)
+            or len(audited_checkout_sha)!=64):
+        raise ValueError("V19_ORIGINAL_UNTRUSTED_ARCHIVAL_REVIEW_SOURCE_IDENTITY")
+    raw = file.read_bytes()
+    if (len(raw)>2_000_000 or
+            sha256(raw).hexdigest()!=audited_checkout_sha
+            or b"\r" in raw or b"\n" not in raw):
+        raise ValueError("V19_ORIGINAL_REVIEW_CHECKOUT_BYTES_DIFFER_FROM_SIGNED_V18")
+    # A source-identity difference is allowed ONLY for LF -> CRLF and only
+    # when the independent frozen original manifest proves this exact pair.
+    crlf = raw.replace(b"\n",b"\r\n")
+    if (crlf == raw or sha256(crlf).hexdigest()!=original_sha):
+        raise ValueError("V19_ORIGINAL_REVIEW_NOT_EXACT_EOL_TWIN")
+    progress = course_readiness(course,repo,private_root=private)
+    sections = progress.get("sectionProgress",[])
+    rows = [row for row in sections if row.get("section")=="section-9-1"]
+    if (progress.get("scopeSource")!="FROZEN_CANDIDATE_MANIFEST"
+            or progress.get("sectionsTotal")!=6
+            or progress.get("publicationAuthorized") is not False
+            or len(rows)!=1
+            or rows[0].get("frozenIdentityBasis")!="EOL_NORMALIZED_GIT_BLOB"
+            or rows[0].get("packageSha256")!=original_sha
+            or rows[0].get("activitiesTotal")!=18):
+        raise ValueError("V19_ORIGINAL_REVIEW_NOT_IN_FROZEN_MANIFEST")
+    if file.read_bytes()!=raw:
+        raise ValueError("V19_ORIGINAL_REVIEW_SOURCE_CHANGED_DURING_IDENTITY_CHECK")
+    return {
+        "basis": "EOL_NORMALIZED_GIT_BLOB",
+        "auditedCheckoutPackageSha256": audited_checkout_sha,
+        "frozenOriginalReviewPackageSha256": original_sha,
+    }
 
 
 def run_post_v18_original_review_reuse(
@@ -80,12 +136,16 @@ def run_post_v18_original_review_reuse(
     course = repo / "content" / "chapter-9"
     original = section91_evidence(course, repo, private)
     reused = verified_section91_standing_passes(course, repo, private)
+    verified_package_identity = _verified_original_review_source_identity(
+        course=course, repo=repo, private=private,
+        original_sha=original["parentSha256"],
+        audited_checkout_sha=source["audit"]["packageSha256"],
+    )
     indexes = [row["originalActivityIndex"] for row in reused]
     digest_fields = ("sourceReviewSha256", "supplementalReviewSliceSha256")
     if (
         original.get("oldUncertainIndex") != 0
         or original.get("originalAssessedUnchanged") != 1
-        or original.get("parentSha256") != source["audit"]["packageSha256"]
         or len(original.get("items", [])) != 17
         or {row.get("index") for row in original["items"]} != set(range(1, 18))
         or any(row.get("originalReviewState") != "AGGREGATE_EXISTS"
@@ -118,6 +178,7 @@ def run_post_v18_original_review_reuse(
         "reusedIndependentTwoRolePairs": 17,
         "reviewAggregateDigestSha256": digest,
         "originalSourcePackageSha256": original["parentSha256"],
+        "verifiedReviewPackageIdentity": verified_package_identity,
         "formalAcademicPASS": 0,
         "independentProofSlotsStillOpen": 90,
         "providerCalls": 0, "outsidePdfs": 0,

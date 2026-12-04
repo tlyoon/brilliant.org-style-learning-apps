@@ -21,7 +21,7 @@ from app_generator.runtime.v3_revised_source_proof_rebinding import (
     _V21, _RESULT21, _STATUS21, _signed,
 )
 from app_generator.runtime.v3_original_reviewer_evidence_reuse import (
-    _V19, _STATUS19,
+    _V19, _STATUS19, _verified_original_review_source_identity,
 )
 from app_generator.runtime.v3_malay_auto_revision import _CANDIDATE, _RECEIPT
 from app_generator.runtime.v3_selected_textbook_scientific_provenance import _PACKAGE
@@ -272,14 +272,17 @@ def run_post_v21_exact_revised_history_reconciliation(
     course = repo / "content" / "chapter-9"
     original_state = section91_evidence(course, repo, private)
     verified = verified_section91_standing_passes(course, repo, private)
+    verified_original_identity = _verified_original_review_source_identity(
+        course=course, repo=repo, private=private,
+        original_sha=original_state["parentSha256"],
+        audited_checkout_sha=original_sha,
+    )
     plan = plan_exact_revised_history(
         original=json.loads(original_bytes.decode("utf8")),
         candidate=json.loads(candidate_bytes.decode("utf8")),
         existing_pairs=verified, original_state=original_state,
         signed_repair=repair, source_sha=source_sha,
     )
-    if original_state["parentSha256"] != original_sha:
-        raise ValueError("V22_HISTORICAL_PARENT_SHA_MISMATCH")
     stages = _stage_changed_private(
         folder=folder, candidate=json.loads(candidate_bytes.decode("utf8")),
         candidate_sha=candidate_sha, source_sha=source_sha,
@@ -293,6 +296,7 @@ def run_post_v21_exact_revised_history_reconciliation(
         "status": "REAL_EXACT_UNCHANGED_ROLE_CLAIMS_RECONCILED_AND_CHANGED_INPUTS_STAGED",
         "sourceSha256": source_sha,
         "originalPackageSha256": original_sha,
+        "verifiedFrozenOriginalReviewPackageIdentity": verified_original_identity,
         "revisedCandidateSha256": candidate_sha,
         "existingVerifiedOriginalReviewerPairs": 17,
         "advisoryHistoricallyVerifiedIdenticalRolePairs": 13,
