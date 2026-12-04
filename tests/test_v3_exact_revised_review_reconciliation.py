@@ -72,6 +72,45 @@ class V22EvidenceTests(unittest.TestCase):
         self.assertEqual({x["activityId"] for x in out["changedRoleInputs"]},m._REVISED)
         self.assertEqual(out["fullAcademicAccepted"],0)
 
+    def test_frozen_crlf_review_pairs_reconcile_only_as_advisory_on_lf_checkout(self):
+        original_bytes = (ROOT/m._PACKAGE).read_bytes()
+        self.assertIn(b"\n", original_bytes)
+        self.assertNotIn(b"\r", original_bytes)
+        archived = sha256(original_bytes.replace(b"\n", b"\r\n")).hexdigest()
+        self.assertNotEqual(archived, self.oldsha)
+        self.original_state["parentSha256"] = archived
+        for record in self.roles:
+            record["sourcePackageSha256"] = archived
+        # The model receipts stay attached to the genuine ORIGINAL CRLF SHA.
+        # The V22 owner independently proves the exact EOL twin before
+        # reaching this detailed 13 unchanged / four changed activity plan.
+        plan = self.plan()
+        self.assertEqual(plan["exactUnchangedHistoricPairsSafeForAdvisoryReuse"],13)
+        self.assertEqual(plan["changedPreviouslyReviewedPairsDisallowed"],4)
+        self.assertEqual(plan["newRolePairsStillNeeded"],4)
+        self.assertEqual(plan["fullAcademicAccepted"],0)
+        self.assertFalse(plan["publicationAuthorized"])
+
+    def test_one_forged_frozen_original_review_hash_blocks_v22_plan(self):
+        original_bytes = (ROOT/m._PACKAGE).read_bytes()
+        archived = sha256(original_bytes.replace(b"\n", b"\r\n")).hexdigest()
+        self.original_state["parentSha256"] = archived
+        for record in self.roles:
+            record["sourcePackageSha256"] = archived
+        self.roles[0]["sourcePackageSha256"] = self.oldsha
+        with self.assertRaisesRegex(ValueError,"V22_STALE_OR_FABRICATED"):
+            self.plan()
+
+    def test_v22_normal_owner_calls_signed_eol_proof_before_plan_and_staging(self):
+        import inspect
+        source = inspect.getsource(m.run_post_v21_exact_revised_history_reconciliation)
+        self.assertIn("_verified_original_review_source_identity(",source)
+        self.assertLess(source.index("_verified_original_review_source_identity("),
+                        source.index("plan = plan_exact_revised_history("))
+        self.assertLess(source.index("plan = plan_exact_revised_history("),
+                        source.index("_stage_changed_private("))
+        self.assertIn('"verifiedFrozenOriginalReviewPackageIdentity": verified_original_identity',source)
+
     def test_different_old_model_activity_sha_not_admitted(self):
         roles=json.loads(json.dumps(self.roles))
         roles[0]["activitySha256"]="0"*64
