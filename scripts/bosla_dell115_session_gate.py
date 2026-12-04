@@ -25,6 +25,7 @@ CHECKPOINT = Path("docs/CONTINUATION_CHECKPOINT_LATEST.md")
 REGISTRY = Path("docs/recurrence_registry.json")
 LEDGER = Path("docs/FAILURE_TO_FIX_LEDGER.md")
 NORMAL_RECOVERY = Path("docs/normal_pipeline_recovery_contract.json")
+UNIVERSAL_SOURCE_PIN = Path("docs/universal_master_source_pin.json")
 STATUS_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData/Local"))) / "Microvid" / "BoslaDell115NoCodex"
 STOP_MARKER = STATUS_DIR / "DEVELOPMENT_SUSPENDED_BY_USER_20261204.json"
 DEV_BRANCH = "feature/bsa237-v16-pr-security-a11y"
@@ -90,6 +91,62 @@ def verify_contract(root: Path) -> dict[str, Any]:
         "authorizedHost":pin["authorizedHost"],
         "codexAllowed":False,
         "scheduledRestartAuthorized":False,
+    }
+
+
+def verify_universal_master_source(root: Path) -> dict[str, Any]:
+    """Bind the portable global master to Bosla's separate execution policy.
+
+    The shared master never sets a global PC restriction. This pinned snapshot
+    must be refreshed from live Google Drive and reviewed when the source
+    revision changes; Drive sync alone is not a live revision attestation.
+    """
+    from app_generator.runtime.universal_development_scope import (
+        ContractScopeStop, verify_universal_master, enforce_project_authority,
+    )
+    try:
+        source_pin = json.loads(
+            _verified_file(root / UNIVERSAL_SOURCE_PIN, max_bytes=8192)
+            .decode("utf-8-sig")
+        )
+        if (source_pin.get("schemaVersion") != 1
+                or source_pin.get("authorityType") != "project-independent-global-master"
+                or source_pin.get("sourceFileId") != "17g84vOa3B0GNRgle294BzpR8HQfe48ev"
+                or source_pin.get("sourceFileName") != "7auto_cont_dev_prompt_v7.1.md"
+                or source_pin.get("projectSpecificPolicy") != PIN.as_posix()
+                or source_pin.get("schedulerAuthorizedByThisPin") is not False):
+            raise ContractStop("BSA395_UNTRUSTED_UNIVERSAL_MASTER_SOURCE_PIN")
+        master = verify_universal_master(
+            Path(source_pin["sourceLocalPath"]),
+            pinned_sha256=source_pin["verifiedSourceSha256"],
+            drive_file_id=source_pin["sourceFileId"],
+        )
+        project_pin = json.loads(
+            _verified_file(root / PIN, max_bytes=8192).decode("utf-8-sig")
+        )
+        execution = enforce_project_authority(
+            {
+                "project": project_pin["project"],
+                "authorizedDevelopmentHosts": [project_pin["authorizedHost"]],
+                "codexAllowed": project_pin["codexAllowed"],
+                "scheduleAuthorized": project_pin["scheduledRestartAuthorized"],
+            },
+            project=REPO,
+            host=socket.gethostname(),
+            tool="native-python-controller",
+        )
+    except ContractScopeStop as exc:
+        raise ContractStop("BSA395_" + exc.code) from exc
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        if isinstance(exc, ContractStop):
+            raise
+        raise ContractStop("BSA395_UNIVERSAL_MASTER_READ_OR_POLICY_FAILED") from exc
+    return {
+        **master,
+        "projectHost": execution["host"],
+        "project": REPO,
+        "projectPCRestrictionIsNotUniversal": True,
+        "needsLiveDriveRevisionCheckOnNewSession": True,
     }
 
 
@@ -201,6 +258,7 @@ def preflight(root: Path=ROOT, *, network: bool=True) -> dict[str,Any]:
     """Normal-entrypoint read-only mandatory handover; never starts a job."""
     require_dell_host(root)
     contract=verify_contract(root)
+    global_master=verify_universal_master_source(root)
     try:
         config=tomllib.loads(_verified_file(root/"config/configure_project.toml").decode("utf8"))
     except (UnicodeError,ValueError) as exc:
@@ -220,7 +278,8 @@ def preflight(root: Path=ROOT, *, network: bool=True) -> dict[str,Any]:
     local=_read_state()
     zeno=_read_progress_history()
     out={
-        **contract,"status":"BSA394_DELL_ONLY_SESSION_READY_FOR_MANUAL_WORK",
+        **contract,"universalMaster":global_master,
+        "status":"BSA394_DELL_ONLY_SESSION_READY_FOR_MANUAL_WORK",
         "developmentHead":head,"mainHead":None,"mainIntegrationRequired":None,
         "lastSignedHead":local.get("lastSignedHead"),
         "scienceAcceptedFromPriorIndependentReadback":local.get("academicCountConfirmedOnDell"),
