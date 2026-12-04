@@ -150,6 +150,7 @@ class DellOnlyUniversalContractTests(unittest.TestCase):
             encoding="utf8")
         with patch.object(g,"require_dell_host"),patch.object(g,"verify_contract",
                 return_value={"status":"verified","contractVersion":"8.0"}),\
+             patch.object(g,"verify_universal_master_source",return_value={"status":"test"}),\
              patch.object(g,"_git",side_effect=self.fake_git),\
              patch.object(g,"_read_state",return_value={"academicCountConfirmedOnDell":86,
                          "lastSignedHead":"a"*40}),\
@@ -185,7 +186,8 @@ class DellOnlyUniversalContractTests(unittest.TestCase):
                 return "f"*40+"\trefs/heads/"+g.DEV_BRANCH
             return self.fake_git(*args,**kwargs)
         with patch.object(g,"require_dell_host"),patch.object(g,"verify_contract",
-                return_value={}),patch.object(g,"_git",side_effect=changed),\
+                return_value={}),patch.object(g,"verify_universal_master_source",return_value={}),\
+             patch.object(g,"_git",side_effect=changed),\
              patch.object(g,"_read_state",return_value={}),\
              patch.object(g,"_read_progress_history",return_value={"state":"new"}),\
              patch.object(g,"_main_contains_development",return_value=False):
