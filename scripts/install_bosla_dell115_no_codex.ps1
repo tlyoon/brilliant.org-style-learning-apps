@@ -4,6 +4,12 @@
 param([switch]$Install,[switch]$Status,[switch]$RunNow,[switch]$Remove,[switch]$Upgrade)
 $ErrorActionPreference='Stop'
 $taskName='BoslaPersistentDevelopment-Dell115-NoCodex'
+# BSA394 restart remains MANUAL. The user explicitly removed all Bosla
+# scheduled workers on 4 December. No legacy installer flag can revive them.
+$stopMarker=Join-Path $env:LOCALAPPDATA 'Microvid\BoslaDell115NoCodex\DEVELOPMENT_SUSPENDED_BY_USER_20261204.json'
+if(($Install -or $Upgrade -or $RunNow) -and (Test-Path -LiteralPath $stopMarker)){
+    throw 'BSA394_UNATTENDED_SCHEDULER_RESTART_NOT_REAUTHORIZED'
+}
 if($env:COMPUTERNAME -ine 'DELL-115'){throw 'BSA382_WRONG_OWNER_PC'}
 $repo=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $expected=(Join-Path $env:USERPROFILE 'BoslaDevelopment\repo')

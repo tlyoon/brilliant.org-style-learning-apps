@@ -17320,6 +17320,58 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "Only integrate after BSA392 ancestor is CI-green and merged. Run both exact hosted CI events for BSA393 and merge the private PR; controller must independently rebuild new-head signed V36 and A87-A88 readback before increasing the verified 86/429 count."
+    },
+    {
+      "id": "BSA-20261204-394",
+      "class": "universal_contract_dell_only_a88_zeno_main_integration_not_enforced",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-393",
+        "BSA-20261203-385",
+        "BSA-20261104-109"
+      ],
+      "differenceFromLinkedIncident": "Dell controller completed 210 cycles at 86/429, but the normal runner did not call formal A87/A88 admission. Universal contract lacked executable session enforcement, native reviewer still specified Yoga6, and private branch changes were not in main. User stopped all Bosla schedules and authorized Dell-only/no-Codex fresh development; previous BSA385/BSA393 science and EOL repairs did not prevent unchanged science cycles.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_recovery_runner.py",
+        "triggerMarker": "gate=preflight()",
+        "remedyMarker": "admission=_admit_explicitly()",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_recovery_runner.py",
+            "marker": "admission=_admit_explicitly()"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_actual_repository_contract_and_pin_valid"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_three_identical_no_gain_cycles_trigger_architecture_switch"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_runner_normal_entry_has_both_gate_and_real_admission"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_retired_installer_cannot_recreate_scheduled_task"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_wrong_host_never_falls_back_to_another_pc"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Verify BSA394 Dell-only guard, exact source A88 admission, independent signed receipts, both hosted CI and reviewed integration to private development and canonical main. Keep all scheduler jobs retired; never use Codex, other PCs, paid implicit fallback or unsourced acceptance."
     }
   ]
 }

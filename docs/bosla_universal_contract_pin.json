@@ -1,0 +1,13 @@
+{
+    "schemaVersion":  1,
+    "contractVersion":  "8.0",
+    "authority":  "BOSLA_DELL115_EXCLUSIVE_NO_CODEX",
+    "path":  "docs/BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md",
+    "sha256":  "3476641509d1a60cb29df7d2d6f75d6a27e9338b5ff4d244493f9f0902655fcc",
+    "authorizedHost":  "DELL-115",
+    "codexAllowed":  false,
+    "scheduledRestartAuthorized":  false,
+    "developmentBranch":  "feature/bsa237-v16-pr-security-a11y",
+    "authoritativeBranch":  "main",
+    "project":  "tlyoon/brilliant.org-style-learning-apps"
+}
