@@ -17,6 +17,7 @@ import re
 import tempfile
 
 from app_generator.runtime.v3_versioned_acceptance_scope import _encoded
+from app_generator.runtime.v3_github_read import read_github_response
 from app_generator.runtime.v3_standing_paid_science import _bytes
 from app_generator.runtime.v3_five_stage_completion import (
     _BASE, _STAGE_NAMES, _checked_stage, _candidate_dir,
@@ -198,6 +199,29 @@ def _v6_checkpoint(path:Path,body:dict)->dict:
     return result
 
 
+def _verify_exact_hosted_ci(repo: Path, head: str) -> None:
+    from app_generator.runtime.v3_versioned_readiness import _REPO, _git_info, _git_clean
+
+    actual_head, branch = _git_info(repo)
+    if (actual_head != head or not re.fullmatch(r"[0-9a-f]{40}", head)
+            or not _git_clean(repo)):
+        raise ValueError("V3_NATIVE_ADAPTER_NOT_CURRENT_CLEAN_HOSTED_CI")
+    endpoint = f"repos/{_REPO}/actions/workflows/validate.yml/runs?head_sha={head}&per_page=10"
+    body = read_github_response(endpoint, timeout=30, failure_prefix="V6_GH_READ")
+    try:
+        response = json.loads(body)
+    except ValueError:
+        raise ValueError("V6_GH_READ_INVALID_WORKFLOW_RUNS") from None
+    runs = response.get("workflow_runs") if isinstance(response, dict) else None
+    if not isinstance(runs, list):
+        raise ValueError("V6_GH_READ_INVALID_WORKFLOW_RUNS")
+    if (not any(isinstance(run, dict) and run.get("head_sha") == head
+                and run.get("status") == "completed" and run.get("conclusion") == "success"
+                and type(run.get("id")) is int and run["id"] > 0 for run in runs)
+            or _git_info(repo) != (head, branch) or not _git_clean(repo)):
+        raise ValueError("V3_NATIVE_ADAPTER_NOT_CURRENT_CLEAN_HOSTED_CI")
+
+
 def run_exact_native_release_adapter(
     repo:Path,private:Path,ready:dict,packages:list
 )->dict:
@@ -209,16 +233,12 @@ def run_exact_native_release_adapter(
         or ready.get("proposedContentScientificCoverage")!=108
         or ready.get("realChromeChecks")!=698):
         raise ValueError("V3_NATIVE_ADAPTER_EXACT_HOSTED_READINESS_MISSING")
-    from app_generator.runtime.v3_versioned_readiness import (
-        _read_previous, _git_info, _git_clean, _hosted_runs, _exact_ci_success,
-    )
+    from app_generator.runtime.v3_versioned_readiness import _read_previous
+
     if _read_previous(private/"v3-current-versioned-evidence-readiness.json")!=ready:
         raise ValueError("V3_NATIVE_ADAPTER_SAVED_READINESS_MISMATCH")
     head=ready["gitHead"]
-    actual_head,branch=_git_info(repo)
-    if (actual_head!=head or not _git_clean(repo)
-            or not _exact_ci_success(_hosted_runs(repo,branch),head)):
-        raise ValueError("V3_NATIVE_ADAPTER_NOT_CURRENT_CLEAN_HOSTED_CI")
+    _verify_exact_hosted_ci(repo, head)
     proposal=ready["proposalSha256"]
     folder,_=_validate_gate_inputs(private,repo,ready,packages)
     manifest_file=private/"versioned-course-proposals"/proposal/"scope-proposal.json"

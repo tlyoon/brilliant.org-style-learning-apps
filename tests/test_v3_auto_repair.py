@@ -171,6 +171,65 @@ class AutoRepairTests(unittest.TestCase):
         self.assertEqual(result["archivalParentSha256"], _PARENT)
         self.assertEqual(result["candidateSha256"], _CANDIDATE)
 
+    def test_archival_review_receipt_survives_verified_git_line_endings(self):
+        # The genuine historical reviewer file is stored by archived byte SHA,
+        # while Git's checkout of the exact frozen parent has a different SHA.
+        # The two representations were independently vetted by the parent
+        # Git-blob guard; do not manufacture or replay any reviewer decision.
+        raw_digest = sha256(self.original).hexdigest()
+        if raw_digest == _PARENT:
+            other = self.original.replace(b"\r\n", b"\n")
+            if other == self.original:
+                other = self.original.replace(b"\n", b"\r\n")
+            self.original = other
+            self.file.write_bytes(other)
+            self.assertTrue(_approved_parent_bytes(other))
+            raw_digest = sha256(other).hexdigest()
+        self.assertNotEqual(raw_digest, _PARENT)
+        self.record.unlink()
+        historical = (self.private / ("v3-generated-" + _PARENT) /
+                      "batches" / ("v3-assessment-" + _PARENT + ".json"))
+        historical.parent.mkdir(parents=True, exist_ok=True)
+        receipt = synthetic_assessment(self.original)
+        receipt["packageSha256"] = _PARENT
+        historical.write_text(json.dumps(receipt), encoding="utf8")
+        self.assertTrue(_confirmed_failure(self.private, self.original))
+        result = stage_known_language_repair(self.course, self.private, self.plan)
+        self.assertTrue(result["repairStaged"])
+        self.assertEqual(result["candidateSha256"], _CANDIDATE)
+        self.assertEqual(result["parentSha256"], raw_digest)
+        self.assertFalse(result["publicationAuthorized"])
+
+    def test_corrupt_checkout_receipt_cannot_fall_back_to_archive(self):
+        digest = sha256(self.original).hexdigest()
+        if digest == _PARENT:
+            self.skipTest("checkout bytes equal archival bytes")
+        historical = (self.private / ("v3-generated-" + _PARENT) /
+                      "batches" / ("v3-assessment-" + _PARENT + ".json"))
+        historical.parent.mkdir(parents=True, exist_ok=True)
+        receipt = synthetic_assessment(self.original)
+        receipt["packageSha256"] = _PARENT
+        historical.write_text(json.dumps(receipt), encoding="utf8")
+        bad = json.loads(self.record.read_text())
+        bad["packageSha256"] = "0" * 64
+        self.record.write_text(json.dumps(bad), encoding="utf8")
+        self.assertFalse(_confirmed_failure(self.private, self.original))
+        self.assertFalse(stage_known_language_repair(
+            self.course, self.private, self.plan)["repairStaged"])
+
+    def test_archival_model_identity_conflict_fails_closed(self):
+        digest = sha256(self.original).hexdigest()
+        if digest == _PARENT:
+            self.skipTest("checkout bytes equal archival bytes")
+        self.record.unlink()
+        historical = (self.private / ("v3-generated-" + _PARENT) /
+                      "batches" / ("v3-assessment-" + _PARENT + ".json"))
+        historical.parent.mkdir(parents=True, exist_ok=True)
+        receipt = synthetic_assessment(self.original)
+        receipt["packageSha256"] = digest  # wrong identity for archival path
+        historical.write_text(json.dumps(receipt), encoding="utf8")
+        self.assertFalse(_confirmed_failure(self.private, self.original))
+
     def test_mixed_line_endings_are_not_a_valid_frozen_candidate(self):
         raw = self.original
         edited = (raw.replace(b"\r\n", b"\n", 1)

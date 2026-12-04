@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 
 from app_generator.runtime.v3_five_stage_completion import _hash
+from app_generator.runtime.v3_github_read import read_github_response
 from app_generator.runtime.v3_native_release_adapter import _v6_checkpoint
 from app_generator.runtime.v3_public_bundle_handoff import _trusted_json
 from app_generator.runtime.v3_private_nonmerging_pr_readiness import (
@@ -54,9 +55,9 @@ def _git(argv:list[str],cwd:Path|None=None,timeout:int=120)->str:
 
 
 def _gh(argv:list[str],*,timeout:int=60)->str:
-    if not (argv[:2]==["gh","api"] and len(argv)>=4 and
-            argv[2]=="--method" and argv[3]=="GET"
-            or argv[:3]==["gh","pr","create"] and
+    if len(argv) == 5 and argv[:4] == ["gh", "api", "--method", "GET"]:
+        return _read_github_response(argv[4], timeout=timeout)
+    if not (argv[:3]==["gh","pr","create"] and
             argv.count("--draft")==1 and "--repo" in argv and
             "--head" in argv and "--base" in argv and
             "--body-file" in argv and "--title" in argv):
@@ -70,6 +71,15 @@ def _gh(argv:list[str],*,timeout:int=60)->str:
     if result.returncode:
         raise ValueError("V13_GH_COMMAND_FAILED")
     return result.stdout.strip()
+
+
+def _read_github_response(endpoint: str, *, timeout: int) -> str:
+    """Read the pinned public repo with a fresh HTTP status on each attempt."""
+    if not (endpoint.startswith(f"repos/{_REPO}/")
+            and re.fullmatch(r"[A-Za-z0-9_./?&=\-]+", endpoint)
+            and all(part not in {"", ".", ".."} for part in endpoint.split("?", 1)[0].split("/"))):
+        raise ValueError("V13_UNAUTHORIZED_GH_COMMAND")
+    return read_github_response(endpoint, timeout=timeout, failure_prefix="V13_GH_READ")
 
 
 def _ls_remote(branch:str)->str|None:

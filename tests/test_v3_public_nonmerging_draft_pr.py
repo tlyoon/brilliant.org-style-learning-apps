@@ -3,12 +3,14 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 from unittest import TestCase,main
 from unittest.mock import patch
 
 from app_generator.runtime.v3_five_stage_completion import _hash
 from app_generator.runtime import v3_public_nonmerging_draft_pr as m
+from app_generator.runtime import v3_persistent_academic_failure_recovery as recovery
 
 class V13SafeDraftPrTests(TestCase):
     def setUp(self):
@@ -227,6 +229,65 @@ class V13SafeDraftPrTests(TestCase):
             m._git(["git","push","--force","origin","main"])
         with self.assertRaisesRegex(ValueError,"UNAUTHORIZED_GH_COMMAND"):
             m._gh(["gh","pr","merge","18"])
+
+    def test_github_read_rejects_bad_status_and_never_retries_auth_or_rate_limits(self):
+        argv = ["gh", "api", "--method", "GET", f"repos/{m._REPO}/pulls/18"]
+        cases = (
+            (1, "HTTP/2.0 401\n\n{}", "HTTP_401_UNVERIFIED"),
+            (1, "HTTP/2.0 403\n\n{}", "HTTP_403_UNVERIFIED"),
+            (1, "HTTP/2.0 403\nX-RateLimit-Remaining: 0\n\n{}", "RATE_LIMITED"),
+            (1, "HTTP/2.0 429\n\n{}", "RATE_LIMITED"),
+            (1, "HTTP/2.0 404\n\n{}", "HTTP_404_UNVERIFIED"),
+            (0, "HTTP/2.0 200\n\n", "HTTP_200_UNVERIFIED"),
+            (0, "{}", "RESPONSE_UNVERIFIED"),
+        )
+        for exit_code, stdout, expected in cases:
+            with self.subTest(expected=expected):
+                response = subprocess.CompletedProcess(argv, exit_code, stdout, "private diagnostic")
+                with (patch.object(m.subprocess, "run", return_value=response) as run,
+                      self.assertRaisesRegex(ValueError, f"^V13_GH_READ_{expected}$")):
+                    m._gh(argv)
+                run.assert_called_once()
+        for endpoint in ("repos/other/repo/pulls/18", f"repos/{m._REPO}/../other",
+                         "https://other.invalid/pulls/18"):
+            with self.subTest(endpoint=endpoint):
+                with (patch.object(m.subprocess, "run") as run,
+                      self.assertRaisesRegex(ValueError, "UNAUTHORIZED_GH_COMMAND")):
+                    m._gh([*argv[:4], endpoint])
+                run.assert_not_called()
+
+    def test_github_read_exhaustion_reaches_existing_bounded_owner_recovery(self):
+        argv = ["gh", "api", "--method", "GET", f"repos/{m._REPO}/pulls/18"]
+        response = subprocess.CompletedProcess(argv, 1, "HTTP/2.0 503\n\n{}", "")
+        with (patch.object(m.subprocess, "run", return_value=response) as run,
+              self.assertRaisesRegex(ValueError, "^V13_GH_READ_TRANSIENT_HTTP_503$") as error):
+            m._gh(argv)
+        self.assertEqual(run.call_count, 2)
+        stop = {"status": recovery.OWNER_V36_FAILURE_EVENT, "errorCode": str(error.exception),
+                "academicAcceptanceAdvanced": False, "publicationAuthorized": False}
+        wrapper = {"status": "BSA276_ELIGIBLE_ACADEMIC_STEP_UNVERIFIED",
+                   "errorCode": recovery.OWNER_V36_WRAPPER_CODE, "errorClass": "ValueError"}
+        log = json.dumps(stop) + "\n" + json.dumps(wrapper)
+        state = {}
+        plans = [recovery.owner_recovery_plan(state=state, head="a" * 40, exit_code=2,
+                                             log_excerpt=log) for _ in range(2)]
+        self.assertEqual([p["mode"] for p in plans], ["BOUNDED_RETRY_ON_NEXT_SCHEDULE",
+                                                    "DISPATCH_INDEPENDENT_SOURCE_SAFE_CODE_REPAIR"])
+        self.assertTrue(all(p["academicPASS"] is False for p in plans))
+
+    def test_github_timeout_recovers_a_read_and_leaves_draft_reconciliation_to_caller(self):
+        read = ["gh", "api", "--method", "GET", f"repos/{m._REPO}/pulls/18"]
+        deadline = subprocess.TimeoutExpired(read, 60)
+        response = subprocess.CompletedProcess(read, 0, "HTTP/2.0 200 OK\n\n{}", "")
+        with patch.object(m.subprocess, "run", side_effect=[deadline, response]) as run:
+            self.assertEqual(m._gh(read), "{}")
+        self.assertEqual(run.call_count, 2)
+        create = ["gh", "pr", "create", "--repo", m._REPO, "--head", "branch", "--base",
+                  "main", "--body-file", "body.md", "--title", "Draft", "--draft"]
+        with (patch.object(m.subprocess, "run", side_effect=deadline) as run,
+              self.assertRaisesRegex(ValueError, "^V13_GH_COMMAND_UNAVAILABLE$")):
+            m._gh(create)
+        run.assert_called_once()
 
 if __name__=="__main__":
     main()

@@ -3,8 +3,9 @@
 No mock results here are real Chapter9 science, institutional permission,
 Genuine CI, Chrome release acceptance or production publication authority.
 """
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from copy import deepcopy
+from io import StringIO
 from pathlib import Path
 import json
 import os
@@ -25,6 +26,9 @@ from app_generator.runtime import v3_public_nonmerging_draft_pr as v13_stage
 from app_generator.runtime import v3_public_pr_independent_browser_acceptance as v14_stage
 from app_generator.runtime import v3_global_post_pr_readonly_roadmap as v15_stage
 from app_generator.runtime import v3_public_pr_security_accessibility as v16_stage
+from app_generator.runtime import v3_persistent_academic_failure_recovery as recovery
+from scripts import run_v3_yoga6_acceptance as acceptance
+from scripts import run_v3_yoga6_five_stage as child_worker
 from scripts import run_v3_yoga6_recovery_worker as worker
 
 
@@ -590,7 +594,7 @@ class FiveStageSyntheticTests(unittest.TestCase):
                     "status":"V26_SOURCE_BOUND_EXPLANATION_AND_TRILINGUAL_CUE_TRIAGE_COMPLETE_NO_RELEASE",
                     "activitiesChecked":18,
                     "scientificLocalizedFieldsChecked":222,
-                    "unresolvedTriLocaleSemanticReviewItems":26,
+                    "unresolvedTriLocaleSemanticReviewItems":20,
                     "deterministicScienceDefects":0,
                     "renderedDiagramSemanticsVerified":False,
                     "academicProofGatesStillOpen":90,
@@ -619,9 +623,9 @@ class FiveStageSyntheticTests(unittest.TestCase):
                 v27_stage,"run_post_v26_bounded_symbolic_recovery",
                 return_value={
                     "status":"V27_FIVE_FALSE_POSITIVE_SYMBOLIC_FLAGS_BOUNDED_NO_ACADEMIC_PASS",
-                    "boundedParserFalsePositivesResolved":5,
-                    "remainingAmbiguousSymbolicFields":3,
-                    "remainingTechnicalReviewFlags":21,
+                    "boundedParserFalsePositivesResolved":0,
+                    "remainingAmbiguousSymbolicFields":2,
+                    "remainingTechnicalReviewFlags":20,
                     "completeIndependentAcademicProofSlotsStillOpen":90,
                     "fullAcademicPASS":0,
                     "newGeminiCalls":0,
@@ -653,7 +657,7 @@ class FiveStageSyntheticTests(unittest.TestCase):
                 v29_auto,"advance_eligible_verified_development_stages",
                 return_value={
                     "status":"AUTONOMOUSLY_ADVANCED_ALL_REGISTERED_SAFE_STAGES_TO_CURRENT_BOUNDARY",
-                    "stagesExecutedThisRun":4,
+                    "stagesExecutedThisRun":7,
                     "academicPASS":0,
                     "publicationAuthorized":False,
                     "newModelCalls":0,
@@ -682,6 +686,26 @@ class FiveStageSyntheticTests(unittest.TestCase):
                         "status":"V32_OTHER_EIGHT_MCQS_SOURCE_BOUND_96_LOCALE_OPTION_CUES_PRIVATE",
                         "allNineMcqLocalizedOptionRolesChecked":108,
                         "allNineMcqFormalFalseAlternativeCounterexamples":27,
+                        "fullAcademicPASS":0,
+                        "publicationAuthorized":False,
+                    },
+                    "privateInteractiveMutationPilot":{
+                        "status":"V34_NINE_SOURCE_BOUND_INTERACTIVE_MUTANTS_REJECTED_PRIVATE_NO_RELEASE",
+                        "independentlyRejectedWrongAnswerMutants":9,
+                        "fullAcademicPASS":0,
+                        "publicationAuthorized":False,
+                    },
+                    "privateInteractiveSourceRolesPilot":{
+                        "status":"V35_REAL_NINE_INTERACTIVE_TRILINGUAL_SOURCE_ROLE_CUES_PRIVATE",
+                        "trilingualPromptRoleCuesChecked":27,
+                        "trilingualFirstItemRoleCuesChecked":27,
+                        "fullAcademicPASS":0,
+                        "publicationAuthorized":False,
+                    },
+                    "privateSemanticTaskDispatch":{
+                        "status":"V36_ALL_429_SEMANTIC_TASKS_BOUNDED_ATTEMPTED_PRIVATE",
+                        "semanticTasksAutomaticallyDispatched":429,
+                        "activitySignedPartitionCount":18,
                         "fullAcademicPASS":0,
                         "publicationAuthorized":False,
                     },
@@ -719,11 +743,29 @@ class FiveStageSyntheticTests(unittest.TestCase):
         self.assertFalse(observed[-1]["publicationAuthorized"])
 
     def test_real_normal_worker_refuses_fake_five_stage_success(self):
+        for error, expected in (
+            ("V6_GH_READ_TRANSIENT_HTTP_503", "V6_GH_READ_TRANSIENT_HTTP_503"),
+            ("V3_NATIVE_ADAPTER_STAGED_PACKAGE_CHANGED", "V3_NATIVE_ADAPTER_STAGED_PACKAGE_CHANGED"),
+            ("V3_FIVE_STAGE_BAD private source location", "BSA373_OWNER_V36_FIVE_STAGE_CHILD_UNVERIFIED"),
+        ):
+            with self.subTest(expected=expected):
+                self.assert_five_stage_stop(error, expected)
+
+    def assert_five_stage_stop(self, error, expected):
+        def run_child(args, **_kwargs):
+            output = StringIO()
+            with redirect_stdout(output):
+                code = child_worker.main(args[2:])
+            return CompletedProcess(args, code, output.getvalue(), "")
+
         with ExitStack() as stack:
             stack.enter_context(patch.dict(os.environ,
                 {"LOCALAPPDATA":str(self.local)}))
             stack.enter_context(patch.object(
                 worker,"checked_private_root",return_value=self.private))
+            stack.enter_context(patch.object(worker, "ROOT", self.repo))
+            stack.enter_context(patch.object(acceptance, "_supported_python", return_value=True))
+            stack.enter_context(patch.object(acceptance, "_browser_python", return_value=Path("pinned-python")))
             stack.enter_context(patch.object(
                 worker,"require_authorized_native_review_host"))
             stack.enter_context(patch.object(
@@ -747,14 +789,30 @@ class FiveStageSyntheticTests(unittest.TestCase):
                 readiness_mod,"evaluate_current_versioned_evidence",
                 return_value=self.readiness))
             stack.enter_context(patch.object(
-                v,"advance_five_stage_on_pinned_browser",
-                return_value={
-                    "status":"STOP_FIVE_STAGE_NORMAL_PIPELINE",
-                    "publicationAuthorized":False,
-                }))
-            stack.enter_context(patch.object(worker,"_print"))
-            status=worker.main(["--source-free-advance"])
-        self.assertEqual(status,3)
+                v, "run_five_stage_completion", side_effect=ValueError(error)))
+            child = stack.enter_context(patch.object(v.subprocess, "run", side_effect=run_child))
+            v7 = stack.enter_context(patch.object(bundle_handoff, "dispatch_private_public_bundle_build"))
+            output = stack.enter_context(redirect_stdout(StringIO()))
+            events = stack.enter_context(redirect_stderr(StringIO()))
+            self.assertEqual(worker._main_unlocked(["--source-free-advance"]), 3)
+
+        child.assert_called_once()
+        v7.assert_not_called()
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["fiveStageAutonomousCompletion"]["status"], "STOP_FIVE_STAGE_NORMAL_PIPELINE")
+        self.assertNotIn("private source location", output.getvalue() + events.getvalue())
+        wrapper = json.dumps({
+            "status": "BSA276_ELIGIBLE_ACADEMIC_STEP_UNVERIFIED", "errorClass": "ValueError",
+            "errorCode": recovery.OWNER_V36_WRAPPER_CODE,
+        })
+        log = events.getvalue() + wrapper
+        self.assertEqual(recovery.exact_owner_failure_code(log), expected)
+        if expected == "V6_GH_READ_TRANSIENT_HTTP_503":
+            self.assertEqual(recovery.classify_owner_failure(exit_code=2, log_excerpt=log),
+                             "TRANSIENT_OWNER_DEPENDENCY")
+        if expected == "V3_NATIVE_ADAPTER_STAGED_PACKAGE_CHANGED":
+            self.assertEqual(recovery.classify_owner_failure(exit_code=2, log_excerpt=log),
+                             "SOURCE_OR_SIGNATURE_UNTRUSTED")
 
     def test_semantic_privacy_source_error_never_retried(self):
         denied={"status":"STOP_FIVE_STAGE_AUTONOMOUS_COMPLETION",

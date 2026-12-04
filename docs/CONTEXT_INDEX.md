@@ -1,5 +1,281 @@
 # Context index
 
+## 3 December 2026 - BSA385 persistent next-task progression
+
+Dell-only scripts.bosla_dell115_recovery_runner dispatches scripts.bosla_dell115_next_task_dispatch after a verified owner/repair cycle, even if the BSA384 repair manifest is already REPAIR_COMPLETED. It runs a bounded source-bound A88 recheck plus two original Serway Interactive09 trilingual hint meaning tasks in app_generator/validation/section91_mechanics_models_hints_meaning_proof.py; negative tests reject dp/dt -> p, negation errors, unphysical energy conversion and locale corruption. Checkpoints are durable with per-exact-code-and-signed-evidence SHA. Both current-head V36 reconstruction and genuinely new non-Codex model generation remain explicit dependencies. Never fake academic PASS, run Codex or alter GitHub main.
+
+## 2 December 2026 - BSA384 Dell autonomous recovery and integration
+
+The distinct Dell-only scheduled controller upgrades to scripts.bosla_dell115_recovery_runner. After exact-head core evidence/CI verification, the reviewed static source SHA-pinned recipe repairs missing original Serway A88 preflight wiring in an isolated Git worktree; runs tests, recurrence contract, lint and content; opens a private PR, requires green push and PR hosted CI plus unchanged development base before merging. It resumes an exact pre-reviewed interrupted patch after restart, quarantines tampered repair artifacts, and never resets original work. Non-Codex, no public release, no false signed acceptance. Unknown source-specific code must be genuinely authored then independently checked, not converted into PASS by a scheduler. Safe tasks continue after isolated failures.
+
+## 2 December 2026 - BSA383 Dell-115 CI waiting and signed history liveness
+
+The new Dell-115 no-Codex scheduled task was installed and run. Its first attempt found new exact-head CI in progress, not a failed coding operation. BSA383 makes CI-pending an exit-zero scheduled state and extends bounded long-source verification with a 35-minute task limit. A successful historical 86-task scientific readback can only be reused for the same exact green code head if all 165 signed-frontier JSON bytes remain unchanged; the true old owner proof head is preserved, not falsely assigned current development SHA. No independent A88 owner admission yet, 86/429 accepted and 0/90 full activity gates.
+
+## 2 December 2026 - BSA382 unattended Dell-115 engineering controller
+
+Separate Dell-only no-Codex Windows scheduled task dispatches scripts.bosla_dell115_no_codex_controller --once. Exact host/path, clean Git, green push+PR CI, deterministic tests, source SHA, original signed readback and explicitly reviewed private development PR integration; durable JSON checkpoint/log and singleflight lock. It records missing scientific code producers, never fabricates an unattended GPT-6 coding session. Accepted science remains 86/429 until signed evidence migration, all complete gates 0/90.
+
+## 2 December 2026 - BSA381 Dell-115 no-Codex development
+
+The user explicitly moved BOSLA (not MicroGen) development to Dell-115 and prohibited Codex. Yoga6 Bosla scheduler disabled, signed 86/429 preserved. A clean Dell local Git checkout at 06c96a7 avoids the corrupted-looking Drive index. Original selected Serway PDF matches SHA cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50. Reconstructed V20 candidate SHA 454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38. GPT-6 authored A88 complete explanation EN/MS/ZH proof and chained signed-admission code on Dell, with real source read-only verification. Do not count 87 until exact hosted CI and independent owner signature/readback. Current accepted 86/429 and 0/90 complete gates.
+
+## 1 December 2026 - BSA379 Interactive 09 matching prompt equivalence
+
+A87 derives the distinction between net force, linear momentum and kinetic energy for the complete matching prompt in English, Malay and Chinese. Owner admission binds the original Serway PDF, the A44 scientific explanation task, independently verified A86 and signed V36 partition eighteen. A87 requires original-source reproof, exact hosted CI and signed cross-head readback. All 90 activity gates remain open.
+
+## 1 December 2026 - BSA378 Interactive 08 explanation equivalence A86
+
+GPT-6 selectively recovered an earlier unadopted A86 proof from the protected local snapshot, while preserving the newer BSA377 provider-independent scheduler code. The original Serway and canonical V36 partition are the acceptance basis. The complete three-language explanation is checked against exact independent conservation and external-force models and A85 prerequisite receipts. Hosted CI and authentic owner source-bound signed admission remain pending; baseline remains 84/429 accepted with 0/90 complete activity gates.
+
+## 1 December 2026 - BSA377 non-Codex Bosla development handoff
+
+GPT-6 in this active ChatGPT conversation can author Bosla code directly on Yoga6 and register a separately reviewed, immutable, exact-CI-green branch for the scheduler to integrate. The unattended owner handles deterministic proofs, reviewed code, CI and known repairs without Codex. It cannot obtain background GPT-6 work merely from this chat. A genuine new proof handler without a model is recorded as pending, never as a false PASS or an unsafe Codex quota override. At authoring, 84/429 accepted and 0/90 full gates; exact hosted CI and normal owner acceptance pending.
+
+## 1 December 2026 - BSA375 Interactive 08 conservation selection answer logic
+
+A85 interprets the complete English, Malay and Chinese answer logic. Exact varying-contact models derive cancellation of the mutual forces and conservation of the isolated pair's nonzero total. Individual momentum changes during contact. Coasting and external-force controls test the scope of conservation. SI dimensions and the exact trajectories distinguish force from the momentum value and the mean momentum rate. The frozen candidate matched the canonical answer-logic row in signed V36 partition seventeen. Windows denied the original PDF read. Exact hosted CI, independently verified A84, source reproof and signed owner admission remain pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA374 Interactive 08 conservation selection prompt
+
+A84 interprets the complete prompt and all four choices in English, Malay and Chinese. Exact vector models derive internal force cancellation, constancy of nonzero total momentum, and changing individual momenta. A nonzero contact force on a puck initially at rest and the differing SI dimensions disprove force–momentum equivalence. Admission requires independently verified A83 and the canonical prompt equivalence row in signed V36 partition seventeen. The frozen owner candidate matched that row. Windows denied access during the original-source reproof. Hosted CI and signed owner admission and readback are pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA373 owner V6 failure recovery
+
+The V36 rebuild stopped after V5 with a masked native child failure. The worker now forwards the safe error code. V6 checks the required hosted workflow on the exact clean head with one retry for a recognized transient read. The previous completed owner head's 429 canonical tasks and 18 deterministic models matched all 18 signed V36 partitions. Windows denied access to the original PDF during the read-only reproof. Exact hosted CI and normal owner verification remain pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA372 Interactive 07 momentum magnitude ranking explanation
+
+A83 checks the complete English, Malay and Chinese explanations in the context of the positive equal-energy magnitude prompt. Exact models establish why the lighter glider moves faster and still has less momentum magnitude. Owner admission binds independently verified A82 and the distinct explanation equivalence row in signed V36 partition sixteen. The frozen owner candidate matched that row. Windows denied PDF access during the read-only reproof. The Interactive 07 answer logic leaves exact energy equality ambiguous in Malay. Original-source reproof, hosted CI and signed admission and readback remain pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA371 Interactive 07 momentum magnitude ranking prompt
+
+A82 interprets the complete English, Malay and Chinese prompt and all three mass labels. Exact models derive decreasing momentum magnitude and increasing speed for decreasing mass at common positive kinetic energy. Reversing a glider changes its signed rank while preserving magnitude. The Interactive 06 answer logic stays open because its Malay wording permits similar kinetic energies, which can reverse the forward gliders' rank. The frozen owner candidate matched the prompt row in signed V36 partition sixteen. Windows denied access to the original PDF in the snapshot. Exact hosted CI, independent A81 verification, original-source reproof and signed A82 readback remain pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA370 Interactive 06 signed momentum ranking prompt
+
+A81 interprets the complete English, Malay and Chinese instructions and glider labels. Exact equal-energy models establish signed x-momentum order and distinguish it from magnitude order and the order along the opposite axis. The frozen owner candidate matched the canonical prompt equivalence row in signed V36 partition fifteen. Windows denied the original PDF read. Exact hosted CI, independent A80 verification, original-source reproof and signed A81 admission and readback remain pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA369 Interactive 06 signed momentum ranking explanation
+
+A80 interprets the complete English, Malay and Chinese explanations. Exact models distinguish signed x-momentum from its magnitude and derive the square-root magnitude relation for positive common kinetic energy. The frozen owner candidate matched the canonical explanation equivalence row in signed V36 partition fifteen. Windows denied access to the original PDF during the read-only reproof. Exact hosted CI, independent A79 readback, original-source reproof and signed A80 admission and readback remain pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA368 Interactive 05 explanation trilingual meaning
+
+A79 reads the complete English, Malay and Chinese explanations. Internal forces cancel in the whole-system sum, so the Malay net-force statement agrees with the English and Chinese net-external-force statements. Exact models check momentum exchange during interaction, constant nonzero total momentum, coasting and a nonzero external impulse. Owner admission requires independently verified A78 and the canonical explanation equivalence row in signed V36 partition fourteen. Exact hosted CI, private source reproof and signed readback are pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA367 Interactive 05 ordering prompt trilingual meaning
+
+A78 checks the complete English, Malay and Chinese instruction and derives the order from Newton's third law through the second law and the zero total momentum derivative. Exact models show conservation for an isolated pair and distinguish balanced and unbalanced external forces. Owner admission requires independently verified A77 and the canonical prompt-equivalence row in signed V36 partition fourteen. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA366 owner horizon readback and Interactive 05 trilingual answer logic
+
+The owner controller reported 75 accepted tasks. The separate horizon reader stopped on the A41 verifier's pending-count field. The reader now uses the shared verifier contract and checks the A40 task prefix. A77 interprets the complete English, Malay and Chinese answer logic and derives conservation with exact time-varying forces. Admission requires independently verified A76 and the canonical equivalence row in signed V36 partition fourteen. The Interactive 04 explanation stays open because its Malay wording leaves equal mass ambiguous. Exact hosted CI and original-source A77 reproof are pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA365 Interactive 04 momentum and kinetic energy answer-logic trilingual meaning
+
+A76 checks the complete English, Malay and Chinese answer logic. Exact models derive momentum alignment, possible vector cancellation, and the quadratic dependence of kinetic energy on speed. Spring compression and dissipative contact account for kinetic-energy loss while conserving total momentum. Owner admission requires independently verified A75 and the original-source canonical answer-logic row in signed V36 partition thirteen. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
+
+## 1 December 2026 - BSA364 Interactive 04 momentum and kinetic energy prompt trilingual meaning
+
+A75 interprets the complete classification prompt and checks all four placements in English, Malay and Chinese. Exact rotation, rest, opposite-motion, spring and sticking models distinguish the vector sum of momenta from scalar kinetic energy and its conversion. Admission requires independently verified A74 and the original-source canonical prompt row in signed V36 partition thirteen. Exact hosted CI and signed owner readback are pending. Interactive 04 answer-logic equivalence follows verified A75. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA363 Interactive 03 momentum properties answer-logic trilingual meaning
+
+A74 interprets the complete English, Malay and Chinese answer logic. Exact vector, spring and sticking models show momentum alignment, SI scaling and energy conversion with conserved total momentum. Admission requires independently verified A73 and the original-source canonical answer-logic row in signed V36 partition twelve. Exact hosted CI and signed owner readback are pending. Interactive 04 prompt equivalence follows verified A74. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA362 Interactive 03 momentum properties prompt trilingual meaning
+
+A73 interprets the full English, Malay and Chinese instructions and all four statements. Exact vector, SI-scaling and collision calculations support the same correct selections in each locale. Admission binds the original Serway PDF, the frozen V20 candidate, the canonical prompt equivalence row in signed V36 partition twelve and independently verified A72. Hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA361 Interactive 02 explanation trilingual meaning
+
+A72 interprets the complete English, Malay and Chinese explanations. Exact vector trajectories show that instantaneous net force equals the momentum derivative and that dividing momentum by time can yield force units with a different physical value. Admission binds the original Serway PDF, the canonical explanation equivalence row in signed V36 partition eleven and independently reverified A71. Exact hosted CI, original-source reproof and signed readback are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA360 Interactive 02 answer-logic trilingual meaning
+
+A71 interprets the complete English, Malay and Chinese answer logic for linear momentum, net force and velocity. Exact trajectories distinguish instantaneous rates from quotients and averages. Admission binds the original Serway PDF, the canonical answer-logic equivalence row in signed V36 partition eleven and independently reverified A70. Exact hosted CI, original-source reproof and signed owner readback are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA359 Interactive 02 prompt trilingual meaning
+
+A70 checks that the complete English, Malay and Chinese prompts request a match for every quantity by both physical definition and base SI dimensions. Exact motion and scaling models distinguish velocity, momentum and net force and verify all three matches in each locale. Owner admission binds the original Serway PDF, the canonical prompt row in signed V36 partition eleven and independent A69 readback. Exact hosted CI, private source reproof and signed owner readback are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA358 owner V36 GitHub read recovery
+
+The failed owner rebuild surfaced `V13_GH_COMMAND_FAILED` between signed V13 and V14. The normal reader now verifies fresh HTTP responses from the pinned GitHub host and retries one transient read before applying the exact PR identity and scope checks. The original Serway PDF was inaccessible to the snapshot, so hosted CI and the owner source recheck remain pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA355 V36 owner recovery and BSA356 Interactive 01 answer-logic meaning
+
+The owner V36 worker now propagates bounded failure codes and holds the horizon at its previous head if an independent lane is quarantined or the independently recomputed 429-task roster disagrees with any signed partition. A69 separately checks the full English, Malay and Chinese answer logic against exact vector and scalar models. Admission requires the original Serway PDF, the canonical answer-logic row in signed V36 partition ten and independent A68 readback. Hosted CI, original-source verification and owner admission are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA354 Interactive 01 classification prompt trilingual meaning
+
+A68 interprets the complete English, Malay and Chinese classification prompt. Exact models rotate and reverse velocity and momentum while mass and kinetic energy stay invariant at fixed speed. Speed scaling and rest test the distinction. Owner admission requires the original Serway PDF, the canonical prompt equivalence row in signed V36 partition ten and independent A67 readback. Exact hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA353 MCQ09 question trilingual meaning
+
+A67 checks the complete English, Malay and Chinese question. Exact spring motion derives the pod's momentary stop at maximum compression and distinguishes approach, rebound and a moving finite receiver. Owner admission requires the original Serway PDF, the canonical prompt row in signed V36 partition nine and independent A66 readback. Exact hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA352 MCQ09 correct-answer trilingual meaning
+
+A66 checks the complete English, Malay and Chinese correct answer. Exact fixed-rail compression models derive the spring's elastic energy and the contact impulse received by the rail system. Reversed approach, changed stiffness and finite elastic and damped rails test the scope of the answer. Owner admission requires the original Serway PDF, the canonical correct-answer row in signed V36 partition nine and independent A65 readback. Hosted CI, original-source reproof and signed admission are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA351 MCQ09 explanation trilingual meaning
+
+A65 checks the complete English, Malay and Chinese explanations. Exact spring-buffer models show how kinetic energy can become elastic potential or internal energy while interaction forces transfer vector momentum to the receiver. A finite receiver retains bulk kinetic energy at maximum compression when the system has nonzero total momentum. Owner admission requires the original Serway PDF, the canonical explanation equivalence row in signed V36 partition nine and independent A64 readback. Hosted CI, original-source execution and signed admission are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA350 MCQ08 question trilingual meaning
+
+A64 checks the complete English, Malay and Chinese MCQ08 questions. Each asks about Nadia's linear momentum during a horizontal push, starting from rest and treating the astronaut pair as isolated. Exact models derive Nadia's changing momentum during the push and the pair's conserved total. Coasting, initial motion and a net external force test the limits of those conclusions. Owner admission requires the original Serway PDF, the canonical prompt row in signed V36 partition eight and independent A63 readback. Exact hosted CI, original-source execution and signed admission are pending. MCQ09 explanation equivalence follows A64. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA349 MCQ08 correct-answer trilingual meaning
+
+A63 interprets the complete English, Malay and Chinese correct-answer labels. Exact models derive the momentum rate of Nadia alone and cancel the mutual force in the isolated pair's total momentum rate. The owner controller requires the original Serway PDF, the canonical correct-answer equivalence row in signed V36 partition eight and independent A62 readback. Hosted CI, authentic source reproof and signed admission are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 - BSA348 MCQ08 explanation trilingual meaning
+
+A62 checks the complete English, Malay and Chinese explanations. Exact vector models show how Leo's force changes Nadia's individual momentum while the isolated pair's total remains zero from rest. Owner admission requires the original Serway PDF, the canonical equivalence row from the eighth signed V36 partition and independently verified A61. MCQ07 prompt equivalence stays open because the Malay wording leaves exact kinetic-energy equality ambiguous. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates remain open.
+
+## 30 November 2026 - BSA347 MCQ07 correct-answer trilingual meaning
+
+A61 checks the full English, Malay and Chinese correct answer label. At equal positive kinetic energy, the heavier cargo transport has greater momentum magnitude, including when it travels opposite to the scout rover. Owner admission requires the original Serway PDF, the distinct correct-option row in the seventh signed V36 partition and independently verified A60. Exact hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.
+
+## 30 November 2026 - BSA346 MCQ07 explanation trilingual meaning
+
+A60 checks the full English, Malay and Chinese MCQ07 explanations. At equal positive kinetic energy, the lighter object moves faster and the heavier object has greater momentum magnitude. Exact controls verify vector momentum, quadratic energy scaling and the scope of equal positive energy. Owner admission requires original Serway reproof, the distinct canonical explanation equivalence row in the seventh signed V36 partition and independently verified A59. Exact hosted CI, signed owner admission and cross-head readback are pending. All 90 full activity gates remain open.
+
+## 30 November 2026 - BSA345 MCQ06 prompt trilingual meaning
+
+A59 checks the complete English, Malay and Chinese question for the larger truck mass, common constant speed, north/east headings and the comparison of linear momentum vectors. Exact models distinguish equal speed, equal momentum magnitude and equal vectors. Admission requires the original Serway PDF, the canonical sixth signed V36 prompt row and independently verified A58. Hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates are open.
+
+## 30 November 2026 — BSA344 MCQ06 correct-answer trilingual meaning
+
+A58 checks the complete English, Malay and Chinese correct label. Equal-speed vector models verify the mass-dependent momentum magnitude difference and the separate effect of perpendicular headings. Owner admission requires the original Serway PDF, the canonical sixth signed V36 option row and independently verified A57. Hosted CI, original-source admission and signed cross-head readback are pending. All 90 full activity gates are open.
+
+## 30 November 2026 — BSA343 MCQ06 explanation trilingual meaning
+
+A57 interprets the complete English, Malay and Chinese explanations. Exact models derive the mass ordering of momentum magnitudes at equal speed and verify the vector and scalar effects of turning and reversing the velocity. Owner admission binds the original Serway PDF, the cited comparison, the canonical sixth signed V36 equivalence row and independently verified A56. Hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.
+
+## 30 November 2026 — BSA342 MCQ05 prompt trilingual meaning
+
+A56 checks the complete English, Malay and Chinese question for an isolated pair, the changing individual momenta and the reason their total linear momentum is conserved. Exact vector models derive conservation at nonzero total momentum and test external force and zero interaction. Owner admission requires the original Serway PDF, the canonical fifth signed V36 prompt row and independently verified A55. Exact hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.
+
+## 30 November 2026 — BSA341 MCQ05 correct-answer trilingual meaning
+
+A55 derives the zero sum of the isolated pair's instantaneous vector momentum rates and checks the full correct-answer label in EN/MS/ZH. Admission binds the original Serway PDF, canonical option row in signed V36 partition five and independently verified A54. Exact hosted CI, original-source execution and signed cross-head readback remain pending. All 90 full activity gates stay open.
+
+## 30 November 2026 — BSA340 MCQ05 explanation trilingual meaning
+
+A54 checks the complete English, Malay and Chinese explanations against exact momentum exchange and whole-system conservation in the two-particle interaction. Owner admission requires the original Serway PDF, the canonical fifth signed V36 equivalence row and independently verified A53. Hosted CI, original-source reproof and signed readback remain pending. All 90 full activity gates stay open.
+
+## 30 November 2026 — BSA339 MCQ04 correct-answer trilingual meaning
+
+A53 binds the complete English, Malay and Chinese correct-answer label to the original Serway PDF, frozen V20 candidate, canonical option row in the fourth signed V36 partition and independently verified A52. Exact vector models verify the two system totals. The Malay prompt leaves equal mass ambiguous, so prompt equivalence stays open. Hosted CI, original-source admission and cross-head readback are pending. All 90 full activity gates stay open.
+
+## 30 November 2026 — BSA338 MCQ04 explanation trilingual meaning
+
+A52 checks the full English, Malay and Chinese explanations against exact vector momentum and scalar kinetic-energy derivations. The proof preserves possible cancellation during motion and positive additive energy, including unequal-mass and stationary controls. Owner admission requires the original Serway PDF, frozen V20 candidate, the canonical fourth signed V36 equivalence row and independently reverified A51. Hosted CI, original-source admission and readback remain pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA337 MCQ03 prompt trilingual meaning
+
+A51 checks that the complete English, Malay and Chinese questions ask how net force relates to the probe's linear momentum under constant nonzero force along its motion. Exact vector models derive the instantaneous relation and isolate the conditions for steady magnitude growth. Admission binds the original Serway PDF, frozen V20 candidate, canonical third signed V36 prompt row and independently reverified A50. Exact hosted CI and original-source admission and readback are pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA336 MCQ03 correct-answer trilingual meaning
+
+A50 verifies the full English, Malay and Chinese correct-answer label using the original Serway momentum law, exact vector growth and a varying-force control for the instantaneous rate. Owner admission requires the distinct option-label row in the third signed V36 partition and independently reverified A49. Hosted CI, original-source admission and cross-head readback remain pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA335 MCQ03 explanation trilingual meaning
+
+A49 checks the complete EN/MS/ZH Newton explanation. A constant net force in the direction of motion gives a steady increase in momentum magnitude, matching the explicit Chinese conclusion. Owner admission binds the original Serway PDF, the revised V20 candidate, the canonical third signed V36 row and independently reverified A48. Hosted CI and original-source admission and readback remain pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA334 MCQ02 prompt trilingual meaning
+
+A48 binds the complete moving-particle question in English, Malay and Chinese to the Serway momentum law, exact SI and vector derivations, the canonical prompt row in the second signed V36 partition and independently reverified A47. The owner readback requires both code heads. Original-source execution and exact hosted CI remain pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA333 MCQ02 correct-answer trilingual meaning
+
+A47 derives momentum dimensions and SI units and verifies that both magnitude and direction specify a moving particle's momentum. It binds the complete English, Malay and Chinese label to the original Serway source, the canonical correct-option row in the second signed V36 partition and independently reverified A46. Exact hosted CI, original-source execution and signed readback are pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA332 MCQ02 explanation trilingual meaning
+
+A46 checks the full EN/MS/ZH MCQ02 explanation against the Serway momentum law, SI exponent derivation and exact vector models. It binds the V20 candidate, canonical second signed V36 row and independently reverified A45. The MCQ01 Malay explanation permits unequal masses, so that equivalence task stays open with the prompt task. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA331 MCQ01 correct-option trilingual meaning
+
+A45 checks the full EN/MS/ZH correct-answer label against exact vector models and the original Serway momentum law. The owner path binds the V20 candidate, canonical first signed V36 row and independently reverified A44. The MCQ01 prompt remains pending because the Malay wording does not establish equal mass. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA330 Interactive 09 mechanics models
+
+A44 derives the force–momentum rate relation and shows how kinetic energy can enter spring potential or internal energy while the pair retains its total vector momentum. Admission requires the original Serway PDF, frozen V20 EN/MS/ZH matching surfaces, the canonical eighteenth V36 row and verified A1–A38 and A40–A43. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA329 Interactive 08 isolated-pair conservation
+
+A43 derives the conservation of the two-puck total and the change in each puck's momentum during a nonzero interaction. Exact variable-force models distinguish instantaneous force from both momentum and its mean rate. The proof binds the V20 EN/MS/ZH prompt, explanation and selection labels, the original Serway source and the canonical explanation task in the seventeenth signed V36 partition. Owner admission requires independently reverified A1–A38 and A40–A42. Original-source execution and hosted CI are pending.
+
+## 29 November 2026 — BSA328 Interactive 07 momentum magnitude ranking
+
+A42 derives the opposing speed and momentum magnitude orders for three masses at common positive kinetic energy. The owner path binds the revised EN/MS/ZH surfaces to the original selected Serway PDF and the canonical explanation row in the sixteenth signed V36 partition. It requires A1–A38, A40 and A41 and independently verifies both code heads. Original-source execution and hosted CI are pending. All 90 full activity gates stay open.
+
+## 29 November 2026 — BSA327 Interactive 06 signed momentum ranking
+
+A41 derives the signed component order for the complete Interactive 06 explanation using the exact V20 EN/MS/ZH candidate, original Serway PDF and fifteenth signed V36 partition. Owner admission and independent readback require A1-A38 and A40. The original source test and hosted CI are pending. A39 remains isolated and all 90 activity gates stay open.
+
+## 29 November 2026 — BSA325 Newton explanation admission recovery
+
+The A30 verifier rejected the signed third V36 partition because it required a field the V36 executor omits. The Newton proof producer already binds the complete explanation path to the canonical task ID. A30 and the following A31 verifier now use that ID with the signed kind, surface digest and pending status. The owner must reprove the original Serway source against the signed partitions before the academic count can advance.
+
+## 29 November 2026 ? BSA324 Interactive 05 conservation derivation
+
+A40 derives system momentum conservation from Newton's laws and tests the nonzero-external-force case. Owner admission requires the original selected Serway PDF, revised EN/MS/ZH candidate, fourteenth V36 row and reverified A1-A38. A39 is isolated for its potential-energy misclassification. The snapshot establishes no new academic acceptance.
+
+## 29 November 2026 — BSA323 Interactive 03 momentum properties explanation
+
+The A39 producer derives two exact rational vector momentum models and ML/T dimensions for the complete Interactive 03 explanation. Frozen EN/MS/ZH surfaces, the original selected Serway source, twelfth signed V36 row and independent A1–A38 chain bind owner-only admission and cross-head readback. This snapshot has no private source or hosted CI, so academic acceptance and all 90 activity gates remain open.
+
+## 29 November 2026 — BSA322 Interactive 04 complete contrast explanation
+
+The source-bound A38 producer proves the complete frozen Interactive 04 explanation using two exact equal-mass opposite-velocity momentum/energy models and an unequal-mass negative control. Owner admission binds the original Serway source, thirteenth V36 row, signed A1-A37 chain and independent cross-head readback. The private PDF and hosted CI are absent here, so no academic acceptance is claimed; Interactive 01 remains isolated and all 90 full activity gates remain OPEN.
+
+## 29 November 2026 — BSA321 interactive dimension explanation science
+
+The first interactive explanation is isolated because equal speeds and opposite directions alone do not guarantee momentum cancellation when masses differ. Interactive 02 now has an exact rational force and momentum dimension proof producer, frozen EN/MS/ZH explanation binding, original Serway source requirement, canonical eleventh V36 task and owner-only A37 admission after A1-A36. The private PDF and hosted CI are absent, so this snapshot claims no new academic acceptance or activity gate closure.
+
+## 29 November 2026 — BSA320 MCQ09 complete explanation science
+
+MCQ09 now has a distinct exact spring-energy and rail-impulse proof producer. It binds the complete frozen EN/MS/ZH explanation, original Serway source, canonical task and ninth signed V36 row to owner-only A36 admission after A1-A35. The private PDF and hosted CI are absent from this snapshot, so no new academic acceptance or full activity gate closure is claimed.
+
+## 28 November 2026 ? BSA319 MCQ08 complete explanation science
+
+MCQ08 has a distinct exact internal-impulse proof producer for its complete isolated-pair explanation. It binds full EN/MS/ZH explanation, original Serway source, canonical task and eighth signed V36 row to owner-only A35 admission after A1-A34. This snapshot has no private source or hosted CI, so it establishes no new academic acceptance; all 90 full activity gates remain OPEN.
+
+## 28 November 2026 — BSA318 MCQ07 complete explanation science
+
+MCQ07 now has a separate exact equal-energy momentum-magnitude explanation proof producer. It derives the general |p|² = 2mK ranking with two rational models, binds the full EN/MS/ZH explanation and magnitude question to the original Serway source, canonical task and seventh signed V36 partition, and adds owner-only A34 admission after A1-A33. The Git-less snapshot has no private source or hosted CI, so it establishes no new academic acceptance and all 90 full activity gates remain OPEN.
+
+## 28 November 2026 — BSA317 MCQ06 complete explanation science
+
+The sixth activity now has a separate exact vector momentum and scalar kinetic-energy explanation proof producer and owner-only A33 admission after independently reverified A1-A32. It binds complete EN/MS/ZH explanation, original Serway source, canonical task and sixth signed V36 partition; restart readback recomputes origin and current code heads. This Git-less snapshot lacks the private PDF and owner CI, so no new academic acceptance is claimed and all 90 full activity gates remain OPEN. See BSA-20261128-317.
+
+## 28 November 2026 — BSA316 MCQ05 complete explanation science
+
+The fifth activity now has a separate exact isolated-pair explanation proof producer and owner-only A32 admission after independently reverified A1-A31. It binds the complete EN/MS/ZH explanation, original Serway source, canonical task and fifth signed V36 partition; restart readback recomputes original and current code heads. This Git-less snapshot lacks the private PDF and owner CI, so confirmed academic acceptance remains 27/429 and all 90 full activity gates OPEN. See BSA-20261128-316.
+
+## 28 November 2026 — BSA298 MCQ04 paired-glider explanation science
+
+The next complete scientific explanation has an exact two-model momentum and kinetic-energy proof producer, canonical task binding and separate A31 owner admission after independently reverified A1-A30. Normal advancement and long-horizon readback check the original and current code heads. Private Serway PDF and hosted CI are unavailable in this coding snapshot, so confirmed signed acceptance remains 15/429 with all 90 full activity gates OPEN. See BSA-20261128-298.
+
+## 27 November 2026 — BSA293 MCQ02 SI explanation science
+
+The MCQ02 full scientific explanation has a new exact-dimensional and vector proof producer, canonical A29 task binding and owner-only signed admission after A1-A28. Normal advancement and long-horizon readback independently reprove original and current code heads. The selected private Serway PDF and hosted CI are absent from this coding snapshot; signed acceptance remains 15/429 with all 90 complete activity gates OPEN. See BSA-20261127-293.
+
+## 27 November 2026 — BSA292 first complete scientific explanation producer
+
+MCQ01's complete EN/MS/ZH explanation now has a separate original Serway source-bound exact vector proof producer and owner-only A28 admission after the A1-A27 chain. Two distinct rational models derive equal/opposite momentum and zero vector sum; original source, frozen candidate, first signed V36 partition and cross-head reproof remain mandatory. This Git-less snapshot lacks the private PDF and hosted CI, so only 15/429 remains confirmed signed and all 90 full activity gates remain OPEN. See BSA-20261127-292 in the recurrence registry and ledger.
+
+## 27 November 2026 — BSA290 MCQ08 isolated-pair source-bound proof code
+
+The next unaccepted MCQ08 opt-b/c/d science tasks have executable two-body Fraction impulse, force, momentum and acceleration countermodels. Full frozen EN/MS/ZH candidate surfaces, canonical task IDs, original selected Serway source digest and eighth signed V36 partition gate owner A22–A24 admission. The normal academic controller, CLI and independent horizon now require the signed prior A1–A21 chain and independently reopen original/current head science. This Git-less coding snapshot has no private original PDF, so host exact CI and genuine Yoga6 source run remain pending. Only 15/429 source tasks are confirmed signed, 414 pending, and all 90 complete academic activity gates remain OPEN. See BSA-20261127-290 in the recurrence registry and failure ledger.
+
 ## 22 November 2026 — BSA244 source-bound scientific evidence on selected textbook
 
 BSA243 superseded historical three-outside-PDF C3 requirements for BOSLA production. Next genuine Yoga 6 V18 stage operates against existing configured Serway Chapter 9.1 source.pdf only, exact source SHA cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50. Real local preflight: 18/18 physical-page source passage anchors, six exact momentum mathematical witnesses and five bounded MCQ correct-answer patterns. Existing academic coverage gate separately reports 90 still outstanding independent proofs (18 × five gates), zero formal academic PASS. V18 signs PRE_CALL/RESULT and actually dispatches the gap task after signed V17, never fetching external PDFs, new Gemini calls, public merge/deployment. No full science/visual/multilingual/release acceptance claimed; docs/BOSLA_V18_REAL_SELECTED_TEXTBOOK_SCIENCE_PROVENANCE.md. CI and normal Yoga 6 V1–V18 pending.

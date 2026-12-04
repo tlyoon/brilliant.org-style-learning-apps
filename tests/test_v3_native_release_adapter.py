@@ -9,12 +9,15 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from app_generator.runtime import v3_native_release_adapter as a
 from app_generator.runtime import v3_five_stage_completion as v
+from app_generator.runtime import v3_github_read as github
+from app_generator.runtime import v3_versioned_readiness as readiness
 from app_generator.runtime.v3_versioned_acceptance_scope import _encoded
 from app_generator.runtime.v3_standing_paid_science import _bytes
 from app_generator.validation import autonomous_completion as native
@@ -212,21 +215,65 @@ class NativeV3ReleaseAdapterSyntheticTests(unittest.TestCase):
         for name,fields in zip(v._STAGE_NAMES,cases):
             v._save_stage(self.location,name,{**common,**fields})
 
-    def execute_adapter(self):
-        with patch.object(a,"_read_previous",return_value=self.ready,
-                          create=True):
-            # Direct V3 adapter uses imported readiness verifier.
-            from app_generator.runtime import v3_versioned_readiness
-            with patch.object(v3_versioned_readiness,"_read_previous",
-                              return_value=self.ready), patch.object(
-                    v3_versioned_readiness,"_git_info",
-                    return_value=(self.head,"synthetic")), patch.object(
-                    v3_versioned_readiness,"_git_clean",return_value=True), patch.object(
-                    v3_versioned_readiness,"_hosted_runs",
-                    return_value=[{"headSha":self.head,"status":"completed",
-                                   "conclusion":"success","databaseId":123}]):
-                return a.run_exact_native_release_adapter(
-                    self.repo,self.private,self.ready,self.packages)
+    def workflow_response(self, **overrides):
+        run = {"head_sha": self.head, "status": "completed", "conclusion": "success",
+               "id": 123, **overrides}
+        body = json.dumps({"workflow_runs": [run]})
+        return CompletedProcess([], 0, f"HTTP/2 200 OK\r\n\r\n{body}", "")
+
+    def execute_adapter(self, *, responses=None):
+        with (patch.object(readiness, "_read_previous", return_value=self.ready),
+              patch.object(readiness, "_git_info", return_value=(self.head, "synthetic")),
+              patch.object(readiness, "_git_clean", return_value=True),
+              patch.object(github.subprocess, "run", side_effect=responses,
+                           return_value=self.workflow_response())):
+            return a.run_exact_native_release_adapter(self.repo, self.private, self.ready, self.packages)
+
+    def test_v6_retries_one_transient_exact_workflow_read_before_adapting(self):
+        unavailable = CompletedProcess([], 1, "HTTP/2 503\r\n\r\n{}", "")
+        green = self.workflow_response()
+        calls = []
+
+        def workflow(args, **kwargs):
+            self.assertFalse((self.location / "native-v3-exact-attestations").exists())
+            self.assertEqual(args, [
+                "gh", "api", "--method", "GET", "--hostname", "github.com", "--include",
+                f"repos/{readiness._REPO}/actions/workflows/validate.yml/runs?head_sha={self.head}&per_page=10",
+            ])
+            calls.append(args)
+            return (unavailable, green)[len(calls) - 1]
+
+        result = self.execute_adapter(responses=workflow)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(result["nativeV3TechnicalReleaseChecksPassed"], 6)
+        self.assertFalse(result["publicationAuthorized"])
+
+    def test_v6_refuses_failed_malformed_or_exhausted_workflow_reads(self):
+        for response, calls, code in (
+            (self.workflow_response(conclusion="failure"), 1, "NOT_CURRENT_CLEAN_HOSTED_CI"),
+            (self.workflow_response(id=True), 1, "NOT_CURRENT_CLEAN_HOSTED_CI"),
+            (CompletedProcess([], 0, "HTTP/2 200\r\n\r\n{}", ""),
+             1, "V6_GH_READ_INVALID_WORKFLOW_RUNS"),
+            (CompletedProcess([], 1, "HTTP/2 401\r\n\r\n{}", ""),
+             1, "V6_GH_READ_HTTP_401_UNVERIFIED"),
+            (CompletedProcess([], 1, "HTTP/2 429\r\n\r\n{}", ""),
+             1, "V6_GH_READ_RATE_LIMITED"),
+            (CompletedProcess([], 1, "HTTP/2 503\r\n\r\n{}", ""),
+             2, "V6_GH_READ_TRANSIENT_HTTP_503"),
+        ):
+            with self.subTest(code=code):
+                # A read beyond the permitted count exhausts the mock and fails the test.
+                with self.assertRaisesRegex(ValueError, code):
+                    self.execute_adapter(responses=[response] * calls)
+                self.assertFalse((self.location / "native-v3-exact-attestations").exists())
+                self.assertFalse((self.location / (a._V6 + ".json")).exists())
+
+    def test_v6_rechecks_local_head_after_github_read(self):
+        with (patch.object(readiness, "_git_info", side_effect=[(self.head, "branch"), ("f" * 40, "branch")]),
+              patch.object(readiness, "_git_clean", return_value=True),
+              patch.object(github.subprocess, "run", return_value=self.workflow_response()),
+              self.assertRaisesRegex(ValueError, "NOT_CURRENT_CLEAN_HOSTED_CI")):
+            a._verify_exact_hosted_ci(self.repo, self.head)
 
     def test_native_gate_six_real_shaped_fake_receipts_only_in_private(self):
         output=self.execute_adapter()
@@ -279,37 +326,18 @@ class NativeV3ReleaseAdapterSyntheticTests(unittest.TestCase):
         self.assertFalse((self.location/"native-v3-exact-attestations").exists())
 
     def test_direct_adapter_refuses_uncommitted_repository(self):
-        from app_generator.runtime import v3_versioned_readiness as readiness
-        with patch.object(readiness,"_git_clean",return_value=False):
-            # The normal test helper forcibly patches source clean; directly
-            # exercise the real adapter with other trusted inputs mocked.
-            with patch.object(readiness,"_read_previous",
-                              return_value=self.ready), patch.object(
-                    readiness,"_git_info",
-                    return_value=(self.head,"synthetic")),patch.object(
-                    readiness,"_hosted_runs",
-                    return_value=[{"headSha":self.head,"status":"completed",
-                                   "conclusion":"success","databaseId":123}]):
-                with self.assertRaisesRegex(ValueError,
-                        "NOT_CURRENT_CLEAN_HOSTED_CI"):
-                    a.run_exact_native_release_adapter(
-                        self.repo,self.private,self.ready,self.packages)
+        with (patch.object(readiness, "_git_clean", return_value=False),
+              patch.object(readiness, "_read_previous", return_value=self.ready),
+              patch.object(readiness, "_git_info", return_value=(self.head, "synthetic")),
+              patch.object(github.subprocess, "run") as read,
+              self.assertRaisesRegex(ValueError, "NOT_CURRENT_CLEAN_HOSTED_CI")):
+            a.run_exact_native_release_adapter(self.repo, self.private, self.ready, self.packages)
+        read.assert_not_called()
         self.assertFalse((self.location/"native-v3-exact-attestations").exists())
 
     def test_direct_adapter_refuses_wrong_hosted_head(self):
-        from app_generator.runtime import v3_versioned_readiness as readiness
-        with patch.object(readiness,"_read_previous",
-                          return_value=self.ready),patch.object(
-                readiness,"_git_info",
-                return_value=(self.head,"synthetic")),patch.object(
-                readiness,"_git_clean",return_value=True),patch.object(
-                readiness,"_hosted_runs",
-                return_value=[{"headSha":"f"*40,"status":"completed",
-                               "conclusion":"success","databaseId":123}]):
-            with self.assertRaisesRegex(ValueError,
-                    "NOT_CURRENT_CLEAN_HOSTED_CI"):
-                a.run_exact_native_release_adapter(
-                    self.repo,self.private,self.ready,self.packages)
+        with self.assertRaisesRegex(ValueError, "NOT_CURRENT_CLEAN_HOSTED_CI"):
+            self.execute_adapter(responses=[self.workflow_response(head_sha="f" * 40)])
         self.assertFalse((self.location/"native-v3-exact-attestations").exists())
 
     def test_wrong_browser_and_privacy_receipt_hash_blocks(self):

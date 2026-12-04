@@ -3,12 +3,14 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from app_generator.runtime.v3_five_stage_completion import _hash
 from app_generator.runtime import v3_public_pr_independent_browser_acceptance as m
+from app_generator.runtime import v3_public_nonmerging_draft_pr as transport
 
 class V14PrIndependentBrowserTests(unittest.TestCase):
     def setUp(self):
@@ -88,6 +90,26 @@ class V14PrIndependentBrowserTests(unittest.TestCase):
         out=m._check_pr_snapshot(self.pr(),self.v13)
         self.assertTrue(out["draft"])
         self.assertFalse(out["merged"])
+
+    def test_v14_recovers_structured_http_failure_and_rechecks_signed_identity(self):
+        signed = self.signed()
+        argv = ["gh", "api", "--method", "GET", "--hostname", "github.com",
+                "--include", f"repos/{m._REPO}/pulls/16"]
+        for head in (signed["publicReviewBranchSha"], "9" * 40):
+            with self.subTest(head=head):
+                pr = self.pr()
+                pr["head"]["sha"] = head
+                failed = subprocess.CompletedProcess(argv, 1, "HTTP/2.0 503\n\n{}", "")
+                success = subprocess.CompletedProcess(
+                    argv, 0, "HTTP/2.0 200 OK\n\n" + json.dumps(pr), "")
+                with patch.object(transport.subprocess, "run", side_effect=[failed, success]) as run:
+                    recovered = m._read_gh_json("pulls/16")
+                self.assertEqual([call.args[0] for call in run.call_args_list], [argv, argv])
+                if head == signed["publicReviewBranchSha"]:
+                    self.assertTrue(m._check_pr_snapshot(recovered, signed)["draft"])
+                else:
+                    with self.assertRaisesRegex(ValueError, "V14_PR_NO_LONGER_SAFE_DRAFT"):
+                        m._check_pr_snapshot(recovered, signed)
 
     def test_public_pr_promoted_out_of_draft_is_refused(self):
         pr=self.pr()

@@ -56,6 +56,11 @@ from app_generator.runtime.v3_provider_restoration import (
     plan_authorized_independent_recovery_trial,
     known_bsa196_source_claims_present,
 )
+from app_generator.runtime.v3_persistent_academic_failure_recovery import (
+    OWNER_V36_FAILURE_EVENT,
+    safe_owner_failure_code,
+    source_free_worker_failure_code,
+)
 from scripts.run_v3_yoga6_acceptance import (
     advance_real_candidate_browser_qa,
 )
@@ -65,6 +70,27 @@ COURSE = ROOT / "content" / "chapter-9"
 
 def _print(data: dict) -> None:
     print(json.dumps(data,sort_keys=True,separators=(",",":")))
+
+
+def _require_authorized_source_free_owner_host() -> None:
+    """Allow ONLY no-model original-source recovery on the designated Dell.
+
+    This does not relax the separate Yoga6 Gemini-native review host
+    authority. --source-free-advance is mode-exclusive and cannot request
+    provider submission, generated text transfer or academic publication.
+    """
+    if os.name == "nt" and os.environ.get("COMPUTERNAME","").upper() == "DELL-115":
+        from scripts.bosla_dell115_no_codex_controller import _host_guard
+        _host_guard()
+    else:
+        require_authorized_native_review_host(AUTHORITY)
+
+
+def _report_owner_v36_failure(code: str, *, error_class: str = "ValueError") -> None:
+    print(json.dumps({
+        "status": OWNER_V36_FAILURE_EVENT, "errorCode": code, "errorClass": error_class,
+        "academicAcceptanceAdvanced": False, "publicationAuthorized": False,
+    }, sort_keys=True), file=sys.stderr, flush=True)
 
 
 def _complete_source_free_with_browser(private: Path, result: dict) -> dict:
@@ -356,15 +382,18 @@ def main(argv: list[str] | None = None) -> int:
         if str(exc) == "V3_WORKER_ALREADY_RUNNING":
             _print({"status":"STOP_YOGA6_SOURCE_FREE_ALREADY_RUNNING",
                     "publicationAuthorized":False})
+            _report_owner_v36_failure("BSA355_OWNER_V36_LOCK_ALREADY_HELD")
             return 3
         _print({"status":"STOP_YOGA6_SOURCE_FREE_LOCK_ERROR",
                 "reasonClass":type(exc).__name__,
                 "publicationAuthorized":False})
+        _report_owner_v36_failure("BSA355_OWNER_V36_LOCK_ERROR", error_class=type(exc).__name__)
         return 3
     except (ValueError, OSError) as exc:
         _print({"status":"STOP_YOGA6_SOURCE_FREE_LOCK_ERROR",
                 "reasonClass":type(exc).__name__,
                 "publicationAuthorized":False})
+        _report_owner_v36_failure("BSA355_OWNER_V36_LOCK_ERROR", error_class=type(exc).__name__)
         return 3
 
 
@@ -426,7 +455,8 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                 "publicationAuthorized":False})
         return 2
     if args.source_free_advance and (
-            args.execute or args.diagnose_only or args.auto_advance):
+            args.execute or args.diagnose_only or args.auto_advance
+            or args.allow_generated_text_transfer):
         _print({"status":"STOP_SOURCE_FREE_MODE_MUST_NOT_REQUEST_PROVIDER",
                 "publicationAuthorized":False})
         return 2
@@ -812,7 +842,7 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                     "REVISED96_AUTOMATICALLY_ADVANCED_TO_108_BROWSER_PASS"
             ) else 3
         if args.source_free_advance:
-            require_authorized_native_review_host(AUTHORITY)
+            _require_authorized_source_free_owner_host()
             result=_complete_source_free_with_browser(
                 private,advance_source_free_until_boundary(COURSE,ROOT,private))
             qa=result.get("realCandidateBrowserAcceptance",{})
@@ -879,6 +909,7 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                         "status":ready.get("status"),
                         "publicationAuthorized":False,"paidGeminiCalls":0}
                     _print(result)
+                    _report_owner_v36_failure("BSA355_OWNER_V36_EXACT_CI_UNVERIFIED")
                     return 3
                 from app_generator.runtime.v3_five_stage_completion import (
                     advance_five_stage_on_pinned_browser,
@@ -890,6 +921,14 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                 # exact-HMAC packages privately, in THIS same normal run.
                 # Never call public Git/Pages publisher or model/PDF API.
                 completed=result["fiveStageAutonomousCompletion"]
+                if completed.get("status") == "STOP_FIVE_STAGE_NORMAL_PIPELINE":
+                    _print(result)
+                    _report_owner_v36_failure(
+                        safe_owner_failure_code(completed.get("childErrorCode"))
+                        or "BSA373_OWNER_V36_FIVE_STAGE_CHILD_UNVERIFIED",
+                        error_class=completed.get("childErrorClass", "ValueError"),
+                    )
+                    return 3
                 if completed.get("status")==(
                         "FIVE_STAGE_PRIVATE_TECHNICAL_PATH_COMPLETE_NO_PUBLICATION"):
                     from app_generator.runtime.v3_public_bundle_handoff import (
@@ -1195,12 +1234,13 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                             v11=result["privatePinnedPublicPatch"],
                             v12=result["privateNonmergingPrReadiness"],
                             prior_stage=result["fiveChannelProofProducers"],
-                            run_independent_lanes=True))
+                            run_independent_lanes=True,
+                            persist_long_horizon=True))
             _print(result)
             # BSA219: the previous worker unconditionally returned exit0
             # even after a real Chrome STOP. An unsuccessful browser check
             # is a live blocker, not a verified checkpoint for paid science.
-            return 0 if (result.get("paidGeminiCalls")==0
+            completed = (result.get("paidGeminiCalls")==0
                          and result.get("publicationAuthorized") is False
                          and (genuine if has_proposal else no_proposal)
                          and (
@@ -1476,12 +1516,27 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                             and result.get("boundedSymbolicRecovery",{}).get(
                                 "status")==
                                 "V27_FIVE_FALSE_POSITIVE_SYMBOLIC_FLAGS_BOUNDED_NO_ACADEMIC_PASS"
-                            and result.get("boundedSymbolicRecovery",{}).get(
-                                "boundedParserFalsePositivesResolved")==5
-                            and result.get("boundedSymbolicRecovery",{}).get(
-                                "remainingAmbiguousSymbolicFields")==3
-                            and result.get("boundedSymbolicRecovery",{}).get(
-                                "remainingTechnicalReviewFlags")==21
+                            # BSA267: downstream counts derive from the
+                            # source-signed V26/V27 evidence, not historical
+                            # snapshots. Genuine errors still fail closed.
+                            and all(type(result.get("boundedSymbolicRecovery",{}).get(k)) is int
+                                    for k in ("boundedParserFalsePositivesResolved",
+                                              "remainingAmbiguousSymbolicFields",
+                                              "remainingTechnicalReviewFlags"))
+                            and all(result["boundedSymbolicRecovery"][k]>=0
+                                    for k in ("boundedParserFalsePositivesResolved",
+                                              "remainingAmbiguousSymbolicFields",
+                                              "remainingTechnicalReviewFlags"))
+                            and result["boundedSymbolicRecovery"][
+                                "boundedParserFalsePositivesResolved"]+
+                                result["boundedSymbolicRecovery"][
+                                "remainingTechnicalReviewFlags"]==
+                                result["sourceScientificSemanticTriage"].get(
+                                "unresolvedTriLocaleSemanticReviewItems")
+                            and result["boundedSymbolicRecovery"][
+                                "remainingAmbiguousSymbolicFields"]<=
+                                result["boundedSymbolicRecovery"][
+                                "remainingTechnicalReviewFlags"]
                             and result.get("boundedSymbolicRecovery",{}).get(
                                 "completeIndependentAcademicProofSlotsStillOpen")==90
                             and result.get("boundedSymbolicRecovery",{}).get(
@@ -1586,6 +1641,55 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                             and result.get("autonomousDevelopmentContinuation",{}).get(
                                 "privateOtherMcqWitnessPilot",{}).get(
                                 "publicationAuthorized") is False
+                            # BSA262: V34 checks every interactive answer model,
+                            # rejects deliberately wrong solutions and binds three
+                            # localized item/prompt/explanation surfaces to source.
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "stagesExecutedThisRun")>=5
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveMutationPilot",{}).get("status")==
+                                "V34_NINE_SOURCE_BOUND_INTERACTIVE_MUTANTS_REJECTED_PRIVATE_NO_RELEASE"
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveMutationPilot",{}).get(
+                                "independentlyRejectedWrongAnswerMutants")==9
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveMutationPilot",{}).get("fullAcademicPASS")==0
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveMutationPilot",{}).get("publicationAuthorized") is False
+                            # BSA263: the new source-pinned V35 trilingual
+                            # interactive science-role proof must also execute.
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "stagesExecutedThisRun")>=6
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveSourceRolesPilot",{}).get("status")==
+                                "V35_REAL_NINE_INTERACTIVE_TRILINGUAL_SOURCE_ROLE_CUES_PRIVATE"
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveSourceRolesPilot",{}).get(
+                                "trilingualPromptRoleCuesChecked")==27
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveSourceRolesPilot",{}).get(
+                                "trilingualFirstItemRoleCuesChecked")==27
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveSourceRolesPilot",{}).get("fullAcademicPASS")==0
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateInteractiveSourceRolesPilot",{}).get("publicationAuthorized") is False
+                            # BSA264: auto-dispatch every independently source-pinned
+                            # semantic task without fabricating full academic PASS.
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "stagesExecutedThisRun")>=7
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateSemanticTaskDispatch",{}).get("status")==
+                                "V36_ALL_429_SEMANTIC_TASKS_BOUNDED_ATTEMPTED_PRIVATE"
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateSemanticTaskDispatch",{}).get(
+                                "semanticTasksAutomaticallyDispatched")==429
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateSemanticTaskDispatch",{}).get(
+                                "activitySignedPartitionCount")==18
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateSemanticTaskDispatch",{}).get("fullAcademicPASS")==0
+                            and result.get("autonomousDevelopmentContinuation",{}).get(
+                                "privateSemanticTaskDispatch",{}).get("publicationAuthorized") is False
                             # BSA261: unrelated content/regression/readback
                             # work must execute even when one eligible lane
                             # fails. Never turn a quarantined lane into exit0.
@@ -1603,7 +1707,13 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
                             and result.get("autonomousDevelopmentContinuation",{}).get(
                                 "isolatedDevelopmentLanes",{}).get(
                                 "publicationAuthorized") is False
-                         )) else 3
+                         ))
+            if not completed:
+                _report_owner_v36_failure(
+                    "BSA355_OWNER_V36_COMPLETION_CONTRACT_UNVERIFIED" if genuine
+                    else "BSA355_OWNER_V36_BROWSER_UNVERIFIED")
+                return 3
+            return 0
         if args.auto_advance:
             ready = plan_v3_course_review(
                 COURSE, ROOT, private_root=private,
@@ -1787,6 +1897,9 @@ def _main_unlocked(argv: list[str] | None = None) -> int:
         # No provider text, API secrets, user data or filenames from errors.
         _print({"status":"STOP_YOGA6_RECOVERY_WORKER",
                 "reasonClass":type(exc).__name__,"publicationAuthorized":False})
+        if args.source_free_advance:
+            _report_owner_v36_failure(source_free_worker_failure_code(exc),
+                                     error_class=type(exc).__name__)
         return 3
 
 
@@ -1824,6 +1937,7 @@ def _run_native_browser_entrypoint(
     if status != "REEXEC_PINNED_BROWSER_PYTHON" or candidate is None:
         _print({"status":"STOP_PINNED_BROWSER_RUNTIME_MISSING",
                 "publicationAuthorized":False})
+        _report_owner_v36_failure("BSA355_OWNER_V36_PINNED_BROWSER_RUNTIME_MISSING")
         return 3
     # Probe only the exact pinned interpreter, without a download, pip
     # installation, provider request, or any project checkpoint mutation.
@@ -1835,13 +1949,17 @@ def _run_native_browser_entrypoint(
         if probe.returncode != 0:
             raise RuntimeError("PINNED_BROWSER_IMPORT_UNAVAILABLE")
         result=subprocess.run(
-            [str(candidate),str(Path(__file__).resolve()),*args],
+            [str(candidate),"-u",str(Path(__file__).resolve()),*args],
             check=False,timeout=1200,
         )
         return result.returncode
-    except (OSError,RuntimeError,subprocess.TimeoutExpired):
+    except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
         _print({"status":"STOP_PINNED_BROWSER_RUNTIME_RELAUNCH_FAILED",
                 "publicationAuthorized":False})
+        _report_owner_v36_failure(
+            "BSA355_OWNER_V36_PINNED_BROWSER_TIMEOUTEXPIRED" if isinstance(exc, subprocess.TimeoutExpired)
+            else "BSA355_OWNER_V36_PINNED_BROWSER_RELAUNCH_FAILED",
+            error_class=type(exc).__name__)
         return 3
 
 

@@ -56,8 +56,19 @@ def _confirmed_failure(private_root: Path, raw: bytes) -> bool:
                   if a["id"] == _ACTIVITY), None)
     if index != 13:
         return False
-    assessment = (private_root / ("v3-generated-" + digest) /
-                  "batches" / ("v3-assessment-" + digest + ".json"))
+    # The archived reviewer assessment is bound to the exact historical
+    # package bytes. A Git checkout can have a different *byte* SHA solely
+    # from CRLF/LF conversion, even when _approved_parent_bytes has verified
+    # its archival SHA and Git blob identity. Reuse the archival assessment
+    # only when no checkout-specific record exists. Never fall back past a
+    # present but malformed/foreign current-byte assessment.
+    bound_digest = digest
+    assessment = (private_root / ("v3-generated-" + bound_digest) /
+                  "batches" / ("v3-assessment-" + bound_digest + ".json"))
+    if not assessment.exists() and not assessment.is_symlink() and digest != _PARENT:
+        bound_digest = _PARENT
+        assessment = (private_root / ("v3-generated-" + bound_digest) /
+                      "batches" / ("v3-assessment-" + bound_digest + ".json"))
     if (assessment.is_symlink() or not assessment.is_file()
             or assessment.stat().st_size > 350_000):
         return False
@@ -65,7 +76,7 @@ def _confirmed_failure(private_root: Path, raw: bytes) -> bool:
         record = json.loads(assessment.read_text(encoding="utf-8"))
     except (UnicodeError, OSError, ValueError):
         return False
-    if (record.get("packageSha256") != digest
+    if (record.get("packageSha256") != bound_digest
             or record.get("activityIds") != [a["id"] for a in activities]
             or not isinstance(record.get("reviews"), list)
             or len(record["reviews"]) <= index):

@@ -149,7 +149,22 @@ def stage_final_two_new_inputs(course:Path,repo:Path,private:Path)->list[dict]:
     source91=course/"section-9-1"/"package.json"
     if source91.is_symlink() or not source91.is_file():
         raise ValueError("V3_FINAL_TWO_MISSING_ORIGINAL_91")
-    source_raws={"section-9-1":source91.read_bytes(),
+    checkout91=source91.read_bytes()
+    archived91=checkout91
+    # Legacy source-free unit fixtures omit this optional parent claim.
+    # In that case keep the exact checkout and preserve the existing
+    # per-activity strict content checks; real signed evidence has the SHA.
+    old91_archive_sha=old91.get("parentSha256",sha256(checkout91).hexdigest())
+    if sha256(checkout91).hexdigest()!=old91_archive_sha:
+        # section91_evidence has independently verified the original SHA
+        # and Git blob dual identity; the new version's historical Gemini
+        # review was submitted against the archive, not this LF checkout.
+        archived91=(checkout91.replace(b"\r\n",b"\n")
+                    if b"\r\n" in checkout91 else
+                    checkout91.replace(b"\n",b"\r\n"))
+        if sha256(archived91).hexdigest()!=old91_archive_sha:
+            raise ValueError("V3_FINAL_TWO_ORIGINAL91_ARCHIVE_CHANGED")
+    source_raws={"section-9-1":archived91,
                  "section-9-6":source96.read_bytes()}
     results=[]
     for section,index,activity_id,new_prompt in REVISIONS:
@@ -179,7 +194,8 @@ def stage_final_two_new_inputs(course:Path,repo:Path,private:Path)->list[dict]:
                 or [i for i,(a,b) in enumerate(zip(items,candidate_items))
                     if a!=b]!=[index]):
             raise ValueError("V3_FINAL_TWO_CANDIDATE_DIFF_INCORRECT")
-        frozen_raw=(course/section/"package.json").read_bytes()
+        frozen_raw=(source_raws["section-9-1"] if section=="section-9-1"
+                    else (course/section/"package.json").read_bytes())
         frozen_sha,frozen_items=package_identity(frozen_raw)
         if (section=="section-9-1" and frozen_sha!=parent) or (
             section=="section-9-6"
@@ -208,7 +224,7 @@ def stage_final_two_new_inputs(course:Path,repo:Path,private:Path)->list[dict]:
             "candidateSha256":candidate_sha,
             "parentSha256":parent,"activities":candidate_items,
         })
-    if source91.read_bytes()!=source_raws["section-9-1"]:
+    if source91.read_bytes()!=checkout91:
         raise ValueError("V3_FINAL_TWO_FROZEN_91_CHANGED_DURING_READ")
     if source96.read_bytes()!=source_raws["section-9-6"]:
         raise ValueError("V3_FINAL_TWO_PREVIOUS_96_CHANGED_DURING_READ")

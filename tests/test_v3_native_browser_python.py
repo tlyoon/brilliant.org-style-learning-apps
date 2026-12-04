@@ -80,8 +80,8 @@ class NativeBrowserPythonTests(unittest.TestCase):
         self.assertEqual(len(calls),2)
         self.assertEqual(calls[0][0],[str(self.venv),"-c","import selenium"])
         self.assertTrue(calls[0][1]["capture_output"])
-        self.assertEqual(calls[1][0][:2],
-                         [str(self.venv),str(Path(worker.__file__).resolve())])
+        self.assertEqual(calls[1][0][:3],
+                         [str(self.venv),"-u",str(Path(worker.__file__).resolve())])
         self.assertEqual(calls[1][0][-1],"--source-free-advance")
         self.assertFalse(calls[1][1]["check"])
 
