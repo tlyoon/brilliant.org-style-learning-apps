@@ -94,7 +94,11 @@ class A88SemanticMeaning(TestCase):
         self.assertFalse(result["publicationAuthorized"])
         self.assertEqual(result["newProviderCalls"],0)
         self.assertEqual((admission._COUNT,admission._OPEN),(87,342))
-        self.assertEqual(progress.STAGES[0][0],87)
+        # BSA400: A88/A89 now have authentic independent signed receipts;
+        # the earlier A87 proof must stay registered, but is no longer first.
+        self.assertEqual([stage[0] for stage in progress.STAGES[:3]], [89,88,87])
+        self.assertEqual(progress.STAGES[2][3],
+                         "verify_mechanics_models_explanation_meaning_across_git_heads")
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         rendered=json.dumps(result,ensure_ascii=False)
         for sentence in self.package["activities"][-1]["explanation"].values():
