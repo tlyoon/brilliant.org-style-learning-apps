@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA400-dell-no-codex-continuation",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "BSA399 signed academic 89/429, but independent generic scientific readback still topped out at 87 and old scheduled Dell-115 development was explicitly stopped and branch-bound.",
+  "rootCause": "BSA303 signed progress registry lacked the actual signed BSA397 hint stages, and no newly authorized native controller was present for hands-off deterministic development recovery.",
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261204-400",
+  "tests": [
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_bsa303_incremental_science_reliability.py",
+    "tests/test_bsa397_hints_admission.py",
+    "tests/test_bsa399_registry_prerequisite.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "previousSourceProofHead": "35a67263039a8d640039d4dc65ee4a856df596dd",
+  "historicalIndependentlyReverifiedAcademicCount": 89,
+  "remainingFullSemanticProofTasks": 340,
+  "fullAcademicActivityPASS": 0,
+  "freshProofAtNewGitMain": false,
+  "ownerAuthorization": "docs/bosla_bsa400_owner_authorization.json",
+  "safeNativeTask": "BoslaBSA400-NoCodex-Dell115",
+  "guardedLauncher": "scripts/install_bosla_bsa400_continuation.ps1",
+  "ordinarySupervisor": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "safetyBoundary": "New, limited Windows scheduled task only after protected main integration; never restart the retired scheduler. No Codex, new AI-provider billing, source substitution, academic proof forgery, unreviewed PR merge or publication. Authenticated Google master lease expires within 24 hours. Without an autonomous non-Codex code author the next creative proof remains explicitly NOT STARTED."
+}
