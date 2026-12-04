@@ -17275,6 +17275,51 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "After exact reviewed private PR and both hosted CI green, fast-forward Dell-115 no-Codex owner, rerun genuine source-free V36 from fresh head, and independently read A87/A88 receipts before reporting an increase beyond 86/429; retain all 90 unaccepted full academic activity gates."
+    },
+    {
+      "id": "BSA-20261204-393",
+      "class": "v22_repeated_historical_original_crlf_vs_signed_checkout_lf_identity_mismatch",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-392",
+        "BSA-20261203-390"
+      ],
+      "differenceFromLinkedIncident": "BSA392 repaired V19's exact signed V18 versus historical original package SHA gate. But V22's revised-history normal dispatch separately compared the same genuine archival original CRLF SHA to the signed V21 LF checkout SHA, causing the same known EOL-only identity mismatch later in the signed pipeline.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_exact_revised_review_reconciliation.py",
+        "triggerMarker": "verified_original_identity = _verified_original_review_source_identity(",
+        "remedyMarker": "\"verifiedFrozenOriginalReviewPackageIdentity\": verified_original_identity",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "app_generator.runtime.v3_exact_revised_review_reconciliation"
+          },
+          {
+            "path": "app_generator/runtime/v3_exact_revised_review_reconciliation.py",
+            "marker": "_verified_original_review_source_identity("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v3_exact_revised_review_reconciliation.py",
+          "kind": "python",
+          "marker": "test_frozen_crlf_review_pairs_reconcile_only_as_advisory_on_lf_checkout"
+        },
+        {
+          "path": "tests/test_v3_exact_revised_review_reconciliation.py",
+          "kind": "python",
+          "marker": "test_one_forged_frozen_original_review_hash_blocks_v22_plan"
+        },
+        {
+          "path": "tests/test_v3_exact_revised_review_reconciliation.py",
+          "kind": "python",
+          "marker": "test_v22_normal_owner_calls_signed_eol_proof_before_plan_and_staging"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Only integrate after BSA392 ancestor is CI-green and merged. Run both exact hosted CI events for BSA393 and merge the private PR; controller must independently rebuild new-head signed V36 and A87-A88 readback before increasing the verified 86/429 count."
     }
   ]
 }
