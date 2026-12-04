@@ -17621,6 +17621,63 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "After hosted exact-head CI and protected main integration, verify fresh signed V36 on new feature heads and recheck the historical 89-task scientific frontier; do not count code merges as scientific admission or launch unapproved schedulers."
+    },
+    {
+      "id": "BSA-20261204-400",
+      "class": "stale-signed-science-highwater-and-no-unattended-owner",
+      "status": "resolved",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261104-109",
+        "BSA-20261204-398",
+        "BSA-20261204-399"
+      ],
+      "differenceFromLinkedIncident": "BSA399 fixed a missing registry and independently accepted A88/A89 counts 88 and 89 on a source owner code head, but the generic BSA303 science reconciler still ended its descending signed stages at 87. The old Dell controller and native tasks were expressly stopped, stale-host/branch scoped, and would replay old work. Owner separately reauthorized a NEW Dell-115 bounded no-Codex supervisor on 4 Dec. BSA400 adds 89/88 signed readback, strict fresh-time-limited authenticated Drive attestation, original Serway source hashes, independent safe-lane dispatch, singleflight, a separate limited native task, and truthful missing-code-author limits.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa400_continuation_supervisor.py",
+        "triggerMarker": "with _singleflight(state_dir / \"singleflight.lock\"):",
+        "remedyMarker": "proof = _reverify_science(private, previously)",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "proof = _reverify_science(private, previously)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_89_and_88_registered_in_descending_independent_stage_order"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_signed_89_is_readback_not_new_admission"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_normal_execution_dispatches_independent_lanes_and_no_fake_new_proof"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_failed_sci_lane_quarantined_while_other_real_lanes_dispatch"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_unreviewed_or_stale_main_stops_before_source_or_other_dispatch"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_lease_fails_closed_after_expiration_without_cached_master_fiction"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Merge reviewed exact-head CI-green BSA400 via protected main, install only the new owner-reapproved Dell-115 native task, verify its first actual no-Codex/source-bound run and 89/429 signed readback, and keep unimplemented next scientific code producer clearly blocked. Never revive old suspended schedulers or imply that deterministic monitoring authors A90."
     }
   ]
 }

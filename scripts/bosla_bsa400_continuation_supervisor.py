@@ -1,0 +1,288 @@
+"""BSA400: explicitly reauthorized, bounded no-Codex BOSLA continuation.
+
+An interactive ChatGPT session may supply a time-bounded attestation from a
+LIVE authenticated Drive read. This native controller cannot itself query the
+user's connected Google Drive account, and MUST stop when that lease expires.
+It runs only deterministic reviewed checks; it never authors novel physics,
+calls AI providers, runs Codex, signs new academic tasks, or publishes content.
+"""
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from app_generator.runtime import v3_incremental_signed_science_progress as science
+from app_generator.runtime.v3_long_horizon_development import read_long_horizon_development
+from scripts import bosla_portable_development_governor as governor
+from scripts.bosla_portable_sourcefree_v36 import _hash_file
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK_NAME = "BoslaBSA400-NoCodex-Dell115"
+AUTHORIZATION = Path("docs/bosla_bsa400_owner_authorization.json")
+STATE_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData/Local"))) / "Microvid" / "BoslaBSA400"
+PRIVATE = STATE_DIR.parent / "BoslaV3ReviewYoga6"
+LEASE = Path.home() / "BoslaDevelopment" / "portable-session-state" / "BSA400_LIVE_DRIVE_LEASE.json"
+MASTER = Path.home() / "BoslaDevelopment" / "private" / "7auto_cont_dev_prompt_v7.1.md"
+SOURCE = Path("G:/My Drive/Serway/Serway_8_14/9/9.1/source.pdf")
+CANDIDATE = Path.home() / "BoslaDevelopment" / "private" / "V20_FROZEN_CANDIDATE_LOCAL_TEST_ONLY.json"
+SOURCE_SHA = "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50"
+CANDIDATE_SHA = "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38"
+_STATUS = "BSA400_VERIFIED_89_SOURCE_TASKS_NEXT_CREATIVE_PROOF_NOT_AVAILABLE"
+
+class Hold(RuntimeError):
+    """A scoped, accurate block; never a synthetic scientific pass."""
+
+def _digest(body: dict) -> str:
+    return sha256(json.dumps(body, sort_keys=True, separators=(",", ":"),
+                             ensure_ascii=True).encode("utf8")).hexdigest()
+
+def _read(path: Path, maximum: int = 24000) -> dict:
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > maximum:
+        raise Hold("BSA400_MISSING_OR_UNSAFE_SIGNED_RECORD")
+    try:
+        value = json.loads(path.read_text(encoding="utf8"))
+    except (OSError, ValueError) as exc:
+        raise Hold("BSA400_INVALID_SIGNED_RECORD") from exc
+    if not isinstance(value, dict):
+        raise Hold("BSA400_INVALID_SIGNED_RECORD")
+    return value
+
+def _write(path: Path, body: dict) -> None:
+    if path.is_symlink() or path.parent.is_symlink():
+        raise Hold("BSA400_UNSAFE_STATE_PATH")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp = tempfile.mkstemp(prefix=".bsa400-", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf8") as out:
+            json.dump(body, out, sort_keys=True, indent=2, ensure_ascii=True)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(temp, path)
+    finally:
+        Path(temp).unlink(missing_ok=True)
+
+@contextmanager
+def _singleflight(path: Path):
+    """Kernel-released byte lock: no duplicate task on scheduler retries."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as f:
+        f.seek(0, 2)
+        if f.tell() == 0:
+            f.write(b"0")
+            f.flush()
+        f.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise Hold("BSA400_ANOTHER_SUPERVISOR_RUNNING") from exc
+        try:
+            yield
+        finally:
+            f.seek(0)
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+def _authorization(root: Path) -> dict:
+    conf = _read(root / AUTHORIZATION)
+    required = {
+        "schemaVersion": 1,
+        "taskName": TASK_NAME,
+        "ownerReauthorizationDate": "2026-12-04",
+        "scope": "bounded-deterministic-continuation-only",
+        "schedulerAuthorizedForThisOneTask": True,
+        "codexAllowed": False,
+        "newAIProviderCallsAllowed": False,
+        "publicCoursePublicationAuthorized": False,
+        "automaticNovelCodeAuthorAvailable": False,
+        "leaseMaximumHours": 24,
+    }
+    if any(conf.get(k) != v for k, v in required.items()):
+        raise Hold("BSA400_OWNER_SCHEDULER_SCOPE_UNVERIFIED")
+    return conf
+
+def _live_lease(root: Path, path: Path, now: datetime) -> dict:
+    data = _read(path)
+    body = {k: v for k, v in data.items() if k != "integritySha256"}
+    if data.get("integritySha256") != _digest(body):
+        raise Hold("BSA400_LIVE_DRIVE_LEASE_INTEGRITY")
+    if (body.get("taskName") != TASK_NAME
+            or body.get("masterFileId") != governor.MASTER_ID
+            or body.get("verifiedVia") != "AUTHENTICATED_GOOGLE_DRIVE_CONNECTOR"
+            or body.get("masterSha256") is None):
+        raise Hold("BSA400_LIVE_DRIVE_ATTESTATION_REQUIRED")
+    try:
+        issued = datetime.fromisoformat(body["authenticatedAtUtc"])
+        expiry = datetime.fromisoformat(body["validUntilUtc"])
+    except (ValueError, KeyError, TypeError) as exc:
+        raise Hold("BSA400_LIVE_DRIVE_LEASE_INVALID_TIME") from exc
+    if (issued.tzinfo is None or expiry.tzinfo is None
+            or not issued <= now < expiry
+            or expiry - issued > timedelta(hours=24)
+            or issued > now + timedelta(minutes=2)):
+        raise Hold("BSA400_LIVE_DRIVE_LEASE_EXPIRED_OR_FUTURE")
+    governor.validate_master(root, MASTER,
+                             live_sha=body["masterSha256"],
+                             live_revision=body["masterRevision"])
+    return body
+
+def _run_safe_check(root: Path, script: str) -> dict:
+    path = root / "scripts" / script
+    if path.is_symlink() or not path.is_file() or script not in (
+        "check_regression_contract.py", "validate_content.py",
+    ):
+        raise Hold("BSA400_UNREVIEWED_DETERMINISTIC_CHECK")
+    result = subprocess.run(
+        [sys.executable, str(path)], cwd=root, shell=False,
+        capture_output=True, text=True, timeout=180, check=False,
+    )
+    return {"stage": script, "exitCode": result.returncode,
+            "passed": result.returncode == 0}
+
+def _reverify_science(private: Path, previously: int) -> dict:
+    if _hash_file(SOURCE) != SOURCE_SHA or _hash_file(CANDIDATE) != CANDIDATE_SHA:
+        raise Hold("BSA400_ORIGINAL_SERWAY_OR_FROZEN_CANDIDATE_CHANGED")
+    owner = read_long_horizon_development(private)
+    if (owner.get("sourceSha256") != SOURCE_SHA
+            or owner.get("candidateSha256") != CANDIDATE_SHA
+            or not governor.SHA40.fullmatch(str(owner.get("gitHead", "")))):
+        raise Hold("BSA400_ORIGINAL_SCIENCE_OWNER_CHANGED")
+    owner_head = owner["gitHead"]
+    state = {"scienceAcceptance": {
+        "acceptedCount": previously,
+        "lastVerifiedHead": owner_head,
+    }}
+    result = science.reconcile_independent_science(
+        private=private, state=state, head=owner_head,
+        now=datetime.now(timezone.utc).isoformat(), cycle=1,
+    )
+    count = result.get("acceptedCount")
+    if (result.get("status") != "BSA303_SIGNED_SCIENTIFIC_PROGRESS_RECONCILED"
+            or type(count) is not int or count < 89
+            or count < previously
+            or result.get("independentVerifierExecuted") is not True
+            or result.get("publicationAuthorized") is not False):
+        raise Hold("BSA400_89_OR_MORE_SCIENTIFIC_RECEIPTS_NOT_REPROVEN")
+    return {"status": "BSA400_ORIGINAL_SERWAY_SIGNED_SCIENCE_REVERIFIED",
+            "academicProofHead": owner_head, "independentlyAccepted": count,
+            "remaining": 429 - count,
+            "verifiedEvidenceSha256": state["scienceAcceptance"]["verifiedEvidenceSha256"],
+            "newAcademicAdmissions": 0, "publicationAuthorized": False}
+
+def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
+             lease: Path = LEASE, state_dir: Path = STATE_DIR,
+             now: datetime | None = None) -> dict:
+    """One finite global sweep and real independent safe-lane dispatch."""
+    now = now or datetime.now(timezone.utc)
+    with _singleflight(state_dir / "singleflight.lock"):
+        previous_file = state_dir / "last.json"
+        previous = _read(previous_file) if previous_file.is_file() else {}
+        previously = previous.get("scientificAccepted", 89)
+        if type(previously) is not int or previously < 89 or previously > 429:
+            raise Hold("BSA400_PRIOR_SCIENCE_COUNT_CORRUPTED")
+        author = _authorization(root)
+        project = governor.validate_project_policy(root)
+        if project.get("codexAllowed") is not False:
+            raise Hold("BSA400_CODEX_NOT_DENIED")
+        authenticated = _live_lease(root, lease, now)
+        git = governor.git_reconcile(root, fetch=False)
+        if git["localSha"] != git["mainSha"] or git["branch"] not in ("", "main"):
+            raise Hold("BSA400_VERIFIED_MAIN_REFRESH_REQUIRED")
+        active = {
+            "status": "BSA400_GUARDED_CYCLE_ACTIVE",
+            "startedUtc": now.isoformat(), "currentMainSha": git["localSha"],
+            "scientificAccepted": previously, "newAcademicAdmissions": 0,
+            "codexAllowed": False, "newProviderCalls": 0,
+            "publicationAuthorized": False,
+            "completedStages": ["MASTER_AND_CURRENT_MAIN_VERIFIED"],
+        }
+        _write(previous_file, active)
+        lanes = []
+        blocked = []
+        try:
+            proof = _reverify_science(private, previously)
+            active["scientificAccepted"] = proof["independentlyAccepted"]
+            active["scienceEvidence"] = proof
+            active["completedStages"].append("INDEPENDENT_SIGNED_SCIENCE_REVERIFIED")
+            _write(previous_file, active)
+        except (OSError, ValueError, KeyError, TypeError, Hold) as exc:
+            blocked.append({"lane": "originalAcademicReceipts", "errorClass": type(exc).__name__})
+        # Independent source and recovery validation continues on a quarantined science lane.
+        for script in ("check_regression_contract.py", "validate_content.py"):
+            try:
+                check = _run_safe_check(root, script)
+                lanes.append(check)
+                if check["passed"]:
+                    active["completedStages"].append("VALIDATED_" + script)
+                else:
+                    blocked.append({"lane": script, "errorClass": "CHECK_FAILED"})
+            except (OSError, subprocess.TimeoutExpired, Hold) as exc:
+                blocked.append({"lane": script, "errorClass": type(exc).__name__})
+            _write(previous_file, active)
+        try:
+            prs = governor.audit_open_prs(root)
+            active["openPRCount"] = len(prs)
+            active["completedStages"].append("INDEPENDENT_ALL_OPEN_PRS_AUDITED")
+        except (OSError, ValueError, governor.GateStop) as exc:
+            blocked.append({"lane": "githubPRInventory", "errorClass": type(exc).__name__})
+        # No non-Codex model author has been configured; do not fake A90.
+        active.update({
+            "status": _STATUS if not blocked else "BSA400_INDEPENDENT_LANES_QUARANTINED",
+            "completedUtc": datetime.now(timezone.utc).isoformat(),
+            "nextTask": "AUTHOR_AND_INDEPENDENTLY_ADMIT_NEXT_SERWAY_SCIENCE_PROOF",
+            "nextCreativeCodeWorkerStarted": False,
+            "nextDeterministicExecution": "SCHEDULED_15_MINUTE_RECHECK",
+            "newAcademicAdmissions": 0, "publicationAuthorized": False,
+            "codexAllowed": False, "newProviderCalls": 0,
+            "ownerTaskName": author["taskName"],
+            "leaseExpiresUtc": authenticated["validUntilUtc"],
+            "independentLanes": lanes, "isolatedBlockers": blocked,
+            "academicEvidenceHeadIsNotCurrentMain": True,
+        })
+        _write(previous_file, active)
+        return active
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--once", action="store_true", required=True)
+    p.add_argument("--lease", type=Path, default=LEASE)
+    a = p.parse_args(argv)
+    try:
+        result = run_once(lease=a.lease)
+        print(json.dumps(result, sort_keys=True), flush=True)
+        return 0 if not result["isolatedBlockers"] else 3
+    except (Hold, governor.GateStop, OSError, ValueError, TypeError, KeyError) as exc:
+        code = str(exc) if isinstance(exc, Hold) else (
+            exc.code if isinstance(exc, governor.GateStop)
+            else "BSA400_UNVERIFIED_EXTERNAL_OR_SOURCE_GATE")
+        report = {
+            "status": "BSA400_EXECUTION_HELD_NO_SCIENCE_CLAIM",
+            "errorCode": code, "newAcademicAdmissions": 0,
+            "publicationAuthorized": False, "codexAllowed": False,
+        }
+        try:
+            _write(STATE_DIR / "last-hold.json", report)
+        except (OSError, Hold):
+            pass
+        print(json.dumps(report, sort_keys=True), flush=True)
+        return 3
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -22,6 +22,8 @@ _HEAD = re.compile(r"[0-9a-f]{40}\Z")
 TOTAL = 429
 # Descending: never replay/write proof producers here. Verifiers only.
 STAGES = (
+ (89,"app_generator.runtime.v3_mechanics_models_hints_meaning_academic_admission","_FRONTIER_HINT1","verify_hint1"),
+ (88,"app_generator.runtime.v3_mechanics_models_hints_meaning_academic_admission","_FRONTIER_HINT0","verify_hint0"),
  (87,"app_generator.runtime.v3_mechanics_models_explanation_meaning_academic_admission","_FRONTIER","verify_mechanics_models_explanation_meaning_across_git_heads"),
  (86,"app_generator.runtime.v3_mechanics_models_prompt_meaning_academic_admission","_FRONTIER","verify_mechanics_models_prompt_meaning_across_git_heads"),
  (85,"app_generator.runtime.v3_conservation_selection_explanation_meaning_academic_admission","_FRONTIER","verify_conservation_selection_explanation_meaning_across_git_heads"),
