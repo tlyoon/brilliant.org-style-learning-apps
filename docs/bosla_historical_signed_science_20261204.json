@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "evidenceClass": "BSA397_HISTORICAL_SIGNED_ORIGINAL_SERWAY_READBACK",
+  "independentlyReverifiedAt": "2026-12-04T08:40:28Z",
+  "verifiedWithGitMain": "93b68419138cd1de4478486abfe0e41762110c77",
+  "historicalSourceProofGitHead": "0a540e208087b4247ab9200a6bd8a6d2bab6f8dd",
+  "historicalOriginalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "historicalFrozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "sourceBoundAcceptedTaskCount": 87,
+  "historicalReceiptSha256": "75d56ec87cf31a1ec3e121d5222487f01615a7c085e8e3bdf7fbba579e406511",
+  "unacceptedFullActivities": 90,
+  "fullAcademicActivityPASS": 0,
+  "currentMainSignedFrontierEstablished": false,
+  "originalSourceTextIncluded": false,
+  "publicationAuthorized": false,
+  "nextTasks": [
+    {
+      "task": "INTERACTIVE09_HINT0_TRILINGUAL_MEANING",
+      "queueId": "13769f68f675611511ec61f68c74b8a3d798fd08618bbd7dd4c051d5b2b356bd",
+      "independentlyProven": true,
+      "formallyAdmitted": false
+    },
+    {
+      "task": "INTERACTIVE09_HINT1_TRILINGUAL_MEANING",
+      "queueId": "4f4c1a4f4093b9cf91155be1c00e11878aea7954f4d717dbf0bb8300737c9575",
+      "independentlyProven": true,
+      "formallyAdmitted": false
+    }
+  ],
+  "interpretation": "87 is a past signed original-source acceptance independently rechecked with later code; it is NOT a current protected-main signed V36 acceptance or evidence that either hint was admitted."
+}
