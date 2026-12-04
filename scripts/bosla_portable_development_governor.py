@@ -35,6 +35,7 @@ SHA40 = re.compile(r"[a-f0-9]{40}\Z")
 SHA64 = re.compile(r"[a-f0-9]{64}\Z")
 REVIEW_DIR = Path("docs/code_pr_manifests")
 EXPLICIT_TOOL_DENY = ("codex", "codex.exe", "codex.cmd", "codex-cli", "codex-agent")
+CURRENT_CONTRACT_PR_CUTOFF = "2026-12-04T06:47:37Z"
 
 
 class GateStop(RuntimeError):
@@ -196,12 +197,16 @@ def audit_open_prs(root: Path) -> list[dict]:
             base = item.get("base") or {}
             if not SHA40.fullmatch(str(head.get("sha", ""))):
                 raise GateStop("BSA396_PR_HEAD_MISSING")
+            created_at = str(item.get("created_at") or "")
             disposition = ("HELD_DRAFT" if item.get("draft") else
                            "HELD_LEGACY_OR_DIFFERENT_TARGET" if base.get("ref") != "main" else
+                           "HELD_PRECONTRACT_LEGACY_PR_PENDING_INDEPENDENT_REVIEW"
+                           if created_at < CURRENT_CONTRACT_PR_CUTOFF else
                            "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE")
             result.append({"number": number, "headSha": head["sha"],
                            "baseBranch": base.get("ref"),
                            "draft": bool(item.get("draft")),
+                           "createdAt": created_at,
                            "title": item.get("title", ""),
                            "disposition": disposition})
     return sorted(result, key=lambda x: x["number"])
@@ -249,7 +254,7 @@ def create_handoff(root: Path, master: dict, project: dict, git: dict,
         state_dir = Path.home() / "BoslaDevelopment" / "portable-session-state"
     now = datetime.now(timezone.utc).isoformat()
     next_action = (
-        "RECONCILE_REVIEWED_PR_" + str(next(p["number"] for p in prs
+        "RECONCILE_REVIEWED_PR_" + str(max(p["number"] for p in prs
             if p["disposition"] == "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE"))
         if any(p["disposition"] == "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE" for p in prs)
         else "SELECT_SOURCE_BOUND_NEXT_TASK_FROM_SIGNED_CHECKPOINT"

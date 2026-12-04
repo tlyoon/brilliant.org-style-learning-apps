@@ -120,6 +120,7 @@ class PortableDevelopmentFiveGates(TestCase):
     def test_page_2_of_pr_inventory_is_never_truncated(self):
         def pr(n, base="main", draft=False):
             return {"number":n,"title":"test", "draft":draft,
+                    "created_at":"2026-12-04T07:00:00Z",
                     "head":{"sha":"a"*40}, "base":{"ref":base}}
         pages = [[pr(i) for i in range(1,101)],
                  [pr(101, base="feature/old", draft=True)]]
@@ -131,6 +132,26 @@ class PortableDevelopmentFiveGates(TestCase):
         self.assertEqual(out[0]["disposition"], "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE")
         self.assertIn("--paginate", api.call_args.args[1])
         self.assertIn("--slurp", api.call_args.args[1])
+
+    def test_old_unreviewed_pr_cannot_preempt_current_authorized_pr(self):
+        rows = [
+            {"number":40,"title":"historical","draft":False,
+             "created_at":"2026-08-30T08:13:34Z",
+             "head":{"sha":"a"*40},"base":{"ref":"main"}},
+            {"number":244,"title":"current contract","draft":False,
+             "created_at":"2026-12-04T06:59:00Z",
+             "head":{"sha":"b"*40},"base":{"ref":"main"}},
+        ]
+        with patch.object(g,"_gh_json",return_value=[rows]):
+            inventory=g.audit_open_prs(self.root)
+        self.assertIn("HELD_PRECONTRACT",inventory[0]["disposition"])
+        self.assertEqual(inventory[1]["disposition"],
+                         "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE")
+        handoff=g.create_handoff(
+            self.root,{"sha256":self.master_sha,"attestedRemoteRevision":"test"},
+            {"policyHashes":{}},{"mainSha":"a"*40,"localSha":"b"*40},
+            inventory,state_dir=self.root/"handoff-legacy")
+        self.assertEqual(handoff["nextAction"],"RECONCILE_REVIEWED_PR_244")
 
     def test_duplicate_or_malformed_pr_inventory_stops(self):
         row={"number":3,"head":{"sha":"b"*40}, "base":{"ref":"main"}}
