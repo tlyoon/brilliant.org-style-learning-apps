@@ -322,6 +322,74 @@ def _selected_textbook_academic_gap_audit(
     }
 
 
+def _verified_isolated_v17_c3_failure(
+    *,folder: Path, historical: dict, ready: dict,
+) -> bool:
+    """Prove exact immutable C3 failure quarantine, not C3 acceptance.
+
+    The frozen C3 read-only campaign is independent of the selected Serway
+    textbook source. A real, signed failure in it must not indefinitely halt
+    the different, source-bound V18 science audit. This verifies *every*
+    quarantined/successful V17 task receipt, with unchanged head, provenance,
+    known handlers, signed hashes and false academic/publication claims.
+    """
+    from app_generator.runtime.v3_science_c3_independent_dispatch import _TASKS
+
+    tasks=list(_TASKS)
+    quarantined=historical.get("quarantinedTaskIds")
+    reported=historical.get("taskResults")
+    if (historical.get("status") !=
+          "V17_SCIENCE_C3_READONLY_TASKS_QUARANTINED_NO_RELEASE"
+        or historical.get("contract") !=
+          "BOSLA_V17_SOURCE_BOUND_INDEPENDENT_C3_AND_SCIENCE_GAP_DISPATCH"
+        or type(quarantined) is not list or not quarantined
+        or any(not isinstance(task,str) for task in quarantined)
+        or len(quarantined)!=len(set(quarantined))
+        or not set(quarantined).issubset(set(tasks))
+        or historical.get("taskDispatchActuallyExecuted") is not True
+        or historical.get("taskDispatchOrder") != tasks
+        or not isinstance(reported,list) or len(reported)!=len(tasks)
+        or historical.get("independentScientificAcceptanceComplete") is not False
+        or historical.get("academicAcceptanceGranted") is not False
+        or historical.get("frozenOriginalCampaignReopened") is not False
+        or historical.get("historicalAmbiguousGeminiRequestsReplayed") is not False
+        or historical.get("newPaidModelCalls") != 0
+        or historical.get("newOriginalPdfReads") != 0
+        or historical.get("publicMergeExecuted") is not False
+        or historical.get("publicDeployExecuted") is not False):
+        return False
+    observed=[]
+    for task, claimed in zip(tasks,reported):
+        artifact=_trusted_json(folder/("V17_TASK_"+task+"_RESULT.json"))
+        expected_handler=("_task_c3" if task==tasks[0] else "_task_academic")
+        if (not isinstance(claimed,dict)
+            or artifact.get("taskId") != task or claimed.get("taskId")!=task
+            or artifact.get("gitHead") != ready["gitHead"]
+            or artifact.get("proposalSha256") != ready["proposalSha256"]
+            or artifact.get("sourceV16ReceiptSha256") !=
+               historical.get("sourceV16ReceiptSha256")
+            or artifact.get("publicationAuthorized") is not False
+            or artifact.get("integritySha256") != _hash({
+                k:v for k,v in artifact.items() if k!="integritySha256"
+            })
+            or claimed.get("integritySha256") != artifact["integritySha256"]
+            or claimed.get("state") != artifact.get("state")
+            or artifact.get("state") not in (
+                "READONLY_REAL_TASK_EXECUTED","READONLY_TASK_QUARANTINED")
+            or artifact.get("handler") != expected_handler):
+            return False
+        if artifact["state"]=="READONLY_TASK_QUARANTINED":
+            if artifact.get("errorClass") not in (
+                "ValueError","FileNotFoundError","OSError","RuntimeError",
+                "KeyError","TypeError"):
+                return False
+            observed.append(task)
+        elif (not isinstance(artifact.get("result"),dict)
+              or artifact["result"].get("publicationAuthorized") is not False):
+            return False
+    return quarantined==observed
+
+
 def run_post_v17_selected_textbook(
     repo: Path, private: Path, ready: dict,
     v9: dict, v11: dict, v12: dict, v17: dict,
@@ -329,11 +397,20 @@ def run_post_v17_selected_textbook(
     """Normal V17 -> V18 dispatch with private signed pre-call/result."""
     folder, _, _, _, _ = _v13_preflight(repo, private, ready, v9, v11, v12)
     historical = _trusted_json(folder / _V17)
+    complete = (historical.get("status") ==
+                "V17_REAL_SCIENCE_C3_GAP_AUDITS_EXECUTED_NO_RELEASE"
+                and historical.get("quarantinedTaskIds")==[])
+    # A genuinely signed but quarantined C3 task cannot sign C3 PASS.
+    # It can be isolated from the independent Serway Section 9.1 audit
+    # only after exact re-verification of its separate task receipts.
+    isolated = (historical.get("status") ==
+                "V17_SCIENCE_C3_READONLY_TASKS_QUARANTINED_NO_RELEASE"
+                and _verified_isolated_v17_c3_failure(
+                    folder=folder,historical=historical,ready=ready))
     if (historical != v17
-            or historical.get("status") != "V17_REAL_SCIENCE_C3_GAP_AUDITS_EXECUTED_NO_RELEASE"
+            or not (complete or isolated)
             or historical.get("gitHead") != ready.get("gitHead")
             or historical.get("proposalSha256") != ready.get("proposalSha256")
-            or historical.get("quarantinedTaskIds") != []
             or historical.get("historicalC3") != "FAILED_LIMITED_CAMPAIGN"
             or historical.get("publicationAuthorized") is not False
             or historical.get("integritySha256") != _hash({
@@ -349,6 +426,8 @@ def run_post_v17_selected_textbook(
     task_result = None
     _v6_checkpoint(folder / "V18_SELECTED_TEXTBOOK_SCIENCE_PRE_CALL.json", {
         **identity, "state": "PRE_CALL_LOCAL_ONE_SOURCE_ONLY",
+        "independentC3QuarantinedTasks": historical["quarantinedTaskIds"],
+        "independentC3ScientificAcceptanceGranted": False,
         "pdfUploadsAllowed": False, "externalPdfDownloadsAllowed": False,
         "modelCallsAllowed": False, "publicationAuthorized": False,
     })
