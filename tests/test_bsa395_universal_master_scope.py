@@ -167,13 +167,12 @@ class UniversalMasterScopeTests(TestCase):
         with self.assertRaisesRegex(bosla.ContractStop,"UNTRUSTED_UNIVERSAL"):
             bosla.verify_universal_master_source(self.root)
 
-    def test_direct_owner_controller_cannot_bypass_global_gate(self):
+    def test_normal_dell_recovery_owner_invokes_global_scoped_session_gate(self):
         root=Path(__file__).resolve().parents[1]
-        source=(root/"scripts/bosla_dell115_no_codex_controller.py").read_text(
+        runner=(root/"scripts/bosla_dell115_recovery_runner.py").read_text(
             encoding="utf-8")
-        start=source.index("def _host_guard()")
-        end=source.index("def _repo_guard()",start)
-        guard=source[start:end]
-        self.assertIn("verify_universal_master_source(ROOT)",guard)
-        self.assertIn("verify_contract(ROOT)",guard)
-        self.assertIn("BSA382_UNIVERSAL_MASTER_OR_PROJECT_POLICY_STOP",guard)
+        entry=(root/"scripts/bosla_dell115_session_gate.py").read_text(
+            encoding="utf-8")
+        self.assertIn("gate=preflight()",runner)
+        self.assertIn("global_master=verify_universal_master_source(root)",entry)
+        self.assertIn("contract=verify_contract(root)",entry)

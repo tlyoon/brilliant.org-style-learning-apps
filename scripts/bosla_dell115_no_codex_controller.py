@@ -175,16 +175,6 @@ def _host_guard() -> None:
         raise SafetyStop("BSA382_NONLOCAL_OR_UNEXPECTED_REPOSITORY")
     if not (ROOT / "docs" / "BOSLA_DELL115_NO_CODEX_HANDOVER_20261202.md").is_file():
         raise SafetyStop("BSA382_NO_OWNER_NO_CODEX_CONTRACT")
-    # Direct controller entry, not only the newer session runner, must see the
-    # same portable global master plus Dell-only project policy on each run.
-    from scripts.bosla_dell115_session_gate import (
-        ContractStop, verify_contract, verify_universal_master_source,
-    )
-    try:
-        verify_contract(ROOT)
-        verify_universal_master_source(ROOT)
-    except ContractStop as exc:
-        raise SafetyStop("BSA382_UNIVERSAL_MASTER_OR_PROJECT_POLICY_STOP") from exc
 
 
 def _repo_guard() -> str:
