@@ -248,15 +248,60 @@ def _durable_write(path: Path, payload: str) -> None:
             temp.unlink()
 
 
+def recorded_science_high_water(root: Path) -> dict:
+    """Versioned *historical* readback only; never assert current-head PASS."""
+    name = Path("docs/bosla_historical_signed_science_20261204.json")
+    if not (root/name).exists():
+        return {"status":"NO_REVIEWED_HISTORICAL_SCIENCE_MANIFEST",
+                "historicalAccepted":None, "currentHeadSigned":False}
+    record = _load_json(root, name)
+    if (record.get("schemaVersion") != 1
+            or record.get("evidenceClass") != "BSA397_HISTORICAL_SIGNED_ORIGINAL_SERWAY_READBACK"
+            or not SHA40.fullmatch(str(record.get("historicalSourceProofGitHead","")))
+            or not SHA64.fullmatch(str(record.get("historicalReceiptSha256","")))
+            or not SHA64.fullmatch(str(record.get("historicalOriginalSourceSha256","")))
+            or not SHA64.fullmatch(str(record.get("historicalFrozenCandidateSha256","")))
+            or record.get("sourceBoundAcceptedTaskCount") != 87
+            or record.get("currentMainSignedFrontierEstablished") is not False
+            or record.get("fullAcademicActivityPASS") != 0
+            or record.get("publicationAuthorized") is not False
+            or record.get("unacceptedFullActivities") != 90
+            or not isinstance(record.get("nextTasks"),list)
+            or len(record["nextTasks"]) != 2
+            or any(not isinstance(t,dict)
+                   or not SHA64.fullmatch(str(t.get("queueId","")))
+                   or t.get("independentlyProven") is not True
+                   or t.get("formallyAdmitted") is not False
+                   for t in record["nextTasks"])
+            or record["nextTasks"][0]["queueId"] == record["nextTasks"][1]["queueId"]):
+        raise GateStop("BSA397_UNTRUSTED_HISTORICAL_SIGNED_FRONTIER_MANIFEST")
+    return {
+        "status":"BSA397_REVIEWED_HISTORICAL_SIGNED_FRONTIER_RECORD",
+        "historicalAccepted":record["sourceBoundAcceptedTaskCount"],
+        "historicalSignedHead":record["historicalSourceProofGitHead"],
+        "historicalReceiptSha256":record["historicalReceiptSha256"],
+        "lastIndependentVerificationAt":record.get("independentlyReverifiedAt"),
+        "sourceReprovenInThisBootstrap":False,
+        "currentHeadSigned":False,
+        "completeAcademicActivityPASS":0,
+        "nextHintProofTaskIds":[task["queueId"] for task in record["nextTasks"]],
+    }
+
+
 def create_handoff(root: Path, master: dict, project: dict, git: dict,
                    prs: list[dict], *, state_dir: Path | None = None) -> dict:
     if state_dir is None:
         state_dir = Path.home() / "BoslaDevelopment" / "portable-session-state"
     now = datetime.now(timezone.utc).isoformat()
+    historical = recorded_science_high_water(root)
+    has_current_pr = any(
+        p["disposition"] == "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE" for p in prs)
     next_action = (
         "RECONCILE_REVIEWED_PR_" + str(max(p["number"] for p in prs
             if p["disposition"] == "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE"))
-        if any(p["disposition"] == "REVIEW_EXACT_CI_AND_CONFLICTS_BEFORE_MERGE" for p in prs)
+        if has_current_pr
+        else "REBUILD_CURRENT_HEAD_SIGNED_V36_THEN_A89_A90_HINTS"
+        if historical["historicalAccepted"] == 87
         else "SELECT_SOURCE_BOUND_NEXT_TASK_FROM_SIGNED_CHECKPOINT"
     )
     report = {"schemaVersion": 1, "project": REPO, "createdAt": now,
@@ -264,7 +309,8 @@ def create_handoff(root: Path, master: dict, project: dict, git: dict,
               "policyHashes": project["policyHashes"], "git": git,
               "openPullRequests": prs, "nextAction": next_action,
               "workerStarted": False, "scientificAcceptanceAdvanced": False,
-              "scienceLastPreviouslyReported": 86,
+              "historicalSignedScience": historical,
+              "currentGitHeadAcademicAcceptanceConfirmed": False,
               "schedulerActiveByThisBootstrap": False}
     _durable_write(state_dir / "session.json", json.dumps(report, indent=2, sort_keys=True) + "\n")
     card = (
@@ -275,6 +321,8 @@ def create_handoff(root: Path, master: dict, project: dict, git: dict,
         f"Master SHA: {master['sha256']}\nMain SHA: {git['mainSha']}\n"
         f"Working SHA: {git['localSha']}\nNext action: {next_action}\n"
         f"Unresolved PRs: {len(prs)}; inspect the machine-readable session.json.\n"
+        f"Historical source-bound signed count recorded: {historical['historicalAccepted']}; "
+        "this is not automatically reverified at the current main code head.\n"
         "No Codex or unattended scheduler is authorized by this artifact. "
         "Original independent signed science evidence determines academic acceptance.\n"
     )

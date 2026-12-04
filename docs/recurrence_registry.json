@@ -17425,6 +17425,76 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "Load latest authenticated master and protected main, reconcile full PR inventory, integrate only reviewed exact-head CI-green code changes into main, reuse tested repairs and issue durable next-task handoff without inventing a model worker."
+    },
+    {
+      "id": "BSA-20261204-397",
+      "class": "historical_signed_a88_87_not_in_portable_handoff_and_interactive09_hints_proofs_not_admitted",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-396",
+        "BSA-20261204-394",
+        "BSA-20261203-385"
+      ],
+      "differenceFromLinkedIncident": "BSA396 installed portable master and protected main, but bootstrap still hardcoded stale academic 86 despite a real 1:48PM signed A88 receipt accepted 87 on head 0a540e2. Independent source-bound readback now verifies 87 historical, whereas two original-Serway trilingual hint task IDs are only source-proven previews and require new exact-head V36 and formal signing. This is scientific admission and cross-chat evidence persistence, not merely contract host portability.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_hints_meaning_academic_admission.py",
+        "triggerMarker": "def admit_hint_meaning(",
+        "remedyMarker": "\"status\": \"BSA397_ORIGINAL_HINT_MEANING_REVERIFIED\"",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_portable_hints_admission.py",
+            "marker": "def advance_hints("
+          },
+          {
+            "path": "scripts/bosla_portable_development_governor.py",
+            "marker": "REBUILD_CURRENT_HEAD_SIGNED_V36_THEN_A89_A90_HINTS"
+          },
+          {
+            "path": "app_generator/runtime/v3_mechanics_models_hints_meaning_academic_admission.py",
+            "marker": "def admit_hint_meaning("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa397_hints_admission.py",
+          "kind": "python",
+          "marker": "test_original_source_proofs_correspond_to_exact_signed_review_rows"
+        },
+        {
+          "path": "tests/test_bsa397_hints_admission.py",
+          "kind": "python",
+          "marker": "test_wrong_signed_task_or_translation_evidence_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa397_hints_admission.py",
+          "kind": "python",
+          "marker": "test_each_receipt_requires_exact_a88_prompt_and_distinct_task"
+        },
+        {
+          "path": "tests/test_bsa397_hints_admission.py",
+          "kind": "python",
+          "marker": "test_no_new_receipt_signed_when_registry_audit_mismatches"
+        },
+        {
+          "path": "tests/test_bsa397_hints_admission.py",
+          "kind": "python",
+          "marker": "test_cross_git_head_false_reproof_rejected"
+        },
+        {
+          "path": "tests/test_bsa397_hints_admission.py",
+          "kind": "python",
+          "marker": "test_historical_87_readback_survives_new_chat_without_claiming_main_pass"
+        },
+        {
+          "path": "tests/test_bsa397_hints_admission.py",
+          "kind": "python",
+          "marker": "test_forged_science_high_water_cannot_be_promoted_by_handoff"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "After reviewed source code integrates into protected main, establish exact-head signed source-free V36 on an eligible CI-green feature branch, then execute the portable two-stage A89/A90 source-bound hints admit CLI with actual original Serway PDF; independently re-read both new signed receipts. Until then retain 87 as historical signed only and all 90 activities unaccepted, keep no Codex/no fake background work."
     }
   ]
 }

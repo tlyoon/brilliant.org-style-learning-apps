@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA397",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261204-397",
+  "failureMode": "Stale 86 despite independently signed A88 historical 87, and two original Serway Interactive09 hint proofs left without authenticated A89/A90 admission.",
+  "rootCause": "Past owner A88 was signed on older exact development head while portable startup hardcoded stale telemetry and next original-source hint proof producers were preview-only.",
+  "reusableHandler": "app_generator/runtime/v3_mechanics_models_hints_meaning_academic_admission.py",
+  "normalEntrypoint": "scripts/bosla_portable_hints_admission.py",
+  "preconditions": [
+    "Authenticated fresh universal master revision and SHA",
+    "Reviewed portable Bosla v9 policy, clean Git and exact two hosted CI contexts",
+    "Current signed V36 at exact feature Git head and valid A88 signed predecessor",
+    "Original selected Serway PDF and frozen V20 candidate SHA, signed 18th V36 semantic partition",
+    "No Codex, no paid provider, no outside PDF and no publication"
+  ],
+  "tests": [
+    "tests/test_bsa397_hints_admission.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa397_hints_admission.py"
+  ],
+  "historicalCase": "BSA-20261204-394",
+  "historicalIndependentSignedCount": 87,
+  "newAcademicTasksFormallyAdmittedByThisPR": false,
+  "nextExpectedProofTaskCounts": [
+    88,
+    89
+  ],
+  "coursePublicationAuthorized": false,
+  "automatedWorkerAlreadyRunning": false
+}
