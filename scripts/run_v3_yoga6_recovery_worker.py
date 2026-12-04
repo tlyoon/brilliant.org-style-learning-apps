@@ -73,12 +73,22 @@ def _print(data: dict) -> None:
 
 
 def _require_authorized_source_free_owner_host() -> None:
-    """Allow ONLY no-model original-source recovery on the designated Dell.
+    """Verify scoped source-free owner authority without a global PC lock.
 
-    This does not relax the separate Yoga6 Gemini-native review host
-    authority. --source-free-advance is mode-exclusive and cannot request
-    provider submission, generated text transfer or academic publication.
+    BSA398 permits a short-lived, fully rechecked portable source-free grant
+    from an authenticated v9 master/bootstrap. Historical callers retain
+    their original Dell/Yoga6 rules. Neither route relaxes the separate
+    Gemini-native or paid-provider authorization; --source-free-advance
+    remains mode-exclusive and cannot request publication or text transfer.
     """
+    # BSA398: only a freshly bootstrapped, source-hash revalidated,
+    # feature-HEAD CI-green *source-free* invocation may use the portable
+    # path. Legacy callers retain their historical guarded behavior.
+    if (os.environ.get("BOSLA_BSA398_SOURCEFREE_GRANT")
+            or os.environ.get("BOSLA_BSA398_SOURCEFREE_GRANT_SHA256")):
+        from scripts.bosla_portable_sourcefree_v36 import verify_grant
+        verify_grant(ROOT)
+        return
     if os.name == "nt" and os.environ.get("COMPUTERNAME","").upper() == "DELL-115":
         from scripts.bosla_dell115_no_codex_controller import _host_guard
         _host_guard()
