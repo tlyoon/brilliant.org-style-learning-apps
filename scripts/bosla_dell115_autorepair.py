@@ -70,18 +70,29 @@ def _sha(value: bytes) -> str:
     return sha256(value).hexdigest()
 
 
+def _normalized_source_checkout(old: bytes) -> bytes:
+    """Recheck EOL-only Git twins; never replace a source identity or claim."""
+    if not isinstance(old,bytes):
+        raise RepairStop("BSA384_REVIEWED_SOURCE_SHA_CHANGED")
+    normalized=old.replace(b"\r\n",b"\n")
+    if b"\r" in normalized:
+        raise RepairStop("BSA384_REVIEWED_SOURCE_SHA_CHANGED")
+    return normalized
+
+
 def approved_code_patch(old: bytes) -> bytes:
-    """Exact original source SHA and exact one-hunk static patch. No eval."""
-    if _sha(old) != _BASE_CONTROLLER_SHA:
+    """Exact original content SHA, EOL-only Git twin and one approved hunk."""
+    canonical=_normalized_source_checkout(old)
+    if _sha(canonical) != _BASE_CONTROLLER_SHA:
         raise RepairStop("BSA384_REVIEWED_SOURCE_SHA_CHANGED")
     try:
-        source = old.decode("utf8")
+        source = canonical.decode("utf8")
     except UnicodeDecodeError as exc:
         raise RepairStop("BSA384_REVIEWED_SOURCE_ENCODING_CHANGED") from exc
     if source.count(_BEFORE) != 1 or _AFTER in source:
         raise RepairStop("BSA384_REVIEWED_SOURCE_HUNK_CHANGED")
     output = source.replace(_BEFORE, _AFTER, 1).encode("utf8")
-    if output == old or output.count(b"a88OriginalSourcePreflight") != 3:
+    if output == canonical or output.count(b"a88OriginalSourcePreflight") != 3:
         raise RepairStop("BSA384_APPROVED_PATCH_DID_NOT_CHANGE_CODE")
     return output
 
@@ -253,7 +264,7 @@ def _prepare_verified_branch(base: str) -> dict:
         worktree.parent.mkdir(parents=True, exist_ok=True)
         _git("worktree", "add", "-b", branch, str(worktree), base, timeout=180)
         dest = worktree / _TARGET
-        if _sha(dest.read_bytes()) != _BASE_CONTROLLER_SHA:
+        if _sha(_normalized_source_checkout(dest.read_bytes())) != _BASE_CONTROLLER_SHA:
             raise RepairStop("BSA384_NEW_WORKTREE_SOURCE_SHA_CHANGED")
         dest.write_bytes(patch)
     # Resume an interrupted PRE_COMMIT or COMMITTED patch, but never reset,

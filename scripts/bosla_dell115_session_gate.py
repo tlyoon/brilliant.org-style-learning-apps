@@ -73,11 +73,22 @@ def verify_contract(root: Path) -> dict[str, Any]:
     if any(pin.get(k) != v for k,v in invariant.items()):
         raise ContractStop("BSA394_UNTRUSTED_CONTRACT_POLICY")
     raw = _verified_file(root / CONTRACT, max_bytes=100_000)
-    digest = sha256(raw).hexdigest()
+    raw_digest = sha256(raw).hexdigest()
+    # BSA395: a Windows clone with core.autocrlf=true checks out CRLF bytes
+    # while the repository's signed Git text blob and policy pin are LF.
+    # Reverify every ORIGINAL byte except LF->CRLF; do not change the pin,
+    # silently accept altered contract text, or rewrite a historical receipt.
+    eol_normalized = raw.replace(b"\r\n", b"\n")
+    canonical_digest = sha256(eol_normalized).hexdigest()
+    basis = ("EXACT_CONTRACT_BYTES" if raw_digest==canonical_digest
+             else "EOL_NORMALIZED_GIT_BLOB")
     if (not isinstance(pin.get("sha256"), str)
             or not _SHA64.fullmatch(pin["sha256"])
-            or pin["sha256"] != digest):
+            or pin["sha256"] != canonical_digest
+            or (basis=="EOL_NORMALIZED_GIT_BLOB" and
+                (b"\r\n" not in raw or b"\r" in eol_normalized))):
         raise ContractStop("BSA394_CONTRACT_AMENDMENT_REQUIRES_REVIEWED_PIN")
+    digest = canonical_digest
     for p in (Path("AGENTS.md"), CHECKPOINT, REGISTRY, LEDGER, NORMAL_RECOVERY):
         _verified_file(root/p, max_bytes=3_000_000)
     readme = (root/"AGENTS.md").read_text(encoding="utf8")
@@ -87,6 +98,8 @@ def verify_contract(root: Path) -> dict[str, Any]:
         "status":"BSA394_AUTHENTIC_UNIVERSAL_CONTRACT_VERIFIED",
         "contractVersion":pin["contractVersion"],
         "contractSha256":digest,
+        "contractCheckoutSha256":raw_digest,
+        "contractIdentityBasis":basis,
         "authorizedHost":pin["authorizedHost"],
         "codexAllowed":False,
         "scheduledRestartAuthorized":False,
