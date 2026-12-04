@@ -268,6 +268,10 @@ class NoCodexAutonomousRepair(unittest.TestCase):
     def test_repair_scheduler_dispatch_retains_no_codex_boundary(self):
         from scripts import bosla_dell115_recovery_runner as runner
         with (patch.object(owner,"_host_guard"),
+              patch.object(runner,"preflight",return_value={
+                  "developmentHead":"a"*40,
+                  "progressDiagnosis":{"state":"BSA394_NO_GAIN_UNDER_THRESHOLD",
+                                       "consecutiveNoGain":1}}),
               patch.object(owner,"main",return_value=0),
               patch.object(runner,"tick",return_value={"status":"BSA384_NO_ELIGIBLE_APPROVED_REPAIR",
                                                        "academicAcceptanceAdvanced":False}),
@@ -279,6 +283,10 @@ class NoCodexAutonomousRepair(unittest.TestCase):
             receipt=json.loads((self.tmp/"bsa384-last-repair.json").read_text())
             self.assertFalse(receipt["academicAcceptanceAdvanced"])
         with (patch.object(owner,"_host_guard"),
+              patch.object(runner,"preflight",return_value={
+                  "developmentHead":"a"*40,
+                  "progressDiagnosis":{"state":"BSA394_NO_GAIN_UNDER_THRESHOLD",
+                                       "consecutiveNoGain":1}}),
               patch.object(owner,"main",return_value=2),
               patch.object(runner,"isolate_unresolved_blocker",
                            return_value={"status":"BSA384_BLOCKED_OPERATION_ISOLATED",

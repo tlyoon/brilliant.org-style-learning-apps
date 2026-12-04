@@ -18,10 +18,46 @@ from scripts.bosla_dell115_next_task_dispatch import DispatchStop, dispatch_next
 from scripts.bosla_dell115_c3_archive_recovery import (
     ArchiveStop, restore_verified_c3, bounded_sourcefree_owner,
 )
+from scripts.bosla_dell115_session_gate import (
+    ContractStop, preflight, _admit_explicitly,
+)
 
 
 def main() -> int:
     owner._host_guard()
+    # BSA394: mandatory versioned contract, Dell-only host, and clean Git.
+    try:
+        gate=preflight()
+    except (ContractStop,OSError,ValueError) as exc:
+        code=exc.code if isinstance(exc,ContractStop) else "BSA394_ENTRY_PREFLIGHT_FAILED"
+        print(json.dumps({"status":"BSA394_CONTRACT_PREFLIGHT_BLOCKED",
+                          "errorCode":code,"academicAcceptanceAdvanced":False,
+                          "noCodex":True,"publicationAuthorized":False},sort_keys=True))
+        return 3
+    no_gain=gate["progressDiagnosis"]
+    if no_gain["state"] == "BSA394_STALLED_SCIENTIFIC_FRONTIER_ARCHITECTURE_REVIEW_REQUIRED":
+        owner._atomic_json(owner.STATUS_DIR/"bsa394-last-stall.json",no_gain)
+        state=owner._load_state()
+        # Act on the *different* next step instead of repeating V36.
+        if (state.get("lastSignedHead")==gate["developmentHead"]
+                and state.get("academicCountConfirmedOnDell",0)<88):
+            try:
+                admission=_admit_explicitly()
+                owner._atomic_json(owner.STATUS_DIR/"bsa394-last-admission.json",admission)
+                print(json.dumps(admission,sort_keys=True))
+                return owner.main(["--once"])
+            except (ContractStop,ValueError,OSError) as exc:
+                code=exc.code if isinstance(exc,ContractStop) else "BSA394_A88_ADMISSION_EVIDENCE_STOP"
+                owner._atomic_json(owner.STATUS_DIR/"bsa394-last-admission.json",{
+                    "status":"BSA394_A88_BLOCKER_ISOLATED","errorCode":code,
+                    "academicAcceptanceAdvanced":False})
+                print(json.dumps({"status":"BSA394_A88_BLOCKER_ISOLATED",
+                                  "errorCode":code,"academicAcceptanceAdvanced":False},sort_keys=True))
+                return 3
+        print(json.dumps({"status":"BSA394_ZENO_RETRY_QUARANTINED",
+                          "academicAcceptanceAdvanced":False,
+                          "consecutiveNoGain":no_gain["consecutiveNoGain"]},sort_keys=True))
+        return 3
     # BSA391: copy and verify exact old C3 evidence before owner continuation.
     # A genuine old failure remains failed, and only this lane is isolated
     # if immutable historical inputs are unavailable or altered.
@@ -78,6 +114,7 @@ def main() -> int:
         # even when a test has mocked the host guard.
         production = (Path(owner.ROOT).resolve() ==
                       (Path.home()/"BoslaDevelopment"/"repo").resolve())
+        v36 = None
         if archive is not None and production:
             try:
                 v36 = bounded_sourcefree_owner(archive)
@@ -99,6 +136,26 @@ def main() -> int:
                 owner._atomic_json(owner.STATUS_DIR/"bsa391-last-owner.json",result)
                 print(json.dumps(result,sort_keys=True))
                 return 3
+        if production:
+            state=owner._load_state()
+            if (state.get("lastSignedHead") != state.get("lastHead")
+                    and v36 is not None
+                    and v36.get("status")=="BSA391_SOURCEFREE_OWNER_RAN_TO_COMPLETION"):
+                owner.main(["--once"])
+                state=owner._load_state()
+            if (state.get("lastSignedHead")==state.get("lastHead")
+                    and state.get("academicCountConfirmedOnDell",0)<88):
+                try:
+                    admission=_admit_explicitly()
+                    owner._atomic_json(owner.STATUS_DIR/"bsa394-last-admission.json",admission)
+                    print(json.dumps(admission,sort_keys=True))
+                    return owner.main(["--once"])
+                except (ContractStop,ValueError,OSError) as exc:
+                    code=exc.code if isinstance(exc,ContractStop) else "BSA394_A88_ADMISSION_EVIDENCE_STOP"
+                    owner._atomic_json(owner.STATUS_DIR/"bsa394-last-admission.json",{
+                        "status":"BSA394_A88_BLOCKER_ISOLATED","errorCode":code,
+                        "academicAcceptanceAdvanced":False})
+                    return 3
         return 0
     except (RepairStop, owner.SafetyStop) as exc:
         code = exc.code

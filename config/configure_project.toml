@@ -6,7 +6,7 @@
 
 [project]
 project_name = "BrilliantContentGenerator"
-native_gemini_review_host = "YOGA6" # Bosla V3 reviewer execution; change only in project review
+native_gemini_review_host = "Dell-115" # BSA394: Dell only; no new paid/model calls authorized by this setting
 
 [placeholders]
 # SINGLE SOURCE ROOT PRINCIPLE: sourcepath is the one project-level source-root

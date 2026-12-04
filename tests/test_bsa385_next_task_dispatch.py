@@ -167,6 +167,10 @@ class PersistentNextTaskDispatcher(unittest.TestCase):
     def test_recovery_runner_runs_dispatch_after_approved_repair(self):
         from scripts import bosla_dell115_recovery_runner as runner
         with (patch.object(owner,"_host_guard"),
+              patch.object(runner,"preflight",return_value={
+                  "developmentHead":"a"*40,
+                  "progressDiagnosis":{"state":"BSA394_NO_GAIN_UNDER_THRESHOLD",
+                                       "consecutiveNoGain":1}}),
               patch.object(owner,"main",return_value=0),
               patch.object(runner,"tick",return_value={"status":"BSA384_REPAIR_COMPLETED"}),
               patch.object(runner,"dispatch_next_tasks",return_value={
@@ -181,6 +185,10 @@ class PersistentNextTaskDispatcher(unittest.TestCase):
     def test_recovery_runner_marks_true_dispatch_failure_and_retains_schedule(self):
         from scripts import bosla_dell115_recovery_runner as runner
         with (patch.object(owner,"_host_guard"),
+              patch.object(runner,"preflight",return_value={
+                  "developmentHead":"a"*40,
+                  "progressDiagnosis":{"state":"BSA394_NO_GAIN_UNDER_THRESHOLD",
+                                       "consecutiveNoGain":1}}),
               patch.object(owner,"main",return_value=0),
               patch.object(runner,"tick",return_value={"status":"BSA384_REPAIR_COMPLETED"}),
               patch.object(runner,"dispatch_next_tasks",

@@ -158,3 +158,23 @@ The current Stage-0/1A implementation discovers sibling PDFs beneath the selecte
 ## Compatibility file
 
 `config/project.toml` remains only for compatibility with older tooling/tests during the current migration. It is not a second project configuration authority. Normal workstation operation enters through `sync-workstation.cmd`, which selects `config/configure_project.toml`.
+
+## Bosla Dell-115-only host authority (BSA394, 4 December 2026)
+
+For the existing Bosla physics development project the tracked
+native_gemini_review_host in configure_project.toml is now Dell-115.
+The former Yoga6 host authorization was explicitly revoked; do not
+route Bosla generation, reviewer requests, code development or academic
+verification to Yoga6, HP, Zenbook, or other PCs. No Codex execution is
+authorized from Dell-115. Changing the host field is a restriction on
+where a separately authorized operation may run, not an authorization
+to make any new paid Gemini request. Explicit source SHA, consent,
+provider no-replay and publication gates remain in force.
+
+Every manually initiated Dell-115 development operation must first run
+python -B -m scripts.bosla_dell115_session_gate --preflight from the
+canonical local BoslaDevelopment/repo checkout. This checks the SHA-pinned
+docs/BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md, old source/evidence
+continuity, project host and Git branch. The previous Bosla Windows Task
+Scheduler job was removed; its installer refuses to revive it while
+the user stop marker exists. Do not reinstall it without new approval.
