@@ -17495,6 +17495,80 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "After reviewed source code integrates into protected main, establish exact-head signed source-free V36 on an eligible CI-green feature branch, then execute the portable two-stage A89/A90 source-bound hints admit CLI with actual original Serway PDF; independently re-read both new signed receipts. Until then retain 87 as historical signed only and all 90 activities unaccepted, keep no Codex/no fake background work."
+    },
+    {
+      "id": "BSA-20261204-398",
+      "class": "source_free_signed_v36_worker_inherits_obsolete_dell_specific_owner_host_guard",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-397",
+        "BSA-20261204-396"
+      ],
+      "differenceFromLinkedIncident": "BSA397 implemented tested original-source A89/A90 hint admission and recovered historical signed A88 87/429, but new exact-head V36 source-free worker calls historical BSA382 _host_guard requiring Dell-115 and a single old checkout location. The new portable v9 contract authorizes development on any PC. Original source availability (single SHA-pinned Serway PDF), private owner and exact CI are genuine independent prerequisites, not fixed PC name.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_sourcefree_v36.py",
+        "triggerMarker": "def construct_grant(",
+        "remedyMarker": "BSA398_PORTABLE_ORIGINAL_SOURCEFREE_WORKER_AUTHORIZED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_portable_sourcefree_v36.py",
+            "marker": "def run_once("
+          },
+          {
+            "path": "scripts/run_v3_yoga6_recovery_worker.py",
+            "marker": "BOSLA_BSA398_SOURCEFREE_GRANT"
+          },
+          {
+            "path": "scripts/bosla_portable_hints_admission.py",
+            "marker": "def advance_hints("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_valid_portable_grant_is_not_machine_bound"
+        },
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_wrong_or_missing_grant_hash_fails_before_source"
+        },
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_expired_future_or_forged_provider_claims_cannot_authorize"
+        },
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_selected_textbook_binding_hash_unchanged"
+        },
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_sourcefree_inner_worker_uses_new_grant_not_old_pc_lock"
+        },
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_provider_mode_conflict_denied_before_new_grant_check"
+        },
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_finite_worker_invocation_uses_only_source_free_flag"
+        },
+        {
+          "path": "tests/test_bsa398_portable_sourcefree_v36.py",
+          "kind": "python",
+          "marker": "test_real_original_source_portable_claim_with_live_master"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "After exact-head push and PR CI and reviewed protected main integration, run the source-bound portable sourcefree V36 one-cycle from clean feature branch with authenticated live master, original source/candidate SHA and singleflight; if new signed V36 for exact head arises, verify A88 predecessor and admit/recheck A89/A90 in bounded no-provider mode. Preserve 87 as historical signed only, 90 complete gates open, and no Codex or unattended scheduler."
     }
   ]
 }

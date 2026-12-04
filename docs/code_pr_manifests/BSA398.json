@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA398",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261204-398",
+  "failureMode": "Legacy source-free V36 owner requires Dell-115 and single historical checkout, blocking current CI-green feature-head signed science despite globally portable code contract.",
+  "rootCause": "Host guard from old BSA382 controller was used for a zero-provider science workflow and not separated from the portable v9 source-bound execution policy.",
+  "reusableHandler": "scripts/bosla_portable_sourcefree_v36.py",
+  "normalEntryPoint": "scripts/run_v3_yoga6_recovery_worker.py",
+  "preconditions": [
+    "Authenticated latest shared Drive Section 23, SHA-pinned reviewed v9 project policy",
+    "Clean local feature checkout and both hosted exact-head push+PR CI events",
+    "One verified original instructor-selected Serway PDF and frozen V20 candidate of expected SHA",
+    "Local Microvid private original owner binding and native OS singleflight",
+    "Only source-free-advance mode: no provider flags, no Codex, no publication"
+  ],
+  "tests": [
+    "tests/test_bsa398_portable_sourcefree_v36.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa398_portable_sourcefree_v36.py"
+  ],
+  "relatedHistorical": "BSA-20261204-397",
+  "currentHeadSignedScienceConfirmed": false,
+  "previousHistoricalSignedScienceAccepted": 87,
+  "noSchedulerRestart": true,
+  "publicCourseReleaseAuthorized": false
+}
