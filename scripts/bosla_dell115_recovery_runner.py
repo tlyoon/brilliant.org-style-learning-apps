@@ -15,10 +15,31 @@ import sys
 from scripts import bosla_dell115_no_codex_controller as owner
 from scripts.bosla_dell115_autorepair import RepairStop, tick, isolate_unresolved_blocker
 from scripts.bosla_dell115_next_task_dispatch import DispatchStop, dispatch_next_tasks
+from scripts.bosla_dell115_c3_archive_recovery import (
+    ArchiveStop, restore_verified_c3, bounded_sourcefree_owner,
+)
 
 
 def main() -> int:
     owner._host_guard()
+    # BSA391: copy and verify exact old C3 evidence before owner continuation.
+    # A genuine old failure remains failed, and only this lane is isolated
+    # if immutable historical inputs are unavailable or altered.
+    archive = None
+    try:
+        archive = restore_verified_c3()
+        owner._atomic_json(owner.STATUS_DIR/"bsa391-last-archive.json",archive)
+        print(json.dumps(archive,sort_keys=True))
+    except (ArchiveStop,ValueError,OSError) as exc:
+        report = {
+            "status":"BSA391_AUTHENTIC_C3_ARCHIVE_QUARANTINED",
+            "errorCode":exc.code if isinstance(exc,ArchiveStop)
+                        else "BSA391_ORIGINAL_C3_INDEPENDENT_VERIFICATION_FAILED",
+            "academicAcceptanceAdvanced":False,"publicationAuthorized":False,
+            "noCodex":True,"reportedAt":owner.utcnow(),
+        }
+        owner._atomic_json(owner.STATUS_DIR/"bsa391-last-archive.json",report)
+        print(json.dumps(report,sort_keys=True))
     baseline = owner.main(["--once"])
     if baseline not in (0,):
         # The core owner preserves the source/CI stop; isolate that blocker
@@ -51,6 +72,33 @@ def main() -> int:
                 "publicationAuthorized":False,
             })
             return 3
+        # BSA391 bounded V36 source-free owner retry. Exact head and
+        # signed-history fingerprint prevent replaying unchanged failures.
+        # Never launch the real signed owner from test/repair worktrees,
+        # even when a test has mocked the host guard.
+        production = (Path(owner.ROOT).resolve() ==
+                      (Path.home()/"BoslaDevelopment"/"repo").resolve())
+        if archive is not None and production:
+            try:
+                v36 = bounded_sourcefree_owner(archive)
+                owner._atomic_json(owner.STATUS_DIR/"bsa391-last-owner.json",v36)
+                print(json.dumps(v36,sort_keys=True))
+                if v36.get("status") in (
+                    "BSA391_SOURCEFREE_OWNER_REPORTED_STOP",
+                    "BSA391_SOURCEFREE_OWNER_FAILED_OR_TIMEOUT",
+                ):
+                    return 3
+            except (ArchiveStop,owner.SafetyStop,ValueError,OSError) as exc:
+                result = {
+                    "status":"BSA391_V36_OWNER_BLOCKER_ISOLATED",
+                    "errorCode":exc.code if isinstance(exc,(ArchiveStop,owner.SafetyStop))
+                                else "BSA391_V36_PRECONDITION_FAILED",
+                    "academicAcceptanceAdvanced":False,
+                    "publicationAuthorized":False,"reportedAt":owner.utcnow(),
+                }
+                owner._atomic_json(owner.STATUS_DIR/"bsa391-last-owner.json",result)
+                print(json.dumps(result,sort_keys=True))
+                return 3
         return 0
     except (RepairStop, owner.SafetyStop) as exc:
         code = exc.code
