@@ -17372,6 +17372,52 @@
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "Verify BSA394 Dell-only guard, exact source A88 admission, independent signed receipts, both hosted CI and reviewed integration to private development and canonical main. Keep all scheduler jobs retired; never use Codex, other PCs, paid implicit fallback or unsourced acceptance."
+    },
+    {
+      "id": "BSA-20261204-395",
+      "class": "signed_universal_contract_git_checkout_eol_portability_recurrence",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-394",
+        "BSA-20261204-392",
+        "BSA-20261204-393"
+      ],
+      "differenceFromLinkedIncident": "After BSA394 PR241 passed hosted CI and merged into the development branch, an isolated fresh Windows checkout of its normal main-integration candidate failed the mandatory contract preflight: the original SHA pin was computed over LF bytes (347664...) but Git core.autocrlf=true checked out 114 CRLF lines (raw SHA 462060...), even though the whole text after LF-normalization was exactly the pinned original. BSA392/BSA393 fixed the same EOL-identity family for historical review science, but not for the new Universal Contract gate.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_dell115_session_gate.py",
+        "triggerMarker": "eol_normalized = raw.replace(",
+        "remedyMarker": "\"EOL_NORMALIZED_GIT_BLOB\"",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_dell115_recovery_runner.py",
+            "marker": "from scripts.bosla_dell115_session_gate import ("
+          },
+          {
+            "path": "scripts/bosla_dell115_session_gate.py",
+            "marker": "basis = (\"EXACT_CONTRACT_BYTES\""
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_contract_pin_survives_authentic_windows_crlf_checkout"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_eol_equivalence_never_excuses_changed_contract_meaning"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_injected_unpaired_carriage_return_is_not_whitelisted"
+        }
+      ],
+      "lastValidatedDate": "2026-12-04",
+      "nextAction": "Run real fresh Windows clone check plus targeted hostile, registry, lint and documentation CI; protected PR to development branch and exact verified main integration. Preserve code/dev/main history, original Serway receipts and 86/429 until original-source academic A88 signs."
     }
   ]
 }

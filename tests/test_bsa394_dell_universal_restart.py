@@ -46,6 +46,30 @@ class DellOnlyUniversalContractTests(unittest.TestCase):
     def test_signed_contract_fixture_valid(self):
         self.assertEqual(g.verify_contract(self.root)["contractSha256"],self.pin["sha256"])
 
+    def test_contract_pin_survives_authentic_windows_crlf_checkout(self):
+        original=(self.root/g.CONTRACT).read_bytes()
+        self.assertIn(b"\n",original)
+        crlf=original.replace(b"\n",b"\r\n")
+        self.assertNotEqual(sha256(original).hexdigest(),sha256(crlf).hexdigest())
+        (self.root/g.CONTRACT).write_bytes(crlf)
+        receipt=g.verify_contract(self.root)
+        self.assertEqual(receipt["contractSha256"],self.pin["sha256"])
+        self.assertEqual(receipt["contractIdentityBasis"],"EOL_NORMALIZED_GIT_BLOB")
+        self.assertNotEqual(receipt["contractCheckoutSha256"],self.pin["sha256"])
+
+    def test_eol_equivalence_never_excuses_changed_contract_meaning(self):
+        original=(self.root/g.CONTRACT).read_bytes()
+        altered=original.replace(b"contract v8",b"contract hacked")
+        (self.root/g.CONTRACT).write_bytes(altered.replace(b"\n",b"\r\n"))
+        with self.assertRaisesRegex(g.ContractStop,"AMENDMENT_REQUIRES_REVIEWED_PIN"):
+            g.verify_contract(self.root)
+
+    def test_injected_unpaired_carriage_return_is_not_whitelisted(self):
+        original=(self.root/g.CONTRACT).read_bytes()
+        (self.root/g.CONTRACT).write_bytes(original.replace(b"Bosla",b"Bosla\r"))
+        with self.assertRaisesRegex(g.ContractStop,"AMENDMENT_REQUIRES_REVIEWED_PIN"):
+            g.verify_contract(self.root)
+
     def test_unpinned_contract_change_fails_closed(self):
         (self.root/g.CONTRACT).write_bytes(b"changed science authority\n")
         with self.assertRaisesRegex(g.ContractStop,"AMENDMENT_REQUIRES_REVIEWED_PIN"):

@@ -1,0 +1,4 @@
+# BSA395: pinned Bosla contract and verifier have canonical LF Git text.
+docs/BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md text eol=lf
+docs/bosla_universal_contract_pin.json text eol=lf
+scripts/bosla_dell115_session_gate.py text eol=lf
