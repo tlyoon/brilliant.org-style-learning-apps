@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261205-403 | RESOLVED
+> CURRENT RECOVERY CHECKPOINT: BSA-20261205-404 | RESOLVED
+
+> BSA404 (5 Dec, GENUINE new science acceptance + transaction repair): The original Serway target0 trilingual meaning proof was independently signed and reverified to **90/429 accepted** (339 outstanding; 0/90 full activities). Source owner feature head `a2de9bd9a608d1c8edee0ef6edf7bfb89e771cb5`, proof receipt SHA `b3f18d290490fed38abd27944a94a5012c3167152b8edc964fd846af932fc321`. BSA398 V36 original source run and BSA399 registry recovery succeeded on exact head, all historical 89 hints reverified, and main f3af59f independently reopened 90 under BSA400 controller. Initial missing frontier due SI tuple-vs-JSON-list idempotency comparison was resolved by SOURCE-INTEGRITY VERIFIED readback of the preserved valid receipt and signing only the missing frontier, then independent verify_target0. Permanent BSA404 code normalizes signed target proof before checkpoint comparison; corrupt receipts remain non-overwritable. BSA404 hosted CI and code merge pending distinct gates. No Codex, paid provider or course release.
 
 > BSA403 (5 Dec, cross-session startup anti-stall): genuine GitHub Windows portable-policy CI failed because BSA396 was searched only in AGENTS first FIVE lines; the new BSA402 scientific note moved it to sixth. The exact historical BSA396 authority is now independently required ONCE anywhere in AGENTS, retaining SHA-pinned v9 and live Drive checks and denying forged duplicates, missing historical master and Codex. Added 25-future-entry fault injection and Windows policy tests (22 PASS). CI, protected-main merge and host refresh pending. Separate BSA402 canonical Serway target0 90th proof remains ACTIVE and unadmitted.
 

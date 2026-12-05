@@ -17790,6 +17790,49 @@
       ],
       "lastValidatedDate": "2026-12-05",
       "nextAction": "Complete exact-head hosted push and PR CI, guarded protected-main merge and Dell executor refresh, verifying that live policy validation withstands new handoff entries without weakened pin checks. Keep BSA402 separate original Serway task90 receipt pending the independently verified owner V36."
+    },
+    {
+      "id": "BSA-20261205-404",
+      "class": "json-tuples-vs-list-invalid-idempotent-source-signed-receipt-retry",
+      "status": "resolved",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261205-402",
+        "BSA-20261205-403",
+        "BSA-20261204-399",
+        "BSA-20261104-109"
+      ],
+      "differenceFromLinkedIncident": "Original Serway source-bound BSA402 target0 receipt and all 89 signed predecessors were valid; initial signing failed to finish frontier because nested SI dimension tuples, although canonical JSON-hash equivalent to arrays, failed Python in-memory equality against the immutable on-disk JSON receipt. Existing safe checkpoint correctly rejected an apparent changed prior signature, but the absence of native normalization caused repeated false stalls. An independently verified original same-head V36/registry receipt and owner private verified immutable academic proof permitted ONLY missing frontier recovery, genuinely establishing 90/429. The permanent BSA404 remedy normalizes the exact target meaning body BEFORE writing or readback, retains all existing integrity checks and does not overwrite untrusted evidence.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_mechanics_models_targets_meaning_academic_admission.py",
+        "triggerMarker": "receipt=_v6_checkpoint(",
+        "remedyMarker": "json.loads(json.dumps(new,ensure_ascii=False))",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa402_target0_admission.py",
+            "marker": "from app_generator.runtime.v3_mechanics_models_targets_meaning_academic_admission import ("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa402_academic_target0_admission.py",
+          "kind": "python",
+          "marker": "test_json_native_si_dimension_witness_is_stable_on_signed_receipt_restart"
+        },
+        {
+          "path": "tests/test_bsa402_academic_target0_admission.py",
+          "kind": "python",
+          "marker": "test_corrupt_existing_private_receipt_cannot_be_replaced_on_retry"
+        },
+        {
+          "path": "tests/test_bsa402_academic_target0_admission.py",
+          "kind": "python",
+          "marker": "test_missing_inconsistent_or_duplicate_predecessor_blocks_signature"
+        }
+      ],
+      "lastValidatedDate": "2026-12-05",
+      "nextAction": "After exact-head hosted PR/push CI and guarded merge into protected main, refresh clean Dell executor and independently reopen original 90/429 signed source task. Then author and sign the remaining original Interactive09 matching-label tasks 91/92 with the same strict source, physics, trilingual, CI and independent admission rules; do not count repeat controller cycles as new acceptance."
     }
   ]
 }
