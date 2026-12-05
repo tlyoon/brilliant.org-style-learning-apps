@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261205-401 | RESOLVED
+> CURRENT RECOVERY CHECKPOINT: BSA-20261205-402 | ACTIVE
+
+> BSA402 (5 Dec, genuinely new source-grounded academic next task): Following 89/429 independently signed original Serway tasks, the next canonical Interactive09 `interaction/targets/0/label` meaning has a new EN/MS/ZH producer for Net Force tied to original Serway and rational Newton dp/dt, linear momentum mv, kinetic energy scalar/velocity reversal, and signed V36 task row. Two further target labels also have candidate proofs. Strict owner-private CI-V36/registry/89-predecessor signed admission has been authored; NEVER claim 90/429 until an actual 90th receipt is signed and independently read back. BSA402 incident is ACTIVE until CI, real original-source current-head V36, new proof signature and verified main integration. No Codex/paid providers/publication.
 
 > BSA401 (5 Dec, user-directed anti-stall): authenticated-Google-Drive's local 24-hour attestation expiry does NOT appear in universal master Section 23 as a limit on no-mutation deterministic owner monitoring. New BSA401 safe-lane supervisor continues after time-window expiry using separately reviewed SHA-pinned local master bytes, while explicitly marking remote freshness unverified and source mutation unauthorized. Corrupted attestation, changed local master hash/pin, future attestation, wrong master identity or stale GitHub main fail closed. Only a new ChatGPT/Codex development entry with a real authenticated Drive read may change code. Real independent academic count remains 89/429; creative proof producer and current-head authenticated V36 stay separate. Actual PR/CI/main merge and post-expiry live host observation are pending distinct gates.
 
