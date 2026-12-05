@@ -17941,6 +17941,48 @@
       ],
       "lastValidatedDate": "2026-12-05",
       "nextAction": "After local regressions+review manifest and two independent hosted exact-head CI successes, launch the native UNSCHEDULED process with true authenticated live Drive source. It must reproduce signed original-source V36, serially sign and independently verify actual academic 93/94/95, guarded-merge into protected GitHub main and refresh clean Dell owner. Never report >92 without real HMAC receipt. Separately resolve absence of an authenticated, isolated non-Codex AI browser author for arbitrary future unseen tasks; do not bypass browser login, copy cookies or create new scheduled tasks."
+    },
+    {
+      "id": "BSA-20261205-407",
+      "class": "hosted-ci-private-owner-source-fixture-and-red-ci-misread-as-pending",
+      "status": "resolved",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261205-406",
+        "BSA-20261205-403",
+        "BSA-20261204-400"
+      ],
+      "differenceFromLinkedIncident": "BSA406 original-source producer and full owner-private local tests passed, but exact Linux GitHub PR CI failed in test_wrong_language_scalar_vector_or_swapped_matching_is_denied because its negative test unnecessarily read Dell-only PRIVATE frozen candidate /home/runner/BoslaDevelopment/private/V20_... . The original signed-source test correctly skips when private owner source unavailable; adverse mutation fixtures should use reviewed literal source-bound grammar without accessing private owner files. Separately, the native unscheduled CI polling API collapsed genuine RED and PENDING into BSA396_EXACT_HEAD_PUSH_AND_PR_CI_REQUIRED, so it could wait 40 minutes on a permanently failed hosted job. BSA407 fixes both: host-neutral negative fixture anchored to independently reviewed grammar, and direct latest exact-head GitHub job verdict inspection that immediately fails closed on RED rather than retrying.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa406_unscheduled_singleflight_driver.py",
+        "triggerMarker": "_fail_closed_if_red_hosted_ci(root,branch,sha)",
+        "remedyMarker": "BSA406_EXACT_HEAD_HOSTED_RED_",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa406_unscheduled_singleflight_driver.py",
+            "marker": "_fail_closed_if_red_hosted_ci(root,branch,sha)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa406_unscheduled_worker_contract.py",
+          "kind": "python",
+          "marker": "test_actual_red_hosted_ci_fails_immediately_not_after_timeout"
+        },
+        {
+          "path": "tests/test_bsa406_unscheduled_worker_contract.py",
+          "kind": "python",
+          "marker": "test_pending_exact_ci_retries_but_red_or_wrong_branch_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa406_science_items_and_continuation.py",
+          "kind": "python",
+          "marker": "test_wrong_language_scalar_vector_or_swapped_matching_is_denied"
+        }
+      ],
+      "lastValidatedDate": "2026-12-05",
+      "nextAction": "After private fixture and latest-head red-CI fail-closed regression pass, repush BSA406 reviewed branch, get both exact-head GitHub CI green, then re-launch no-schedule process for true current-head V36, independently signed original-Serway 93/94/95, protected-main merge and clean Dell owner refresh. Do NOT claim the previous RED CI was passed or automatically revised before a new commit."
     }
   ]
 }

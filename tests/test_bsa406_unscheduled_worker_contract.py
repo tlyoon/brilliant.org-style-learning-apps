@@ -79,7 +79,8 @@ class BSA406NoScheduleWorkerTests(TestCase):
             if len(seen)<3:
                 raise g.GateStop("BSA396_EXACT_HEAD_PUSH_AND_PR_CI_REQUIRED")
             return {"status":"BSA396_EXACT_TWO_CI_GREEN"}
-        with patch.object(w,"exact_hosted_ci",side_effect=try_ci):
+        with (patch.object(w,"exact_hosted_ci",side_effect=try_ci),
+              patch.object(w,"_fail_closed_if_red_hosted_ci")):
             w._hosted_ci(root=Path("."),branch="feature/test",sha=HEAD,
                          now=lambda:0,sleeper=lambda x:None,
                          max_seconds=60,step=1)
@@ -89,12 +90,39 @@ class BSA406NoScheduleWorkerTests(TestCase):
             with self.assertRaisesRegex(w.UnsafeStop,"CI_FAIL_CLOSED"):
                 w._hosted_ci(root=Path("."),branch="feature/test",
                              sha=HEAD,now=lambda:0,sleeper=lambda x:None)
-        with patch.object(w,"exact_hosted_ci",side_effect=g.GateStop(
-            "BSA396_EXACT_HEAD_PUSH_AND_PR_CI_REQUIRED")):
+        with (patch.object(w,"exact_hosted_ci",side_effect=g.GateStop(
+            "BSA396_EXACT_HEAD_PUSH_AND_PR_CI_REQUIRED")),
+              patch.object(w,"_fail_closed_if_red_hosted_ci")):
             with self.assertRaisesRegex(w.UnsafeStop,"DEADLINE_UNMET"):
                 w._hosted_ci(root=Path("."),branch="feature/test",
                              sha=HEAD,now=iter([0,61]).__next__,
                              sleeper=lambda x:None,max_seconds=60)
+
+    def test_actual_red_hosted_ci_fails_immediately_not_after_timeout(self):
+        import json
+        from types import SimpleNamespace
+        events=[
+            {"event":"pull_request","headSha":HEAD,
+             "status":"completed","conclusion":"failure"},
+            {"event":"push","headSha":HEAD,
+             "status":"in_progress","conclusion":""},
+        ]
+        response=SimpleNamespace(returncode=0,stdout=json.dumps(events))
+        with patch.object(w.subprocess,"run",return_value=response):
+            with self.assertRaisesRegex(w.UnsafeStop,"HOSTED_RED_PULL_REQUEST"):
+                w._fail_closed_if_red_hosted_ci(
+                    Path("."),"feature/test",HEAD)
+        events[0]["status"]="in_progress"
+        events[0]["conclusion"]=""
+        response=SimpleNamespace(returncode=0,stdout=json.dumps(events))
+        with patch.object(w.subprocess,"run",return_value=response):
+            w._fail_closed_if_red_hosted_ci(Path("."),"feature/test",HEAD)
+        response=SimpleNamespace(returncode=0,stdout=json.dumps([
+            {"event":"pull_request","headSha":"b"*40,
+             "status":"completed","conclusion":"failure"},
+            events[1]]))
+        with patch.object(w.subprocess,"run",return_value=response):
+            w._fail_closed_if_red_hosted_ci(Path("."),"feature/test",HEAD)
 
     def test_unapproved_command_or_nonexistent_script_cannot_execute(self):
         with self.assertRaisesRegex(w.UnsafeStop,"UNREVIEWED_EXECUTION"):

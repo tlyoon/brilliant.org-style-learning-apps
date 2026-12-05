@@ -22,9 +22,18 @@ _CANDIDATE=Path.home()/"BoslaDevelopment/private/V20_FROZEN_CANDIDATE_LOCAL_TEST
 
 
 def candidate_parts():
-    p=json.loads(_CANDIDATE.read_bytes())
-    interaction=p["activities"][-1]["interaction"]
-    return interaction["items"],interaction["placements"],interaction["targets"]
+    """Host-independent adverse fixture; private frozen V20 stays owner-only.
+
+    The separate real-source proof test on Dell checks actual frozen bytes.
+    GitHub CI must not depend on a private owner PDF or V20 file.
+    """
+    items=[{"id":science._IDS[i],"label":dict(science._LABELS[i])}
+           for i in range(3)]
+    placements=[{"itemId":science._IDS[i],"targetId":science._TARGET_IDS[i]}
+                for i in range(3)]
+    targets=[{"id":science._TARGET_IDS[i],"label":{}}
+             for i in range(3)]
+    return items,placements,targets
 
 
 def fake_previous(index):

@@ -51,10 +51,48 @@ def _run_python(root:Path,script:str,args:list[str],timeout:int)->None:
             +proc.stdout[-300:].replace("\n"," ")[:300])
 
 
+def _fail_closed_if_red_hosted_ci(root:Path,branch:str,sha:str)->None:
+    """Check exact revision's latest push and PR events, not merely green count.
+
+    The older CI check deliberately returns the SAME unsatisfied status for
+    pending AND red events. BSA406 must distinguish those states so a red test
+    instantly activates repair, instead of wasting its whole wait budget.
+    """
+    proc=subprocess.run(
+        ["gh","run","list","--repo",g.REPO,
+         "--branch",branch,"--limit","20",
+         "--json","event,status,conclusion,headSha"],
+        cwd=root,shell=False,capture_output=True,
+        text=True,check=False,timeout=45)
+    if proc.returncode:
+        raise UnsafeStop("BSA406_HOSTED_CI_STATUS_QUERY_FAILED")
+    try:
+        runs=json.loads(proc.stdout)
+    except (ValueError,TypeError) as exc:
+        raise UnsafeStop("BSA406_HOSTED_CI_STATUS_UNPARSABLE") from exc
+    if not isinstance(runs,list):
+        raise UnsafeStop("BSA406_HOSTED_CI_STATUS_UNTRUSTED")
+    seen=set()
+    for row in runs:
+        if (not isinstance(row,dict)
+                or row.get("headSha")!=sha
+                or row.get("event") not in ("push","pull_request")
+                or row["event"] in seen):
+            continue
+        seen.add(row["event"])
+        status=row.get("status")
+        verdict=row.get("conclusion")
+        if status=="completed" and verdict!="success":
+            raise UnsafeStop("BSA406_EXACT_HEAD_HOSTED_RED_"+
+                             row["event"].upper())
+        if status not in ("completed","in_progress","queued","waiting","pending"):
+            raise UnsafeStop("BSA406_UNTRUSTED_HOSTED_CI_STATE")
+
+
 def _hosted_ci(*,root:Path,branch:str,sha:str,
                now=time.monotonic,sleeper=time.sleep,
                max_seconds:int=2400,step:int=20)->None:
-    """Attempt only pending CI again; hard failures stay separate holds."""
+    """Retry only pending; red exact-head GitHub jobs fail immediately."""
     start=now()
     while True:
         try:
@@ -71,6 +109,7 @@ def _hosted_ci(*,root:Path,branch:str,sha:str,
                     "BSA396_PENDING_EXACT_CI",
                     "BSA396_EXACT_HEAD_PUSH_AND_PR_CI_REQUIRED"):
                 raise UnsafeStop(f"BSA406_CI_FAIL_CLOSED:{code}") from exc
+            _fail_closed_if_red_hosted_ci(root,branch,sha)
             if now()-start>=max_seconds:
                 raise UnsafeStop("BSA406_HOSTED_CI_DEADLINE_UNMET") from exc
             sleeper(step)
