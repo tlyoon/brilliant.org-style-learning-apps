@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA406-unscheduled-source-bound-item-continuation",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "After verified original Serway 92/429 scientific accepted tasks, the native read-only 15-minute heartbeat did not author/dispatch the next three scientifically eligible matching-item proofs. Account is at 5/5 scheduled tasks and user prohibited creating scheduled tasks; non-Codex generic browser author also lacks authenticated isolated composer.",
+  "rootCause": "No reviewed original-source matching-item science proof producer, chained signing stages 93–95 or persistent no-schedule execution process existed. A read-only verifier never creates new code or signed scientific evidence.",
+  "fixesBlocker": false,
+  "reviewStatus": "SCIENCE_SOURCE_MEANINGS_INDEPENDENTLY_PROVED_LOCALLY_NO_SCHEDULED_TASKS_NATIVE_PROCESS_AND_SIGNING_PENDING_HOSTED_EXACT_CI",
+  "registryIncidentId": "BSA-20261205-406",
+  "tests": [
+    "tests/test_bsa406_science_items_and_continuation.py",
+    "tests/test_bsa406_unscheduled_worker_contract.py",
+    "tests/test_bsa405_original_serway_remaining_targets.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa406_science_items_and_continuation.py",
+    "tests/test_bsa406_unscheduled_worker_contract.py"
+  ],
+  "scientificAcceptedBefore": 92,
+  "scientificTargetAfterRealReceipts": 95,
+  "newAcademicAcceptanceClaimedByCodeCommit": 0,
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "taskIds93to95": [
+    "1dd9fe3fa61fa8a74a59aff204905e201b393ecd31cb4b5495e3e51580ce2120",
+    "bea9961ecb92324eebbbb655164ea1b551a45803b3eb0e6c4b95230f15e20bbd",
+    "45d3377afbea6d72a4e94e4728a53e2a4dcb0b156afe3df348e510f63482e007"
+  ],
+  "fullAcademicActivityPASS": 0,
+  "noChatGPTScheduledTaskCreated": true,
+  "noWindowsScheduledTaskCreated": true,
+  "existingReadOnlyScheduledTaskUnmodified": true,
+  "singleNativeProcessWithoutSchedule": true,
+  "authenticatedChatGPTUIComposerVerified": false,
+  "proofBoundedToExactlyThreeKnownCanonicalTasks": true,
+  "unboundedGeneralCreativeCodeAuthorAvailable": false,
+  "requiresCurrentHeadOriginalV36Signed": true,
+  "requiresExactHeadTwoGitHubCI": true,
+  "requiresSeparateTrueSignedReceipts": true,
+  "requiresProtectedMainMerge": true,
+  "codexAllowed": false,
+  "paidProviderCallsAllowed": false,
+  "studentPublicationAuthorized": false
+}
