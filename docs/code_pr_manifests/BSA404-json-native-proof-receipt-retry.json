@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA404-json-native-proof-receipt-retry",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "A correct original-Serway 90th source-bound academic HMAC receipt was written, but the signer incorrectly reported V3_NATIVE_ADAPTER_V6_CHECKPOINT_CHANGED on retry because tuple SI dimensions become JSON arrays on disk.",
+  "rootCause": "The BSA402 new matching-target _receipt_body returned nested Python tuple dimensions in its in-memory immutable checkpoint body. Checkpoint JSON serializes tuples into lists, making equality with the unchanged HMAC-valid signed file falsely fail on rerun. Corrupt and genuinely changed receipts remain blocked.",
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261205-404",
+  "tests": [
+    "tests/test_bsa402_academic_target0_admission.py",
+    "tests/test_bsa402_mechanics_targets_meaning.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa402_academic_target0_admission.py"
+  ],
+  "runtime": "app_generator/runtime/v3_mechanics_models_targets_meaning_academic_admission.py",
+  "trigger": "receipt=_v6_checkpoint(",
+  "reviewedFix": "newTargetMeaningProof normalized through json.loads(json.dumps(new,ensure_ascii=False)) before signing or idempotent readback",
+  "unchangedOriginalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "originalHeadAlreadySignedNewAcademicProofCount": 90,
+  "originalProofOwnerGitHead": "a2de9bd9a608d1c8edee0ef6edf7bfb89e771cb5",
+  "newOriginalProofSha256": "b3f18d290490fed38abd27944a94a5012c3167152b8edc964fd846af932fc321",
+  "fullAcademicTasksStillOpen": 339,
+  "fullAcademicActivityPASS": 0,
+  "sourceReceiptIntactIndependentlyVerifiedAndNotOverwritten": true,
+  "recoveryOnlySignedMissingFrontierAfterIndependentReadback": true,
+  "mainControllerOnPreviousMainAlreadyReverifiedCount90": true,
+  "thisCodePRAddsNewAcademicAdmissions": 0,
+  "noCodex": true,
+  "paidProviderCalls": 0,
+  "coursePublicationAuthorized": false
+}

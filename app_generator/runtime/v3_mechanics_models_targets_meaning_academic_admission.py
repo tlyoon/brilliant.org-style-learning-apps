@@ -9,6 +9,7 @@ read back. No model, alternative PDF, Codex, paid API or course publication.
 from __future__ import annotations
 
 from pathlib import Path
+import json
 
 from app_generator.runtime.v3_academic_proof_registry_receipt import (
     _RECEIPT as _REGISTRY_RECEIPT, _STATUS as _REGISTRY_STATUS,
@@ -124,7 +125,10 @@ def _receipt_body(*,ready:dict,v36:dict,part:dict,full:dict,
         "signedRegistryAuditSha256":audit_sha,
         "previousAcademicTaskIds":previous,
         "previousSignedReceiptSha256":prior[_PREVIOUS_RECEIPT_KEY],
-        "newTargetMeaningProof":new,
+        # BSA404: signed payloads must be JSON-native BEFORE idempotent compare;
+        # SI dimension tuples otherwise turn into lists on disk and an
+        # unchanged, independently valid receipt appears "corrupt" on retry.
+        "newTargetMeaningProof":json.loads(json.dumps(new,ensure_ascii=False)),
         "fullThreeTargetMeaningProofDigest":_digest(full["tasks"]),
         "sourcePhysicsControlSha256":_digest(full["physicsControl"]),
         "newIndependentlyAdmittedAcademicTasks":1,

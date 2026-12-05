@@ -1,6 +1,7 @@
 """BSA402: source-bound academic target0 receipt cannot bypass signed 89."""
 from __future__ import annotations
 from pathlib import Path
+import json
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -51,6 +52,53 @@ class Target0SignedAcademicGate(TestCase):
             **out,"integritySha256":"9"*64})
         self.assertEqual(frontier["cumulativeAcademicTasksAccepted"],90)
         self.assertEqual(frontier["newAcceptedTaskId"],TASK)
+
+    def test_json_native_si_dimension_witness_is_stable_on_signed_receipt_restart(self):
+        from app_generator.runtime.v3_native_release_adapter import _v6_checkpoint
+        original=fake_full()
+        original['tasks'][0]['localeMeanings']={
+            'en':{'dimensionMLT':(1,1,-2),'physicalQuantity':'net force'},
+            'ms':{'dimensionMLT':(1,1,-2),'physicalQuantity':'net force'},
+            'zh':{'dimensionMLT':(1,1,-2),'physicalQuantity':'net force'},
+        }
+        original['tasks'][0]['verifiedMeaning']={'dimensionMLT':(1,1,-2)}
+        def body():
+            return a._receipt_body(
+                ready={'gitHead':HEAD,'proposalSha256':'5'*64},
+                v36={'integritySha256':'6'*64},
+                part={'integritySha256':'7'*64},full=original,
+                prior=prior(),audit_sha='8'*64)
+        witness=body()
+        self.assertEqual(json.loads(json.dumps(witness)),witness)
+        self.assertEqual(witness['newTargetMeaningProof']['localeMeanings']['zh']['dimensionMLT'],[1,1,-2])
+        with TemporaryDirectory() as td:
+            path=Path(td)/'owner-private-signature.json'
+            first=_v6_checkpoint(path,witness)
+            existing_bytes=path.read_bytes()
+            second=_v6_checkpoint(path,body())
+            self.assertEqual(first,second)
+            self.assertEqual(existing_bytes,path.read_bytes())
+            self.assertEqual(first['integritySha256'],json.loads(existing_bytes)['integritySha256'])
+
+    def test_corrupt_existing_private_receipt_cannot_be_replaced_on_retry(self):
+        from app_generator.runtime.v3_native_release_adapter import _v6_checkpoint
+        original=fake_full()
+        original['tasks'][0]['verifiedMeaning']={'dimensionMLT':(1,1,-2)}
+        body=a._receipt_body(
+            ready={'gitHead':HEAD,'proposalSha256':'5'*64},
+            v36={'integritySha256':'6'*64},
+            part={'integritySha256':'7'*64},full=original,
+            prior=prior(),audit_sha='8'*64)
+        with TemporaryDirectory() as td:
+            path=Path(td)/'owner-private-signature.json'
+            _v6_checkpoint(path,body)
+            content=json.loads(path.read_text(encoding='utf8'))
+            content['newTargetMeaningProof']['taskId']='f'*64
+            path.write_text(json.dumps(content),encoding='utf8')
+            untrusted=path.read_bytes()
+            with self.assertRaisesRegex(ValueError,'V3_NATIVE_ADAPTER_V6_CHECKPOINT_CHANGED'):
+                _v6_checkpoint(path,body)
+            self.assertEqual(path.read_bytes(),untrusted)
 
     def test_missing_inconsistent_or_duplicate_predecessor_blocks_signature(self):
         p=prior()
