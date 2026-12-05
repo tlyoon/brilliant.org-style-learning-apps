@@ -105,7 +105,13 @@ def validate_project_policy(root: Path = ROOT, *, tool: str = "chatgpt-web") -> 
     for n in REQUIRED_HISTORY:
         _bytes(root, n, limit=4_000_000)
     agent = (root / "AGENTS.md").read_text(encoding="utf-8-sig")
-    if "BSA396" not in "\n".join(agent.splitlines()[:5]):
+    # BSA403: historical contract identity must survive any number of future
+    # higher-priority handoff entries. The old top-five-line check blocked
+    # valid BSA402 source development solely because BSA396 moved to line 6.
+    # Require the unique historical *entry*, not an incidental mention.
+    anchors = [line for line in agent.splitlines()
+               if line.startswith("- BSA396 4 DEC (LATEST OWNER SUPERSESSION):")]
+    if len(anchors) != 1:
         raise GateStop("BSA396_NEW_SESSION_ENTRY_NOT_DOCUMENTED")
     return {"status": "BSA396_PORTABLE_PROJECT_POLICY_AUTHORIZED",
             "host": socket.gethostname(), "hostRestricted": False,

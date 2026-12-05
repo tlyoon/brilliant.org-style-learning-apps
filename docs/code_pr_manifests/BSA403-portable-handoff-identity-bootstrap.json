@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA403-portable-handoff-identity-bootstrap",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "Hosted Windows portable-policy CI failed after the legitimate BSA402 AGENTS handoff pushed the BSA396 authority entry to line six, beyond the old top-five-line heuristic.",
+  "rootCause": "The portable bootstrap encoded a positional heuristic rather than the exact authority identity, violating the universal contract's cross-session persistence as future recovery notes accumulate.",
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261205-403",
+  "tests": [
+    "tests/test_bsa396_portable_five_gates.py",
+    "tests/test_bsa402_mechanics_targets_meaning.py",
+    "tests/test_bsa402_academic_target0_admission.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa396_portable_five_gates.py"
+  ],
+  "testedOriginalWindowsCICommand": "python -m unittest tests.test_bsa396_portable_five_gates -v",
+  "exactUniqueHistoricalMasterAnchorRequired": "- BSA396 4 DEC (LATEST OWNER SUPERSESSION):",
+  "newFutureHandoffFaultInjectionCount": 25,
+  "liveMasterShaVerificationStillMandatoryForNewSourceMutations": true,
+  "reviewedCodePolicyPinStillMandatory": true,
+  "unreviewedMasterMutationAllowed": false,
+  "codexAllowed": false,
+  "paidProviderCallsAllowed": false,
+  "publicationAuthorized": false,
+  "newAcademicProofAcceptanceClaimed": false
+}

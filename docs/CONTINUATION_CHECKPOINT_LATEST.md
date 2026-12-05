@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261205-402 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261205-403 | RESOLVED
+
+> BSA403 (5 Dec, cross-session startup anti-stall): genuine GitHub Windows portable-policy CI failed because BSA396 was searched only in AGENTS first FIVE lines; the new BSA402 scientific note moved it to sixth. The exact historical BSA396 authority is now independently required ONCE anywhere in AGENTS, retaining SHA-pinned v9 and live Drive checks and denying forged duplicates, missing historical master and Codex. Added 25-future-entry fault injection and Windows policy tests (22 PASS). CI, protected-main merge and host refresh pending. Separate BSA402 canonical Serway target0 90th proof remains ACTIVE and unadmitted.
 
 > BSA402 (5 Dec, genuinely new source-grounded academic next task): Following 89/429 independently signed original Serway tasks, the next canonical Interactive09 `interaction/targets/0/label` meaning has a new EN/MS/ZH producer for Net Force tied to original Serway and rational Newton dp/dt, linear momentum mv, kinetic energy scalar/velocity reversal, and signed V36 task row. Two further target labels also have candidate proofs. Strict owner-private CI-V36/registry/89-predecessor signed admission has been authored; NEVER claim 90/429 until an actual 90th receipt is signed and independently read back. BSA402 incident is ACTIVE until CI, real original-source current-head V36, new proof signature and verified main integration. No Codex/paid providers/publication.
 

@@ -17743,6 +17743,43 @@
       ],
       "differenceFromLinkedIncident": "BSA400/401 only reliably recheck existing 89 signed academic tasks; no next original-source-grounded scientific proof author exists. BSA402 introduces three real canonical Interactive09 EN/MS/ZH matching target semantic proofs grounded in the exact selected Serway PDF and exact rational vector/scalar SI model, plus separate CI-V36-linked potential 90th signed admission. The source science and tests pass, but scientific advancement remains ACTIVE and not claimed until independent owner-private receipt and readback pass.",
       "nextAction": "After exact-head hosted PR/push CI, run the existing portable original-source V36 on the same code head, verify signed BSA274 registry and old 89 proof receipts, admit only the new canonical target0 task and independently read back 90/429. If successful, verify protected GitHub main merge and Dell refreshed source audit. No Codex, new paid provider, alternative source PDF or student publication."
+    },
+    {
+      "id": "BSA-20261205-403",
+      "class": "portable-master-handoff-authority-pushed-beyond-five-lines",
+      "status": "resolved",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261104-109",
+        "BSA-20261205-401",
+        "BSA-20261205-402"
+      ],
+      "differenceFromLinkedIncident": "Earlier BSA396 governor recognized only the first five lines of AGENTS.md. After BSA402 introduced a legitimate newer handoff, the historically exact BSA396 authority moved to line six, failing GitHub hosted Windows portable-policy CI and stopping all new authenticated source development. Replace fixed-position heuristic with one exact, unique source authority entry across the file while retaining every pinned policy, remote, live-source and no-Codex constraint.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_development_governor.py",
+        "triggerMarker": "anchors = [line for line in agent.splitlines()",
+        "remedyMarker": "if len(anchors) != 1:",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_portable_development_governor.py",
+            "marker": "anchors = [line for line in agent.splitlines()"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_future_new_handoffs_cannot_shadow_original_live_master_authority"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_real_contract_v9_pin_and_project_host_portability"
+        }
+      ],
+      "lastValidatedDate": "2026-12-05",
+      "nextAction": "Complete exact-head hosted push and PR CI, guarded protected-main merge and Dell executor refresh, verifying that live policy validation withstands new handoff entries without weakened pin checks. Keep BSA402 separate original Serway task90 receipt pending the independently verified owner V36."
     }
   ]
 }
