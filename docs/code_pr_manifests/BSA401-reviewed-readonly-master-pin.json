@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA401-reviewed-readonly-master-pin",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "BSA400 uses a 24-hour authenticated Drive attestation window as a deadline for *all* safe read-only verification cycles, causing an unnecessary midnight stop even with the original Serway source and master SHA unchanged.",
+  "rootCause": "Confusion between requiring authenticated current Drive revision for NEW SOURCE MUTATIONS and allowing already reviewed immutable master pins to govern indefinite READ-ONLY checks.",
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261205-401",
+  "tests": [
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_bsa303_incremental_science_reliability.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "oldBehavior": "BSA400_LIVE_DRIVE_LEASE_EXPIRED_OR_FUTURE after 2026-12-05 23:32:52 MYT stops even original signed proof readback.",
+  "newBehavior": "No expiry-based stop for immutable READ-ONLY controller checks; report OFFLINE_PINNED_MASTER_READ_ONLY_NOT_REMOTE_FRESH when outside remote-authentication window, independently validate exact reviewed SHA and local bytes every cycle, still stop unreviewed source/policy/integrity/git drift.",
+  "universalMasterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "lastAuthenticatedMasterSha256": "2b71855d5a8d606c7249c1852ee8352b89601e01338b3bcd9c34ecc516e3abe8",
+  "scopeOnlyReadOnly": true,
+  "newSourceMutationRequiresLiveRemoteMaster": true,
+  "newAcademicAdmissionsFromThisRepair": 0,
+  "historicalIndependentlyAcceptedOriginalSerwayProofs": 89,
+  "noCodex": true,
+  "noPaidProvider": true,
+  "noPublication": true,
+  "noAutomaticNewModelAuthor": true
+}

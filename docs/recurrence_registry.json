@@ -17673,11 +17673,63 @@
         {
           "path": "tests/test_bsa400_dell_no_codex_continuation.py",
           "kind": "python",
-          "marker": "test_lease_fails_closed_after_expiration_without_cached_master_fiction"
+          "marker": "test_expired_attestation_window_keeps_readonly_pinned_checks_alive"
         }
       ],
       "lastValidatedDate": "2026-12-04",
       "nextAction": "Merge reviewed exact-head CI-green BSA400 via protected main, install only the new owner-reapproved Dell-115 native task, verify its first actual no-Codex/source-bound run and 89/429 signed readback, and keep unimplemented next scientific code producer clearly blocked. Never revive old suspended schedulers or imply that deterministic monitoring authors A90."
+    },
+    {
+      "id": "BSA-20261205-401",
+      "class": "expired-drive-attestation-unnecessarily-blocks-read-only-bosla-controller",
+      "status": "resolved",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-400",
+        "BSA-20261204-399",
+        "BSA-20261104-109"
+      ],
+      "differenceFromLinkedIncident": "BSA400 used authenticated live Drive once but added an arbitrary max-24h lease that caused all scheduled deterministic read-only checks to stop at 2026-12-05 23:32 MYT. Section 23 requires authenticated live Drive before new ChatGPT/Codex code mutation; it does not require a 24h expiry for safe read-only owner monitoring. Permit only immutable offline pinned source byte verification after window, mark no remote freshness, and refuse all code writes/academic admissions.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa400_continuation_supervisor.py",
+        "triggerMarker": "governor.validate_master(root, MASTER,",
+        "remedyMarker": "OFFLINE_PINNED_MASTER_READ_ONLY_NOT_REMOTE_FRESH",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "governor.validate_master(root, MASTER,"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_expired_attestation_window_keeps_readonly_pinned_checks_alive"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_offline_reviewed_pin_mismatch_fails_closed_after_expiry"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_future_issued_attestation_rejected_even_in_readonly_mode"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_altered_signed_lease_and_wrong_connector_identity_rejected"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_normal_execution_dispatches_independent_lanes_and_no_fake_new_proof"
+        }
+      ],
+      "lastValidatedDate": "2026-12-05",
+      "nextAction": "After reviewed PR exact-head CI and protected main merge, replace the Dell BSA400 executor checkout with exact new main and independently observe a post-expiry scheduled success without false current-Drive remote freshness or academic proof claims. Separately author a real new science producer for task 90/429 using original Serway and independent trilingual/physics verification."
     }
   ]
 }

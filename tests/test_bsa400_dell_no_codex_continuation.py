@@ -73,11 +73,29 @@ class BSA400Supervisor(TestCase):
         self.lease.write_text(json.dumps(
             {**body, "integritySha256": s._digest(body)}), encoding="utf8")
 
-    def test_lease_fails_closed_after_expiration_without_cached_master_fiction(self):
+    def test_expired_attestation_window_keeps_readonly_pinned_checks_alive(self):
+        with patch.object(s.governor, "validate_master",
+                          return_value={"status": "reviewed-pin"}) as check:
+            verified=s._live_lease(self.root, self.lease, NOW + timedelta(days=2))
+        self.assertEqual(verified["contractVerificationMode"],
+                         "OFFLINE_PINNED_MASTER_READ_ONLY_NOT_REMOTE_FRESH")
+        self.assertIs(verified["remoteFreshnessVerifiedThisCycle"], False)
+        check.assert_called_once()
+
+    def test_future_issued_attestation_rejected_even_in_readonly_mode(self):
+        self.lease_body["authenticatedAtUtc"]=(NOW+timedelta(days=3)).isoformat()
+        self.lease_body["validUntilUtc"]=(NOW+timedelta(days=3,hours=12)).isoformat()
+        self.save_lease()
         with patch.object(s.governor, "validate_master") as check:
-            with self.assertRaisesRegex(s.Hold, "LEASE_EXPIRED"):
-                s._live_lease(self.root, self.lease, NOW + timedelta(days=2))
+            with self.assertRaisesRegex(s.Hold, "INVALID_ATTESTATION_WINDOW_OR_FUTURE"):
+                s._live_lease(self.root,self.lease,NOW)
             check.assert_not_called()
+
+    def test_offline_reviewed_pin_mismatch_fails_closed_after_expiry(self):
+        with patch.object(s.governor, "validate_master",
+                          side_effect=s.governor.GateStop("BSA396_MASTER_AMENDMENT_REQUIRES_REVIEWED_PIN")):
+            with self.assertRaisesRegex(s.governor.GateStop,"MASTER_AMENDMENT"):
+                s._live_lease(self.root,self.lease,NOW+timedelta(days=4))
 
     def test_altered_signed_lease_and_wrong_connector_identity_rejected(self):
         raw=json.loads(self.lease.read_text())
@@ -95,6 +113,9 @@ class BSA400Supervisor(TestCase):
                           return_value={"status":"verified"}) as gate:
             out=s._live_lease(self.root,self.lease,NOW)
         self.assertEqual(out["masterSha256"],"c"*64)
+        self.assertEqual(out["contractVerificationMode"],
+                         "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW")
+        self.assertFalse(out["remoteFreshnessVerifiedThisCycle"])
         gate.assert_called_once_with(
             self.root,s.MASTER,live_sha="c"*64,
             live_revision="2026-12-04T06:47:37.971Z")
@@ -135,6 +156,8 @@ class BSA400Supervisor(TestCase):
         self.assertEqual(twice["scientificAccepted"],89)
         self.assertEqual(out["openPRCount"],2)
         self.assertEqual(out["newAcademicAdmissions"],0)
+        self.assertFalse(out["sourceMutationAuthorizedByThisCycle"])
+        self.assertFalse(out["remoteFreshnessVerifiedThisCycle"])
         self.assertFalse(out["nextCreativeCodeWorkerStarted"])
         self.assertEqual(tests.call_count,4)
         self.assertEqual(ver.call_count,2)

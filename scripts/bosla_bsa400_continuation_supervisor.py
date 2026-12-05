@@ -1,8 +1,10 @@
 """BSA400: explicitly reauthorized, bounded no-Codex BOSLA continuation.
 
-An interactive ChatGPT session may supply a time-bounded attestation from a
-LIVE authenticated Drive read. This native controller cannot itself query the
-user's connected Google Drive account, and MUST stop when that lease expires.
+An interactive ChatGPT session supplies a previously authenticated master
+revision. The native READ-ONLY controller may continue checking that pinned
+revision after its 24-hour freshness window; it must never describe that
+older pin as a fresh remote read. Any new source mutation still requires a
+new live-Google-Drive authenticated development bootstrap.
 It runs only deterministic reviewed checks; it never authors novel physics,
 calls AI providers, runs Codex, signs new academic tasks, or publishes content.
 """
@@ -134,14 +136,20 @@ def _live_lease(root: Path, path: Path, now: datetime) -> dict:
     except (ValueError, KeyError, TypeError) as exc:
         raise Hold("BSA400_LIVE_DRIVE_LEASE_INVALID_TIME") from exc
     if (issued.tzinfo is None or expiry.tzinfo is None
-            or not issued <= now < expiry
+            or expiry <= issued
             or expiry - issued > timedelta(hours=24)
             or issued > now + timedelta(minutes=2)):
-        raise Hold("BSA400_LIVE_DRIVE_LEASE_EXPIRED_OR_FUTURE")
+        raise Hold("BSA401_INVALID_ATTESTATION_WINDOW_OR_FUTURE")
+    # BSA401: no artificial midnight/24h halt for strictly READ-ONLY cycles.
+    # This verifies exact bytes against the separately code-reviewed master
+    # source pin; it does not claim to contact the remote Drive account.
     governor.validate_master(root, MASTER,
                              live_sha=body["masterSha256"],
                              live_revision=body["masterRevision"])
-    return body
+    return {**body, "contractVerificationMode": (
+        "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW" if now < expiry else
+        "OFFLINE_PINNED_MASTER_READ_ONLY_NOT_REMOTE_FRESH"
+    ), "remoteFreshnessVerifiedThisCycle": False}
 
 def _run_safe_check(root: Path, script: str) -> dict:
     path = root / "scripts" / script
@@ -252,7 +260,11 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
             "newAcademicAdmissions": 0, "publicationAuthorized": False,
             "codexAllowed": False, "newProviderCalls": 0,
             "ownerTaskName": author["taskName"],
-            "leaseExpiresUtc": authenticated["validUntilUtc"],
+            "historicalAttestationWindowEndsUtc": authenticated["validUntilUtc"],
+            "contractVerificationMode": authenticated.get(
+                "contractVerificationMode", "ATTESTED_PIN_UNVERIFIED_TEST_MODE"),
+            "remoteFreshnessVerifiedThisCycle": False,
+            "sourceMutationAuthorizedByThisCycle": False,
             "independentLanes": lanes, "isolatedBlockers": blocked,
             "academicEvidenceHeadIsNotCurrentMain": True,
         })
