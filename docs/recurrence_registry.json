@@ -17833,6 +17833,57 @@
       ],
       "lastValidatedDate": "2026-12-05",
       "nextAction": "After exact-head hosted PR/push CI and guarded merge into protected main, refresh clean Dell executor and independently reopen original 90/429 signed source task. Then author and sign the remaining original Interactive09 matching-label tasks 91/92 with the same strict source, physics, trilingual, CI and independent admission rules; do not count repeat controller cycles as new acceptance."
+    },
+    {
+      "id": "BSA-20261205-405",
+      "class": "source-verified-scientific-target1-target2-ready-but-without-signed-admission-and-next-task-dispatch",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261205-402",
+        "BSA-20261205-404",
+        "BSA-20261204-400"
+      ],
+      "differenceFromLinkedIncident": "BSA402 established 90/429 genuinely accepted source-bound tasks but its existing producer had two more original-Serway source-verified English-Malay-Chinese matching target meanings with no admission mechanism. BSA400 continued correctly auditing without creating their signed academic receipts, because no separately authorized general creative-code-worker exists. BSA405 implements two independent sequential source/V36/registry/predecessor/HMAC-gated admission and readback functions, so technical code can move to the next tangible signed task only after real source checks and CI. Until independent signer and main verification, incident stays ACTIVE.",
+      "regressions": [
+        {
+          "path": "tests/test_bsa405_original_serway_remaining_targets.py",
+          "kind": "python",
+          "marker": "test_first_remaining_proof_has_exactly_91_and_338_pending"
+        },
+        {
+          "path": "tests/test_bsa405_original_serway_remaining_targets.py",
+          "kind": "python",
+          "marker": "test_second_remaining_proof_follows_genuine_91_receipt_only"
+        },
+        {
+          "path": "tests/test_bsa405_original_serway_remaining_targets.py",
+          "kind": "python",
+          "marker": "test_forged_or_incomplete_previous_90_or_91_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa405_original_serway_remaining_targets.py",
+          "kind": "python",
+          "marker": "test_wrong_target_meaning_or_source_link_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa405_original_serway_remaining_targets.py",
+          "kind": "python",
+          "marker": "test_missing_or_corrupt_private_source_refuses_unverified_admission"
+        },
+        {
+          "path": "tests/test_bsa405_original_serway_remaining_targets.py",
+          "kind": "python",
+          "marker": "test_cli_fails_closed_without_live_contract_and_current_head_ci"
+        },
+        {
+          "path": "tests/test_bsa405_original_serway_remaining_targets.py",
+          "kind": "python",
+          "marker": "test_both_new_stages_are_descending_and_distinct"
+        }
+      ],
+      "lastValidatedDate": "2026-12-05",
+      "nextAction": "After reviewed exact-head GitHub push and PR CI, reproduce original source in a new owner-private authenticated V36 on that exact branch head, then independently sign target1 (91/429) and target2 (92/429) sequentially, verify source receipt and separate signed frontier readback, merge tested code into protected main and refresh Dell native verifier. Keep general unattended non-Codex creative authoring as an explicit not-yet-configured blocker rather than claiming scheduler creates new source code."
     }
   ]
 }
