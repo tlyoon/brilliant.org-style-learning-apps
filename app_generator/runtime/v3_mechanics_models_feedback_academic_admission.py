@@ -68,7 +68,13 @@ def _source(*,private:Path,ready:dict,historical:bool)->tuple:
     _,_,_,pdf,candidate=_bound_inputs(private,ready,allow_historical=historical)
     source=independently_prove_original_mechanics_feedback(
         source_pdf=pdf,candidate_path=candidate)
-    if (source.get("status")!=
+    # Bind 96-99 to the exact three previously source-grounded item task IDs;
+    # checking only the four NEW IDs could accept a forged 95th predecessor.
+    source={**source,"sourceItemTaskIds":[
+        item["taskId"] for item in items["tasks"]]}
+    if (len(source["sourceItemTaskIds"])!=3
+            or len(set(source["sourceItemTaskIds"]))!=3
+            or source.get("status")!=
             "BSA408_FOUR_ORIGINAL_SERWAY_TRILINGUAL_SCIENCE_PROOFS_NOT_ADMITTED"
             or source.get("taskCount")!=4
             or source.get("academicAcceptanceAdvanced") is not False
@@ -111,6 +117,7 @@ def _body(*,index:int,ready:dict,previous:dict,source:tuple)->dict:
     prior=previous["acceptedAcademicTaskIds"]
     task=full["tasks"][index]
     if (len(prior)!=cfg["count"]-1 or len(set(prior))!=len(prior)
+            or prior[92:95]!=full["sourceItemTaskIds"]
             or prior[95:95+index]!=[
                 row["taskId"] for row in full["tasks"][:index]]
             or task["taskId"] in prior

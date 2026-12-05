@@ -218,15 +218,17 @@ class BSA400Supervisor(TestCase):
 
 class BSA400ActualScienceStages(TestCase):
     def test_89_and_88_registered_in_descending_independent_stage_order(self):
-        self.assertEqual([row[0] for row in stages.STAGES[:9]],[95,94,93,92,91,90,89,88,87])
-        self.assertEqual(stages.STAGES[0][3],"verify_item2")
-        self.assertEqual(stages.STAGES[1][3],"verify_item1")
-        self.assertEqual(stages.STAGES[2][3],"verify_item0")
-        self.assertEqual(stages.STAGES[3][3],"verify_target2")
-        self.assertEqual(stages.STAGES[4][3],"verify_target1")
-        self.assertEqual(stages.STAGES[5][3],"verify_target0")
-        self.assertEqual(stages.STAGES[6][3],"verify_hint1")
-        self.assertEqual(stages.STAGES[7][3],"verify_hint0")
+        self.assertEqual([row[0] for row in stages.STAGES[:13]],[99,98,97,96,95,94,93,92,91,90,89,88,87])
+        self.assertEqual([r[3] for r in stages.STAGES[:4]],
+                         ["verify_feedback3","verify_feedback2","verify_feedback1","verify_feedback0"])
+        self.assertEqual(stages.STAGES[4][3],"verify_item2")
+        self.assertEqual(stages.STAGES[5][3],"verify_item1")
+        self.assertEqual(stages.STAGES[6][3],"verify_item0")
+        self.assertEqual(stages.STAGES[7][3],"verify_target2")
+        self.assertEqual(stages.STAGES[8][3],"verify_target1")
+        self.assertEqual(stages.STAGES[9][3],"verify_target0")
+        self.assertEqual(stages.STAGES[10][3],"verify_hint1")
+        self.assertEqual(stages.STAGES[11][3],"verify_hint0")
         self.assertNotEqual(hints._FRONTIER_HINT0,hints._FRONTIER_HINT1)
 
     def test_missing_89_readback_falls_back_to_existing_signed_88(self):
