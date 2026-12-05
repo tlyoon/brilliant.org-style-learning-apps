@@ -1,3 +1,5 @@
+> Historical BSA400 design superseded for READ-ONLY operation by BSA401 (5 December): the 24h cutoff is no longer a hard stop. See [BSA401](BOSLA_BSA401_READONLY_PIN_CONTINUATION_20261205.md). Source mutation still requires fresh live Drive verification.
+
 # BSA400 — authorized Dell-115 no-Codex BOSLA continuation
 
 **Owner authorization:** On 4 December 2026, after BSA399 merged, the owner ordered: “Proceed to do as recommended.” The recommendation was to restart BOSLA development on Dell-115 from the latest GitHub main and activate a reliable long-horizon controller. This narrowly supersedes the previous halt on installing a new BOSLA scheduler, **only for** the new `BoslaBSA400-NoCodex-Dell115` controller. The legacy Yoga6/Codex and old Dell-115 schedulers remain retired.
