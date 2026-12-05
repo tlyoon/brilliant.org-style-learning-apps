@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA408-original-serway-feedback-meaning-96-99",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "After real BSA406 native non-scheduled original Serway 95/429 signed science, four canonical original Interactive09 feedback and answerLogic complete trilingual meaning/complete scientific meaning tasks lack distinct independently signed HMAC academic admissions.",
+  "rootCause": "Previous bounded source producer and signed frontier stopped at item2=95. Feedback and answerLogic are longer EN/MS/ZH science surfaces requiring independently authored original Serway Newtonian physical claims and signed sequential 96/97/98/99 proof receipts. A local negative test exposed insufficient explicit source matching of the three earlier 93-95 predecessor task IDs; permanently fixed.",
+  "fixesBlocker": false,
+  "reviewStatus": "SOURCE_GROUNDED_FOUR_NEW_TASKS_PROVED_WITH_LOCAL_ADVERSE_TESTS_PENDING_TWO_EXACT_HOSTED_CI_AND_REAL_SIGNED_ADMISSION",
+  "registryIncidentId": "BSA-20261205-408",
+  "tests": [
+    "tests/test_bsa408_original_feedback_science.py",
+    "tests/test_bsa408_feedback_academic_admission.py",
+    "tests/test_bsa408_unscheduled_driver.py",
+    "tests/test_bsa406_science_items_and_continuation.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa408_original_feedback_science.py",
+    "tests/test_bsa408_feedback_academic_admission.py",
+    "tests/test_bsa408_unscheduled_driver.py"
+  ],
+  "scienceCountBefore": 95,
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenV20Sha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "canonicalTasks": [
+    "43cd6356024ade0c546cab3c69968f51bdd95702e2a68e8789aa7cb8d1a82a1f",
+    "24c8a4e3e860b25d0328ac1bb185484177ee3b0eb598373af9b1e3346eba8b96",
+    "0c3451fd57eef20eeef78b14710269a9b66674dcde6bffe32b5557b55994566a",
+    "38d73231bafc48572970c8594d56032b60198e84c69d1faba6bd9a84ac760bc5"
+  ],
+  "targetSignedAcceptanceCount": 99,
+  "academicAcceptanceAdvancedByThisCommit": 0,
+  "requiresSourceVerified93To95PredecessorIds": true,
+  "requiresExactHeadHostedCIGreen": true,
+  "requiresCurrentOriginalSourceV36": true,
+  "requiresIndependentHMACReceipts": true,
+  "fullAcademicActivityPASS": 0,
+  "noNewChatGPTScheduledTask": true,
+  "unscheduledNoCodexNativeDriver": "scripts/bosla_bsa408_unscheduled_driver.py",
+  "noNewWindowsScheduledTask": true,
+  "noCodex": true,
+  "newProviderCalls": 0,
+  "coursePublicationAuthorized": false
+}

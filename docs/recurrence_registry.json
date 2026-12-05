@@ -17983,6 +17983,72 @@
       ],
       "lastValidatedDate": "2026-12-05",
       "nextAction": "After private fixture and latest-head red-CI fail-closed regression pass, repush BSA406 reviewed branch, get both exact-head GitHub CI green, then re-launch no-schedule process for true current-head V36, independently signed original-Serway 93/94/95, protected-main merge and clean Dell owner refresh. Do NOT claim the previous RED CI was passed or automatically revised before a new commit."
+    },
+    {
+      "id": "BSA-20261205-408",
+      "class": "next-four-original-serway-feedback-answerlogic-science-producers-and-ordered-academic-signers",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261205-406",
+        "BSA-20261205-407",
+        "BSA-20261205-404"
+      ],
+      "differenceFromLinkedIncident": "After a real UNSCHEDULED native source-bound scientific run signed and independently reverified original Serway tasks 93,94,95 to 95/429 and reviewed PR253 merged to protected main 9c0fc9, the next canonical original Interactive09 obligations are feedback and answerLogic in EN/MS/ZH each with separate translation equivalence and complete physics meaning. BSA408 authors independent original PDF/V20/429-task source science with rational Newton SI vector/scalar countermodels, a separate ordered 96-99 source/V36/registry/95-to-98 signed immutable receipt chain, and a CI-authenticated finite CLI. A hostile test uncovered the need to bind the exact prior three signed item task IDs (93-95), not only the unique previous-list length; remedied in source selector. General creative coding remains unavailable because isolated ChatGPT Chrome profile did not show an authenticated composer, and user forbade new scheduled tasks. No new acceptance >95 until genuine owner receipts.",
+      "regressions": [
+        {
+          "path": "tests/test_bsa408_original_feedback_science.py",
+          "kind": "python",
+          "marker": "test_genuine_selected_pdf_frozen_v20_4_canonical_tasks_no_acceptance"
+        },
+        {
+          "path": "tests/test_bsa408_original_feedback_science.py",
+          "kind": "python",
+          "marker": "test_adversarial_wrong_force_momentum_energy_or_locale_fails"
+        },
+        {
+          "path": "tests/test_bsa408_feedback_academic_admission.py",
+          "kind": "python",
+          "marker": "test_all_four_sequential_unique_task_counts_and_immutable_json"
+        },
+        {
+          "path": "tests/test_bsa408_feedback_academic_admission.py",
+          "kind": "python",
+          "marker": "test_wrong_95_to_98_predecessor_reuse_and_drift_rejected"
+        },
+        {
+          "path": "tests/test_bsa408_feedback_academic_admission.py",
+          "kind": "python",
+          "marker": "test_corrupt_signed_frontier_cannot_be_overwritten"
+        },
+        {
+          "path": "tests/test_bsa408_feedback_academic_admission.py",
+          "kind": "python",
+          "marker": "test_cli_denies_missing_live_master_reviewed_head_or_ci"
+        },
+        {
+          "path": "tests/test_bsa408_feedback_academic_admission.py",
+          "kind": "python",
+          "marker": "test_cli_dispatches_four_actual_different_accepted_tasks"
+        },
+        {
+          "path": "tests/test_bsa408_unscheduled_driver.py",
+          "kind": "python",
+          "marker": "test_genuine_bounded_four_task_process_orders_verification_and_merge"
+        },
+        {
+          "path": "tests/test_bsa408_unscheduled_driver.py",
+          "kind": "python",
+          "marker": "test_changed_or_unverified_master_stops_before_any_source_mutation"
+        },
+        {
+          "path": "tests/test_bsa408_unscheduled_driver.py",
+          "kind": "python",
+          "marker": "test_no_windows_or_chatgpt_scheduled_tasks_or_provider_apis"
+        }
+      ],
+      "lastValidatedDate": "2026-12-05",
+      "nextAction": "After two independently green exact-head hosted PR/push CI, run the bounded original selected Serway source-free V36 on this CLEAN new feature head, independently reopen genuine signed 95-task predecessor chain, sign one at a time 96 to 99 with separate owner-private HMAC receipts and verify all four, guarded-merge reviewed PR to GitHub protected main, refresh clean owner Dell and independently read back 99/429. No new schedules, Codex, paid providers, alternate PDF or student publication; general creative AI author still a separate unresolved authentication/permission issue."
     }
   ]
 }
