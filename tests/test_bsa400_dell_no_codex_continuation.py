@@ -218,9 +218,10 @@ class BSA400Supervisor(TestCase):
 
 class BSA400ActualScienceStages(TestCase):
     def test_89_and_88_registered_in_descending_independent_stage_order(self):
-        self.assertEqual([row[0] for row in stages.STAGES[:3]],[89,88,87])
-        self.assertEqual(stages.STAGES[0][3],"verify_hint1")
-        self.assertEqual(stages.STAGES[1][3],"verify_hint0")
+        self.assertEqual([row[0] for row in stages.STAGES[:4]],[90,89,88,87])
+        self.assertEqual(stages.STAGES[0][3],"verify_target0")
+        self.assertEqual(stages.STAGES[1][3],"verify_hint1")
+        self.assertEqual(stages.STAGES[2][3],"verify_hint0")
         self.assertNotEqual(hints._FRONTIER_HINT0,hints._FRONTIER_HINT1)
 
     def test_missing_89_readback_falls_back_to_existing_signed_88(self):
