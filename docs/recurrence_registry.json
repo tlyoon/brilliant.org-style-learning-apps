@@ -17742,6 +17742,11 @@
         "BSA-20261205-401"
       ],
       "differenceFromLinkedIncident": "BSA400/401 only reliably recheck existing 89 signed academic tasks; no next original-source-grounded scientific proof author exists. BSA402 introduces three real canonical Interactive09 EN/MS/ZH matching target semantic proofs grounded in the exact selected Serway PDF and exact rational vector/scalar SI model, plus separate CI-V36-linked potential 90th signed admission. The source science and tests pass, but scientific advancement remains ACTIVE and not claimed until independent owner-private receipt and readback pass.",
+      "regressions": [
+        {"path": "tests/test_bsa402_mechanics_targets_meaning.py", "kind": "python", "marker": "test_all_three_trilingual_labels_refer_to_distinct_si_quantities"},
+        {"path": "tests/test_bsa402_mechanics_targets_meaning.py", "kind": "python", "marker": "test_mistranslated_force_momentum_or_energy_label_fails"},
+        {"path": "tests/test_bsa402_academic_target0_admission.py", "kind": "python", "marker": "test_missing_inconsistent_or_duplicate_predecessor_blocks_signature"}
+      ],
       "nextAction": "After exact-head hosted PR/push CI, run the existing portable original-source V36 on the same code head, verify signed BSA274 registry and old 89 proof receipts, admit only the new canonical target0 task and independently read back 90/429. If successful, verify protected GitHub main merge and Dell refreshed source audit. No Codex, new paid provider, alternative source PDF or student publication."
     },
     {
@@ -17776,6 +17781,11 @@
           "path": "tests/test_bsa396_portable_five_gates.py",
           "kind": "python",
           "marker": "test_real_contract_v9_pin_and_project_host_portability"
+        },
+        {
+          "path": "tests/test_bsa394_dell_universal_restart.py",
+          "kind": "python",
+          "marker": "test_future_cross_session_handoffs_cannot_shadow_historical_dell_contract"
         }
       ],
       "lastValidatedDate": "2026-12-05",

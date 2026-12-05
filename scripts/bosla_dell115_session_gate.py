@@ -82,7 +82,13 @@ def verify_contract(root: Path) -> dict[str, Any]:
     for p in (Path("AGENTS.md"), CHECKPOINT, REGISTRY, LEDGER, NORMAL_RECOVERY):
         _verified_file(root/p, max_bytes=3_000_000)
     readme = (root/"AGENTS.md").read_text(encoding="utf8")
-    if "BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md" not in "\n".join(readme.splitlines()[:8]):
+    # BSA403: archived Dell-only authority must remain independently
+    # verifiable even after newer global/portable handoffs prepend notes.
+    # This historic verifier is NOT a current Dell-only development gate.
+    anchors = [line for line in readme.splitlines()
+               if line.startswith("- BSA394 4 DEC:")
+               and "docs/BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md" in line]
+    if len(anchors) != 1:
         raise ContractStop("BSA394_CONTRACT_NOT_MANDATORY_AT_ENTRY")
     return {
         "status":"BSA394_AUTHENTIC_UNIVERSAL_CONTRACT_VERIFIED",
