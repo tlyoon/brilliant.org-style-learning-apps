@@ -76,6 +76,15 @@ class BSA408SignedFeedbackAcademicProofs(TestCase):
                 {**body,"integritySha256":"5"*64}
             )["cumulativeAcademicTasksAccepted"],96+i)
 
+    def test_ci_review_manifest_is_valid_on_actual_repository(self):
+        from scripts import bosla_portable_review_gate as review
+        root=Path(__file__).resolve().parents[1]
+        reviewed=review.validate_review_manifest(
+            root,"docs/code_pr_manifests/BSA408-original-Serway-feedback-meaning-96-99.json")
+        self.assertEqual(reviewed["status"],"BSA396_REVIEW_MANIFEST_VERIFIED")
+        self.assertEqual(reviewed["changeId"],
+                         "BSA408-original-serway-feedback-meaning-96-99")
+
     def test_four_next_source_stages_are_descending_independent_proof_only(self):
         self.assertEqual([x[0] for x in stages.STAGES[:6]],[99,98,97,96,95,94])
         self.assertEqual([x[3] for x in stages.STAGES[:4]],[
