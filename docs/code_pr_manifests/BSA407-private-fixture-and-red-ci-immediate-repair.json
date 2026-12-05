@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA407-private-fixture-and-red-ci-immediate-repair",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "Initial BSA406 PR253 full Ubuntu GitHub CI failed 1 of 3303 tests with FileNotFoundError for Dell-owner PRIVATE frozen V20 in a negative translation mutation fixture, while earlier native CI gate treated both RED and PENDING as same unsatisfied status and would wait until timeout.",
+  "rootCause": "The adverse mutation test incorrectly opened the private owner's original frozen candidate, unavailable by design on hosted Linux CI. The owner-side original proof test is already skip-gated when private source absent. Native CI poller only used older BSA396 binary green/not-green check.",
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261205-407",
+  "tests": [
+    "tests/test_bsa406_science_items_and_continuation.py",
+    "tests/test_bsa406_unscheduled_worker_contract.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa406_science_items_and_continuation.py",
+    "tests/test_bsa406_unscheduled_worker_contract.py"
+  ],
+  "originalHostedFailedRunId": 47525883015,
+  "originalHost": "ubuntu",
+  "originalFailure": "test_wrong_language_scalar_vector_or_swapped_matching_is_denied -> FileNotFoundError /home/runner/BoslaDevelopment/private/V20_FROZEN_CANDIDATE_LOCAL_TEST_ONLY.json",
+  "newNativeRedCIDetection": "_fail_closed_if_red_hosted_ci",
+  "latestExactGitHubRedEventFailsImmediately": true,
+  "pendingExactGitHubEventMayRetry": true,
+  "wrongOrUnknownCIFailsClosed": true,
+  "privateSourceRequiredForRealProofNotHostedUnitFixture": true,
+  "realSourceStillExactlyPinned": true,
+  "academicAcceptedClaimedByThisRepair": 0,
+  "noNewScheduledTask": true,
+  "oldWindowsTaskUnchanged": true,
+  "noCodex": true,
+  "newProviderCalls": 0,
+  "publicationAuthorized": false
+}
