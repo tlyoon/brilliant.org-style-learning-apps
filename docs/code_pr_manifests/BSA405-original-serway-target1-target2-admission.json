@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA405-original-serway-target1-target2-admission",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "After original Serway 90/429 signed acceptance, valid target1 and target2 independent trilingual meaning proofs were already source-grounded but lacked per-task signed admission; the read-only controller repeatedly reverified old 90 without code authoring.",
+  "rootCause": "The BSA400 no-Codex deterministic scheduler is a verification/recovery audit, not a creative coding model. Genuine source-bound matching target1 and target2 receipt/frontier evidence modules had never been authored and integrated.",
+  "fixesBlocker": false,
+  "reviewStatus": "NEW_ORIGINAL_SOURCE_TARGET1_TARGET2_ADMISSION_CODE_AUTHORED_SIGNED_ACCEPTANCE_PENDING_EXACT_CI_V36",
+  "registryIncidentId": "BSA-20261205-405",
+  "tests": [
+    "tests/test_bsa405_original_serway_remaining_targets.py",
+    "tests/test_bsa402_academic_target0_admission.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_v140_mechanics_models_explanation_meaning.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa405_original_serway_remaining_targets.py"
+  ],
+  "scienceCountBefore": 90,
+  "scienceCountTarget1": 91,
+  "scienceCountTarget2": 92,
+  "scientificAcceptanceAdvancedByCodeCommit": false,
+  "fullAcademicActivityPASS": 0,
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenV20CandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "currentHeadV36AndBSA274RegistryRequired": true,
+  "exactHostedPushCIAndPRCIRequired": true,
+  "distinctSignedAcademicReceiptAndFrontierRequired": true,
+  "verified90Then91PredecessorRequired": true,
+  "unattendedCreativeWorkerConfigured": false,
+  "noCodex": true,
+  "paidProviderCallsAuthorized": 0,
+  "publicationAuthorized": false
+}
