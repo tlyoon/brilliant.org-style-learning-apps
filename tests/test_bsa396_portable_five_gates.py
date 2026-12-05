@@ -46,7 +46,7 @@ class PortableDevelopmentFiveGates(TestCase):
             p = self.root / name
             p.parent.mkdir(parents=True, exist_ok=True)
             if name == "AGENTS.md":
-                p.write_text("- BSA396 portable master bootstrap mandatory\n", encoding="utf-8")
+                p.write_text("- BSA396 4 DEC (LATEST OWNER SUPERSESSION): portable master bootstrap mandatory\n", encoding="utf-8")
             elif name.endswith("recurrence_registry.json"):
                 p.write_text('{"schemaVersion":1,"incidents":[]}', encoding="utf-8")
             else:
@@ -56,6 +56,21 @@ class PortableDevelopmentFiveGates(TestCase):
         result = g.validate_project_policy(ROOT, tool="chatgpt-web")
         self.assertFalse(result["hostRestricted"])
         self.assertEqual(result["status"], "BSA396_PORTABLE_PROJECT_POLICY_AUTHORIZED")
+
+    def test_future_new_handoffs_cannot_shadow_original_live_master_authority(self):
+        agents=self.root/"AGENTS.md"
+        valid=agents.read_text(encoding="utf8")
+        # BSA403: more than five new recovery milestones must not stall bootstrap.
+        newest="".join(f"- BSA{450+i} RECENT NEW AUTHORIZED HANDOFF\n" for i in range(25))
+        agents.write_text(newest+valid,encoding="utf8")
+        self.assertEqual(g.validate_project_policy(self.root)["status"],
+                         "BSA396_PORTABLE_PROJECT_POLICY_AUTHORIZED")
+        agents.write_text(newest+"Old history mentions BSA396 without exact anchor\n",encoding="utf8")
+        with self.assertRaisesRegex(g.GateStop,"NEW_SESSION_ENTRY_NOT_DOCUMENTED"):
+            g.validate_project_policy(self.root)
+        agents.write_text(newest+valid+valid,encoding="utf8")
+        with self.assertRaisesRegex(g.GateStop,"NEW_SESSION_ENTRY_NOT_DOCUMENTED"):
+            g.validate_project_policy(self.root)
 
     def test_no_machine_name_lock_across_dell_hp_yoga_and_unknown(self):
         for host in ("Dell-115", "hp", "Yoga6", "UNKNOWN-LAPTOP"):

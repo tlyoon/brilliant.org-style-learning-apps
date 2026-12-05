@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA402-original-serway-target-meaning",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "Despite BSA399 signed 89/429 and BSA400/BSA401 running robust deterministic checks, no original-Serway independent proof producer or signed admission existed for the remaining Interactive09 matching target labels; repeated audits cannot advance academic tasks.",
+  "rootCause": "The last accepted original Serway proof covered Interactive09 hints/1. Remaining canonical matching-target translation meaning tasks required independently authored EN/MS/ZH and Newtonian source-grounded countermodels, plus fresh CI-V36-linked receipt admission.",
+  "fixesBlocker": false,
+  "reviewStatus": "NEW_SCIENCE_PRODUCER_IMPLEMENTED_SIGNED_ADMISSION_PENDING_EXACT_CI_AND_V36",
+  "registryIncidentId": "BSA-20261205-402",
+  "tests": [
+    "tests/test_bsa402_mechanics_targets_meaning.py",
+    "tests/test_bsa402_academic_target0_admission.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_v140_mechanics_models_explanation_meaning.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa402_mechanics_targets_meaning.py",
+    "tests/test_bsa402_academic_target0_admission.py"
+  ],
+  "originalSerwaySha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "originalFrozenV20Sha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "previousSignedAcademicCount": 89,
+  "newCanonicalCandidateTasksProvenButUnsigned": 3,
+  "newFirstTargetCanonicalTaskId": "8ff9b260dda832e5cd0bf7c5b4af089d37dc0bde3b40d734647fffee3a2260b4",
+  "exactHeadPreviousSignedV36Required": true,
+  "exactHeadBothGitHubCIPushAndPRRequired": true,
+  "academicProofAcceptedNotClaimedUntilSigned": true,
+  "sourceProvingModule": "app_generator/validation/section91_mechanics_models_targets_meaning_proof.py",
+  "signedOwnerAdmissionModule": "app_generator/runtime/v3_mechanics_models_targets_meaning_academic_admission.py",
+  "gatedAdmissionCli": "scripts/bosla_bsa402_target0_admission.py",
+  "scienceCountReadbackStage": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+  "noCodex": true,
+  "noProviderCalls": true,
+  "noPublicCoursePublication": true,
+  "fullAcademicActivityPASS": 0
+}

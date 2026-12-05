@@ -37,7 +37,7 @@ SOURCE = Path("G:/My Drive/Serway/Serway_8_14/9/9.1/source.pdf")
 CANDIDATE = Path.home() / "BoslaDevelopment" / "private" / "V20_FROZEN_CANDIDATE_LOCAL_TEST_ONLY.json"
 SOURCE_SHA = "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50"
 CANDIDATE_SHA = "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38"
-_STATUS = "BSA400_VERIFIED_89_SOURCE_TASKS_NEXT_CREATIVE_PROOF_NOT_AVAILABLE"
+_STATUS = "BSA400_SIGNED_ORIGINAL_SOURCE_TASKS_REVERIFIED_NO_CREATIVE_WORKER"
 
 class Hold(RuntimeError):
     """A scoped, accurate block; never a synthetic scientific pass."""

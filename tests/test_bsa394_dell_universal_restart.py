@@ -20,7 +20,7 @@ class DellOnlyUniversalContractTests(unittest.TestCase):
         (self.root/"docs").mkdir()
         (self.root/"config").mkdir()
         (self.root/"AGENTS.md").write_text(
-            "- BSA394 mandatory docs/BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md\n",
+            "- BSA394 4 DEC: MANDATORY docs/BOSLA_UNIVERSAL_DEVELOPMENT_CONTRACT_v8.md\n",
             encoding="utf8")
         for p in (g.CHECKPOINT,g.REGISTRY,g.LEDGER,g.NORMAL_RECOVERY):
             (self.root/p).write_text("test source\n",encoding="utf8")
@@ -45,6 +45,19 @@ class DellOnlyUniversalContractTests(unittest.TestCase):
 
     def test_signed_contract_fixture_valid(self):
         self.assertEqual(g.verify_contract(self.root)["contractSha256"],self.pin["sha256"])
+
+    def test_future_cross_session_handoffs_cannot_shadow_historical_dell_contract(self):
+        path=self.root/"AGENTS.md"
+        historical=path.read_text(encoding="utf8")
+        newer="".join(f"- BSA{450+i} CURRENT AUTHORIZED NOTE\n" for i in range(30))
+        path.write_text(newer+historical,encoding="utf8")
+        self.assertEqual(g.verify_contract(self.root)["contractVersion"],"8.0")
+        path.write_text(newer+"BSA394 mentioned without approved authority\n",encoding="utf8")
+        with self.assertRaisesRegex(g.ContractStop,"CONTRACT_NOT_MANDATORY"):
+            g.verify_contract(self.root)
+        path.write_text(newer+historical+historical,encoding="utf8")
+        with self.assertRaisesRegex(g.ContractStop,"CONTRACT_NOT_MANDATORY"):
+            g.verify_contract(self.root)
 
     def test_unpinned_contract_change_fails_closed(self):
         (self.root/g.CONTRACT).write_bytes(b"changed science authority\n")
