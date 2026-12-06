@@ -18707,6 +18707,60 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "Merge exact-head reviewed source-first A106 independent physics/trilingual proof after push+PR CI. Reopen original instructor PDF and HMAC signed 105 academic predecessor on Dell, verify this new science module against original answerLogic task, then separately reviewed academic admission may sign true 106/429. Do not falsely count proof module as signed acceptance. Dispatch A107 automatically once independent A106 receipt integrated. No Codex, paid API, new schedule or student release."
+    },
+    {
+      "id": "BSA-20261207-421",
+      "class": "original-pdf-science-proof-produced-but-next-hmac-academic-admission-not-dispatched",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261206-418",
+        "BSA-20261207-419",
+        "BSA-20261207-420"
+      ],
+      "differenceFromLinkedIncident": "BSA420 independently proved original Serway A106 scalar/vector answerLogic from authentic instructor PDF, frozen candidate and EN/MS/ZH scientific clauses and merged via reviewed PR #266; the source proof was intentionally UNADMITTED and academic count remained 105/429. There was no automatic reviewed A106 HMAC admission and signed next-task queue replenishment. This makes a successful source-proof milestone a new terminal point despite the universal contract CONTINUE rule.",
+      "handler": "app_generator/runtime/v3_classification_answer_logic_full_science_academic_admission.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_classification_answer_logic_full_science_academic_admission.py",
+        "triggerMarker": "def admit_answer_logic_academic_science(",
+        "remedyMarker": "BSA421_GENUINE_NEW_A106_RECEIPT_VERIFICATION_FAILED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa421_original_answer_logic_admission.py",
+            "marker": "exact_hosted_ci("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa421_signed_a106_original_pdf_admission.py",
+          "kind": "python",
+          "marker": "test_previous_105_signature_must_be_independently_verifiable"
+        },
+        {
+          "path": "tests/test_bsa421_signed_a106_original_pdf_admission.py",
+          "kind": "python",
+          "marker": "test_source_crosschecks_signed_v36_row_and_original_candidate"
+        },
+        {
+          "path": "tests/test_bsa421_signed_a106_original_pdf_admission.py",
+          "kind": "python",
+          "marker": "test_wrong_or_self_signed_science_proof_is_refused"
+        },
+        {
+          "path": "tests/test_bsa421_signed_a106_original_pdf_admission.py",
+          "kind": "python",
+          "marker": "test_empty_owner_directory_refuses_sign_without_writing_receipt"
+        },
+        {
+          "path": "tests/test_bsa421_signed_a106_original_pdf_admission.py",
+          "kind": "python",
+          "marker": "test_frontier_binds_one_genuine_new_task_and_no_publication"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After reviewed exact-head push+PR CI, invoke BSA421 protected HMAC admission on genuine original instructor PDF and canonical A106, verify readback 106 signed and 323 still open, merge signer into GitHub protected main and refresh trusted owner. Then automatically verify updated next unsigned A107 queue and advance its code/science proof. Do not falsely credit 106 until actual receipt verified; no new scheduled task, Codex, paid API or student publishing."
     }
   ]
 }
