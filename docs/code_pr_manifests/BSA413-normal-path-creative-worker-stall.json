@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA413-normal-path-creative-worker-stall",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "failureMode": "The 15-minute BSA400 controller returned success and no blockers at signed A105 with zero new admission and no creative author; the next task was not executed.",
+  "rootCause": "Existing source-free periodic verifier was never wired to a novel non-Codex code-development worker and did not classify zero academic gain as an architectural failure.",
+  "registryIncidentId": "BSA-20261206-413",
+  "runtimePath": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "remedyPath": "app_generator/runtime/v3_autonomous_development_stall_recovery.py",
+  "normalRuntimeAutomaticallyInvokesHandler": true,
+  "tests": [
+    "tests/test_bsa413_normal_path_stall_recovery.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa413_normal_path_stall_recovery.py"
+  ],
+  "originalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "scienceBefore": 105,
+  "scienceAfterPatchOnly": 105,
+  "fullAcademicActivityPASS": 0,
+  "actualNonCodexAuthorStarted": false,
+  "protectedMainCIRequired": true,
+  "newScheduledTasksCreated": false,
+  "prohibitedCodexUsed": false,
+  "paidProviderCalls": 0,
+  "publicationAuthorized": false,
+  "reviewStatus": "OPEN_ARCHITECTURAL_WORKER_MISSING_NOT_PERMANENTLY_RESOLVED"
+}

@@ -24,6 +24,9 @@ import tempfile
 from app_generator.runtime import v3_incremental_signed_science_progress as science
 from app_generator.runtime.v3_long_horizon_development import read_long_horizon_development
 from scripts import bosla_portable_development_governor as governor
+from app_generator.runtime import v3_autonomous_development_stall_recovery as stall
+from scripts.bosla_bsa411_unsigned_science_preflight import independently_reopen_latest_signed_stage
+from app_generator.runtime.v3_verified_unsigned_science_selector import select_original_serway_unsigned_tasks
 from scripts.bosla_portable_sourcefree_v36 import _hash_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -250,12 +253,62 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
             active["completedStages"].append("INDEPENDENT_ALL_OPEN_PRS_AUDITED")
         except (OSError, ValueError, governor.GateStop) as exc:
             blocked.append({"lane": "githubPRInventory", "errorClass": type(exc).__name__})
-        # No non-Codex model author has been configured; do not fake A90.
+        # BSA413: an idle audit is a *blocked development transition*, not
+        # evidence that an autonomous proof-author has started. Reuse the
+        # checked BSA411 canonical signed-ID subtraction in this normal path.
+        progress = stall.evaluate_continuation(
+            previous=previous, verified_count=active["scientificAccepted"],
+            current_main=git["localSha"],
+            academic_evidence_verified="scienceEvidence" in active,
+            author_configured=author["automaticNovelCodeAuthorAvailable"],
+        )
+        selected = None
+        if progress.get("architecturalBlocker"):
+            reviewed = governor.lookup_registered_repair(root, stall.INCIDENT)
+            if not any(item["handler"] ==
+                       "app_generator/runtime/v3_autonomous_development_stall_recovery.py"
+                       for item in reviewed["matched"]):
+                raise Hold("BSA413_NORMAL_PATH_REPAIR_REGISTRY_MISSING")
+            progress["reviewedRemedyLocated"] = True
+            blocked.append({"lane": "nextScientificProofAuthor",
+                            "errorClass": stall.SIGNATURE})
+            cached = previous.get("nextVerifiedUnsignedTask")
+            if (isinstance(cached, dict)
+                    and previous.get("workFingerprint") ==
+                    progress["workFingerprint"]):
+                selected = cached
+            elif "scienceEvidence" in active:
+                try:
+                    independently = independently_reopen_latest_signed_stage(private)
+                    if (independently["verifiedCount"] != active["scientificAccepted"]
+                            or independently["sourceHead"] !=
+                            active["scienceEvidence"]["academicProofHead"]):
+                        raise ValueError("BSA413_SIGNED_SELECTION_FRONTIER_CHANGED")
+                    queue = select_original_serway_unsigned_tasks(
+                        source_pdf=SOURCE, candidate_path=CANDIDATE,
+                        verified_stage=independently["stage"],
+                        current_head=independently["sourceHead"])
+                    if (queue["signedAcademicCount"] != active["scientificAccepted"]
+                            or queue["sourceSha256"] != SOURCE_SHA
+                            or not queue["firstEligible"]):
+                        raise ValueError("BSA413_UNSIGNED_QUEUE_NOT_PROVEN")
+                    selected = queue["firstEligible"][0]
+                    progress["signedTaskExclusionExecuted"] = True
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    blocked.append({"lane": "independentNextProofSelection",
+                                    "errorClass": type(exc).__name__})
+                    progress["signedTaskExclusionExecuted"] = False
         active.update({
-            "status": _STATUS if not blocked else "BSA400_INDEPENDENT_LANES_QUARANTINED",
+            "status": (progress["status"] if progress.get("architecturalBlocker") and
+                       len(blocked) == 1 else
+                       _STATUS if not blocked else "BSA400_INDEPENDENT_LANES_QUARANTINED"),
             "completedUtc": datetime.now(timezone.utc).isoformat(),
             "nextTask": "AUTHOR_AND_INDEPENDENTLY_ADMIT_NEXT_SERWAY_SCIENCE_PROOF",
-            "nextCreativeCodeWorkerStarted": False,
+            "nextCreativeCodeWorkerStarted": progress["workerStarted"],
+            "autonomousDevelopmentRecovery": progress,
+            "noScienceGainCycles": progress["noScienceGainCycles"],
+            "workFingerprint": progress.get("workFingerprint"),
+            "nextVerifiedUnsignedTask": selected,
             "nextDeterministicExecution": "SCHEDULED_15_MINUTE_RECHECK",
             "newAcademicAdmissions": 0, "publicationAuthorized": False,
             "codexAllowed": False, "newProviderCalls": 0,

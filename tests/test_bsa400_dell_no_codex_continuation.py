@@ -146,12 +146,25 @@ class BSA400Supervisor(TestCase):
              patch.object(s.governor,"git_reconcile",return_value=ready),\
              patch.object(s,"_reverify_science",return_value=proof) as ver,\
              patch.object(s,"_run_safe_check",side_effect=check) as tests,\
-             patch.object(s.governor,"audit_open_prs",return_value=[{},{}]):
+             patch.object(s.governor,"audit_open_prs",return_value=[{},{}]),\
+             patch.object(s.governor,"lookup_registered_repair",return_value={
+                 "matched":[{"handler":"app_generator/runtime/v3_autonomous_development_stall_recovery.py"}]
+             }),\
+             patch.object(s,"independently_reopen_latest_signed_stage",return_value={
+                 "verifiedCount":89,"sourceHead":OWNER,"stage":{"status":"signed"}}),\
+             patch.object(s,"select_original_serway_unsigned_tasks",return_value={
+                 "signedAcademicCount":89,"sourceSha256":s.SOURCE_SHA,
+                 "firstEligible":[{"taskId":"e"*64,"kind":"COMPLETE_SCIENTIFIC_MEANING"}]
+             }):
             out=s.run_once(root=self.root,private=self.private,lease=self.lease,
                            state_dir=self.state,now=NOW)
             twice=s.run_once(root=self.root,private=self.private,lease=self.lease,
                              state_dir=self.state,now=NOW+timedelta(minutes=15))
-        self.assertEqual(out["status"],s._STATUS)
+        self.assertEqual(out["status"],"BSA413_UNRESOLVED_CREATIVE_WORKER_ABSENT")
+        self.assertEqual(out["nextVerifiedUnsignedTask"]["taskId"],"e"*64)
+        self.assertEqual(twice["noScienceGainCycles"],1)
+        self.assertFalse(twice["nextCreativeCodeWorkerStarted"])
+        self.assertIn(s.stall.SIGNATURE,{b["errorClass"] for b in out["isolatedBlockers"]})
         self.assertEqual(out["scientificAccepted"],89)
         self.assertEqual(twice["scientificAccepted"],89)
         self.assertEqual(out["openPRCount"],2)

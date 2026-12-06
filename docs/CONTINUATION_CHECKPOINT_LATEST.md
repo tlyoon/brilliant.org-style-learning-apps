@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261206-412 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261206-413 | ACTIVE
+
+> BSA413 (6 Dec normal-path author absence, still ACTIVE): A105 was genuinely owner-signed and PR258 merged protected main ba9d4ed. BSA400 previously reported a successful read-only tick at 105/429, even though no non-Codex creative source-proof worker was started. New registered BSA413 module is called from normal BSA400 verification, identifies zero-gain author absence, audits the historical BSA384/BSA385/BSA394/BSA411/BSA412 families, independently selects next unsigned source task, and reports an unresolved blocker rather than success. No model/code worker is yet installed; no new science admitted, no scheduler/provider/Codex or public publication. Source-grounded live Dell test and exact GitHub CI/protected integration are required before claiming the detection repair is deployed. See docs/BOSLA_BSA413_NORMAL_PATH_AUTHOR_STALL_20261206.md.
 
 > BSA412 (6 Dec genuinely unsigned classification accessibility science): after live BSA411 signed-ID subtraction, original Serway Interactive01 scalar/vector accessibilityText COMPLETE_SCIENTIFIC_MEANING task c6b4d5ec... is NOT already among 104 HMAC accepted. Dell independently source-proved precise EN/MS/ZH quantity/class labels and Newton momentum/velocity vs mass/energy rational vector/scalar controls, genuine signed tenth V36 row. Isolated new A105 signer and current-head guarded CLI require original V36+signed registry, HMAC A104 predecessor, exactly two hosted CI green, independent original proof and current Git head. New candidate remains UNADMITTED; scientific count 104/429; 325 pending, 0/90 full activity PASS, no Codex, new scheduler, paid model or course publication. See docs/BOSLA_BSA412_CLASSIFICATION_ACCESSIBILITY_A105_20261206.md.
 
