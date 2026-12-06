@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA421-reviewed-original-serway-a106-independent-academic-admission",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-421",
+  "failureMode": "After original Serway A106 source-first science proof merged via PR266, HMAC academic highwater remained 105 with no separately reviewed 106 signer or next-task dispatch.",
+  "rootCause": "Model-output-independent source proof has a deliberately unadmitted status and needed a protected independent academic signature transition, rather than stopping after science proof and PR integration.",
+  "handler": "app_generator/runtime/v3_classification_answer_logic_full_science_academic_admission.py",
+  "normalEntrypoint": "scripts/bosla_bsa421_original_answer_logic_admission.py",
+  "tests": [
+    "tests/test_bsa421_signed_a106_original_pdf_admission.py",
+    "tests/test_bsa420_original_answer_logic_full_science.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa421_signed_a106_original_pdf_admission.py"
+  ],
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "candidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "taskId": "35d9035522ab533f4159777bb684c6ace52ddc71fc7d6b61b8ddea0840b66383",
+  "surfaceSha256": "793a4fbcb15ba2c4a61046b7f8c49a01f9f9b7163a0e2d76f2d6184392f77358",
+  "realA105HMACPredecessorChecked": true,
+  "realA106V36SourceReviewPreviewPassed": true,
+  "actualReceiptWrittenYet": false,
+  "scientificCountBefore": 105,
+  "scientificCountAfterCodeOnly": 105,
+  "reviewedCIRequiredForAdmit": true,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidModelApi": true,
+  "noStudentRelease": true,
+  "post106A107AutoDispatchStillOpen": true
+}
