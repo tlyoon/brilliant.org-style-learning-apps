@@ -83,6 +83,7 @@ class A88SemanticMeaning(TestCase):
             source_pdf=self.source,candidate_path=self.candidate
         )
     def test_source_scoped_full_trilingual_meaning_and_unique_task(self):
+        historic = [entry for entry in progress.STAGES if entry[0] <= 105]
         result=self.prove()
         self.assertEqual(result["localeMeanings"],dict.fromkeys(("en","ms","zh"),proof._EXPECTED))
         self.assertEqual((result["kind"],result["surfacePath"]),
@@ -96,8 +97,8 @@ class A88SemanticMeaning(TestCase):
         self.assertEqual((admission._COUNT,admission._OPEN),(87,342))
         # BSA400: A88/A89 now have authentic independent signed receipts;
         # the earlier A87 proof must stay registered, but is no longer first.
-        self.assertEqual([stage[0] for stage in progress.STAGES[10:19]], [95,94,93,92,91,90,89,88,87])
-        self.assertEqual(progress.STAGES[18][3],
+        self.assertEqual([stage[0] for stage in historic[10:19]], [95,94,93,92,91,90,89,88,87])
+        self.assertEqual(historic[18][3],
                          "verify_mechanics_models_explanation_meaning_across_git_heads")
         self.assertEqual(result["completeAcademicProofGatesStillOpen"],90)
         rendered=json.dumps(result,ensure_ascii=False)

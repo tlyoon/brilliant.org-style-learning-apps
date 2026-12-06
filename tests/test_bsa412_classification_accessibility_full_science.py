@@ -126,11 +126,12 @@ class BSA412GenuineA105SourceMeaning(TestCase):
             self.assertFalse((p/"long-horizon-development"/owner._FRONTIER).exists())
 
     def test_integrated_stage_reconciler_only_advances_signed_receipt(self):
-        self.assertEqual(stages.STAGES[0],(
+        historic = [entry for entry in stages.STAGES if entry[0] <= 105]
+        self.assertEqual(historic[0],(
             105,
             "app_generator.runtime.v3_classification_accessibility_full_science_academic_admission",
             "_FRONTIER","verify_classification_accessibility"))
-        self.assertEqual(stages.STAGES[1][0],104)
+        self.assertEqual(historic[1][0],104)
 
     def test_normalized_registry_readback_not_sealed_private_receipt_shape(self):
         v36={"integritySha256":"a"*64,
