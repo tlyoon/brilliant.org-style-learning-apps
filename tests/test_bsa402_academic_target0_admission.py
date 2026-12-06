@@ -144,10 +144,10 @@ class Target0SignedAcademicGate(TestCase):
             self.assertEqual(file.read_text(encoding="utf8"),"corrupt receipt")
 
     def test_full_progress_registry_requires_new_ninety_verified_stage(self):
-        self.assertEqual(stages.STAGES[9][0],90)
-        self.assertEqual(stages.STAGES[9][3],"verify_target0")
-        self.assertEqual(stages.STAGES[10][0],89)
-        self.assertEqual(stages.STAGES[11][0],88)
+        self.assertEqual(stages.STAGES[11][0],90)
+        self.assertEqual(stages.STAGES[11][3],"verify_target0")
+        self.assertEqual(stages.STAGES[12][0],89)
+        self.assertEqual(stages.STAGES[13][0],88)
 
     def test_cli_must_be_previously_ci_gated_and_live_master_authenticated(self):
         with patch.object(cli.g,"bootstrap",side_effect=cli.g.GateStop(
