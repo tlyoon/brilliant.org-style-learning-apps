@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA422-validate-workflow-latest-ci-rerun-consistency",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-422",
+  "failureMode": "CI integration checks any stale prior green run for an exact commit and push/PR event, ignoring latest failed/canceled/pending workflow attempt; unrelated workflows can masquerade as main validate.",
+  "rootCause": "exact_hosted_ci premerge/admission logic did not filter to validate.yml and did not compare numeric GitHub run IDs for latest status before signing or protected merging.",
+  "handler": "scripts/bosla_portable_main_integrator.py",
+  "normalEntrypoint": "scripts/bosla_portable_main_integrator.py",
+  "tests": [
+    "tests/test_bsa422_latest_hosted_ci_consistency.py",
+    "tests/test_bsa396_portable_five_gates.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa422_latest_hosted_ci_consistency.py"
+  ],
+  "actualCurrentPR267PushRun": 47674936669,
+  "actualCurrentPR267PullRequestRun": 47715704365,
+  "actualCIConflictObserved": false,
+  "staleGreenLogicRiskReproduced": true,
+  "liveProtectedA106SignedCount": 106,
+  "originalA106ReceiptSha256": "0f683ae3c4623428647803d2d8806386d55bbc887e9c6a2b97eb3e3421bcb0ed",
+  "pr267MergedMain": "e0224cc2a656dedf3da22f57b16d3ae6dda24adc",
+  "signingHeadPreserved": "3cc09150fe8f356ae519f0229d95ea883ae8dca5",
+  "longHorizonNextA107Dispatched": false,
+  "noCodex": true,
+  "noNewScheduledTasks": true,
+  "noPaidAPI": true,
+  "noStudentPublication": true
+}

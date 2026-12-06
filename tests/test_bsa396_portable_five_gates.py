@@ -218,11 +218,15 @@ class PortableDevelopmentFiveGates(TestCase):
                              "BSA396_MAIN_PROTECTION_VERIFIED")
 
     def test_exact_head_ci_requires_both_separate_events(self):
-        ok=[{"headSha":"a"*40,"event":event,"status":"completed","conclusion":"success"}
-            for event in ("push","pull_request")]
-        with patch.object(g,"_gh_json",return_value=ok):
-            self.assertEqual(integrate.exact_hosted_ci(self.root,"branch","a"*40)
-                             ["status"],"BSA396_EXACT_TWO_CI_GREEN")
+        ok=[{"headSha":"a"*40,"event":event,"status":"completed",
+             "conclusion":"success","databaseId":i+100,
+             "workflowName":"Validate repository"}
+            for i,event in enumerate(("push","pull_request"))]
+        with patch.object(g,"_gh_json",return_value=ok) as source:
+            result=integrate.exact_hosted_ci(self.root,"branch","a"*40)
+            self.assertEqual(result["status"],"BSA396_EXACT_TWO_CI_GREEN")
+            self.assertEqual(result["runIds"],{"push":100,"pull_request":101})
+            self.assertIn("validate.yml",source.call_args.args[1])
         for bad in (ok[:1], [dict(ok[0], headSha="b"*40),ok[1]],
                     [dict(ok[0],conclusion="failure"),ok[1]]):
             with self.subTest(bad=bad),patch.object(g,"_gh_json",return_value=bad):
