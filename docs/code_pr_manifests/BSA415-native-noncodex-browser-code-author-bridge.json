@@ -1,6 +1,8 @@
 {
   "schemaVersion": 1,
   "changeId": "BSA415-native-noncodex-browser-code-author-bridge",
+  "failureMode": "Finite BSA384/385 proof dispatch and read-only BSA400 verification never invoked an authenticated model code author, producing 210 historical no-gain cycles and indefinite holds after A105.",
+  "rootCause": "The source-science owner had no native non-Codex browser code-writing backend, durable once-only Send/reply reconciliation or independently verified same-worker next-task transition.",
   "mainIntegrationRequired": true,
   "reviewedSourceBoundaries": true,
   "fixesBlocker": false,
