@@ -19,6 +19,7 @@ import time
 from app_generator.runtime.v3_noncodex_browser_adapter import NonCodexChromeBrowser
 from app_generator.runtime.v3_noncodex_existing_chrome_uia import ExistingChromeUIABrowser
 from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
+from app_generator.runtime import v3_noncodex_browser_format_repair as format_repair
 from app_generator.runtime.v3_verified_unsigned_science_selector import (
     select_original_serway_unsigned_tasks,
 )
@@ -238,11 +239,41 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                 protocol._atomic_json(state / STATUS_FILE, outcome)
                 if not loop:
                     return outcome
-                if outcome["status"] == "BSA417_COMPLETED_MODEL_REPLY_REJECTED":
-                    # The model responded but produced invalid source JSON.
-                    # This is an explicit non-retryable format/development
-                    # blocker, NOT a missing reply or reason to re-Send A106.
-                    return outcome
+                # BSA419 eliminates the historical terminal-on-rejection
+                # branch: a malformed model answer is a CONTINUE event to
+                # a new, separately journaled repair, not a whole-run stop.
+                original_record = None
+                if outcome["status"] in (
+                    "BSA417_COMPLETED_MODEL_REPLY_REJECTED",
+                    "BSA415_PREVIOUS_PROPOSAL_REVIEW_REQUIRED"):
+                    prior_for_task=protocol.original_unfinished_attempt(
+                        state,job)
+                    if prior_for_task is not None:
+                        original_record=protocol._read_json(
+                            protocol.attempt_path(state,prior_for_task))
+                if (original_record is not None and
+                        original_record.get("status")=="MODEL_REPLY_REJECTED"):
+                    # BSA419: repair the REAL prior response in its original
+                    # authenticated Chrome conversation. Do not stop on a
+                    # known bad JSON answer or resend the original A106.
+                    try:
+                        repair_outcome=format_repair.drive_repair_cycle(
+                            state=state,current=job,browser=browser,
+                            source_repo=root,send=send)
+                    except (protocol.AuthorHold, OSError, ValueError) as exc:
+                        repair_outcome=_basic_result(
+                            "BSA419_AUTONOMOUS_FORMAT_REPAIR_HELD",job,
+                            errorCode=str(exc)[:170],workerStarted=False)
+                    repair_outcome.update(
+                        executedAtUtc=datetime.now(timezone.utc).isoformat(),
+                        cycle=count,loopMode=loop)
+                    protocol._atomic_json(state / STATUS_FILE,repair_outcome)
+                    if repair_outcome["status"] in (
+                        "BSA419_REPAIR_OUTCOME_UNCERTAIN",
+                        "BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED"):
+                        sleeper(max(10,min(sleep_seconds,3600)))
+                        continue
+                    return repair_outcome
                 if outcome["status"] in (
                     "BSA415_MODEL_PROPOSAL_QUARANTINED",
                     "BSA415_PREVIOUS_PROPOSAL_REVIEW_REQUIRED"):

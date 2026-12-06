@@ -82,6 +82,55 @@ class ExistingChromeUIABrowser:
             raise protocol.AuthorHold("BSA416_BROWSER_ORIGIN_CHANGED")
         return url
 
+    def ensure_original_repair_conversation(self, target: str)->bool:
+        """Restore only the automation-owned 1-tab Chrome from safe landing.
+
+        A dedicated Chrome tab can unexpectedly return to chatgpt.com after a
+        browser refresh. Never navigate from a different conversation, other
+        site, active generation, or a nonempty user draft.
+        """
+        self.attach()
+        if (not isinstance(target,str) or not target.startswith(
+                "https://chatgpt.com/g/"+PROJECT+"/c/") or len(target)>350):
+            raise protocol.AuthorHold("BSA419_UNTRUSTED_REPAIR_NAVIGATION_TARGET")
+        bar=[e for e in self._items("Edit") if
+             "OmniboxViewViews" in (e.element_info.class_name or "")]
+        if len(bar)!=1:
+            raise protocol.AuthorHold("BSA419_NO_EXACT_BROWSER_ADDRESS_BAR")
+        raw=bar[0].window_text().strip()
+        current=raw if raw.startswith("https://") else "https://"+raw
+        if current==target:
+            return False
+        allowed={
+            "https://chatgpt.com",
+            "https://chatgpt.com/",
+            "https://chatgpt.com/g/"+PROJECT,
+            "https://chatgpt.com/g/"+PROJECT+"/project",
+        }
+        if current not in allowed:
+            raise protocol.AuthorHold("BSA419_NO_NAVIGATION_FROM_UNRELATED_CHAT")
+        buttons=[x.window_text().strip() for x in self._items("Button")]
+        if ("Open profile menu" not in buttons
+                or any(x.lower() in ("log in","sign in","stop generating")
+                       for x in buttons)):
+            raise protocol.AuthorHold("BSA419_EXISTING_ACCOUNT_NOT_SAFE_TO_NAVIGATE")
+        composer=self._composer()
+        if composer.window_text().strip():
+            raise protocol.AuthorHold("BSA419_UNSENT_USER_DRAFT_MUST_BE_PRESERVED")
+        try:
+            from pywinauto.keyboard import send_keys
+            bar[0].set_focus()
+            bar[0].set_edit_text(target)
+            send_keys("{ENTER}")
+            self._sleeper(2)
+        except Exception as exc:
+            raise protocol.AuthorHold("BSA419_REPAIR_NAVIGATION_FAILED") from exc
+        if self._url()!=target:
+            raise protocol.AuthorHold("BSA419_REPAIR_TARGET_NOT_CONFIRMED")
+        if not self._auth().authenticated:
+            raise protocol.AuthorHold("BSA419_RESTORED_BROWSER_NOT_AUTHENTICATED")
+        return True
+
     def _project_is_current(self)->bool:
         url=self._url()
         return url.startswith(PROJECT_URL+"/") or url==PROJECT_URL
@@ -138,11 +187,19 @@ class ExistingChromeUIABrowser:
             auth=self._auth()
         return auth
 
-    def prepare_send(self, job_identity: str, prompt: str)->None:
+    def prepare_send(self, job_identity: str, prompt: str,
+                     *, continue_url: str | None = None)->None:
         self.attach()
         if not self._auth().authenticated:
             raise protocol.AuthorHold("BSA416_AUTHENTICATION_OR_PROJECT_CHANGED")
-        if "/c/" in self._url() and self._current_job!=job_identity:
+        if continue_url is not None:
+            # A format repair must continue EXACTLY the old A106 conversation.
+            # Never append to any other private ChatGPT conversation.
+            if (not continue_url.startswith(
+                    "https://chatgpt.com/g/"+PROJECT+"/c/")
+                    or self._url()!=continue_url):
+                raise protocol.AuthorHold("BSA419_REPAIR_CONVERSATION_NOT_ORIGINAL")
+        elif "/c/" in self._url() and self._current_job!=job_identity:
             self._new_project_chat()
         if (not isinstance(prompt,str)
                 or not 10<len(prompt.encode("utf8"))<12_000):
@@ -242,6 +299,36 @@ class ExistingChromeUIABrowser:
         # than inaccurately called an ambiguous or still-running Send.
         return raw
 
+    def candidate_format_repair(self)->str | None:
+        """Return ONLY a completed follow-up model format repair in same tab.
+
+        The previous model reply cannot satisfy the BOSLA_FILE_BEGIN sentinel,
+        so an immediate post-click read cannot falsely finalize an old response.
+        """
+        self.attach()
+        if not self._project_is_current():
+            raise protocol.AuthorHold("BSA419_REPAIR_UNTRUSTED_BROWSER_PROJECT")
+        buttons=[b.window_text().strip().lower() for b in self._items("Button")]
+        if any(x in ("stop generating","stop response","stop") for x in buttons):
+            return None
+        texts=[e.window_text() for e in self._items("Text")]
+        bounds=[i for i,value in enumerate(texts)
+                if value.strip()=="ChatGPT said:"]
+        if not bounds:
+            return None
+        start=bounds[-1]+1
+        markers={"Latest response","Response complete"}
+        stops=[i for i,value in enumerate(texts[start:],start=start)
+               if value.strip() in markers]
+        if not stops:
+            return None
+        reply="".join(texts[start:stops[0]]).strip()
+        if (not 50<len(reply.encode("utf8"))<=125_000
+                or not reply.startswith("BOSLA_FILE_BEGIN ")
+                or not reply.rstrip().endswith("BOSLA_FILE_END")):
+            return None
+        return reply
+
     def reconcile(self, job_identity: str)->tuple[str | None,str | None]:
         self.attach()
         if not re.fullmatch(r"[0-9a-f]{64}",job_identity):
@@ -251,7 +338,8 @@ class ExistingChromeUIABrowser:
         return self._candidate_reply(),self._url()
 
     def send_once(self,job_identity: str,prompt: str, *,
-                  journal_written: bool,wait_seconds: int=45
+                  journal_written: bool,wait_seconds: int=45,
+                  reply_kind: str = "json"
                   )->tuple[str | None,str | None]:
         if not journal_written:
             raise protocol.AuthorHold("BSA416_NO_DURABLE_SEND_INTENT")
@@ -268,9 +356,12 @@ class ExistingChromeUIABrowser:
         except Exception as exc:
             self._prepared=None
             raise protocol.AuthorHold("BSA416_AMBIGUOUS_CLICK_DO_NOT_RETRY") from exc
+        if reply_kind not in ("json","format_repair"):
+            raise protocol.AuthorHold("BSA419_UNKNOWN_RESPONSE_PROTOCOL")
         end=self._monotonic()+max(0,min(wait_seconds,180))
         while self._monotonic()<end:
-            reply=self._candidate_reply()
+            reply=(self._candidate_reply() if reply_kind=="json"
+                   else self.candidate_format_repair())
             if reply is not None:
                 return reply,self._url()
             self._sleeper(2)
