@@ -25,6 +25,13 @@ from app_generator.validation.section91_formal_physics import (
 # an EN/MS/ZH second-law derivation. It is a source-review hold, not a fix.
 _QUARANTINE = {
     ("act-int-09-mechanics-models-match", "prerequisiteRecovery/prompt"),
+    # BSA424: genuine ORIGINAL instructor Serway §9.1 p.212 expressly
+    # requires two EQUAL-MASS particles for cancellation at equal and
+    # opposite speeds. Frozen V20 A107 explanation omits equal mass in
+    # English, Malay AND Chinese, so unequal masses give net momentum.
+    # Keep canonical task unsigned/review-required while other eligible
+    # source-grounded tasks continue. Do NOT alter frozen input silently.
+    ("act-int-01-scalar-vs-vector-class", "explanation"),
 }
 _ORDER = {
     "COMPLETE_SCIENTIFIC_MEANING": 0,

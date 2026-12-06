@@ -18881,6 +18881,60 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After independent source/HMAC 106 check passes on genuine Dell original instructor source, pass exact push+PR GitHub CI, guarded protected merge, and refresh owner. Then run normal BSA411 signed-source queue and BSA415 existing signed-in Chrome source author against first genuinely unsigned A107, without re-sending signed A106. Full creative proof/sign/PR/next-task chain remains unproven until actual A107 accepted."
+    },
+    {
+      "id": "BSA-20261207-424",
+      "class": "a107-original-serway-equal-mass-prerequisite-missing-in-trilingual-frozen-explanation",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-419",
+        "BSA-20261207-420",
+        "BSA-20261207-421",
+        "BSA-20261207-423"
+      ],
+      "differenceFromLinkedIncident": "With genuine original Serway instructor PDF HMAC proof 106/429 accepted, next canonical unsigned A107 explanation in EN/MS/ZH states equal opposite speed alone cancels momentum. The genuine textbook p.212 explicitly requires two equal-MASS particles. Exact rational m1=1kg,m2=2kg and velocities +-3m/s yields net momentum -3kgm/s, not zero. The frozen original A107 explanation omits equal mass in all three languages. Scientific truth review must hold this task, not sign it or block all other eligible tasks.",
+      "handler": "app_generator/validation/section91_classification_explanation_mass_qualifier_hold.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/section91_classification_explanation_mass_qualifier_hold.py",
+        "triggerMarker": "def original_source_a107_explanation_hold(",
+        "remedyMarker": "BSA424_A107_ORIGINAL_SOURCE_EQUAL_MASS_CONTRADICTION_HOLD",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_verified_unsigned_science_selector.py",
+            "marker": "(\"act-int-01-scalar-vs-vector-class\", \"explanation\")"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa424_original_a107_equal_mass_source_hold.py",
+          "kind": "python",
+          "marker": "test_frozen_original_all_three_languages_omit_equal_mass"
+        },
+        {
+          "path": "tests/test_bsa424_original_a107_equal_mass_source_hold.py",
+          "kind": "python",
+          "marker": "test_physics_counterexample_unequal_mass_equal_opposite_speed"
+        },
+        {
+          "path": "tests/test_bsa424_original_a107_equal_mass_source_hold.py",
+          "kind": "python",
+          "marker": "test_fixing_equal_mass_in_any_language_invalidates_old_hold"
+        },
+        {
+          "path": "tests/test_bsa424_original_a107_equal_mass_source_hold.py",
+          "kind": "python",
+          "marker": "test_full_original_pdf_source_evidence_if_authorized_present"
+        },
+        {
+          "path": "tests/test_bsa424_original_a107_equal_mass_source_hold.py",
+          "kind": "python",
+          "marker": "test_signed_106_queue_excludes_flawed_107_but_keeps_it_pending"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "Protect unsigned A107 by independent original instructor PDF trilingual correction hold; keep original immutable frozen candidate. Via reviewed PR and CI install source selector quarantine for A107 while leaving it pending, then dispatch other next eligible unsigned task with predecessor genuine 106, avoiding whole-pipeline stall. Do not fake A107 acceptance, no Codex, API, new scheduled tasks or student publication."
     }
   ]
 }

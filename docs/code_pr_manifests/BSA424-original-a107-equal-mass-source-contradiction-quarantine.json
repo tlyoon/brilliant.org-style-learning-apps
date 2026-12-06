@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA424-original-a107-equal-mass-source-contradiction-quarantine",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-424",
+  "failureMode": "Unsigned Serway A107 original frozen scalar/vector explanation states equal opposite speeds guarantee zero momentum, but original instructor PDF explicitly requires equal masses. All three language fields omit equal-mass.",
+  "rootCause": "Scientific meaning is unsound when object masses differ; frozen answer lacks source premise, so blindly admitting next 107 would sign incorrect academic evidence or block entire development cycle.",
+  "handler": "app_generator/validation/section91_classification_explanation_mass_qualifier_hold.py",
+  "normalEntrypoint": "app_generator/runtime/v3_verified_unsigned_science_selector.py",
+  "tests": [
+    "tests/test_bsa424_original_a107_equal_mass_source_hold.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa424_original_a107_equal_mass_source_hold.py"
+  ],
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "candidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "canonicalTaskId": "d036085bb07f86eccc232514859807ee585c9e9c77a8aaadcf668fc2f0dc65b3",
+  "frozenSurfaceSha256": "c309c70f2f696503bdefede80a4f3bc14b518a41a40ee430ecc0087acf9de480",
+  "signedPredecessorCount": 106,
+  "sourceContradictionVerifiedOnDell": true,
+  "equalMassRequired": true,
+  "allThreeLanguagesMissingCondition": true,
+  "exactUnequalMassMomentumKgMs": -3,
+  "independentPhysicsNegativeWitness": true,
+  "academicCountAfterCodeOnly": 106,
+  "academic107Signed": false,
+  "onlyA107Quarantined": true,
+  "otherEligibleSourceTasksRemain": true,
+  "noCodex": true,
+  "noNewScheduledTasks": true,
+  "noPaidModelAPI": true,
+  "noStudentPublishing": true
+}
