@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA415-native-noncodex-browser-code-author-bridge",
+  "failureMode": "Finite BSA384/385 proof dispatch and read-only BSA400 verification never invoked an authenticated model code author, producing 210 historical no-gain cycles and indefinite holds after A105.",
+  "rootCause": "The source-science owner had no native non-Codex browser code-writing backend, durable once-only Send/reply reconciliation or independently verified same-worker next-task transition.",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "registryIncidentId": "BSA-20261206-415",
+  "runtimeEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "protocol": "app_generator/runtime/v3_noncodex_browser_science_worker.py",
+  "browserAdapter": "app_generator/runtime/v3_noncodex_browser_adapter.py",
+  "scientificHighwaterBefore": 105,
+  "scientificHighwaterAfterPatchOnly": 105,
+  "fullAcademicActivityPASS": 0,
+  "newCodeAuthorWorkflow": true,
+  "actualAuthenticatedUIModelReplyCaptured": false,
+  "actualAcademicA106Admission": false,
+  "unattendedA107LaunchVerified": false,
+  "canonicalNextUnsignedA106": "35d9035522ab533f4159777bb684c6ace52ddc71fc7d6b61b8ddea0840b66383",
+  "originalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenV20Sha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "original105SignedReceiptReverifiedOnDell": true,
+  "tests": [
+    "tests/test_bsa415_noncodex_browser_author.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa415_noncodex_browser_author.py"
+  ],
+  "sourceProposalIsolation": "QUARANTINED_UNTRUSTED_CODE_ONLY",
+  "existingBSA400TaskUnmodified": true,
+  "newScheduledTasksCreated": false,
+  "codexUsed": false,
+  "paidProviderCalls": 0,
+  "studentPublicationAuthorized": false,
+  "reviewStatus": "OPEN_UNTIL_REAL_AUTHENTICATED_MODEL_PROOF_SIGNED_A106_AND_SAME_RUN_A107"
+}

@@ -18363,6 +18363,64 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "Validate full real 1MB registry, normal BSA400 entry and crash atomic terminal readback; run Windows history/recovery tests and exact dual CI; guarded protected PR merge and owner refresh; verify owner 105/429 remains signed and next unsigned A106 selected, with absent creative author explicitly unresolved. Do not treat successful code integration as independent AI worker start. No new schedules, Codex, provider calls or publication."
+    },
+    {
+      "id": "BSA-20261206-415",
+      "class": "missing-unattended-noncodex-source-code-author-and-continuation",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-394",
+        "BSA-20261206-413",
+        "BSA-20261206-414"
+      ],
+      "differenceFromLinkedIncident": "BSA394 recorded 210 no-gain cycles. BSA413/414 can identify and preserve the absent-worker blocker, but cannot author source-grounded novel science. BSA415 adds the separate actual non-Codex ChatGPT-browser code-proposal worker with original Serway signed-queue re-verification, pre-Send enabled-control check, write-ahead ambiguity guard, quarantined proposal validation and same-process dispatch to next distinct task only after independent owner 105->106 signing and current protected main. Previous shared Dell Chrome showed a visible Log in control; its model reply was never confirmed.",
+      "handler": "scripts/bosla_bsa415_browser_noncodex_author.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa415_browser_noncodex_author.py",
+        "triggerMarker": "def _cycle(",
+        "remedyMarker": "BSA415_BROWSER_AUTH_REQUIRED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "browser.prepare_send(job.identity, prompt)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa415_noncodex_browser_author.py",
+          "kind": "python",
+          "marker": "test_unauthenticated_browser_never_writes_send_journal"
+        },
+        {
+          "path": "tests/test_bsa415_noncodex_browser_author.py",
+          "kind": "python",
+          "marker": "test_write_ahead_one_send_quarantine_and_no_execution"
+        },
+        {
+          "path": "tests/test_bsa415_noncodex_browser_author.py",
+          "kind": "python",
+          "marker": "test_missing_send_control_does_not_poison_write_ahead_journal"
+        },
+        {
+          "path": "tests/test_bsa415_noncodex_browser_author.py",
+          "kind": "python",
+          "marker": "test_crashed_or_ambiguous_send_is_never_replayed"
+        },
+        {
+          "path": "tests/test_bsa415_noncodex_browser_author.py",
+          "kind": "python",
+          "marker": "test_mutated_model_or_risky_code_cannot_be_staged"
+        },
+        {
+          "path": "tests/test_bsa415_noncodex_browser_author.py",
+          "kind": "python",
+          "marker": "test_independently_accepted_a106_dispatches_a107_without_new_prompt"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "Deploy native non-Codex browser worker to clean owner main after reviewed CI. Verify fresh live Drive contract and original signed 105/429 source, then establish authenticated isolated ChatGPT UI; only submit one bounded source-linked code proposal after browser auth and write-ahead journal, quarantine untrusted code, independently verify science and merge protected main before signed A106; automatically select A107 in same process. Keep incident ACTIVE until genuine A106->A107 author evidence, not merely mock tests or model claims. No new schedules, Codex, paid API or student release."
     }
   ]
 }
