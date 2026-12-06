@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA412-original-classification-accessibility-full-science-a105",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "failureMode": "Canonical Interactive01 accessibilityText full-scientific meaning requires separate original-source proof and genuine new A105 admission, not merely an existing V36 SHA or prior signed prompt science.",
+  "rootCause": "Canonical source-only review-required row provides a signed text hash but not the complete EN/MS/ZH four-label two-category physical meaning; current signed frontier stops at A104.",
+  "registryIncidentId": "BSA-20261206-412",
+  "tests": [
+    "tests/test_bsa412_classification_accessibility_full_science.py",
+    "tests/test_bsa412_guarded_science_cli.py",
+    "tests/test_bsa410_original_full_science_admission.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa412_classification_accessibility_full_science.py",
+    "tests/test_bsa412_guarded_science_cli.py"
+  ],
+  "actualSourceProofOnDell": "ORIGINAL_SERWAY_9_1_EN_MS_ZH_CLASSIFICATION_ACCESSIBILITY_SOURCE_PROVED_UNADMITTED",
+  "originalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "canonicalUnsignedTaskId": "c6b4d5ec8ae6a93561682cd446a831539e07881c166e2ac002f49beca56b4a63",
+  "academicAcceptancesCreatedByCodeCommit": 0,
+  "protectedMainAndBothCiRequired": true,
+  "newScheduledTasksCreated": false,
+  "codexAllowed": false,
+  "paidProviderCalls": 0,
+  "publicationAuthorized": false
+}

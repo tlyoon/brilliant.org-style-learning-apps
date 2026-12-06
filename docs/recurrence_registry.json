@@ -18217,6 +18217,42 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "Run authenticated read-only signed-task preflight before authoring next proof. Exclude all signed task IDs, quarantine exact original Newton law mismatch, select distinct genuinely pending source task, then independent science/Windows tests, hosted CI, guarded protected main integration, verified owner refresh and separate signed academic admission. Do not claim A105 from code alone."
+    },
+    {
+      "id": "BSA-20261206-412",
+      "class": "new-original-serway-interactive01-classification-accessibility-full-science",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261206-411",
+        "BSA-20261206-410"
+      ],
+      "differenceFromLinkedIncident": "BSA411 excluded three invalid A105-A107 proposed duplicate task IDs from the genuine signed 104 predecessor. BSA412 chooses a distinct currently unsigned canonical first classification Interactive01 accessibilityText COMPLETE_SCIENTIFIC_MEANING task rather than reusing trilingual prompt/hint science. This physical accessibility statement requires new exact EN/MS/ZH four-quantity vector/scalar meaning, original instructor Serway source, source-only V36 tenth-partition witness and genuine HMAC A105 signed owner frontier. The original code had no signed producer for this unsigned activity field.",
+      "handler": "scripts/bosla_bsa412_classification_accessibility_admission.py",
+      "regressions": [
+        {
+          "path": "tests/test_bsa412_classification_accessibility_full_science.py",
+          "kind": "python",
+          "marker": "test_wrong_translated_number_quantity_or_class_is_denied"
+        },
+        {
+          "path": "tests/test_bsa412_classification_accessibility_full_science.py",
+          "kind": "python",
+          "marker": "test_signed_duplicates_and_poisoned_source_never_admit"
+        },
+        {
+          "path": "tests/test_bsa412_guarded_science_cli.py",
+          "kind": "python",
+          "marker": "test_hosted_ci_failure_never_signs"
+        },
+        {
+          "path": "tests/test_bsa412_guarded_science_cli.py",
+          "kind": "python",
+          "marker": "test_without_exact_source_head_no_sign"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "After reviewed feature exact dual hosted CI, source-free signed V36 and HMAC registry at same source head, real signed 104 previous receipts, admit the distinct original Serway classification accessibility science A105 and reopen it independently; then guarded merge into protected main and Dell BSA400 source verification. No unverified acceptance, model, new scheduler or public publication."
     }
   ]
 }
