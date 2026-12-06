@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA418-noncodex-cross-merge-original-send-idempotence",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261206-418",
+  "failureMode": "After first true A106 ChatGPT Send, code-only protected Git merge changed job SHA and BSA415 failed to locate original Send journal for same signed-source unfinished science task.",
+  "rootCause": "BSA415 request journal identity is bound to all SourceBoundJob fields including mutable main commit; lookup has no academic science fingerprint index independent of maintenance Git merges.",
+  "tests": [
+    "tests/test_bsa418_same_science_task_across_main_merges.py",
+    "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa418_same_science_task_across_main_merges.py"
+  ],
+  "oldCodeMain": "edc4f5062c6348105dc572583aebf3daf6add9e1",
+  "currentMainBefore": "88542a89cfd0deda58571674facd0893950d0868",
+  "originalA106ReceiptId": "d1a1777f8b5f558cef2abe583dce46de42999d582305fa2f47114b7e4c374d96",
+  "canonicalA106TaskId": "35d9035522ab533f4159777bb684c6ace52ddc71fc7d6b61b8ddea0840b66383",
+  "realA106ResponseSHA": "c2fa8a7b00c0affa70a4cb3ec35d2c17c40cdebaa8f1c2ad07b6bdf15decfd2e",
+  "scienceBefore": 105,
+  "scienceAfterPatch": 105,
+  "noRepeatedModelSend": true,
+  "codeOnlyMergeDoesNotSignScience": true,
+  "noCodex": true,
+  "noPaidAPI": true,
+  "noNewScheduledTask": true,
+  "noLearnerPublication": true,
+  "fullLongHorizonUnattendedProofComplete": false
+}

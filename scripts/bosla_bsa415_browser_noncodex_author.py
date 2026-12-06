@@ -90,10 +90,15 @@ def _cycle(*, browser: NonCodexChromeBrowser,
            job: protocol.SourceBoundJob, surface: object,
            state: Path, source_repo: Path, send: bool) -> dict:
     """One idempotent task cycle; only active account proof permits one Send."""
-    attempt = protocol.attempt_path(state, job)
+    # BSA418: a Git maintenance merge changes job.base_head and its SHA
+    # identity WITHOUT changing the unsigned academic task. Resume the
+    # original Send under its original head; never create a second A106 Send.
+    prior_job = protocol.original_unfinished_attempt(state, job)
+    sent_job = prior_job or job
+    attempt = protocol.attempt_path(state, sent_job)
     if attempt.exists():
         existing = protocol._read_json(attempt)
-        if existing.get("jobIdentity") != job.identity:
+        if existing.get("jobIdentity") != sent_job.identity:
             raise protocol.AuthorHold("BSA415_PRIOR_ATTEMPT_DIFFERENT_TASK")
         status = existing.get("status")
         if status in ("PROPOSAL_QUARANTINED", "MODEL_REPLY_REJECTED"):
@@ -101,8 +106,8 @@ def _cycle(*, browser: NonCodexChromeBrowser,
                 "BSA415_PREVIOUS_PROPOSAL_REVIEW_REQUIRED", job,
                 journalStatus=status, workerStarted=False)
         # Never recreate or resubmit this exact task even after crash.
-        response, url = browser.reconcile(job.identity)
-        new = protocol.record_reply(state, job, response, source_repo, url)
+        response, url = browser.reconcile(sent_job.identity)
+        new = protocol.record_reply(state, sent_job, response, source_repo, url)
         return _basic_result(
             ("BSA415_MODEL_PROPOSAL_QUARANTINED" if
              new["status"] == "PROPOSAL_QUARANTINED" else
@@ -110,6 +115,8 @@ def _cycle(*, browser: NonCodexChromeBrowser,
              new["status"] == "MODEL_REPLY_REJECTED" else
              "BSA415_AMBIGUOUS_ONE_SEND_NO_REPLAY"),
             job, journalStatus=new["status"],
+            originalSendBaseHead=sent_job.base_head,
+            resumedAcrossCodeMerge=sent_job.base_head != job.base_head,
             replyConfirmed=new.get("replyConfirmed", False),
             workerStarted=False)
     auth = browser.check_ready(job.identity)

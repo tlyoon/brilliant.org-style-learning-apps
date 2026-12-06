@@ -18537,6 +18537,59 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "Reopen and reconcile existing first A106 browser request WITHOUT new Send using true last assistant UIA text fragments and exact 10427-byte SHA match; classify malformed JSON as MODEL_REPLY_REJECTED in private once-only journal, preserve original signed 105/429. Any reviewed format repair must be separately source/intent logged, guarded by own durable journal and independent original-PDF science tests/CI/merge. Do not equate model code response with academic progress."
+    },
+    {
+      "id": "BSA-20261206-418",
+      "class": "noncodex-browser-request-duplicate-risk-after-sourceonly-protected-git-merge",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-415",
+        "BSA-20261206-416",
+        "BSA-20261206-417"
+      ],
+      "differenceFromLinkedIncident": "An original A106 one-Send journal recorded signed science 105 with source PDF SHA and Git main edc4f50. After BSA417 protected merge advanced main to 88542a8 without any new signed science, the current code included the different main SHA in SourceBoundJob.identity and failed to find original Send journal. Real guarded owner --probe returned authenticated probe-only instead of completed malformed old response. This could cause duplicate live code requests after every maintenance merge, negating long-horizon continuation no-repeat guarantees.",
+      "handler": "app_generator/runtime/v3_noncodex_browser_science_worker.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_browser_science_worker.py",
+        "triggerMarker": "def original_unfinished_attempt(",
+        "remedyMarker": "BSA418_DUPLICATE_SOURCE_TASK_MODEL_SEND_HISTORY",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "protocol.original_unfinished_attempt(state, job)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa418_same_science_task_across_main_merges.py",
+          "kind": "python",
+          "marker": "test_real_105_a106_write_ahead_reopened_on_new_main_no_new_send"
+        },
+        {
+          "path": "tests/test_bsa418_same_science_task_across_main_merges.py",
+          "kind": "python",
+          "marker": "test_tampered_prior_model_journal_identity_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa418_same_science_task_across_main_merges.py",
+          "kind": "python",
+          "marker": "test_conflicting_same_task_different_science_source_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa418_same_science_task_across_main_merges.py",
+          "kind": "python",
+          "marker": "test_same_task_conflicting_duplicate_send_history_not_ignored"
+        },
+        {
+          "path": "tests/test_bsa418_same_science_task_across_main_merges.py",
+          "kind": "python",
+          "marker": "test_next_real_academic_admission_uses_new_task_not_old_journal"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "After exact dual CI and guarded protected main merge, rerun real owner original A106 Browser UIA reconciliation with signed 105 source and new main, reuse old immutable Send receipt across code-only head change, do not send again, independently classify malformed original answer as MODEL_REPLY_REJECTED. Continue reviewed format correction/science checks on distinct bounded request; keep A106 science unsigned until proof."
     }
   ]
 }
