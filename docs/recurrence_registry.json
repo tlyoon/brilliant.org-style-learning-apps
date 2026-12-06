@@ -18479,6 +18479,64 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "Integrate tested existing-authenticated-Chrome UIA option into normal BSA415 browser author entrypoint. Reuse only a dedicated one-tab browser window of the user's original signed-in Chrome with exact verified HWND and owning PID; never clone a profile or alter user's other tabs. Verify real owner source-bound A106 with no-Send; on confirmed independent auth, start one task-author proposal with durable no-replay journal; quarantine/review before science signing and protected CI/merge. Keep ACTIVE until real A106->A107 observed. No new scheduled task, Codex, paid APIs or public course release."
+    },
+    {
+      "id": "BSA-20261206-417",
+      "class": "completed-chatgpt-browser-model-response-fragmentation-misclassified-as-missing-reply",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261206-415",
+        "BSA-20261206-416"
+      ],
+      "differenceFromLinkedIncident": "After PR262 used the original signed-in Chrome, the first real A106 Send succeeded with durable write-ahead receipt. Model completed a source-bound JSON-shaped code reply, but the browser UIA returned 311 syntax-highlighted Text fragments. BSA416 incorrectly required one Text element to contain strict complete JSON, so original request was repeatedly reported SEND_OUTCOME_UNCERTAIN instead of its actually completed malformed reply. Reassembled real 10427-byte SHA256 c2fa8a7b00c0affa70a4cb3ec35d2c17c40cdebaa8f1c2ad07b6bdf15decfd2e. Model omitted escaping internal quotes in files[].content, so this completed reply must be rejected, not executed, signed or resent.",
+      "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+        "triggerMarker": "boundaries=[i for i,value in enumerate(texts)",
+        "remedyMarker": "BSA417: Chrome accessibility",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "BSA417_COMPLETED_MODEL_REPLY_REJECTED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_live_browser_syntax_highlight_fragments_reassemble_one_assistant_json"
+        },
+        {
+          "path": "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_real_existing_write_ahead_reply_is_rejected_not_resent"
+        },
+        {
+          "path": "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_source_prompt_marker_without_assistant_does_not_count_as_response"
+        },
+        {
+          "path": "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_only_the_final_assistant_turn_is_evaluated"
+        },
+        {
+          "path": "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_streaming_partial_reply_is_not_replayed_or_promoted"
+        },
+        {
+          "path": "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_foreign_project_or_multi_tab_never_captures_model_content"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "Reopen and reconcile existing first A106 browser request WITHOUT new Send using true last assistant UIA text fragments and exact 10427-byte SHA match; classify malformed JSON as MODEL_REPLY_REJECTED in private once-only journal, preserve original signed 105/429. Any reviewed format repair must be separately source/intent logged, guarded by own durable journal and independent original-PDF science tests/CI/merge. Do not equate model code response with academic progress."
     }
   ]
 }

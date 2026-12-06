@@ -206,13 +206,41 @@ class ExistingChromeUIABrowser:
         # Read text from this dedicated project tab only. Never use another
         # Chrome window or clipboard.
         texts=[e.window_text() for e in self._items("Text")]
-        for text in reversed(texts):
-            result=self._extract_json(text)
+        # BSA417: Chrome accessibility represents syntax-highlighted JSON
+        # as hundreds of adjacent Text nodes. The real first A106 author
+        # reply was 311 fragments: the original one-node extractor returned
+        # None forever even though the model had completed its response.
+        # Only rebuild the LAST assistant message in this dedicated one-tab
+        # BOSLA project window; never concatenate the preceding user prompt
+        # (which also contains the BOSLA_CODE_PROPOSAL marker).
+        boundaries=[i for i,value in enumerate(texts)
+                    if value.strip()=="ChatGPT said:"]
+        if not boundaries:
+            return None
+        start=boundaries[-1]+1
+        markers={"Latest response","Response complete"}
+        stops=[i for i,value in enumerate(texts[start:],start=start)
+               if value.strip() in markers]
+        end=stops[0] if stops else len(texts)
+        fragments=texts[start:end]
+        if not fragments or len(fragments)>8_000:
+            return None
+        # Never accept an earlier assistant's proposal when the most recent
+        # assistant reply differs or has superseded it.
+        for fragment in reversed(fragments):
+            result=self._extract_json(fragment)
             if result is not None:
                 return result
-        # Some UIA versions split fenced code into separate Text elements.
-        # Never claim a result from an incomplete/ambiguous stream.
-        return None
+        raw="".join(fragments).strip()
+        if (not 1<len(raw.encode("utf8"))<=_MAX_REPLY
+                or SEND_MARKER not in raw[:250]
+                or not raw.rstrip().endswith("}")):
+            return None
+        # The normal source/task/head bound parse_untrusted_proposal is
+        # deliberately the ONLY acceptance validator. Even malformed JSON
+        # must be returned as a *completed but rejected* model reply rather
+        # than inaccurately called an ambiguous or still-running Send.
+        return raw
 
     def reconcile(self, job_identity: str)->tuple[str | None,str | None]:
         self.attach()
