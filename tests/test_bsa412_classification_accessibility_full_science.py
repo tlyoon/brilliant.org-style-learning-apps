@@ -41,7 +41,7 @@ def _source():
     }
     v36={"integritySha256":"a"*64}
     part={"integritySha256":"b"*64}
-    registry={"integritySha256":"d"*64}
+    registry={"registryReceiptSha256":"d"*64,"status":"BSA274_REGISTRY_SIGNED_A1_A2_READBACK_PASS","signedV36Sha256":"a"*64}
     return (None,v36,part,proof,registry)
 
 
@@ -131,6 +131,66 @@ class BSA412GenuineA105SourceMeaning(TestCase):
             "app_generator.runtime.v3_classification_accessibility_full_science_academic_admission",
             "_FRONTIER","verify_classification_accessibility"))
         self.assertEqual(stages.STAGES[1][0],104)
+
+    def test_normalized_registry_readback_not_sealed_private_receipt_shape(self):
+        v36={"integritySha256":"a"*64,
+             "sourceV35ReceiptSha256":"9"*64,
+             "signedPartitionHashes":[{} for _ in range(18)]}
+        row={"taskId":science._TASK_ID,"kind":science._KIND,
+             "status":"BOUNDED_SUPPORT_ONLY_REVIEW_REQUIRED",
+             "evidenceClass":"SOURCE_DERIVED_FORMAL_ANSWER_MODEL_NOT_FULL_CLAUSE_TRUTH",
+             "surfaceSha256":"d"*64}
+        part={
+          "status":"V36_PRIVATE_BOUNDED_ACTIVITY_TASK_EVIDENCE_NOT_ACADEMIC_PASS",
+          "sourceV35ReceiptSha256":"9"*64,
+          "sourceSha256":science._SOURCE_SHA,
+          "candidateSha256":science._CANDIDATE_SHA,
+          "academicPASS":0,"publicationAuthorized":False,
+          "integritySha256":"b"*64,
+          "activity":{"completeAcademicPASS":False,
+            "activityId":science._ACTIVITY,"activitySha256":"c"*64,
+            "taskCount":1,"evidenceRows":[row]}}
+        v36["signedPartitionHashes"][science._POSITION-1]={
+           "activityId":science._ACTIVITY,"taskCount":1,
+           "signedEvidenceSha256":"b"*64}
+        physical={"taskId":science._TASK_ID,"kind":science._KIND,
+                  "activityId":science._ACTIVITY,
+                  "surfacePath":science._SURFACE,
+                  "activitySha256":"c"*64,
+                  "surfaceSha256":"d"*64,
+                  "academicTaskAccepted":False,
+                  "newAcademicAdmissions":0,
+                  "newProviderCalls":0,
+                  "publicationAuthorized":False}
+        registry={
+          "status":"BSA274_REGISTRY_SIGNED_A1_A2_READBACK_PASS",
+          "signedV36Sha256":"a"*64,
+          "registryReceiptSha256":"e"*64,
+          "independentlyAcceptedAcademicTasks":2,
+          "publicationAuthorized":False}
+        with TemporaryDirectory() as tmp:
+            private=Path(tmp)
+            mock_inputs=(private,v36,None,private/"pdf",private/"candidate")
+            with (patch.object(owner,"_bound_inputs",return_value=mock_inputs),
+                  patch.object(owner,"_signed",return_value=part),
+                  patch.object(owner,
+                    "independently_prove_classification_accessibility_full_science",
+                    return_value=physical),
+                  patch.object(owner,"verify_registry_audit",
+                    return_value=registry)):
+                result=owner._source(private=private,ready={
+                    "gitHead":"a"*40,"proposalSha256":"a"*64},
+                    historical=False)
+                self.assertEqual(result[4]["registryReceiptSha256"],"e"*64)
+                old_sealed_shape={"status":"BSA274_PRIVATE_SIGNED_REGISTRY_TWO_REAL_PROOFS_25_PENDING",
+                    "sourceBoundRegistryAudit":{"signedV36Sha256":"a"*64}}
+                with patch.object(owner,"verify_registry_audit",
+                                  return_value=old_sealed_shape):
+                    with self.assertRaisesRegex(ValueError,
+                            "SOURCE_BOUND_REGISTRY_AUDIT_REQUIRED"):
+                        owner._source(private=private,ready={
+                            "gitHead":"a"*40,"proposalSha256":"a"*64},
+                            historical=False)
 
     def test_real_original_pdf_source_proof_when_private_owner_available(self):
         pdf=Path("G:/My Drive/Serway/Serway_8_14/9/9.1/source.pdf")

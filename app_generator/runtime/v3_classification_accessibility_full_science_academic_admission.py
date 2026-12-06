@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from app_generator.runtime.v3_academic_proof_registry_receipt import (
-    _STATUS as _REGISTRY_STATUS,verify_registry_audit,
+    verify_registry_audit,
 )
 from app_generator.runtime.v3_first_academic_proof_admission import _bound_inputs
 from app_generator.runtime.v3_five_stage_completion import _hash
@@ -94,9 +94,11 @@ def _source(*,private:Path,ready:dict,historical:bool)->tuple:
             or science["publicationAuthorized"] is not False):
         raise ValueError("BSA412_ORIGINAL_V36_ACCESSIBILITY_TASK_CHANGED")
     audit=verify_registry_audit(private=private)
-    if (audit.get("status")!=_REGISTRY_STATUS
-            or audit.get("sourceBoundRegistryAudit",{}).get("signedV36Sha256")
-            !=v36.get("integritySha256")):
+    if (audit.get("status")!="BSA274_REGISTRY_SIGNED_A1_A2_READBACK_PASS"
+            or audit.get("signedV36Sha256")!=v36.get("integritySha256")
+            or not SHA.fullmatch(str(audit.get("registryReceiptSha256")))
+            or audit.get("independentlyAcceptedAcademicTasks")!=2
+            or audit.get("publicationAuthorized") is not False):
         raise ValueError("BSA412_SOURCE_BOUND_REGISTRY_AUDIT_REQUIRED")
     return folder,v36,part,science,audit
 
@@ -121,7 +123,7 @@ def _body(*,ready:dict,previous:dict,source:tuple)->dict:
         "candidateSha256":_CANDIDATE_SHA,
         "signedV36Sha256":v36["integritySha256"],
         "signedTenthSourcePartitionSha256":part["integritySha256"],
-        "sourceRegistryAuditSha256":audit["integritySha256"],
+        "sourceRegistryAuditSha256":audit["registryReceiptSha256"],
         "priorAcademicTaskIds":ids,
         "priorSignedReceiptSha256":previous[_PREVIOUS_KEY],
         "newOriginalClassificationAccessibilityFullScience":
@@ -178,7 +180,7 @@ def admit_classification_accessibility(*,private:Path)->dict:
     registry=verify_registry_audit(private=private)
     if (registry.get("gitHead")!=ready["gitHead"]
             or registry.get("signedV36Sha256")!=source[1]["integritySha256"]
-            or registry.get("registryReceiptSha256")!=source[4]["integritySha256"]
+            or registry.get("registryReceiptSha256")!=source[4]["registryReceiptSha256"]
             or cp.get("signedV36ReceiptSha256")!=source[1]["integritySha256"]
             or registry.get("independentlyAcceptedAcademicTasks")!=2):
         raise ValueError("BSA412_CURRENT_SIGNED_V36_REGISTRY_REQUIRED")
