@@ -152,7 +152,18 @@ class ExistingChromeUIABrowser:
             # UIA ValuePattern works on the authenticated ProseMirror editor;
             # unlike clipboard paste it does not overwrite user clipboard.
             control.set_edit_text(prompt)
-            if control.window_text().strip()!=prompt.strip():
+            # Chrome's accessibility ValuePattern can report the previous
+            # value for a short interval after writing a long ProseMirror
+            # draft. A synchronous equality test falsely rejected real
+            # 3-kB prompts. Observe a bounded, settled full-length readback.
+            normalized=lambda x:x.replace("\r\n","\n").strip()
+            matched=False
+            for _ in range(20):
+                if normalized(self._composer().window_text())==normalized(prompt):
+                    matched=True
+                    break
+                self._sleeper(0.15)
+            if not matched:
                 raise protocol.AuthorHold("BSA416_PROMPT_EDIT_VERIFICATION_FAILED")
             send=[b for b in self._items("Button")
                   if b.window_text().strip()=="Send" and b.is_enabled()]

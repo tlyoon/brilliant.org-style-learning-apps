@@ -145,6 +145,32 @@ class ExistingChromeUIAIntegration(TestCase):
             self.adapter.send_once(self.job,self.prompt,journal_written=True)
         self.assertEqual(self.win.sent,1)
 
+    def test_delayed_uia_draft_value_settles_before_one_send(self):
+        # Real Chrome UIA can temporarily report the old text immediately
+        # after a 3-kB ProseMirror set_edit_text(). This must be retried
+        # BEFORE the write-ahead Send receipt is created.
+        class DelayedEdit(E):
+            def __init__(self):
+                super().__init__("Edit","","ProseMirror")
+                self.stale_reads=3
+                self.pending=""
+            def set_edit_text(self,content):
+                self.pending=content
+                self.text=content
+            def window_text(self):
+                if self.stale_reads:
+                    self.stale_reads-=1
+                    return "\n"
+                return self.pending
+        delayed=DelayedEdit()
+        self.win.composer=delayed
+        prompt="BSA416 protected output draft.\n"+("Retain all characters. "*150)+"\n中文"
+        self.adapter.check_ready(self.job)
+        self.adapter.prepare_send(self.job,prompt)
+        self.assertEqual(self.win.sent,0)
+        self.assertEqual(delayed.stale_reads,0)
+        self.assertEqual(delayed.pending,prompt)
+
     def test_split_incomplete_reply_is_not_falsely_accepted(self):
         self.adapter.check_ready(self.job)
         self.win.existing_text=['{"kind":"BOSLA_CODE_PROPOSAL","files":[']

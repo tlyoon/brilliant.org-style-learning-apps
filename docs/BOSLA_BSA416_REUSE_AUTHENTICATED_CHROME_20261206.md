@@ -66,6 +66,14 @@ The existing read-only BSA400 controller and all scheduled tasks remain
 unchanged. This change uses zero Codex, new scheduled tasks, paid API
 calls, student publishing, private PDF upload, or credential copying.
 
+A live no-Send fault-injection uncovered a Chrome accessibility timing race:
+ProseMirror's UIA ValuePattern sometimes reports stale text immediately after
+a multi-kilobyte set_edit_text. The adapter now polls the complete draft
+readback with a finite bound BEFORE recording a possible Send; a 3,442-character
+multiline Unicode draft (including Chinese) was faithfully observed and then
+cleared in the existing authenticated Chrome window without submission. A
+synthetic delayed-readback regression prevents this from recurring.
+
 Local tests cover exact account/window binding, accepted BOSLA project,
 identity changes, account logout, disallowed multi-tab browser, cross-
 origin diversion, pre-Send composer checks, no duplicate Send, strict
