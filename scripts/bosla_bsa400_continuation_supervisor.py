@@ -204,7 +204,12 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
     now = now or datetime.now(timezone.utc)
     with _singleflight(state_dir / "singleflight.lock"):
         previous_file = state_dir / "last.json"
-        previous = _read(previous_file) if previous_file.is_file() else {}
+        # BSA414: an ACTIVE in-flight record can survive abrupt termination.
+        # Progress history is derived only from completed prior cycles; do not
+        # allow a crash to erase anti-Zeno counters or masquerade as success.
+        completed_file = state_dir / "last-completed.json"
+        previous = (_read(completed_file) if completed_file.is_file() else
+                    _read(previous_file) if previous_file.is_file() else {})
         previously = previous.get("scientificAccepted", 89)
         if type(previously) is not int or previously < 89 or previously > 429:
             raise Hold("BSA400_PRIOR_SCIENCE_COUNT_CORRUPTED")
@@ -264,20 +269,27 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
         )
         selected = None
         if progress.get("architecturalBlocker"):
-            reviewed = governor.lookup_registered_repair(root, stall.INCIDENT)
-            if not any(item["handler"] ==
-                       "app_generator/runtime/v3_autonomous_development_stall_recovery.py"
-                       for item in reviewed["matched"]):
-                raise Hold("BSA413_NORMAL_PATH_REPAIR_REGISTRY_MISSING")
-            progress["reviewedRemedyLocated"] = True
+            try:
+                reviewed = governor.lookup_registered_repair(root, stall.INCIDENT)
+                if not any(item["handler"] ==
+                           "app_generator/runtime/v3_autonomous_development_stall_recovery.py"
+                           for item in reviewed["matched"]):
+                    raise Hold("BSA413_NORMAL_PATH_REPAIR_REGISTRY_MISSING")
+                progress["reviewedRemedyLocated"] = True
+            except (governor.GateStop, Hold, OSError, ValueError) as exc:
+                # A broken registry is independently quarantined, not an
+                # uncaught exception that leaves ACTIVE forever and hides the
+                # verified scientific frontier/other eligible development.
+                progress["reviewedRemedyLocated"] = False
+                blocked.append({"lane": "recoveryRegistry",
+                                "errorClass": (exc.code if isinstance(exc, governor.GateStop)
+                                               else str(exc)[:120])})
             blocked.append({"lane": "nextScientificProofAuthor",
                             "errorClass": stall.SIGNATURE})
-            cached = previous.get("nextVerifiedUnsignedTask")
-            if (isinstance(cached, dict)
-                    and previous.get("workFingerprint") ==
-                    progress["workFingerprint"]):
-                selected = cached
-            elif "scienceEvidence" in active:
+            # Never trust an unauthenticated cached task ID solely because
+            # the main-SHA/count fingerprint matches. Recompute against the
+            # real signed 429-queue before reporting an eligible successor.
+            if "scienceEvidence" in active:
                 try:
                     independently = independently_reopen_latest_signed_stage(private)
                     if (independently["verifiedCount"] != active["scientificAccepted"]
@@ -321,8 +333,36 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
             "independentLanes": lanes, "isolatedBlockers": blocked,
             "academicEvidenceHeadIsNotCurrentMain": True,
         })
+        _write(completed_file, active)
         _write(previous_file, active)
         return active
+
+
+def _record_terminal_hold(state_dir: Path, report: dict) -> dict:
+    """Crash-safe terminal state; do not strand dashboards on ACTIVE."""
+    with _singleflight(state_dir / "singleflight.lock"):
+        stable = state_dir / "last-completed.json"
+        active = state_dir / "last.json"
+        previous = (_read(stable) if stable.is_file() else
+                    _read(active) if active.is_file() else {})
+        current_count = previous.get("scientificAccepted")
+        output = {
+            **report,
+            "completedUtc": datetime.now(timezone.utc).isoformat(),
+            "nextCreativeCodeWorkerStarted": False,
+            "newAcademicAdmissions": 0,
+            "sourceMutationAuthorizedByThisCycle": False,
+        }
+        if type(current_count) is int and 0 <= current_count <= 429:
+            output["scientificAccepted"] = current_count
+        for key in ("currentMainSha", "noScienceGainCycles",
+                    "nextVerifiedUnsignedTask"):
+            if key in previous:
+                output[key] = previous[key]
+        _write(state_dir / "last-hold.json", output)
+        _write(active, output)
+        return output
+
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
@@ -343,8 +383,10 @@ def main(argv: list[str] | None = None) -> int:
             "publicationAuthorized": False, "codexAllowed": False,
         }
         try:
-            _write(STATE_DIR / "last-hold.json", report)
-        except (OSError, Hold):
+            report = _record_terminal_hold(STATE_DIR, report)
+        except (OSError, Hold, governor.GateStop, ValueError, TypeError, KeyError):
+            # The recovery record must not mask the actual failed operation.
+            # Keep the exception visible even if private storage is unsafe.
             pass
         print(json.dumps(report, sort_keys=True), flush=True)
         return 3
