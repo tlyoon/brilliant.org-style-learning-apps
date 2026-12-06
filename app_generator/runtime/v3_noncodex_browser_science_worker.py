@@ -331,6 +331,36 @@ def record_send_intent(state_dir: Path, job: SourceBoundJob,
     return body
 
 
+def archive_untrusted_rejected_reply(state_dir:Path, reply:str)->Path:
+    """Never lose the exact invalid model bytes needed by the next repair.
+
+    Atomic/fsynced, private local state only. No source changes, execution,
+    scientific signing or calls to an external model.
+    """
+    if not isinstance(reply,str) or not 1<len(reply.encode("utf8"))<=125_000:
+        raise AuthorHold("BSA419_INVALID_RAW_REJECTED_REPLY")
+    digest=_digest(reply.encode("utf8"))
+    state_dir.mkdir(parents=True,exist_ok=True)
+    if state_dir.is_symlink():
+        raise AuthorHold("BSA419_UNSAFE_RAW_MODEL_DIR")
+    dest=state_dir/("raw-unreviewed-"+digest[:16]+".txt")
+    if dest.is_file() or dest.is_symlink():
+        if dest.is_symlink() or _digest(dest.read_bytes())!=digest:
+            raise AuthorHold("BSA419_ORIGINAL_RAW_MODEL_CHANGED")
+        return dest
+    fd,tmp=tempfile.mkstemp(prefix=".bsa419-",suffix=".tmp",dir=state_dir)
+    try:
+        with os.fdopen(fd,"wb") as file:
+            file.write(reply.encode("utf8"))
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(tmp,dest)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+    return dest
+
+
 def record_reply(state_dir: Path, job: SourceBoundJob, reply: str | None,
                  repo: Path, conversation_url: str | None = None) -> dict:
     path = attempt_path(state_dir, job)
@@ -351,6 +381,7 @@ def record_reply(state_dir: Path, job: SourceBoundJob, reply: str | None,
         try:
             files, digest = parse_untrusted_proposal(reply, job, repo)
         except AuthorHold as exc:
+            archive_untrusted_rejected_reply(state_dir,reply)
             updated.update(status="MODEL_REPLY_REJECTED", replyConfirmed=True,
                            errorCode=str(exc),
                            modelReplySha256=_digest(reply.encode("utf8")))

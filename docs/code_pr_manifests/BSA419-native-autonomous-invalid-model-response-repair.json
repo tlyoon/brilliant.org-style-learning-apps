@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA419-autonomous-rejected-model-code-format-repair",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-419",
+  "failureMode": "BSA415 native creative worker stops on completed malformed A106 model response rather than auto-dispatching next bounded format repair; original ChatGPT conversation permalink redirects to home after time.",
+  "rootCause": "Explicit terminal branch on BSA417_COMPLETED_MODEL_REPLY_REJECTED and no durable separate response-repair state machine; only source-bound initial Send, no recovery after failure.",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "handler": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+  "tests": [
+    "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+    "tests/test_bsa418_same_science_task_across_main_merges.py",
+    "tests/test_bsa415_noncodex_browser_author.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa419_autonomous_rejected_proposal_repair.py"
+  ],
+  "priorSignedScience": 105,
+  "afterSourceOnlyRepair": 105,
+  "modelOriginalSourceSha": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "realOriginalModelReplySha": "c2fa8a7b00c0affa70a4cb3ec35d2c17c40cdebaa8f1c2ad07b6bdf15decfd2e",
+  "originalReplyNotResent": true,
+  "noCodex": true,
+  "noNewScheduledTasks": true,
+  "noPaidModelApi": true,
+  "noStudentPublication": true,
+  "scientificAcademicCountAdvanced": false,
+  "longHorizon106To107Proven": false
+}

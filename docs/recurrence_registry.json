@@ -18590,6 +18590,70 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "After exact dual CI and guarded protected main merge, rerun real owner original A106 Browser UIA reconciliation with signed 105 source and new main, reuse old immutable Send receipt across code-only head change, do not send again, independently classify malformed original answer as MODEL_REPLY_REJECTED. Continue reviewed format correction/science checks on distinct bounded request; keep A106 science unsigned until proof."
+    },
+    {
+      "id": "BSA-20261207-419",
+      "class": "terminal-after-completed-invalid-model-reply-no-autonomous-format-repair-dispatch",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-415",
+        "BSA-20261206-416",
+        "BSA-20261206-417",
+        "BSA-20261206-418"
+      ],
+      "differenceFromLinkedIncident": "Despite first real non-Codex ChatGPT A106 request authenticated and recovered by BSA416-BSA418, the model output was malformed JSON with invalid Python indentation and the BSA415 native loop returned immediately on BSA417_COMPLETED_MODEL_REPLY_REJECTED, then had no code-repair author. No source-science progress beyond genuine signed 105/429. Existing original ChatGPT conversation URL later redirected home, requiring a safe new one-tab same-account BOSLA project context rather than waiting for user or resending the original A106.",
+      "handler": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+        "triggerMarker": "def drive_repair_cycle(",
+        "remedyMarker": "BSA419_REPAIR_SEND_ALREADY_ATTEMPTED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "format_repair.drive_repair_cycle("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+          "kind": "python",
+          "marker": "test_normal_bsa415_loop_dispatches_format_repair_after_actual_rejection"
+        },
+        {
+          "path": "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+          "kind": "python",
+          "marker": "test_browser_format_repair_is_distinct_one_send_and_original_immutable"
+        },
+        {
+          "path": "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+          "kind": "python",
+          "marker": "test_unavailable_original_chat_uses_existing_signed_in_project"
+        },
+        {
+          "path": "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+          "kind": "python",
+          "marker": "test_uncertain_send_reconciles_same_reply_without_resend"
+        },
+        {
+          "path": "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+          "kind": "python",
+          "marker": "test_model_invalid_source_code_holds_and_never_auto_signs"
+        },
+        {
+          "path": "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+          "kind": "python",
+          "marker": "test_unrelated_chrome_conversation_never_auto_replaced"
+        },
+        {
+          "path": "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+          "kind": "python",
+          "marker": "test_unsent_draft_on_home_page_must_be_preserved"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After exact Windows push+PR CI and protected Git merge, re-open the original HMAC accepted 105 Serway science queue; keep old A106 journal immutable; use existing signed-in regular Dell Chrome one-tab BOSLA project for newly journaled format repair, recover exact raw malformed model answer, quarantine only valid Python and independently verify source/tests before SCIENCE SIGNED A106 and auto-dispatch of A107. Do not stop at classified error, monitoring-only loop, or PR merge. No new tasks, Codex, paid API or student publication."
     }
   ]
 }
