@@ -18166,6 +18166,48 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "After exact reviewed feature PR and BOTH hosted push/PR CI GREEN, fresh live authenticated shared master, run selected original Serway source-free signed V36, source-verifiable real signed 101 original predecessors, HMAC sign 102 then 103 then 104 and independently reopen each; guarded-merge reviewed PR into protected GitHub main; refresh Dell clean native controller and reverify 104/429. No schedules, Codex, paid provider or student publication."
+    },
+    {
+      "id": "BSA-20261206-411",
+      "class": "source-bound-academic-task-duplicate-selection-after-signed-frontier",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261206-410",
+        "BSA-20261206-409"
+      ],
+      "differenceFromLinkedIncident": "Original Dell HMAC-signed 104/429 receipt readback proved three newly proposed Interactive09 prompt/hints TRILINGUAL_MEANING_EQUIVALENCE IDs were ALREADY accepted in original 104 predecessors. Preexisting source proof validity does not guarantee task novelty. The prior native admission correctly stopped with BSA411_GENUINE_104_TO_107_PREDECESSOR_OR_SCIENCE_REQUIRED, and all invalid new signer code was discarded before Git publication.",
+      "handler": "scripts/bosla_bsa411_unsigned_science_preflight.py",
+      "handlerPreconditions": "Live authenticated Google Drive v7.1 current pin; clean verified Git checkout; original Serway PDF SHA; frozen V20 candidate SHA; HMAC independent owner source-frontier verifier; 429 canonical task roster.",
+      "regressions": [
+        {
+          "path": "tests/test_bsa411_verified_unsigned_task_selector.py",
+          "kind": "python",
+          "marker": "test_signed_ids_are_excluded_even_if_source_proof_would_be_valid"
+        },
+        {
+          "path": "tests/test_bsa411_verified_unsigned_task_selector.py",
+          "kind": "python",
+          "marker": "test_quarantined_prerequisite_is_not_authorized_by_queue_presence"
+        },
+        {
+          "path": "tests/test_bsa411_verified_unsigned_task_selector.py",
+          "kind": "python",
+          "marker": "test_forged_signed_or_unverified_frontier_cannot_select_tasks"
+        },
+        {
+          "path": "tests/test_bsa411_unsigned_preflight_cli.py",
+          "kind": "python",
+          "marker": "test_corrupt_highest_signed_frontier_never_downgrades_silently"
+        },
+        {
+          "path": "tests/test_bsa411_unsigned_preflight_cli.py",
+          "kind": "python",
+          "marker": "test_selected_duplicate_is_rejected_from_cli_no_side_effect"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "Run authenticated read-only signed-task preflight before authoring next proof. Exclude all signed task IDs, quarantine exact original Newton law mismatch, select distinct genuinely pending source task, then independent science/Windows tests, hosted CI, guarded protected main integration, verified owner refresh and separate signed academic admission. Do not claim A105 from code alone."
     }
   ]
 }

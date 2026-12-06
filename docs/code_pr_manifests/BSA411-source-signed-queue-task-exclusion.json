@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA411-source-signed-queue-task-exclusion",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "After A104 was independently signed, the next author selected three valid Interactive09 TRILINGUAL_MEANING_EQUIVALENCE canonical tasks that were ALREADY among the 104 signed IDs; synthetic admission tests did not exercise full owner receipt history.",
+  "rootCause": "Source-science task selection was based on a valid BSA253 queue path/kind rather than the difference between the canonical 429 tasks and the independently reverified signed task ID set.",
+  "fixesBlocker": true,
+  "reviewStatus": "REVIEWED_GENUINE_SOURCE_SIGNED_ID_EXCLUSION_PENDING_EXACT_CI",
+  "registryIncidentId": "BSA-20261206-411",
+  "tests": [
+    "tests/test_bsa411_verified_unsigned_task_selector.py",
+    "tests/test_bsa411_unsigned_preflight_cli.py",
+    "tests/test_bsa410_original_full_science_admission.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa411_verified_unsigned_task_selector.py",
+    "tests/test_bsa411_unsigned_preflight_cli.py"
+  ],
+  "originalFailedRealAdmissionCode": "BSA411_GENUINE_104_TO_107_PREDECESSOR_OR_SCIENCE_REQUIRED",
+  "actualDuplicateTaskIds": [
+    "68859062a2ab0a42984dbb5c044c423f4b0bec1410b7049ce1eaf2b009835fe8",
+    "13769f68f675611511ec61f68c74b8a3d798fd08618bbd7dd4c051d5b2b356bd",
+    "4f4c1a4f4093b9cf91155be1c00e11878aea7954f4d717dbf0bb8300737c9575"
+  ],
+  "scienceCountBefore": 104,
+  "sciencePotentialAfterGuardMergeOnly": 104,
+  "academicAcceptancesCreatedByCodeCommit": 0,
+  "realOwnerSourceMustReopenOriginal": true,
+  "originalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenV20Sha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "fullActivityAcademicPass": 0,
+  "quarantinePrerequisiteMismatch": true,
+  "protectedMainAndExactCIRequired": true,
+  "noNewWindowsOrChatGPTScheduledTasks": true,
+  "noCodex": true,
+  "newPaidProviderCalls": 0,
+  "coursePublicationAuthorized": false,
+  "generalUnattendedCreativeCodeAuthorAvailable": false
+}
