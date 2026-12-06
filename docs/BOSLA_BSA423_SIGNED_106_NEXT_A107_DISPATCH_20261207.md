@@ -38,6 +38,25 @@ corrupt HMAC, silent 105 fallback, exact remaining task count, safe
 read-only source selection, and a real Dell original Serway/HMAC
 integration test (skipped in public CI lacking private source data).
 
+## Actual GitHub CI regression and structural permanent repair
+
+First BSA423 feature commit b8a177468b352740a6e239eadf5bfd409448be4a
+failed the full GitHub validation workflow, although the genuine Dell 106
+signed-source regression was green. Nine inherited tests (BSA400, BSA402,
+BSA405, BSA406, BSA408, BSA409, BSA410, BSA412, and v140) hardcoded
+the numeric positions of old academic STAGES and assumed maximum 105.
+Prepending genuine HMAC 106 shifted those legacy indices, producing nine
+false failures. This was not a new scientific failure nor a reason to
+drop the authentic 106 frontier. The correct permanent test repair is to
+assert each historical 105-and-below stage in its own stable filtered
+subsequence, preserving all prior order/name assertions, while new
+independently verified 106,107,... may be safely prepended. All nine
+stale CI tests have been repaired in their original test functions.
+Real Dell subset of 86 regression tests passed after this update
+(including original Serway source/HMAC test; one optional skip), as did
+recurrence and content validation. Hosted exact-head push/PR CI must
+be rerun for the new feature SHA; never merge the earlier failed SHA.
+
 ## Success criteria
 
 - Authenticated Dell private signed A106 + source readback returns

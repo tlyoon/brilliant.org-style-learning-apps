@@ -86,8 +86,9 @@ class BSA408SignedFeedbackAcademicProofs(TestCase):
                          "BSA408-original-serway-feedback-meaning-96-99")
 
     def test_four_next_source_stages_are_descending_independent_proof_only(self):
-        self.assertEqual([x[0] for x in stages.STAGES[6:12]],[99,98,97,96,95,94])
-        self.assertEqual([x[3] for x in stages.STAGES[6:10]],[
+        historic = [entry for entry in stages.STAGES if entry[0] <= 105]
+        self.assertEqual([x[0] for x in historic[6:12]],[99,98,97,96,95,94])
+        self.assertEqual([x[3] for x in historic[6:10]],[
             "verify_feedback3","verify_feedback2",
             "verify_feedback1","verify_feedback0"])
         self.assertEqual(len({owner._CONFIG[i]["frontier"] for i in range(4)}),4)

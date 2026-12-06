@@ -192,8 +192,9 @@ class OriginalSerwayItemProofTests(TestCase):
                 self.assertEqual(front.read_text(encoding="utf8"),"tampered")
 
     def test_real_readback_stages_are_95_94_93_then_92(self):
-        self.assertEqual([x[0] for x in stages.STAGES[10:17]],[95,94,93,92,91,90,89])
-        self.assertEqual([x[3] for x in stages.STAGES[10:13]],
+        historic = [entry for entry in stages.STAGES if entry[0] <= 105]
+        self.assertEqual([x[0] for x in historic[10:17]],[95,94,93,92,91,90,89])
+        self.assertEqual([x[3] for x in historic[10:13]],
                          ["verify_item2","verify_item1","verify_item0"])
         self.assertEqual(len({owner._CONFIG[i]["frontier"] for i in range(3)}),3)
 

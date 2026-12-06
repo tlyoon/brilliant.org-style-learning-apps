@@ -134,8 +134,9 @@ class BSA410ThreeTrueOriginalAcademicGates(TestCase):
                 self.assertEqual(frontier.read_text(encoding="utf8"),"tampered")
 
     def test_distinct_science_readback_stages_precede_existing_101_and_100(self):
-        self.assertEqual([s[0] for s in stages.STAGES[1:6]],[104,103,102,101,100])
-        self.assertEqual([s[3] for s in stages.STAGES[1:4]],
+        historic = [entry for entry in stages.STAGES if entry[0] <= 105]
+        self.assertEqual([s[0] for s in historic[1:6]],[104,103,102,101,100])
+        self.assertEqual([s[3] for s in historic[1:4]],
                          ["verify_full_hint2","verify_full_hint1","verify_full_hint0"])
         self.assertEqual(len({owner._CONFIG[i]["frontier"] for i in range(3)}),3)
 
