@@ -19,7 +19,7 @@ class BSA410UnscheduledNativeContract(TestCase):
             root=Path(td)
             steps=[]
             with (patch.object(driver.governor,"bootstrap",return_value={
-                    "git":{"branch":"feature/bsa410-serway-prompt-hints",
+                    "git":{"branch":"feature/bsa410-serway-full-science-reviewed",
                            "localSha":_HEAD,"mainSha":_MAIN}}),
                   patch.object(driver,"_hosted_ci",side_effect=lambda **kw:
                                steps.append("CI_GREEN")),

@@ -86,7 +86,7 @@ def run_once(*,root:Path,private:Path,master:Path,
             root,master,live_sha=live_sha,
             live_revision=live_revision,tool="chatgpt-web")
         git=boot["git"]
-        if (git["branch"]!="feature/bsa410-serway-prompt-hints"
+        if (git["branch"]!="feature/bsa410-serway-full-science-reviewed"
                 or git["localSha"]!=reviewed_head
                 or git["localSha"]==git["mainSha"]):
             raise UnsafeStop("BSA410_CHANGED_OR_DIRTY_REVIEWED_HEAD")
