@@ -1,0 +1,244 @@
+"""BSA416: reuse a real existing signed-in Chrome session via Windows UIA.
+
+No cloned profile, debugging port, cookies, browser login, credential access,
+Chrome restart or model APIs. The operator-approved Chrome window is isolated
+by an exact HWND and user-owned Chrome PID. Only a new one-tab BOSLA project
+window may be used. Existing user conversations/tabs remain untouched.
+"""
+from __future__ import annotations
+from hashlib import sha256
+import json
+import re
+import time
+
+from app_generator.runtime.v3_noncodex_browser_adapter import BrowserAuth
+from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
+
+PROJECT="g-p-6aaa9eee1a2c81918790af188ada29cf-brilliant-style-learning-app-development"
+PROJECT_URL="https://chatgpt.com/g/"+PROJECT
+SEND_MARKER="BOSLA_CODE_PROPOSAL"
+_MAX_REPLY=125_000
+
+
+class ExistingChromeUIABrowser:
+    """Exactly one signed-in browser window, no additional Chrome process."""
+
+    def __init__(self, *, hwnd: int, expected_pid: int,
+                 window_factory=None, sleeper=time.sleep, monotonic=time.monotonic):
+        if type(hwnd) is not int or hwnd <= 0 or type(expected_pid) is not int or expected_pid <= 0:
+            raise protocol.AuthorHold("BSA416_EXACT_EXISTING_CHROME_HWND_PID_REQUIRED")
+        self.hwnd=hwnd
+        self.expected_pid=expected_pid
+        self._factory=window_factory
+        self._sleeper=sleeper
+        self._monotonic=monotonic
+        self._win=None
+        self._prepared=None
+        self._current_job=None
+
+    def attach(self):
+        if self._win is None:
+            if self._factory is not None:
+                self._win=self._factory(self.hwnd)
+            else:
+                # UIA dependency is Windows only. Linux CI exercises mocks.
+                try:
+                    from pywinauto import Desktop
+                    self._win=Desktop(backend="uia").window(handle=self.hwnd)
+                except Exception as exc:
+                    raise protocol.AuthorHold("BSA416_EXISTING_CHROME_UIA_UNAVAILABLE") from exc
+        self._verify_window()
+        return self._win
+
+    def _verify_window(self):
+        try:
+            w=self._win
+            if (w is None or not w.is_visible()
+                    or w.element_info.process_id!=self.expected_pid
+                    or "Chrome" not in w.window_text()):
+                raise protocol.AuthorHold("BSA416_CHROME_WINDOW_IDENTITY_CHANGED")
+            tabs=[t for t in w.descendants(control_type="TabItem")
+                  if (t.element_info.class_name or "")=="Tab"]
+            if len(tabs)!=1:
+                raise protocol.AuthorHold("BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW")
+        except protocol.AuthorHold:
+            raise
+        except Exception as exc:
+            raise protocol.AuthorHold("BSA416_BROWSER_WINDOW_LOST") from exc
+
+    def _url(self)->str:
+        self._verify_window()
+        edit=[e for e in self._win.descendants(control_type="Edit")
+              if "OmniboxViewViews" in (e.element_info.class_name or "")]
+        if len(edit)!=1:
+            raise protocol.AuthorHold("BSA416_CURRENT_URL_NOT_VERIFIABLE")
+        raw=edit[0].window_text().strip()
+        if raw.startswith("https://"):
+            url=raw
+        else:
+            url="https://"+raw
+        if (not url.startswith("https://chatgpt.com/")
+                or len(url)>350 or "@" in raw.split("/",1)[0]):
+            raise protocol.AuthorHold("BSA416_BROWSER_ORIGIN_CHANGED")
+        return url
+
+    def _project_is_current(self)->bool:
+        url=self._url()
+        return url.startswith(PROJECT_URL+"/") or url==PROJECT_URL
+
+    def _items(self,kind):
+        return self._win.descendants(control_type=kind)
+
+    def _composer(self):
+        controls=[e for e in self._items("Edit")
+                  if "ProseMirror" in (e.element_info.class_name or "")
+                  and e.is_enabled()]
+        if len(controls)!=1:
+            raise protocol.AuthorHold("BSA416_CHAT_COMPOSER_NOT_UNIQUE")
+        return controls[0]
+
+    def _auth(self)->BrowserAuth:
+        self.attach()
+        buttons=[b.window_text().strip() for b in self._items("Button")]
+        login=any(x.lower() in ("log in","login","sign in") for x in buttons)
+        account=any(x=="Open profile menu" for x in buttons)
+        try:
+            composer=self._composer()
+            ready=composer.is_enabled()
+        except protocol.AuthorHold:
+            ready=False
+        return BrowserAuth(
+            authenticated=bool(account and not login and ready and self._project_is_current()),
+            visible_login=login,account_control=account,
+            composer_ready=ready,
+        )
+
+    def _new_project_chat(self):
+        # Only the dedicated one-tab BOSLA window; never select existing tabs.
+        buttons=[b for b in self._items("Button") if b.window_text().strip() ==
+                 "New chat in Brilliant style learning app development"]
+        if len(buttons)!=1 or not buttons[0].is_enabled():
+            raise protocol.AuthorHold("BSA416_PROJECT_NEW_CHAT_BUTTON_MISSING")
+        buttons[0].click_input()
+        self._sleeper(1)
+        if not self._project_is_current():
+            raise protocol.AuthorHold("BSA416_NEW_CHAT_ESCAPED_BOSLA_PROJECT")
+
+    def check_ready(self, job_identity: str)->BrowserAuth:
+        self.attach()
+        if not re.fullmatch(r"[0-9a-f]{64}",job_identity):
+            raise protocol.AuthorHold("BSA416_INVALID_TASK_IDENTITY")
+        auth=self._auth()
+        if not auth.authenticated:
+            return auth
+        if "/c/" in self._url():
+            # Distinct new task after independently signed predecessor;
+            # don't accidentally append to an old user's conversation.
+            self._new_project_chat()
+            auth=self._auth()
+        return auth
+
+    def prepare_send(self, job_identity: str, prompt: str)->None:
+        self.attach()
+        if not self._auth().authenticated:
+            raise protocol.AuthorHold("BSA416_AUTHENTICATION_OR_PROJECT_CHANGED")
+        if "/c/" in self._url() and self._current_job!=job_identity:
+            self._new_project_chat()
+        if (not isinstance(prompt,str)
+                or not 10<len(prompt.encode("utf8"))<12_000):
+            raise protocol.AuthorHold("BSA416_INVALID_MODEL_PROMPT_SIZE")
+        try:
+            control=self._composer()
+            # UIA ValuePattern works on the authenticated ProseMirror editor;
+            # unlike clipboard paste it does not overwrite user clipboard.
+            control.set_edit_text(prompt)
+            if control.window_text().strip()!=prompt.strip():
+                raise protocol.AuthorHold("BSA416_PROMPT_EDIT_VERIFICATION_FAILED")
+            send=[b for b in self._items("Button")
+                  if b.window_text().strip()=="Send" and b.is_enabled()]
+            if len(send)!=1:
+                raise protocol.AuthorHold("BSA416_SEND_CONTROL_UNAVAILABLE_BEFORE_JOURNAL")
+        except protocol.AuthorHold:
+            raise
+        except Exception as exc:
+            raise protocol.AuthorHold("BSA416_UIA_COMPOSER_NOT_READY_BEFORE_SEND") from exc
+        self._prepared=(job_identity,sha256(prompt.encode("utf8")).hexdigest(),
+                        send[0],self.hwnd)
+        self._current_job=job_identity
+
+    @staticmethod
+    def _extract_json(text: str)->str | None:
+        # Accept only an entire complete JSON response, not a substring from
+        # an existing chat or partial model stream.
+        if not isinstance(text,str) or not 1<len(text.encode("utf8"))<=_MAX_REPLY:
+            return None
+        raw=text.strip()
+        fence=chr(96)*3
+        if raw.startswith(fence) and raw.endswith(fence):
+            raw=raw.split("\n",1)[-1].rsplit(fence,1)[0].strip()
+        try:
+            obj=json.loads(raw)
+        except (ValueError,UnicodeError):
+            return None
+        if isinstance(obj,dict) and obj.get("kind")==SEND_MARKER:
+            return raw
+        return None
+
+    def _candidate_reply(self)->str | None:
+        self.attach()
+        if not self._project_is_current():
+            raise protocol.AuthorHold("BSA416_UNTRUSTED_REPLY_ORIGIN")
+        names=[b.window_text().strip().lower() for b in self._items("Button")]
+        if any(x in ("stop generating","stop response","stop") for x in names):
+            return None
+        # This window began with a new project page, not old messages.
+        # Read text from this dedicated project tab only. Never use another
+        # Chrome window or clipboard.
+        texts=[e.window_text() for e in self._items("Text")]
+        for text in reversed(texts):
+            result=self._extract_json(text)
+            if result is not None:
+                return result
+        # Some UIA versions split fenced code into separate Text elements.
+        # Never claim a result from an incomplete/ambiguous stream.
+        return None
+
+    def reconcile(self, job_identity: str)->tuple[str | None,str | None]:
+        self.attach()
+        if not re.fullmatch(r"[0-9a-f]{64}",job_identity):
+            raise protocol.AuthorHold("BSA416_INVALID_TASK_IDENTITY")
+        if not self._project_is_current():
+            raise protocol.AuthorHold("BSA416_UNTRUSTED_CONVERSATION_ORIGIN")
+        return self._candidate_reply(),self._url()
+
+    def send_once(self,job_identity: str,prompt: str, *,
+                  journal_written: bool,wait_seconds: int=45
+                  )->tuple[str | None,str | None]:
+        if not journal_written:
+            raise protocol.AuthorHold("BSA416_NO_DURABLE_SEND_INTENT")
+        if (not self._prepared or
+                self._prepared[0]!=job_identity or
+                self._prepared[1]!=sha256(prompt.encode("utf8")).hexdigest()
+                or self._prepared[3]!=self.hwnd):
+            raise protocol.AuthorHold("BSA416_SEND_NOT_PREPARED_FOR_EXACT_TASK")
+        try:
+            if not self._auth().authenticated:
+                raise protocol.AuthorHold("BSA416_AUTH_LOST_BEFORE_SEND")
+            self._prepared[2].click_input()
+            self._prepared=None  # never allow second click
+        except Exception as exc:
+            self._prepared=None
+            raise protocol.AuthorHold("BSA416_AMBIGUOUS_CLICK_DO_NOT_RETRY") from exc
+        end=self._monotonic()+max(0,min(wait_seconds,180))
+        while self._monotonic()<end:
+            reply=self._candidate_reply()
+            if reply is not None:
+                return reply,self._url()
+            self._sleeper(2)
+        return None,self._url()
+
+    def close(self):
+        # The user's signed-in Chrome process, tab, profile and account must
+        # survive a failed or completed BOSLA worker.
+        self._prepared=None
+        self._win=None

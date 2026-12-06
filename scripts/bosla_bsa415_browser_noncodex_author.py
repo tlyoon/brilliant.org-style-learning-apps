@@ -17,6 +17,7 @@ import sys
 import time
 
 from app_generator.runtime.v3_noncodex_browser_adapter import NonCodexChromeBrowser
+from app_generator.runtime.v3_noncodex_existing_chrome_uia import ExistingChromeUIABrowser
 from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
 from app_generator.runtime.v3_verified_unsigned_science_selector import (
     select_original_serway_unsigned_tasks,
@@ -243,8 +244,16 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                     if next_verified is not None:
                         job, surface = next_verified
                         continue  # next real distinct source task in same worker
+                elif (outcome["status"] == "BSA415_BROWSER_OR_SOURCE_WORKER_HELD"
+                      and str(outcome.get("errorCode", "")).startswith("BSA416_")):
+                    # Transient existing-window/UIA loss is a scoped browser
+                    # lane, not a reason to kill the whole native continuation.
+                    # Any ambiguous Send already has a durable journal and
+                    # cannot be replayed by _cycle.
+                    pass
                 elif outcome["status"] not in (
                     "BSA415_BROWSER_AUTH_REQUIRED",
+                    "BSA415_PRE_SEND_UI_NOT_READY",
                     "BSA415_AMBIGUOUS_ONE_SEND_NO_REPLAY",
                     "BSA415_MODEL_SEND_UNVERIFIED_OR_REJECTED"):
                     return outcome
@@ -264,15 +273,26 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--state-dir", type=Path, default=DEFAULT_STATE)
     p.add_argument("--profile", type=Path)
     p.add_argument("--debug-port", type=int)
+    p.add_argument("--existing-chrome-hwnd", type=int)
+    p.add_argument("--existing-chrome-pid", type=int)
     p.add_argument("--probe", action="store_true")
     p.add_argument("--loop", action="store_true")
     p.add_argument("--poll-seconds", type=int, default=60)
     a = p.parse_args(argv)
-    if a.profile is None and a.debug_port is None:
+    if a.existing_chrome_hwnd is None and a.profile is None and a.debug_port is None:
         a.profile = a.state_dir / "ChromeProfile"
     try:
-        browser = NonCodexChromeBrowser(
-            profile=a.profile, debugger_port=a.debug_port)
+        if a.existing_chrome_hwnd is not None:
+            if (a.profile is not None or a.debug_port is not None
+                    or a.existing_chrome_pid is None):
+                raise protocol.AuthorHold("BSA416_EXACT_EXISTING_CHROME_MODE_REQUIRED")
+            browser = ExistingChromeUIABrowser(
+                hwnd=a.existing_chrome_hwnd, expected_pid=a.existing_chrome_pid)
+        else:
+            if a.existing_chrome_pid is not None:
+                raise protocol.AuthorHold("BSA416_CHROME_PID_WITHOUT_WINDOW_DENIED")
+            browser = NonCodexChromeBrowser(
+                profile=a.profile, debugger_port=a.debug_port)
         report = run(
             root=ROOT, private=a.private_root, source=a.source_pdf,
             candidate=a.candidate, master=a.master,

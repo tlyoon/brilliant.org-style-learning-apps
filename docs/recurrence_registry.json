@@ -18421,6 +18421,64 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "Deploy native non-Codex browser worker to clean owner main after reviewed CI. Verify fresh live Drive contract and original signed 105/429 source, then establish authenticated isolated ChatGPT UI; only submit one bounded source-linked code proposal after browser auth and write-ahead journal, quarantine untrusted code, independently verify science and merge protected main before signed A106; automatically select A107 in same process. Keep incident ACTIVE until genuine A106->A107 author evidence, not merely mock tests or model claims. No new schedules, Codex, paid API or student release."
+    },
+    {
+      "id": "BSA-20261206-416",
+      "class": "isolated-chrome-authentication-deadlock-in-browser-creative-science-worker",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261206-414",
+        "BSA-20261206-415"
+      ],
+      "differenceFromLinkedIncident": "BSA415 introduced a real Chrome UI code-proposal worker and protected PR261 merged, but it launched a new isolated Chrome profile without the user's existing signed-in Google/ChatGPT session. Login was blocked in the isolated automation profile, then its worker exited after ChromeDriver errors; no A106 proposal produced. The ordinary Dell-115 Chrome already has authenticated ChatGPT and the BOSLA project. Reuse that ORIGINAL Chrome browser's session in a dedicated one-tab window rather than new profile, keeping user tabs intact.",
+      "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+        "triggerMarker": "class ExistingChromeUIABrowser",
+        "remedyMarker": "BSA416_AUTHENTICATION_OR_PROJECT_CHANGED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "ExistingChromeUIABrowser("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+          "kind": "python",
+          "marker": "test_uses_existing_authentication_without_creating_separate_profile"
+        },
+        {
+          "path": "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+          "kind": "python",
+          "marker": "test_logged_out_existing_chrome_does_not_submit"
+        },
+        {
+          "path": "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+          "kind": "python",
+          "marker": "test_omni_origin_and_single_tab_binding_required"
+        },
+        {
+          "path": "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+          "kind": "python",
+          "marker": "test_exact_window_pid_and_hwnd_must_match"
+        },
+        {
+          "path": "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+          "kind": "python",
+          "marker": "test_exact_prompt_verified_and_send_only_after_journal"
+        },
+        {
+          "path": "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+          "kind": "python",
+          "marker": "test_no_browser_close_on_worker_exit"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "Integrate tested existing-authenticated-Chrome UIA option into normal BSA415 browser author entrypoint. Reuse only a dedicated one-tab browser window of the user's original signed-in Chrome with exact verified HWND and owning PID; never clone a profile or alter user's other tabs. Verify real owner source-bound A106 with no-Send; on confirmed independent auth, start one task-author proposal with durable no-replay journal; quarantine/review before science signing and protected CI/merge. Keep ACTIVE until real A106->A107 observed. No new scheduled task, Codex, paid APIs or public course release."
     }
   ]
 }

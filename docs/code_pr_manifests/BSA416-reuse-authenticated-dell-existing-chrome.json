@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA416-reuse-authenticated-dell-existing-chrome",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "failureMode": "The source-verified non-Codex BSA415 worker started a separate Chrome profile, but the user could not authenticate Google/ChatGPT in that profile and ChromeDriver later crashed with no model code proposal.",
+  "rootCause": "A new Selenium Chrome user-data-dir does not inherit the user's already authenticated ordinary Chrome account session. The worker lacked an existing-session Windows UIA adapter and incorrectly treated the isolated profile as the only native browser choice.",
+  "registryIncidentId": "BSA-20261206-416",
+  "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+  "integratedEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+    "tests/test_bsa415_noncodex_browser_author.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa416_existing_chrome_authenticated_profile.py"
+  ],
+  "currentOwnerMainBefore": "52f73b081eabb61266827df95c0c9f1726cc5284",
+  "existingChromeProfileVerifiedOnDell": true,
+  "existingChromeUserProfileWinPidObserved": 14076,
+  "dedicatedOneTabWindowHWNDObserved": 42467930,
+  "currentAuthenticatedChatGPTBoslaProject": true,
+  "sendButtonAfterUICandidateDraftVerified": true,
+  "noModelRequestSentDuringProbe": true,
+  "academicTasksAcceptedBefore": 105,
+  "academicTasksAcceptedAfterCodeOnly": 105,
+  "actualA106VerifiedProposed": false,
+  "actualUnattendedA107Started": false,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidAPI": true,
+  "noCoursePublication": true,
+  "reviewStatus": "BROWSER_IDENTITY_REPAIR_VERIFIED_IN_UICONTROL_TESTS_BUT_UNMERGED_LIVE_AUTHOR_UNPROVEN"
+}
