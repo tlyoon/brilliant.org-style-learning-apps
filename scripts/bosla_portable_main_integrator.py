@@ -34,21 +34,50 @@ def verify_protected_main(root: Path) -> dict:
 
 
 def exact_hosted_ci(root: Path, branch: str, sha: str) -> dict:
-    runs = g._gh_json(root, ["run", "list", "--repo", g.REPO, "--branch", branch,
-                             "--limit", "100", "--json",
-                             "headSha,event,status,conclusion"])
-    if not isinstance(runs, list) or not g.SHA40.fullmatch(sha):
+    """Require LATEST successful exact-SHA runs of the actual validation workflow.
+
+    BSA422: the old 'any completed success per event' logic could accept an
+    older green CI even after a newer failed, canceled, or pending rerun of the
+    same SHA. Never treat superseded CI as authorization to sign or merge.
+    This query is read-only; do not force a CI rerun, alter source branches, or
+    create a second PR just to bypass a pending check.
+    """
+    if (not isinstance(sha, str) or not g.SHA40.fullmatch(sha)
+            or not isinstance(branch, str) or not branch or len(branch) > 180):
         raise g.GateStop("BSA396_HOSTED_CI_LIST_UNVERIFIED")
-    statuses = {}
-    for r in runs:
-        if (r.get("headSha") == sha and r.get("event") in ("push", "pull_request")
-                and r.get("status") == "completed"
-                and r.get("conclusion") == "success"):
-            statuses[r["event"]] = True
-    if set(statuses) != {"push", "pull_request"}:
+    runs = g._gh_json(root, ["run", "list", "--repo", g.REPO,
+                             "--workflow", "validate.yml", "--branch", branch,
+                             "--limit", "100", "--json",
+                             "databaseId,workflowName,headSha,event,status,conclusion"])
+    if not isinstance(runs, list):
+        raise g.GateStop("BSA396_HOSTED_CI_LIST_UNVERIFIED")
+    latest = {}
+    for run in runs:
+        if not isinstance(run, dict) or run.get("headSha") != sha:
+            continue
+        event = run.get("event")
+        if event not in ("push", "pull_request"):
+            continue
+        number = run.get("databaseId")
+        if (run.get("workflowName") != "Validate repository"
+                or not isinstance(number, int) or isinstance(number, bool)
+                or number <= 0):
+            raise g.GateStop("BSA422_CI_WORKFLOW_OR_RUN_ID_UNVERIFIED")
+        previous = latest.get(event)
+        if previous is None or number > previous["databaseId"]:
+            latest[event] = run
+        elif number == previous["databaseId"] and run != previous:
+            raise g.GateStop("BSA422_CONFLICTING_SAME_CI_RUN_RECORD")
+    if (set(latest) != {"push", "pull_request"}
+            or any(run.get("status") != "completed"
+                   or run.get("conclusion") != "success"
+                   for run in latest.values())):
         raise g.GateStop("BSA396_EXACT_HEAD_PUSH_AND_PR_CI_REQUIRED")
     return {"status": "BSA396_EXACT_TWO_CI_GREEN", "commit": sha,
-            "events": sorted(statuses)}
+            "events": sorted(latest),
+            "runIds": {event: latest[event]["databaseId"]
+                       for event in sorted(latest)},
+            "workflow": "validate.yml"}
 
 
 def premerge_review(root: Path, number: int, expected_sha: str) -> dict:

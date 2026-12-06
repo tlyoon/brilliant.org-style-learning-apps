@@ -18761,6 +18761,68 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After reviewed exact-head push+PR CI, invoke BSA421 protected HMAC admission on genuine original instructor PDF and canonical A106, verify readback 106 signed and 323 still open, merge signer into GitHub protected main and refresh trusted owner. Then automatically verify updated next unsigned A107 queue and advance its code/science proof. Do not falsely credit 106 until actual receipt verified; no new scheduled task, Codex, paid API or student publishing."
+    },
+    {
+      "id": "BSA-20261207-422",
+      "class": "older-green-ci-run-can-mask-newer-failed-pending-or-canceled-rerun",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261207-419",
+        "BSA-20261207-421"
+      ],
+      "differenceFromLinkedIncident": "Auditing actual BSA421 PR267 exact push 47674936669 and pull_request 47715704365 validation confirmed GitHub YAML push and PR concurrency keys differ, and BOTH CI checks truly completed green. However existing exact_hosted_ci scanned up to 100 branch runs, accepting ANY green record for each event and SHA without verifying its workflowName, run ID or LATEST rerun state. Thus a later pending/failed/canceled rerun of the same code SHA could be hidden by an older green run. This is CI evidence freshness and supersession weakness, not the actual overnight no-PR stall.",
+      "handler": "scripts/bosla_portable_main_integrator.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_main_integrator.py",
+        "triggerMarker": "def exact_hosted_ci(",
+        "remedyMarker": "BSA422_CONFLICTING_SAME_CI_RUN_RECORD",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_portable_main_integrator.py",
+            "marker": "ci = exact_hosted_ci(root, pr[\"headRefName\"], expected_sha)"
+          },
+          {
+            "path": "scripts/bosla_bsa421_original_answer_logic_admission.py",
+            "marker": "exact_hosted_ci(governor.ROOT,git[\"branch\"],git[\"localSha\"])"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa422_latest_hosted_ci_consistency.py",
+          "kind": "python",
+          "marker": "test_older_green_does_not_mask_latest_failed_push"
+        },
+        {
+          "path": "tests/test_bsa422_latest_hosted_ci_consistency.py",
+          "kind": "python",
+          "marker": "test_older_green_does_not_mask_latest_failed_pr"
+        },
+        {
+          "path": "tests/test_bsa422_latest_hosted_ci_consistency.py",
+          "kind": "python",
+          "marker": "test_newer_success_supersedes_previous_red"
+        },
+        {
+          "path": "tests/test_bsa422_latest_hosted_ci_consistency.py",
+          "kind": "python",
+          "marker": "test_other_workflows_cannot_invent_required_validate"
+        },
+        {
+          "path": "tests/test_bsa422_latest_hosted_ci_consistency.py",
+          "kind": "python",
+          "marker": "test_conflicting_same_run_identity_must_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa422_latest_hosted_ci_consistency.py",
+          "kind": "python",
+          "marker": "test_mismatched_sha_not_reused_after_code_update"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After BSA421 PR267 exact CI, source-original A106 HMAC signer and protected main merge are verified, merge reviewed BSA422 latest-workflow-run evidence gate with exact push/PR CI. Do NOT rebase/change A106 signature head, force CI reruns, bypass pending status, create scheduled tasks or sign another academic task prematurely. Continue selecting source-bound next A107 after cumulative signed 106/429."
     }
   ]
 }
