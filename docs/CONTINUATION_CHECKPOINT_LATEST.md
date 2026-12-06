@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261206-411 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261206-412 | ACTIVE
+
+> BSA412 (6 Dec genuinely unsigned classification accessibility science): after live BSA411 signed-ID subtraction, original Serway Interactive01 scalar/vector accessibilityText COMPLETE_SCIENTIFIC_MEANING task c6b4d5ec... is NOT already among 104 HMAC accepted. Dell independently source-proved precise EN/MS/ZH quantity/class labels and Newton momentum/velocity vs mass/energy rational vector/scalar controls, genuine signed tenth V36 row. Isolated new A105 signer and current-head guarded CLI require original V36+signed registry, HMAC A104 predecessor, exactly two hosted CI green, independent original proof and current Git head. New candidate remains UNADMITTED; scientific count 104/429; 325 pending, 0/90 full activity PASS, no Codex, new scheduler, paid model or course publication. See docs/BOSLA_BSA412_CLASSIFICATION_ACCESSIBILITY_A105_20261206.md.
 
 > BSA411 (6 Dec original 104/429 signed-task queue audit): authentic Dell full HMAC 104 predecessor IDs proved three proposed new Interactive09 prompt/hint translation candidates were ALREADY signed; none accepted again and erroneous signer discarded before commit. New canonical 429-queue minus signed 104 pre-author selector with live-Google-Drive master/current-main original-source preflight independently verified 325 remaining, 323 eligible, two Newton-law prerequisite tasks quarantined. Existing 0/90 full activity PASS, no publication; no Codex, new scheduler or paid provider. Exact tests/CI, guarded main integration and fresh owner readback required. See docs/BOSLA_BSA411_SIGNED_QUEUE_EXCLUSION_20261206.md.
 

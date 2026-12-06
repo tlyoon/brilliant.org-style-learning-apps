@@ -158,8 +158,8 @@ class RemainingSerwayTargetAdmissions(TestCase):
                 self.assertEqual(frontier.read_text(encoding="utf8"),"tampered")
 
     def test_both_new_stages_are_descending_and_distinct(self):
-        self.assertEqual([r[0] for r in stages.STAGES[9:16]],[95,94,93,92,91,90,89])
-        self.assertEqual([r[3] for r in stages.STAGES[12:15]],
+        self.assertEqual([r[0] for r in stages.STAGES[10:17]],[95,94,93,92,91,90,89])
+        self.assertEqual([r[3] for r in stages.STAGES[13:16]],
                          ["verify_target2","verify_target1","verify_target0"])
         self.assertNotEqual(a._FRONTIER1,a._FRONTIER2)
 
