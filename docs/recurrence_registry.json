@@ -18654,6 +18654,59 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After exact Windows push+PR CI and protected Git merge, re-open the original HMAC accepted 105 Serway science queue; keep old A106 journal immutable; use existing signed-in regular Dell Chrome one-tab BOSLA project for newly journaled format repair, recover exact raw malformed model answer, quarantine only valid Python and independently verify source/tests before SCIENCE SIGNED A106 and auto-dispatch of A107. Do not stop at classified error, monitoring-only loop, or PR merge. No new tasks, Codex, paid API or student publication."
+    },
+    {
+      "id": "BSA-20261207-420",
+      "class": "llm-code-format-repair-unreliable-bounded-science-task-needs-original-pdf-semantic-proof",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-415",
+        "BSA-20261206-417",
+        "BSA-20261207-419"
+      ],
+      "differenceFromLinkedIncident": "BSA419 successfully made a distinct one-Send repair request in the existing signed-in Dell normal Chrome BOSLA project, but its model output was flattened by Chrome UIA and rejected by the strict safe Python syntax parser. No independent scientific code proof was produced from model output. BSA420 takes a different lane using the original exact instructor Serway PDF and frozen trilingual candidate itself to prove A106 physics numerically and answerLogic across EN/MS/ZH and the canonical 429-task roster; 11 real source/test cases passed. The first model request remains immutable, A106 academic signature still not issued.",
+      "handler": "app_generator/validation/section91_classification_answer_logic_full_science_proof.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/section91_classification_answer_logic_full_science_proof.py",
+        "triggerMarker": "def independently_prove_answer_logic_full_science(",
+        "remedyMarker": "BSA420_CANONICAL_UNSIGNED_A106_NOT_FOUND",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa420_original_answer_logic_proof.py",
+            "marker": "independently_prove_answer_logic_full_science("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa420_original_answer_logic_full_science.py",
+          "kind": "python",
+          "marker": "test_original_trilingual_answer_clauses_prove_all_role_relations"
+        },
+        {
+          "path": "tests/test_bsa420_original_answer_logic_full_science.py",
+          "kind": "python",
+          "marker": "test_exact_vector_rotation_preserves_only_scalar_energy"
+        },
+        {
+          "path": "tests/test_bsa420_original_answer_logic_full_science.py",
+          "kind": "python",
+          "marker": "test_physically_inverted_roles_fail_in_each_language"
+        },
+        {
+          "path": "tests/test_bsa420_original_answer_logic_full_science.py",
+          "kind": "python",
+          "marker": "test_opposite_momentum_direction_rejected_all_locales"
+        },
+        {
+          "path": "tests/test_bsa420_original_answer_logic_full_science.py",
+          "kind": "python",
+          "marker": "test_genuine_private_serway_source_proof_if_authorized_source_is_present"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "Merge exact-head reviewed source-first A106 independent physics/trilingual proof after push+PR CI. Reopen original instructor PDF and HMAC signed 105 academic predecessor on Dell, verify this new science module against original answerLogic task, then separately reviewed academic admission may sign true 106/429. Do not falsely count proof module as signed acceptance. Dispatch A107 automatically once independent A106 receipt integrated. No Codex, paid API, new schedule or student release."
     }
   ]
 }

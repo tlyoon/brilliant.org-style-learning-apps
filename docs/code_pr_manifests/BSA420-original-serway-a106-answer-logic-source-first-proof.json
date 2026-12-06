@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA420-original-serway-a106-answer-logic-source-first-proof",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-420",
+  "failureMode": "BSA419 correctly dispatched a distinct model code repair after earlier malformed reply, but the repaired model output failed safe source file parsing as Chrome UIA flattened Python indent. Scientific source task 106 remained unsigned.",
+  "rootCause": "Overreliance on browser-generated Python formatting as the only creative science proof producer, rather than implementing source-grounded original instructor PDF and semantic logic proof in code directly.",
+  "handler": "app_generator/validation/section91_classification_answer_logic_full_science_proof.py",
+  "normalEntrypoint": "scripts/bosla_bsa420_original_answer_logic_proof.py",
+  "tests": [
+    "tests/test_bsa420_original_answer_logic_full_science.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa420_original_answer_logic_full_science.py"
+  ],
+  "exactSourceSHA": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSHA": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "taskId": "35d9035522ab533f4159777bb684c6ace52ddc71fc7d6b61b8ddea0840b66383",
+  "answerLogicSHA": "793a4fbcb15ba2c4a61046b7f8c49a01f9f9b7163a0e2d76f2d6184392f77358",
+  "realInstructorSourceProofVerified": true,
+  "realTrilingualMeaningVerified": true,
+  "realRationalPhysicsModelVerified": true,
+  "adversarialLocalTestsPassed": 11,
+  "scientificHighwaterBefore": 105,
+  "scientificHighwaterAfterCodeOnly": 105,
+  "independentScientificAcceptanceCompleted": false,
+  "a107AutoDispatchProven": false,
+  "noCodex": true,
+  "noNewScheduledTasks": true,
+  "noPaidAPI": true,
+  "noCoursePublication": true
+}
