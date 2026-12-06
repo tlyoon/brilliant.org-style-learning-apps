@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA409-serway-accessibility-100-101",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "Following independently signed Serway 99/429, two remaining original Interactive09 accessibilityText EN/MS/ZH and complete scientific meaning tasks lacked proof-producing and immutable academic admission mechanisms; prerequisiteRecovery has a separate unreviewed Newton-law role mismatch.",
+  "rootCause": "BSA408 bounded scientific producer ended at answerLogic task99. Accessibility lacks original-source trilingual, one-to-one target semantics, Newtonian physics witness and distinct 100/101 signed HMAC frontier. Wrong Newton-third prerequisiteId must remain quarantined while independent science proceeds.",
+  "fixesBlocker": false,
+  "reviewStatus": "ORIGINAL_PDF_V20_CANONICAL_ACCESSIBILITY_TWO_PROOFS_INDEPENDENTLY_GENERATED_NOT_ACADEMICALLY_ADMITTED_EXACT_CI_V36_PENDING",
+  "registryIncidentId": "BSA-20261206-409",
+  "tests": [
+    "tests/test_bsa409_original_serway_accessibility.py",
+    "tests/test_bsa409_unscheduled_driver.py",
+    "tests/test_bsa408_feedback_academic_admission.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa409_original_serway_accessibility.py",
+    "tests/test_bsa409_unscheduled_driver.py"
+  ],
+  "scienceCountBefore": 99,
+  "scienceTargetAfterActualProof": 101,
+  "academicAcceptedByCodeChange": 0,
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenV20CandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "canonical100TaskId": "5975e2968c3bf949cc6c8c0d034012ec16531ac2d5381f2c6e504693abb0b846",
+  "canonical101TaskId": "1f21f8fb6ea964bcb66db9ee92bea94d5973cd01aafd83c9b04ca2923bce78a2",
+  "quarantinedPrerequisite": {
+    "originalFrozenPrerequisiteId": "newtons-third-law",
+    "originalFrozenPrerequisitePromptLaw": "newtons-second-law",
+    "sourceCandidateModified": false,
+    "siblingTasksAdmitted": false
+  },
+  "exactHostedPushCIAndPRCIRequired": true,
+  "currentOriginalSourceV36AndRegistryRequired": true,
+  "priorSigned99And100AndOriginalCanonIdsRequired": true,
+  "independentImmutableHMACReceiptsRequired": true,
+  "guardedProtectedMainIntegrationRequired": true,
+  "noNewChatGPTScheduledTasks": true,
+  "noNewWindowsScheduledTasks": true,
+  "uncappedGeneralPurposeCreativeModelActive": false,
+  "noCodex": true,
+  "noNewPaidProviderCalls": true,
+  "publicationAuthorized": false,
+  "fullAcademicActivityPASS": 0
+}
