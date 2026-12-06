@@ -18253,6 +18253,59 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "After reviewed feature exact dual hosted CI, source-free signed V36 and HMAC registry at same source head, real signed 104 previous receipts, admit the distinct original Serway classification accessibility science A105 and reopen it independently; then guarded merge into protected main and Dell BSA400 source verification. No unverified acceptance, model, new scheduler or public publication."
+    },
+    {
+      "id": "BSA-20261206-413",
+      "class": "missing-autonomous-source-development-author-normal-path",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-394",
+        "BSA-20261206-411",
+        "BSA-20261206-412"
+      ],
+      "differenceFromLinkedIncident": "After genuine signed A105 and PR258 protected merge, BSA400 returned a successful 15-minute read-only verification cycle with no new academic admission, no reported blocker and no creative author. Earlier BSA384/BSA385 reviewed fixed repair recipes and successor preview, not general non-Codex authorship; BSA411 excludes signed IDs and BSA412 was authored only in the interactive session. The normal BSA400 launcher never invoked the stall classification/architectural blocker recovery.",
+      "handler": "app_generator/runtime/v3_autonomous_development_stall_recovery.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_autonomous_development_stall_recovery.py",
+        "triggerMarker": "def evaluate_continuation(",
+        "remedyMarker": "DO_NOT_REPEAT_SOURCE_FREE_TICK_AS_A_CREATIVE_REPAIR",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "stall.evaluate_continuation("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa413_normal_path_stall_recovery.py",
+          "kind": "python",
+          "marker": "test_previous_successful_idle_ticks_become_explicit_blocker"
+        },
+        {
+          "path": "tests/test_bsa413_normal_path_stall_recovery.py",
+          "kind": "python",
+          "marker": "test_fabricated_worker_config_does_not_start_science"
+        },
+        {
+          "path": "tests/test_bsa413_normal_path_stall_recovery.py",
+          "kind": "python",
+          "marker": "test_repeated_no_gain_escalates_architecture_not_retries"
+        },
+        {
+          "path": "tests/test_bsa413_normal_path_stall_recovery.py",
+          "kind": "python",
+          "marker": "test_progress_resets_no_gain_counter"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_normal_execution_dispatches_independent_lanes_and_no_fake_new_proof"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "Normal BSA400 path must report missing creative author as unresolved, select the next verified unsigned original source task with BSA411 without falsely admitting science, reject false worker receipts, and trigger architectural remediation rather than declare verification a development success. A new non-Codex model author requires a separately implemented, independently tested, authorized and actually started native worker; this incident remains active until A105->A106->A107 genuine consecutive worker transitions are demonstrated. No scheduler, Codex, provider spend or publication."
     }
   ]
 }
