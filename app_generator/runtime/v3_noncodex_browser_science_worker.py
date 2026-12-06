@@ -111,6 +111,62 @@ class SourceBoundJob:
         return _digest(serialized.encode("ascii"))
 
 
+def original_unfinished_attempt(
+        state_dir: Path, current: SourceBoundJob
+        ) -> SourceBoundJob | None:
+    """BSA418: never repeat same signed-source task across Git code merges.
+
+    Model requests are bound to the exact code head *at Send time*, so their
+    individual immutable journal identities MUST retain that old head.
+    The safety idempotence lookup instead keys on the independent scientific
+    task/source/field/count, not the changeable branch SHA. No editable status
+    is allowed to synthesize academic acceptance or another model Send.
+    """
+    if not state_dir.is_dir():
+        return None
+    if state_dir.is_symlink():
+        raise AuthorHold("BSA418_UNSAFE_HISTORY_DIRECTORY")
+    paths=sorted(state_dir.glob("attempt-*.json"))
+    if len(paths)>500:
+        raise AuthorHold("BSA418_UNBOUNDED_MODEL_SEND_HISTORY")
+    relevant=[]
+    immutable=(
+        "taskId", "originalSourceSha256", "frozenCandidateSha256",
+        "independentlySignedCount", "activityId", "kind",
+        "surfacePath", "surfaceSha256",
+    )
+    expected=current.as_dict()
+    for path in paths:
+        # Fail closed for unsafe journal aliases, never ignore possible Sends.
+        if path.is_symlink() or path.parent.is_symlink():
+            raise AuthorHold("BSA418_UNSAFE_PRIOR_MODEL_SEND_JOURNAL")
+        data=_read_json(path)
+        body=data.get("job")
+        if not isinstance(body,dict):
+            raise AuthorHold("BSA418_CORRUPT_PREVIOUS_SEND_JOB")
+        if body.get("taskId")!=current.task_id:
+            continue
+        if any(body.get(key)!=expected[key] for key in immutable):
+            raise AuthorHold("BSA418_SAME_TASK_SOURCE_FINGERPRINT_CHANGED")
+        previous=SourceBoundJob(
+            task_id=body["taskId"], base_head=body["baseHead"],
+            source_sha=body["originalSourceSha256"],
+            candidate_sha=body["frozenCandidateSha256"],
+            signed_count=body["independentlySignedCount"],
+            activity_id=body["activityId"], kind=body["kind"],
+            surface_path=body["surfacePath"],
+            surface_sha=body["surfaceSha256"])
+        if (data.get("jobIdentity")!=previous.identity
+                or path.name!="attempt-"+previous.identity+".json"):
+            raise AuthorHold("BSA418_TAMPERED_MODEL_SEND_HISTORY_IDENTITY")
+        relevant.append(previous)
+    if not relevant:
+        return None
+    if len(relevant)!=1:
+        raise AuthorHold("BSA418_DUPLICATE_SOURCE_TASK_MODEL_SEND_HISTORY")
+    return relevant[0]
+
+
 def select_job(queue: dict, *, head: str, source_sha: str,
                candidate_sha: str) -> SourceBoundJob:
     """Require BSA411 independently signed 429-minus-accepted source roster."""
