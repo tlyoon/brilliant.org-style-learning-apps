@@ -51,9 +51,16 @@ def _bytes(root: Path, name: Path | str, limit: int = 500_000) -> bytes:
     return p.read_bytes()
 
 
-def _load_json(root: Path, name: Path | str) -> dict:
+def _load_json(root: Path, name: Path | str, *, max_bytes: int = 500_000) -> dict:
+    """Load reviewed JSON with an explicit per-source bound.
+
+    The append-only historical recurrence registry exceeded the previous
+    500-kB *generic policy* limit. A hidden mock prevented this real failure
+    from being caught before PR259 merged. Do not raise every trust limit:
+    only registry lookup is permitted the larger, separately bounded size.
+    """
     try:
-        value = json.loads(_bytes(root, name).decode("utf-8-sig"))
+        value = json.loads(_bytes(root, name, limit=max_bytes).decode("utf-8-sig"))
         if not isinstance(value, dict):
             raise ValueError("not an object")
         return value
@@ -220,16 +227,26 @@ def audit_open_prs(root: Path) -> list[dict]:
 
 def lookup_registered_repair(root: Path, error_signature: str) -> dict:
     """Discovery alone never claims execution or successful repair."""
-    registry = _load_json(root, "docs/recurrence_registry.json")
+    # BSA414: the *actual* append-only registry is over 1MB. Earlier normal
+    # path failed with a 500kB generic loader limit despite passing mock CI.
+    # Keep a bounded, reviewed 4MB cap; do not weaken small policy-file caps.
+    registry = _load_json(root, "docs/recurrence_registry.json",
+                          max_bytes=4_000_000)
     incidents = registry.get("incidents")
-    if not isinstance(incidents, list):
+    if (registry.get("schemaVersion") != 1
+            or not isinstance(incidents, list)
+            or len(incidents) > 2_000):
         raise GateStop("BSA396_RECOVERY_REGISTRY_INVALID")
     matches = []
     for incident in incidents:
         remedy = incident.get("automaticRemedy") or {}
         if error_signature in (incident.get("class"), incident.get("id")):
             handler = remedy.get("runtimePath", "")
-            if not handler or not (root / handler).is_file():
+            if (not isinstance(handler, str) or not handler
+                    or not handler.startswith(("app/", "app_generator/", "scripts/"))
+                    or Path(handler).is_absolute() or ".." in Path(handler).parts
+                    or (root / handler).is_symlink()
+                    or not (root / handler).is_file()):
                 raise GateStop("BSA396_REGISTERED_HANDLER_MISSING")
             matches.append({"incidentId": incident["id"], "handler": handler,
                             "status": incident.get("status"),

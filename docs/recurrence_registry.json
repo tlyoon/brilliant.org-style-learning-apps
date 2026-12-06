@@ -18306,6 +18306,63 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "Normal BSA400 path must report missing creative author as unresolved, select the next verified unsigned original source task with BSA411 without falsely admitting science, reject false worker receipts, and trigger architectural remediation rather than declare verification a development success. A new non-Codex model author requires a separately implemented, independently tested, authorized and actually started native worker; this incident remains active until A105->A106->A107 genuine consecutive worker transitions are demonstrated. No scheduler, Codex, provider spend or publication."
+    },
+    {
+      "id": "BSA-20261206-414",
+      "class": "reviewed-recovery-registry-growth-and-interrupted-supervisor-state",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261204-394",
+        "BSA-20261206-413"
+      ],
+      "differenceFromLinkedIncident": "BSA413 correctly reported missing author in locally mocked tests and PR259 exact dual Windows CI passed, but the first actual after-main-merge normal BSA400 run failed because its historical registry exceeded governor._load_json generic 500000-byte limit. The controller left last.json labelled ACTIVE after the CLI wrote separate last-hold.json. Prior BSA394 and BSA413 tests had not traversed a truly live size-growing registry and crash-status path.",
+      "handler": "scripts/bosla_portable_development_governor.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_development_governor.py",
+        "triggerMarker": "max_bytes=4_000_000",
+        "remedyMarker": "BSA396_RECOVERY_REGISTRY_INVALID",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "governor.lookup_registered_repair(root, stall.INCIDENT)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa414_real_registry_and_terminal_recovery.py",
+          "kind": "python",
+          "marker": "test_actual_ever_growing_historical_registry_is_readable_in_normal_path"
+        },
+        {
+          "path": "tests/test_bsa414_real_registry_and_terminal_recovery.py",
+          "kind": "python",
+          "marker": "test_old_500kb_failure_reproduced_with_valid_large_registry"
+        },
+        {
+          "path": "tests/test_bsa414_real_registry_and_terminal_recovery.py",
+          "kind": "python",
+          "marker": "test_registry_bound_and_path_escape_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa414_real_registry_and_terminal_recovery.py",
+          "kind": "python",
+          "marker": "test_terminal_hold_replaces_active_without_destroying_highwater"
+        },
+        {
+          "path": "tests/test_bsa414_real_registry_and_terminal_recovery.py",
+          "kind": "python",
+          "marker": "test_real_registry_lookup_in_real_controller_entrypoint"
+        },
+        {
+          "path": "tests/test_bsa414_real_registry_and_terminal_recovery.py",
+          "kind": "python",
+          "marker": "test_signed_task_cache_poisoning_not_used_as_authorization"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "Validate full real 1MB registry, normal BSA400 entry and crash atomic terminal readback; run Windows history/recovery tests and exact dual CI; guarded protected PR merge and owner refresh; verify owner 105/429 remains signed and next unsigned A106 selected, with absent creative author explicitly unresolved. Do not treat successful code integration as independent AI worker start. No new schedules, Codex, provider calls or publication."
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA414-root-cause-real-registry-and-terminal-state",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "failureMode": "BSA413 PR259 passed mocked Windows tests but owner normal controller threw BSA396_MISSING_UNSAFE_OR_OVERSIZED_FILE on the 1MB historical recurrence registry and stranded last.json=ACTIVE after owner failure.",
+  "rootCause": "Generic 500kB JSON trust cap was incorrectly applied to growing append-only history; status state machine wrote ACTIVE but exception path only wrote a separate last-hold; cached next-task selection could be trusted without replaying signed task exclusion.",
+  "registryIncidentId": "BSA-20261206-414",
+  "actualHost": "Dell-115",
+  "realPostMergeFailureObserved": "BSA396_MISSING_UNSAFE_OR_OVERSIZED_FILE",
+  "realRegistryMinBytesVerified": 1000000,
+  "dataRetention": "append-only historical entries byte-preserved",
+  "tests": [
+    "tests/test_bsa414_real_registry_and_terminal_recovery.py",
+    "tests/test_bsa413_normal_path_stall_recovery.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_bsa396_portable_five_gates.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa414_real_registry_and_terminal_recovery.py"
+  ],
+  "codeAreas": [
+    "scripts/bosla_portable_development_governor.py",
+    "scripts/bosla_bsa400_continuation_supervisor.py"
+  ],
+  "scienceBefore": 105,
+  "scienceAfterPatchOnly": 105,
+  "fullAcademicActivityPASS": 0,
+  "unresolvedCreativeWorker": true,
+  "reviewStatus": "PENDING_TWO_EXACT_WINDOWS_CI_AND_GUARDED_REAL_OWNER_RETEST",
+  "newScheduledTasksCreated": false,
+  "codexUsed": false,
+  "paidProviderCalls": 0,
+  "coursePublicationAuthorized": false
+}

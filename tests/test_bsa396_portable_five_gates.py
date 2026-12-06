@@ -199,7 +199,7 @@ class PortableDevelopmentFiveGates(TestCase):
             (self.root / target).parent.mkdir(parents=True,exist_ok=True)
             (self.root / target).write_text("# reviewed handler",encoding="utf8")
             (self.root/"docs/recurrence_registry.json").write_text(
-                json.dumps({"incidents":[incident]}),encoding="utf8")
+                json.dumps({"schemaVersion":1,"incidents":[incident]}),encoding="utf8")
             r=g.lookup_registered_repair(self.root,incident["class"])
             self.assertEqual(r["classification"],"KNOWN")
             self.assertFalse(r["recovered"])
