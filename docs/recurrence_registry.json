@@ -18105,6 +18105,67 @@
       ],
       "lastValidatedDate": "2026-12-06",
       "nextAction": "Get exact-head push AND PR hosted CI green; with fresh live Google Drive master, run original Serway/frozen V20 source-free signed V36 on clean feature head, independently reopen 99 genuine predecessors, admit 100 then 101 with distinct unaltered HMAC receipts, guarded-merge source code into protected GitHub main and refresh Dell-115. Do NOT sign misleading prerequisiteRecovery tasks whose declared newtons-third-law ID conflicts with second-law prompt without separate source review; don't create any scheduled tasks."
+    },
+    {
+      "id": "BSA-20261206-410",
+      "class": "original-serway-complete-mechanics-prompt-and-two-hints-102-to-104-source-science-admissions",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261206-409",
+        "BSA-20261205-408",
+        "BSA-20261205-406"
+      ],
+      "differenceFromLinkedIncident": "After exact protected-main PR255 was merged and signed 101 original-Serway tasks independently source-reverified on 6 Dec, three distinct original Interactive09 prompt/hints/0/hints/1 COMPLETE_SCIENTIFIC_MEANING tasks remained unaccepted despite source-grounded Newtonian physics and EN/MS/ZH text. BSA410 provides independently reopened instructor Serway PDF/frozen V20 source-bound rational Newton force, momentum, scalar kinetic and energy reversal proof producer, three exact full scientific meaning/locale clauses, current-head signed V36 class, BSA274 registry, unique 101/102/103 prior signed science/source identities, immutable distinct HMAC owner receipts, cross-git-head independent verification, exact both CI and guarded protected-main integration in one native unscheduled bounded worker. Original prerequisiteId newtons-third-law vs second-law prompt remains quarantined, no unauthorized source edits, schedules, Codex, paid providers, publications or false 90 full activity passes.",
+      "regressions": [
+        {
+          "path": "tests/test_bsa410_original_prompt_hints_complete_science.py",
+          "kind": "python",
+          "marker": "test_original_pdf_three_full_science_tasks_are_distinct_unadmitted"
+        },
+        {
+          "path": "tests/test_bsa410_original_prompt_hints_complete_science.py",
+          "kind": "python",
+          "marker": "test_wrong_en_ms_zh_law_or_energy_translation_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa410_original_full_science_admission.py",
+          "kind": "python",
+          "marker": "test_sequential_distinct_102_103_104_json_native_and_source_bound"
+        },
+        {
+          "path": "tests/test_bsa410_original_full_science_admission.py",
+          "kind": "python",
+          "marker": "test_missing_or_forged_101_to_103_predecessor_and_source_roles_rejected"
+        },
+        {
+          "path": "tests/test_bsa410_original_full_science_admission.py",
+          "kind": "python",
+          "marker": "test_corrupt_existing_private_receipt_cannot_be_overwritten"
+        },
+        {
+          "path": "tests/test_bsa410_original_full_science_admission.py",
+          "kind": "python",
+          "marker": "test_one_cli_execution_dispatches_all_three_verified_steps_in_order"
+        },
+        {
+          "path": "tests/test_bsa410_unscheduled_driver.py",
+          "kind": "python",
+          "marker": "test_exact_ci_source_three_receipts_protected_main_refresh"
+        },
+        {
+          "path": "tests/test_bsa410_unscheduled_driver.py",
+          "kind": "python",
+          "marker": "test_missing_live_contract_denies_all_source_or_main_mutation"
+        },
+        {
+          "path": "tests/test_bsa410_unscheduled_driver.py",
+          "kind": "python",
+          "marker": "test_no_new_windows_or_chatgpt_scheduler_or_paid_model"
+        }
+      ],
+      "lastValidatedDate": "2026-12-06",
+      "nextAction": "After exact reviewed feature PR and BOTH hosted push/PR CI GREEN, fresh live authenticated shared master, run selected original Serway source-free signed V36, source-verifiable real signed 101 original predecessors, HMAC sign 102 then 103 then 104 and independently reopen each; guarded-merge reviewed PR into protected GitHub main; refresh Dell clean native controller and reverify 104/429. No schedules, Codex, paid provider or student publication."
     }
   ]
 }

@@ -200,9 +200,9 @@ class OriginalAccessibilityScience(TestCase):
                 self.assertEqual(front.read_text(encoding="utf8"),"tampered")
 
     def test_verified_source_readback_order_and_no_quarantined_task(self):
-        self.assertEqual([s[0] for s in stages.STAGES[:6]],
+        self.assertEqual([s[0] for s in stages.STAGES[3:9]],
                          [101,100,99,98,97,96])
-        self.assertEqual([s[3] for s in stages.STAGES[:2]],
+        self.assertEqual([s[3] for s in stages.STAGES[3:5]],
                          ["verify_accessibility1","verify_accessibility0"])
         self.assertNotEqual(owner._FRONTIER0,owner._FRONTIER1)
         with self.assertRaisesRegex(ValueError,"QUARANTINED"):

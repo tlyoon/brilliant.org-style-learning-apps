@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA410-original-serway-full-prompt-hints-102-104",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "After independently verified source-bound 101/429 accepted original Serway tasks, Interactive09 prompt and hints/0, hints/1 COMPLETE_SCIENTIFIC_MEANING in EN/MS/ZH lack distinct source-bound full meaning admissions; no general code author or new scheduled tasks allowed.",
+  "rootCause": "The previous BSA409 source-bound proof engine ended at accessibility task101, leaving the complete scientific meanings of interactive prompt and two hints unaccepted. Reusable native bounded proof worker requires separately authored original Serway rule evaluation, current source V36 and 101/102/103 signed predecessor.",
+  "fixesBlocker": false,
+  "reviewStatus": "ORIGINAL_SOURCE_SELECTED_SERWAY_THREE_COMPLETE_SCIENTIFIC_MEANING_CANDIDATES_PROVED_ACCEPTANCE_PENDING_EXACT_HOSTED_CI_AND_SIGNED_V36",
+  "registryIncidentId": "BSA-20261206-410",
+  "tests": [
+    "tests/test_bsa410_original_prompt_hints_complete_science.py",
+    "tests/test_bsa410_original_full_science_admission.py",
+    "tests/test_bsa410_unscheduled_driver.py",
+    "tests/test_bsa409_original_serway_accessibility.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa410_original_prompt_hints_complete_science.py",
+    "tests/test_bsa410_original_full_science_admission.py",
+    "tests/test_bsa410_unscheduled_driver.py"
+  ],
+  "scienceCountBefore": 101,
+  "sciencePotentialAfterRealSignedReceipts": 104,
+  "academicAcceptancesCreatedByCodeCommit": 0,
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenV20Sha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "canonicalTaskIDs": [
+    "25f813927ab17f3d2907bed37346322bc33447eadac6682031ad5c1309c9d043",
+    "f1ae307f1283f125300487f8f64e3a468010f88eff6726e03963f02430873eec",
+    "75e98dd9a3d04bd7b79dc5dbb3d21fbe959ea33e3047ae8db48c6377787db543"
+  ],
+  "exactHostedPushAndPRGreenRequired": true,
+  "realSourceCurrentHeadV36RegistryRequired": true,
+  "exact101102103SignedPredecessorsRequired": true,
+  "immutableHMACReceiptsIndependentlyReadBack": true,
+  "guardedProtectedMainIntegration": true,
+  "fullAcademicActivityPass": 0,
+  "quarantinedUnrelatedPrerequisiteId": "newtons-third-law",
+  "sourcePrerequisitePromptActually": "newtons-second-law",
+  "quarantinedSourceNotChanged": true,
+  "noNewChatGPTScheduledTask": true,
+  "noNewWindowsScheduledTask": true,
+  "noCodex": true,
+  "newPaidProviderCalls": 0,
+  "coursePublicationAuthorized": false,
+  "generalCreativeLLMAuthorAvailable": false
+}
