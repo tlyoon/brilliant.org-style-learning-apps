@@ -135,7 +135,9 @@ class ExistingChromeUIAIntegration(TestCase):
             self.adapter.send_once("b"*64,self.prompt,journal_written=True)
         self.assertEqual(self.win.sent,0)
         self.win.existing_text=[
-            json.dumps({"kind":"BOSLA_CODE_PROPOSAL","taskId":self.job,"files":[]})
+            "ChatGPT said:",
+            json.dumps({"kind":"BOSLA_CODE_PROPOSAL","taskId":self.job,"files":[]}),
+            "Latest response",
         ]
         reply,url=self.adapter.send_once(self.job,self.prompt,journal_written=True)
         self.assertEqual(self.win.sent,1)
@@ -179,7 +181,7 @@ class ExistingChromeUIAIntegration(TestCase):
         self.assertIsNone(self.adapter._candidate_reply())
 
     def test_generation_in_progress_does_not_capture_partial_json(self):
-        self.win.existing_text=[json.dumps({"kind":"BOSLA_CODE_PROPOSAL"})]
+        self.win.existing_text=["ChatGPT said:",json.dumps({"kind":"BOSLA_CODE_PROPOSAL"}),"Latest response"]
         self.win.stop=True
         self.assertIsNone(self.adapter._candidate_reply())
         self.win.stop=False

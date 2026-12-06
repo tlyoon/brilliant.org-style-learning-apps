@@ -105,8 +105,10 @@ def _cycle(*, browser: NonCodexChromeBrowser,
         new = protocol.record_reply(state, job, response, source_repo, url)
         return _basic_result(
             ("BSA415_MODEL_PROPOSAL_QUARANTINED" if
-             new["status"] == "PROPOSAL_QUARANTINED"
-             else "BSA415_AMBIGUOUS_ONE_SEND_NO_REPLAY"),
+             new["status"] == "PROPOSAL_QUARANTINED" else
+             "BSA417_COMPLETED_MODEL_REPLY_REJECTED" if
+             new["status"] == "MODEL_REPLY_REJECTED" else
+             "BSA415_AMBIGUOUS_ONE_SEND_NO_REPLAY"),
             job, journalStatus=new["status"],
             replyConfirmed=new.get("replyConfirmed", False),
             workerStarted=False)
@@ -145,6 +147,8 @@ def _cycle(*, browser: NonCodexChromeBrowser,
     return _basic_result(
         "BSA415_MODEL_PROPOSAL_QUARANTINED" if
         result["status"] == "PROPOSAL_QUARANTINED" else
+        "BSA417_COMPLETED_MODEL_REPLY_REJECTED" if
+        result["status"] == "MODEL_REPLY_REJECTED" else
         "BSA415_MODEL_SEND_UNVERIFIED_OR_REJECTED",
         job, journalStatus=result["status"],
         replyConfirmed=result.get("replyConfirmed", False),
@@ -226,6 +230,11 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                                cycle=count, loopMode=loop)
                 protocol._atomic_json(state / STATUS_FILE, outcome)
                 if not loop:
+                    return outcome
+                if outcome["status"] == "BSA417_COMPLETED_MODEL_REPLY_REJECTED":
+                    # The model responded but produced invalid source JSON.
+                    # This is an explicit non-retryable format/development
+                    # blocker, NOT a missing reply or reason to re-Send A106.
                     return outcome
                 if outcome["status"] in (
                     "BSA415_MODEL_PROPOSAL_QUARANTINED",

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA417-native-chrome-fragmented-reply-reconciliation",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261206-417",
+  "failureMode": "Real A106 UIA model response completed in 311 Text nodes but single-node extractor classified it SEND_OUTCOME_UNCERTAIN despite durable once-only Send receipt.",
+  "rootCause": "Chrome accessibility syntax-highlighted JSON text fragmentation and missing last-assistant-turn scoping; controller conflated completed invalid JSON with ambiguous/no response.",
+  "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+  "normalEntryPoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+    "tests/test_bsa416_existing_chrome_authenticated_profile.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py"
+  ],
+  "realA106RawSHA": "c2fa8a7b00c0affa70a4cb3ec35d2c17c40cdebaa8f1c2ad07b6bdf15decfd2e",
+  "realA106RawByteLength": 10427,
+  "existingOriginalSendReusedWithoutReplay": true,
+  "realModelJSONStrictValid": false,
+  "independentScientificHighwaterBefore": 105,
+  "afterPatchOnly": 105,
+  "actualA106Signed": false,
+  "actualA107WorkerStarted": false,
+  "noNewSchedule": true,
+  "noCodex": true,
+  "noPaidAPI": true,
+  "noPublicCourseRelease": true,
+  "reviewStatus": "NONRETRYABLE_REAL_MODEL_REPLY_REJECTED_REQUIRES_SEPARATE_FORMAT_REPAIR"
+}
