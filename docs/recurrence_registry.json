@@ -18178,6 +18178,15 @@
       ],
       "differenceFromLinkedIncident": "Original Dell HMAC-signed 104/429 receipt readback proved three newly proposed Interactive09 prompt/hints TRILINGUAL_MEANING_EQUIVALENCE IDs were ALREADY accepted in original 104 predecessors. Preexisting source proof validity does not guarantee task novelty. The prior native admission correctly stopped with BSA411_GENUINE_104_TO_107_PREDECESSOR_OR_SCIENCE_REQUIRED, and all invalid new signer code was discarded before Git publication.",
       "handler": "scripts/bosla_bsa411_unsigned_science_preflight.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_verified_unsigned_science_selector.py",
+        "triggerMarker": "if task_id in accepted:",
+        "remedyMarker": "BSA411_ALREADY_SIGNED_TASK_RESELECTED",
+        "normalEntryPoints": [{
+          "path": "scripts/bosla_bsa411_unsigned_science_preflight.py",
+          "marker": "select_original_serway_unsigned_tasks("
+        }]
+      },
       "handlerPreconditions": "Live authenticated Google Drive v7.1 current pin; clean verified Git checkout; original Serway PDF SHA; frozen V20 candidate SHA; HMAC independent owner source-frontier verifier; 429 canonical task roster.",
       "regressions": [
         {
