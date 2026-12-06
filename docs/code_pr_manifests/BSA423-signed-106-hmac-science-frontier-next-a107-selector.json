@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA423-signed-106-hmac-science-frontier-next-a107-selector",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-423",
+  "failureMode": "A106 genuine HMAC acceptance reverified 106/429 and protected main PR267 merged, but normal STAGES registry max 105 and BSA421 currentGitHead missing, so unsigned queue would reselect already signed A106 instead of A107.",
+  "rootCause": "Static signed science frontier registry and new academic verifier output shape not integrated with strict normal BSA411/BSA415 source-task selection.",
+  "normalEntrypoint": "scripts/bosla_bsa411_unsigned_science_preflight.py",
+  "handler": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+  "tests": [
+    "tests/test_bsa423_a106_frontier_to_new_a107_selector.py",
+    "tests/test_bsa411_verified_unsigned_task_selector.py",
+    "tests/test_bsa411_unsigned_preflight_cli.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa423_a106_frontier_to_new_a107_selector.py"
+  ],
+  "realOriginalA106HMACSigned": true,
+  "priorSigningHead": "3cc09150fe8f356ae519f0229d95ea883ae8dca5",
+  "priorMainMerge": "e0224cc2a656dedf3da22f57b16d3ae6dda24adc",
+  "academicCountBefore": 106,
+  "academicCountAfterCodeOnly": 106,
+  "pendingAcademicCount": 323,
+  "scienceNextA107NotYetSigned": true,
+  "realA107SourceDispatcherToBeReverified": true,
+  "authenticatedSourceRequired": true,
+  "noCodex": true,
+  "noNewScheduledTasks": true,
+  "noPaidModelAPI": true,
+  "noStudentPublishing": true
+}

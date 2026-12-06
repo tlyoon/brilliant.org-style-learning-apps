@@ -159,6 +159,7 @@ def verify_answer_logic_academic_admission(*,private:Path)->dict:
         raise ValueError("BSA421_A106_INDEPENDENT_HMAC_PROOF_NOT_VERIFIED")
     return {
         "status":"BSA421_ORIGINAL_SERWAY_A106_SIGNED_AND_REVERIFIED",
+        "currentGitHead":ready["gitHead"],
         "currentSignedSourceHead":ready["gitHead"],
         "reviewedScienceCodeHead":reviewed_head,
         "acceptedAcademicTaskIds":[

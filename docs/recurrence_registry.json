@@ -18823,6 +18823,64 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After BSA421 PR267 exact CI, source-original A106 HMAC signer and protected main merge are verified, merge reviewed BSA422 latest-workflow-run evidence gate with exact push/PR CI. Do NOT rebase/change A106 signature head, force CI reruns, bypass pending status, create scheduled tasks or sign another academic task prematurely. Continue selecting source-bound next A107 after cumulative signed 106/429."
+    },
+    {
+      "id": "BSA-20261207-423",
+      "class": "genuine-hmac-academic-acceptance-not-registered-as-highest-source-frontier",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261207-419",
+        "BSA-20261207-421",
+        "BSA-20261207-422"
+      ],
+      "differenceFromLinkedIncident": "BSA421 independently original Serway source-reviewed, HMAC signed and readback-verifed academic 106/429, then merged PR267 to protected main. Yet the hardcoded v3_incremental_signed_science_progress.STAGES source selector still starts at 105, so normal BSA411/BSA415 code author and controller cannot recognize signed A106 and would reselect it, preventing autonomous A107 advancement. The new 106 verifier also exposed currentSignedSourceHead rather than the currentGitHead required by validate_independent_stage.",
+      "handler": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+        "triggerMarker": "STAGES = (",
+        "remedyMarker": "(106,\"app_generator.runtime.v3_classification_answer_logic_full_science_academic_admission\",\"FRONTIER\",\"verify_answer_logic_academic_admission\")",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa411_unsigned_science_preflight.py",
+            "marker": "independently_reopen_latest_signed_stage("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "verified = independently_reopen_latest_signed_stage(private)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa423_a106_frontier_to_new_a107_selector.py",
+          "kind": "python",
+          "marker": "test_106_hmac_is_first_entry_not_105"
+        },
+        {
+          "path": "tests/test_bsa423_a106_frontier_to_new_a107_selector.py",
+          "kind": "python",
+          "marker": "test_106_stage_requires_106_unique_task_ids"
+        },
+        {
+          "path": "tests/test_bsa423_a106_frontier_to_new_a107_selector.py",
+          "kind": "python",
+          "marker": "test_duplicate_or_wrong_frontier_count_rejected"
+        },
+        {
+          "path": "tests/test_bsa423_a106_frontier_to_new_a107_selector.py",
+          "kind": "python",
+          "marker": "test_corrupt_highest_frontier_never_reverts_to_105"
+        },
+        {
+          "path": "tests/test_bsa423_a106_frontier_to_new_a107_selector.py",
+          "kind": "python",
+          "marker": "test_actual_dell_hmac_source_106_when_original_user_inputs_present"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After independent source/HMAC 106 check passes on genuine Dell original instructor source, pass exact push+PR GitHub CI, guarded protected merge, and refresh owner. Then run normal BSA411 signed-source queue and BSA415 existing signed-in Chrome source author against first genuinely unsigned A107, without re-sending signed A106. Full creative proof/sign/PR/next-task chain remains unproven until actual A107 accepted."
     }
   ]
 }

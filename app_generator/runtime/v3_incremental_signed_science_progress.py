@@ -22,6 +22,9 @@ _HEAD = re.compile(r"[0-9a-f]{40}\Z")
 TOTAL = 429
 # Descending: never replay/write proof producers here. Verifiers only.
 STAGES = (
+ # BSA423: genuine signed Serway A106 must become the newest authenticated
+ # science frontier. Never let the legacy 105-stage monitor reselect A106.
+ (106,"app_generator.runtime.v3_classification_answer_logic_full_science_academic_admission","FRONTIER","verify_answer_logic_academic_admission"),
  (105,"app_generator.runtime.v3_classification_accessibility_full_science_academic_admission","_FRONTIER","verify_classification_accessibility"),
  (104,"app_generator.runtime.v3_mechanics_models_prompt_hints_full_academic_admission","_FRONTIER2","verify_full_hint2"),
  (103,"app_generator.runtime.v3_mechanics_models_prompt_hints_full_academic_admission","_FRONTIER1","verify_full_hint1"),
