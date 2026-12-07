@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261207-425 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261207-426 | ACTIVE
+
+> BSA426 (7 Dec independently source-eligible task dispatch after terminal model formatting failure, IN DEVELOPMENT): Signed Serway count remains 106/429 and A107 explanation remains scientific HOLD. Historical BSA415/419 next source feedback task 943ab769... had rejected original model reply and one-time format-repair reply; the browser author terminated, despite many other unrelated eligible unsigned tasks. BSA426 guards immutable signed HMAC/source queues and failed model journals, makes whole eligible roster available, keeps rejected tasks pending scientific review, and supports bounded alternate-task dispatch. Live owner source-only preview selected different hints/0 task a317b274... with 106 signed unchanged. Do not confuse source preflight and eleven focused test passes with actual author running, independent academic proof, GitHub CI/merge or a new HMAC receipt. No Codex, new scheduled task, paid provider or course publication. See docs/BOSLA_BSA426_INDEPENDENT_SOURCE_LANE_CONTINUATION_20261207.md.
+
+
 
 > BSA425 (7 Dec MicroGen circular update comparison and BOSLA stage-registry root repair, ACTIVE): Actual Yoga6 MicroGen_AI_Web native V12 bootstrap/source SHA update loop and repeated PR750/PR756 fixed-head drift were inspected from live source and logs; its stable reconciler remains a work-in-progress on Yoga6, not an installed release. Dell BOSLA owner already matches protected GitHub main, so no literal separate native package hash loop exists. Its analogous recurring blocker is static STAGES insertion shifting nine historical CI tests, plus a remaining absolute STAGES[0]==106 test guaranteeing another failure on true 107. Add reviewed, acyclic future HMAC verifier catalog, retain historical positions, enforce real private source/HMAC only; no registry-as-science pass. Genuine scientific count 106/429 with 323 pending; A107 equal-mass explanation remains held and next eligible task must proceed separately. BSA400 scheduled controller is read-only and cannot invent code or accept academic tasks. See docs/BOSLA_BSA425_MICROGEN_CIRCULAR_RECONCILIATION_COMPARISON_20261207.md.
 

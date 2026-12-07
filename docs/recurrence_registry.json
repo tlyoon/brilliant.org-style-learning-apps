@@ -18993,6 +18993,66 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After reviewed exact-head push+PR CI and protected main merge, refresh Dell-115 owner, reverify original Serway HMAC 106 plus unsigned A107 equal-mass source hold, dispatch next eligible source-bound proof without replay or signing the blocked A107. Future separately reviewed A107+ verifier modules register by append-only catalog row rather than editing STAGES, preserving historical CI tests. Do not claim fully unattended code author while read-only BSA400 worker remains without creative development. No Codex, new schedules, paid API or learner publishing."
+    },
+    {
+      "id": "BSA-20261207-426",
+      "class": "terminal-model-code-format-repair-stops-all-independently-eligible-source-task-dispatch",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261206-414",
+        "BSA-20261206-415",
+        "BSA-20261207-419",
+        "BSA-20261207-424",
+        "BSA-20261207-425"
+      ],
+      "differenceFromLinkedIncident": "The 106-signed original Serway science queue correctly holds genuine A107 unequal-mass explanation, but the next independently eligible feedback task's ChatGPT model reply and its single BSA419 format repair both failed. The old BSA415 --loop path returned on terminal repair instead of selecting another pending source-grounded task. BSA425 resolved stage/CI self-maintenance but not this single-model-lane global-stall defect.",
+      "handler": "scripts/bosla_bsa415_browser_noncodex_author.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa415_browser_noncodex_author.py",
+        "triggerMarker": "def _terminal_model_lane(",
+        "remedyMarker": "BSA426_INDEPENDENT_UNSIGNED_LANE_DISPATCHED",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_verified_unsigned_science_selector.py",
+            "marker": "\"eligibleTasks\": [summary(t) for t in eligible]"
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def _dispatch_same_frontier_independent_lane("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa426_independent_lane_continuation.py",
+          "kind": "python",
+          "marker": "test_terminal_format_failure_advances_to_distinct_unsigned_task"
+        },
+        {
+          "path": "tests/test_bsa426_independent_lane_continuation.py",
+          "kind": "python",
+          "marker": "test_pending_first_repair_is_not_silently_skipped"
+        },
+        {
+          "path": "tests/test_bsa426_independent_lane_continuation.py",
+          "kind": "python",
+          "marker": "test_uncertain_send_does_not_become_a_fake_terminal_status"
+        },
+        {
+          "path": "tests/test_bsa426_independent_lane_continuation.py",
+          "kind": "python",
+          "marker": "test_tampered_repair_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa426_independent_lane_continuation.py",
+          "kind": "python",
+          "marker": "test_all_terminal_lanes_report_hold_not_success"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "Run all source/academic negative tests, dual hosted exact-head CI and protected main merge; then owner clean fast-forward refresh, verify signed 106 and launch separately authorized unscheduled authenticated non-Codex browser source author with bounded --continue-independent-lanes. No new scheduler, Codex, paid API, independent signer forgery, or learner publication."
     }
   ]
 }

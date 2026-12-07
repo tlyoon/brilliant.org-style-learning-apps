@@ -112,6 +112,10 @@ def select_unsigned_science_tasks(*, package: dict, source_sha: str,
         "excludedAlreadySigned": len(accepted),
         "pendingByKind": dict(Counter(t["kind"] for t in unfinished)),
         "firstEligible": [summary(t) for t in eligible[:12]],
+        # BSA426: expose the complete SOURCE-VERIFIED eligible roster so an
+        # exhausted model-proposal lane cannot starve task 13 onward. These
+        # records are NOT accepted academic science or an approval to sign.
+        "eligibleTasks": [summary(t) for t in eligible],
         "quarantined": [summary(t) for t in quarantined],
         "requestedEligibleIds": list(requested_task_ids),
         "alreadySignedTaskIdsSha256": sha256(json.dumps(
