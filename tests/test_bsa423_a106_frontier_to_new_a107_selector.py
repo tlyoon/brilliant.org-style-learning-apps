@@ -35,15 +35,18 @@ def stage(ids:list[str]) -> dict:
 
 
 class Latest106SignedFrontier(TestCase):
-    def test_106_hmac_is_first_entry_not_105(self):
-        count,mod,front,method=stages.STAGES[0]
+    def test_106_hmac_is_first_historical_entry_not_105(self):
+        # BSA425: newer signed frontiers must not break this historical
+        # regression or require a manual index repair for every A107+.
+        historical=[x for x in stages.STAGES if x[0] <= 106]
+        count,mod,front,method=historical[0]
         self.assertEqual(count,106)
         self.assertEqual(mod,admission.__name__)
         self.assertEqual(front,"FRONTIER")
         self.assertTrue(admission.FRONTIER.endswith("A106_FRONTIER_V1.json"))
         self.assertEqual(method,"verify_answer_logic_academic_admission")
-        self.assertEqual(stages.STAGES[1][0],105)
-        self.assertEqual([x[0] for x in stages.STAGES][:4],
+        self.assertEqual(historical[1][0],105)
+        self.assertEqual([x[0] for x in historical][:4],
                          [106,105,104,103])
 
     def test_106_stage_requires_106_unique_task_ids(self):

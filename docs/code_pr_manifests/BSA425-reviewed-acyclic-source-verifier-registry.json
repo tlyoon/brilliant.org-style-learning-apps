@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA425-reviewed-acyclic-source-verifier-registry",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-425",
+  "failureMode": "Genuine A106 HMAC admission forced hard-coded STAGES tuple update, which broke nine old numeric-offset CI tests. A new exact index==106 assertion remained, so future new stage would repeat same regression.",
+  "rootCause": "Circular source-verifier registry and growing historical test index dependency; a maintenance commit has to edit selection code and break CI each time before next signed evidence can be discovered.",
+  "comparativeSource": "Actual Yoga6 MicroGen_AI_Web private isolated worktree source/logs, docs/Yoga6_Protected_Source_Native_Convergence_20261207.md; private linked ChatGPT conversation URL unavailable",
+  "microgenExactNativeSHAIssuePresentInBosla": false,
+  "boslaAnalogousCircularStageCIIndexIssueVerified": true,
+  "handler": "app_generator/runtime/v3_reviewed_signed_science_stage_catalog.py",
+  "normalEntrypoint": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+  "catalog": "docs/bosla_signed_science_frontier_extensions_v1.json",
+  "tests": [
+    "tests/test_bsa425_acyclic_signed_science_stage_catalog.py",
+    "tests/test_bsa423_a106_frontier_to_new_a107_selector.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa425_acyclic_signed_science_stage_catalog.py"
+  ],
+  "realA106SignedAccepted": 106,
+  "academicCountAfterCodeOnly": 106,
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "candidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "noCatalogSelfHash": true,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidModelAPI": true,
+  "noStudentPublication": true,
+  "fullCreativeDevelopmentStillToProve": true
+}

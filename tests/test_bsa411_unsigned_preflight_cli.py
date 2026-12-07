@@ -26,7 +26,7 @@ class BSA411NativePreflight(TestCase):
             (root/"long-horizon-development").mkdir()
             (root/"long-horizon-development"/"latest").write_text("x")
             stage={"acceptedAcademicTaskIds":["a"*64]*104}
-            with (patch.object(cli,"STAGES",[(104,"tests","FRONTIER","verify")]),
+            with (patch.object(cli,"current_stage_catalog",return_value=[(104,"tests","FRONTIER","verify")]),
                   patch.object(cli,"read_long_horizon_development",
                      return_value={"gitHead":_HEAD}),
                   patch.object(cli,"import_module",
@@ -45,7 +45,7 @@ class BSA411NativePreflight(TestCase):
             (root/"long-horizon-development").mkdir()
             (root/"long-horizon-development"/"latest").write_text("x")
             (root/"long-horizon-development"/"older").write_text("y")
-            with (patch.object(cli,"STAGES",[
+            with (patch.object(cli,"current_stage_catalog",return_value=[
                    (104,"tests","FRONTIER","verify"),
                    (103,"tests","OTHER","older")]),
                   patch.object(cli,"read_long_horizon_development",
