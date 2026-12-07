@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA433-post-broker-author-checkpoint-consistency",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-433",
+  "failureMode": "After live BSA400 existing Windows scheduled task launched and subsequently verified native BSA415 PID18896, BSA400 last-completed.json remained BSA413_UNRESOLVED_CREATIVE_WORKER_ABSENT, inconsistent with BSA431's verified process journal and causing circular status/next-task logic.",
+  "rootCause": "BSA400.run_once saved read-only pre-broker checkpoint, while main() only updated its in-memory result after separately authorized BSA431 broker. No durable reconciliation of the two exact stage results.",
+  "handler": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa433_native_author_status_checkpoint.py",
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa433_native_author_status_checkpoint.py"
+  ],
+  "realExistingAuthorPid": 18896,
+  "realSignedSerwayBefore": 106,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidAPI": true,
+  "noAutomaticGitHubMerge": true,
+  "noScienceHMACSign": true,
+  "noStudentPublication": true
+}
