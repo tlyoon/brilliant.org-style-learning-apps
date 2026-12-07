@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA428-completed-chatgpt-reply-safe-recovery",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-428",
+  "failureMode": "Actual authorized Dell-115 Chrome ChatGPT 21,587-byte completed BSA415 hints/0 model response had extraneous UIA Text-node labels 'JSON' and ChatGPT disclaimer; BSA417 concatenate returned None because apparent response did not end in right brace. Durable one-time Send misclassified as permanently uncertain and worker loop stalled.",
+  "rootCause": "Browser accessibility structured UI decoration was blindly concatenated with the last assistant model bytes; terminal parse errors were mistaken for uncertain Send, and the analogous BSA419 one-time repair could loop indefinitely on malformed but completed responses.",
+  "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa428_completed_chatgpt_reply_recovery.py",
+    "tests/test_bsa417_fragmented_chatgpt_reply_recovery.py",
+    "tests/test_bsa419_autonomous_rejected_proposal_repair.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa428_completed_chatgpt_reply_recovery.py"
+  ],
+  "realOriginalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "realOriginalUntrustedReplySha256": "e955bc5f27464363bcf76fb95eecc917d34636b312e4dc473682af19b40f49da",
+  "realReplyStrictParserError": "BSA415_UNREVIEWED_MODEL_IMPORT",
+  "realModelReplyDurablyRecordedAsUncertainBeforeFix": true,
+  "academicCountAfterCodeOnly": 106,
+  "noDuplicateSendAllowed": true,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidModelAPI": true,
+  "noStudentPublication": true,
+  "realOwnerJournalRecoveryAfterProtectedMergeRequired": true
+}

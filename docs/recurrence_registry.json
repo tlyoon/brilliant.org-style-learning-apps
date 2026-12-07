@@ -19107,6 +19107,65 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After reviewed GitHub source proof and both exact-head CI contexts, merge to main and Dell source-owner refresh. Independently verify original Serway p.212 and task a317b; prepare separately reviewed HMAC signed 107th receipt using existing 106 predecessor and BSA425 acyclic stage catalog. This module alone NEVER signs science or advances 106/429. Keep BSA424 A107 explanation scientific hold and BSA426 technical author independent; no Codex, new schedules, paid API or publication."
+    },
+    {
+      "id": "BSA-20261207-428",
+      "class": "completed-real-chrome-assistant-code-response-incorrectly-marked-uncertain-because-uia-code-label-and-disclaimer",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-417",
+        "BSA-20261207-419",
+        "BSA-20261207-425",
+        "BSA-20261207-426",
+        "BSA-20261207-427"
+      ],
+      "differenceFromLinkedIncident": "After BSA426 independently selected new hints/0 task, real authenticated dedicated one-tab Dell-115 Chrome completed its model response. The existing BSA417 UIA aggregator concatenated leading 'JSON' code language label and trailing ChatGPT site disclaimer into JSON payload, causing permanent SEND_OUTCOME_UNCERTAIN despite 21k completed assistant text and repeating hundreds of cycles. The strict validated model Python contains a prohibited import and must be explicitly rejected, not lost or retried. The BSA419 repair reader has a similar completed-malformed-output uncertainty loop.",
+      "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+        "triggerMarker": "def _clean_uia_assistant_fragments(",
+        "remedyMarker": "def set_repair_mode(",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "raw=self._clean_uia_assistant_fragments(fragments)"
+          },
+          {
+            "path": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+            "marker": "browser.set_repair_mode(mode)"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa428_completed_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_real_chrome_json_language_label_and_disclaimer_are_not_model_bytes"
+        },
+        {
+          "path": "tests/test_bsa428_completed_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_restarted_uncertain_send_is_promoted_only_to_quarantined_proposal"
+        },
+        {
+          "path": "tests/test_bsa428_completed_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_completed_model_prose_is_rejected_not_an_ambiguous_send"
+        },
+        {
+          "path": "tests/test_bsa428_completed_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_repair_in_original_chat_requires_new_second_assistant"
+        },
+        {
+          "path": "tests/test_bsa428_completed_chatgpt_reply_recovery.py",
+          "kind": "python",
+          "marker": "test_incomplete_stream_and_untrusted_source_are_not_promoted"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After both newest exact-head GitHub push+PR CI pass, protectively merge BSA428 and refresh clean Dell execution checkout. Reconcile the SAME durable 106-bound original model attempt using exact HWND/PID one-tab user account, without repeat Send. Reject model Python with BSA415_UNREVIEWED_MODEL_IMPORT, archive only untrusted evidence, try original one-time valid format repair and if terminal quarantine, dispatch another separate source-eligible task via BSA426 bounded lane. No automatic science sign; count stays 106/429 until independently authenticated signed receipt. No Codex, paid API, new schedule or learner publication."
     }
   ]
 }

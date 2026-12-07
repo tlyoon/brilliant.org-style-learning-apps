@@ -282,6 +282,11 @@ def drive_repair_cycle(*,state:Path,current:protocol.SourceBoundJob,
     if not browser._auth().authenticated or not allowed:
         return {**result,"status":"BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED"}
     result["repairMode"]=mode
+    # BSA428: the real one-tab Chrome adapter must distinguish a completed
+    # NEW repair reply from the old malformed original assistant message.
+    # No fallback on an unverifiable mode or earlier assistant response.
+    if hasattr(browser, "set_repair_mode"):
+        browser.set_repair_mode(mode)
     if prior_repair is not None:
         if (prior_repair.get("repairIdentity")!=key
                 or prior_repair.get("originalIdentity")!=original.identity

@@ -35,6 +35,7 @@ class ExistingChromeUIABrowser:
         self._win=None
         self._prepared=None
         self._current_job=None
+        self._repair_mode=None  # BSA428: source-bound mode set only by repair controller
 
     def attach(self):
         if self._win is None:
@@ -252,6 +253,29 @@ class ExistingChromeUIABrowser:
             return raw
         return None
 
+    @staticmethod
+    def _clean_uia_assistant_fragments(fragments: list[str]) -> str:
+        """Strip only exact Chrome UI accessibility labels, not model prose.
+
+        The live signed-in Chrome code block exposes JSON as its first Text
+        node and the ChatGPT disclaimer as its LAST Text node. Both are UI
+        decoration, not part of the model's source-bound JSON. Never locate
+        an arbitrary JSON substring in an untrusted assistant paragraph.
+        """
+        fragments=list(fragments)
+        if fragments and fragments[0].strip().casefold() in ("json", "python"):
+            fragments.pop(0)
+        if (fragments and fragments[-1].strip() ==
+                "ChatGPT can make mistakes. Check important info."):
+            fragments.pop()
+        return "".join(fragments).strip()
+
+    def set_repair_mode(self, mode: str) -> None:
+        """Require the source-verified controller to bind the repair origin."""
+        if mode not in ("original_chat", "fresh_project"):
+            raise protocol.AuthorHold("BSA428_UNREVIEWED_REPAIR_MODE")
+        self._repair_mode=mode
+
     def _candidate_reply(self)->str | None:
         self.attach()
         if not self._project_is_current():
@@ -288,16 +312,19 @@ class ExistingChromeUIABrowser:
             result=self._extract_json(fragment)
             if result is not None:
                 return result
-        raw="".join(fragments).strip()
-        if (not 1<len(raw.encode("utf8"))<=_MAX_REPLY
-                or SEND_MARKER not in raw[:250]
-                or not raw.rstrip().endswith("}")):
+        raw=self._clean_uia_assistant_fragments(fragments)
+        if not 1<len(raw.encode("utf8"))<=_MAX_REPLY:
             return None
-        # The normal source/task/head bound parse_untrusted_proposal is
-        # deliberately the ONLY acceptance validator. Even malformed JSON
-        # must be returned as a *completed but rejected* model reply rather
-        # than inaccurately called an ambiguous or still-running Send.
-        return raw
+        if SEND_MARKER in raw[:250] and raw.rstrip().endswith("}"):
+            # The separate task/source/head-bound parser will still reject
+            # malformed JSON or malformed/unsafe Python; never trust the UI.
+            return raw
+        if stops:
+            # BSA428: a completed malformed reply is NOT an uncertain Send.
+            # Return the bounded untrusted assistant text to the strict
+            # parser for an immutable MODEL_REPLY_REJECTED record. No replay.
+            return raw
+        return None
 
     def candidate_format_repair(self)->str | None:
         """Return ONLY a completed follow-up model format repair in same tab.
@@ -322,12 +349,22 @@ class ExistingChromeUIABrowser:
                if value.strip() in markers]
         if not stops:
             return None
-        reply="".join(texts[start:stops[0]]).strip()
-        if (not 50<len(reply.encode("utf8"))<=125_000
-                or not reply.startswith("BOSLA_FILE_BEGIN ")
-                or not reply.rstrip().endswith("BOSLA_FILE_END")):
+        reply=self._clean_uia_assistant_fragments(texts[start:stops[0]])
+        if not 40<len(reply.encode("utf8"))<=125_000:
             return None
-        return reply
+        if (reply.startswith("BOSLA_FILE_BEGIN ") and
+                reply.rstrip().endswith("BOSLA_FILE_END")):
+            return reply
+        # BSA428: accept malformed *completed* repair text only if an
+        # independently verified repair mode proves this is a NEW assistant
+        # turn. In original-chat mode one earlier assistant is the source
+        # rejected reply; fresh-project mode began on a clean project page.
+        # The strict repair parser then records REPAIR_MODEL_CODE_REJECTED.
+        needed=2 if self._repair_mode=="original_chat" else 1
+        if (self._repair_mode in ("original_chat", "fresh_project")
+                and len(bounds)>=needed):
+            return reply
+        return None
 
     def reconcile(self, job_identity: str)->tuple[str | None,str | None]:
         self.attach()
@@ -371,4 +408,5 @@ class ExistingChromeUIABrowser:
         # The user's signed-in Chrome process, tab, profile and account must
         # survive a failed or completed BOSLA worker.
         self._prepared=None
+        self._repair_mode=None
         self._win=None
