@@ -111,13 +111,15 @@ STAGES = (
  (15,"app_generator.runtime.v3_third_law_academic_batch_admission","_FRONTIER","verify_third_law_batch_across_git_heads"),
 )
 
-# BSA425: appended verifiers are reviewed DATA from the protected source
-# commit, never another manual edit of the historical tuple or a new
-# shifted index in tests. The actual signed frontier still needs an
-# independent original-Serway HMAC receipt and the strict source/head test.
-# No unreviewed source is accepted simply because a module name exists.
+# BSA425: preserve importability even if a FUTURE reviewed catalog is
+# temporarily malformed or the file is unavailable. No JSON/file I/O,
+# dynamic verifier imports, or GitHub checks may occur at module import.
+# A controller that cannot import cannot diagnose or recover its own
+# source configuration, reproducing the native bootstrap deadlock.
+# Historical STAGES remains stable and immutable for old callers/tests;
+# live workers must call current_stage_catalog() within the signed-proof
+# verification boundary. A broken catalog fails CLOSED only that lane.
 _HISTORICAL_STAGES = STAGES
-STAGES = reviewed_extension_entries() + _HISTORICAL_STAGES
 
 
 def current_stage_catalog() -> tuple[tuple[int, str, str, str], ...]:

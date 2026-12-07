@@ -211,6 +211,20 @@ class ReviewedScienceCatalog(TestCase):
                 with self.assertRaisesRegex(ValueError,"BAD_HMAC_107"):
                     preflight.independently_reopen_latest_signed_stage(private)
 
+    def test_malformed_future_catalog_cannot_deadlock_module_import(self):
+        # MicroGen-style source/runtime bootstrap trap: an invalid future
+        # catalog must hold its own academic lane, not make the historical
+        # immutable STAGES definition unavailable at import time.
+        with patch.object(progress,"reviewed_extension_entries",
+                          side_effect=ScienceCatalogHold(
+                              "BSA425_REVIEWED_REGISTRY_INVALID_JSON")):
+            historical = [row for row in progress.STAGES if row[0] <= 106]
+            self.assertEqual(historical[0][0],106)
+            self.assertTrue(callable(progress.validate_independent_stage))
+            with self.assertRaisesRegex(ScienceCatalogHold,
+                                        "REVIEWED_REGISTRY_INVALID_JSON"):
+                progress.current_stage_catalog()
+
     def test_live_worker_rereads_reviewer_catalog_without_restart(self):
         # Source-controlled catalog is re-read by the old controller
         # whenever the protected Git checkout advances. A registered new
