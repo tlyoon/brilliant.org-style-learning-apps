@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA429-verified-new-chrome-conversation",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-429",
+  "failureMode": "Actual signed-106 source-bound hints0 BSA419 repair and subsequently dispatched separate hints1 task were both attributed to the identical authenticated Bosla /c/ conversation. The prior model repair response was recorded as new task reply; subsequent format repair could not find proper file paths, stopped BSA415 without a new scientific task.",
+  "rootCause": "Existing Chrome UIA project New chat click was checked only for project-origin preservation, not verified distinct empty /c/ conversation transition. BSA415 lacked durable immutable cross-task conversation collision detection, creating circular same-chat response misattribution.",
+  "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa429_verified_chrome_conversation_transition.py",
+    "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+    "tests/test_bsa426_independent_lane_continuation.py",
+    "tests/test_bsa428_completed_chatgpt_reply_recovery.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa429_verified_chrome_conversation_transition.py"
+  ],
+  "realOriginalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "realFrozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "realEarlierHints0TaskId": "a317b274ca9c1e5ce04b4d011421228ab50abe9ebfb5f04dde7fcfe8b40c9636",
+  "realLaterHints1TaskId": "1b1d3e14d27a6548e16572f589ce26dea335c86ab00798d1d45aa5f60571197f",
+  "realModelResponseConversationCollisionConfirmed": true,
+  "academicCountAfterCodeOnly": 106,
+  "noDuplicateSendAllowed": true,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidModelAPI": true,
+  "noStudentPublication": true,
+  "independentAcademicReviewAndReceiptStillRequired": true
+}

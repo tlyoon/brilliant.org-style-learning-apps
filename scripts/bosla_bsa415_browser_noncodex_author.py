@@ -37,6 +37,93 @@ DEFAULT_STATE = (Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData/
 STATUS_FILE = "last.json"
 
 
+def _verified_cross_task_conversation_collision(
+        state: Path, original: protocol.SourceBoundJob, receipt: dict,
+) -> bool:
+    """BSA429: fail closed when two distinct task Sends reuse one browser chat.
+
+    A distinct source-bound task must start a NEW project conversation.
+    Never parse or repair an earlier task's assistant text as a later task.
+    Keep every original possible-Send receipt untouched and do not replay.
+    """
+    if (receipt.get("status") != "MODEL_REPLY_REJECTED"
+            or receipt.get("replyConfirmed") is not True
+            or receipt.get("jobIdentity") != original.identity):
+        return False
+    url=receipt.get("conversationUrl")
+    if (not isinstance(url, str) or
+            not url.startswith(format_repair.PROJECT)
+            or len(url) > 350):
+        return False
+    recorded=receipt.get("recordedAtUtc")
+    if not isinstance(recorded, str):
+        raise protocol.AuthorHold("BSA429_UNDATED_MODEL_SEND_CANNOT_CLASSIFY")
+    paths=sorted(state.glob("attempt-*.json"))
+    if len(paths) > 500:
+        raise protocol.AuthorHold("BSA429_UNBOUNDED_ATTEMPT_COLLISION_HISTORY")
+    for path in paths:
+        if path == protocol.attempt_path(state, original):
+            continue
+        previous=protocol._read_json(path)
+        if previous.get("conversationUrl") != url:
+            continue
+        other=previous.get("job")
+        if not isinstance(other, dict):
+            raise protocol.AuthorHold("BSA429_CROSS_CHAT_ATTEMPT_MISSING_JOB")
+        if other.get("taskId") == original.task_id:
+            continue
+        if (previous.get("replyConfirmed") is not True
+                or previous.get("status") not in
+                    ("MODEL_REPLY_REJECTED", "PROPOSAL_QUARANTINED")):
+            raise protocol.AuthorHold("BSA429_CHAT_COLLISION_NOT_TERMINALLY_RECONCILED")
+        older=previous.get("recordedAtUtc")
+        if not isinstance(older, str):
+            raise protocol.AuthorHold("BSA429_CHAT_COLLISION_UNDATED_PREDECESSOR")
+        if older >= recorded:
+            continue  # only quarantine the later Send, never the prior one
+        try:
+            old_job=protocol.SourceBoundJob(
+                task_id=other["taskId"], base_head=other["baseHead"],
+                source_sha=other["originalSourceSha256"],
+                candidate_sha=other["frozenCandidateSha256"],
+                signed_count=other["independentlySignedCount"],
+                activity_id=other["activityId"], kind=other["kind"],
+                surface_path=other["surfacePath"],
+                surface_sha=other["surfaceSha256"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise protocol.AuthorHold("BSA429_COLLISION_PREDECESSOR_MALFORMED") from exc
+        if (previous.get("jobIdentity") != old_job.identity
+                or path.name != "attempt-" + old_job.identity + ".json"
+                or old_job.source_sha != original.source_sha
+                or old_job.candidate_sha != original.candidate_sha
+                or old_job.signed_count != original.signed_count):
+            raise protocol.AuthorHold("BSA429_COLLISION_ATTEMPT_OR_SOURCE_TAMPERED")
+        evidence={
+            "status": "BSA429_CONFIRMED_DIFFERENT_TASKS_SAME_CHROME_CONVERSATION",
+            "previousTaskId": old_job.task_id,
+            "previousJobIdentity": old_job.identity,
+            "laterTaskId": original.task_id,
+            "laterJobIdentity": original.identity,
+            "conversationUrl": url,
+            "originalSourceSha256": original.source_sha,
+            "frozenCandidateSha256": original.candidate_sha,
+            "independentlySignedBefore": original.signed_count,
+            "noDuplicateSend": True,
+            "modelOutputNotTrusted": True,
+            "academicAcceptanceAdvanced": False,
+            "newAcademicAdmissions": 0,
+            "publicationAuthorized": False,
+        }
+        target=state / ("conversation-collision-" + original.identity + ".json")
+        if target.exists() or target.is_symlink():
+            if protocol._read_json(target) != evidence:
+                raise protocol.AuthorHold("BSA429_COLLISION_RECEIPT_TAMPERED")
+        else:
+            protocol._atomic_json(target, evidence)
+        return True
+    return False
+
+
 def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str | None:
     """Never infer a scientific failure from a malformed model response.
 
@@ -57,6 +144,8 @@ def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str 
     reply_sha = receipt.get("modelReplySha256")
     if not isinstance(reply_sha, str) or not protocol.SHA64.fullmatch(reply_sha):
         raise protocol.AuthorHold("BSA426_ORIGINAL_REJECTION_SHA_UNVERIFIED")
+    if _verified_cross_task_conversation_collision(state, prior, receipt):
+        return "BSA429_CROSS_TASK_CHROME_CONVERSATION_QUARANTINED"
     repair_key = format_repair.repair_id(prior, reply_sha)
     path = format_repair.repair_path(state, repair_key)
     if not path.exists():
@@ -465,11 +554,15 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                             lane_dispatches += 1
                             continue
                 elif (outcome["status"] == "BSA415_BROWSER_OR_SOURCE_WORKER_HELD"
-                      and str(outcome.get("errorCode", "")).startswith("BSA416_")):
-                    # Transient existing-window/UIA loss is a scoped browser
-                    # lane, not a reason to kill the whole native continuation.
-                    # Any ambiguous Send already has a durable journal and
-                    # cannot be replayed by _cycle.
+                      and (
+                          str(outcome.get("errorCode", "")).startswith("BSA416_")
+                          or outcome.get("errorCode") in (
+                              "BSA429_NEW_CHAT_PREVIOUS_REPLY_STILL_GENERATING",
+                              "BSA429_PRE_SEND_REPLY_STILL_GENERATING",
+                          ))):
+                    # A source-bound chat cannot be replaced mid-generation.
+                    # Wait for completion, then attempt only a verified fresh
+                    # draft. Never click the same model Send twice.
                     pass
                 elif outcome["status"] not in (
                     "BSA415_BROWSER_AUTH_REQUIRED",

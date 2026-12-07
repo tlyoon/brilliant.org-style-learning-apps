@@ -19166,6 +19166,69 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After both newest exact-head GitHub push+PR CI pass, protectively merge BSA428 and refresh clean Dell execution checkout. Reconcile the SAME durable 106-bound original model attempt using exact HWND/PID one-tab user account, without repeat Send. Reject model Python with BSA415_UNREVIEWED_MODEL_IMPORT, archive only untrusted evidence, try original one-time valid format repair and if terminal quarantine, dispatch another separate source-eligible task via BSA426 bounded lane. No automatic science sign; count stays 106/429 until independently authenticated signed receipt. No Codex, paid API, new schedule or learner publication."
+    },
+    {
+      "id": "BSA-20261207-429",
+      "class": "new-source-task-reuses-prior-chatgpt-conversation-and-misattributed-assistant-reply",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-416",
+        "BSA-20261206-417",
+        "BSA-20261207-419",
+        "BSA-20261207-426",
+        "BSA-20261207-428"
+      ],
+      "differenceFromLinkedIncident": "Genuine BSA428 recovered original hints0 response and once-only BSA419 repair rejected malformed completion, then BSA426 correctly dispatched hints1. But BSA416 only checked project origin after clicking New chat; a different task was incorrectly bound to the same /c/ conversation and captured earlier assistant repair as new science-task reply. Actual Dell immutable journals verify same chat URL and live UIA found previous generation ongoing. This is a per-task browser provenance failure beyond prior response-parser/retry repairs.",
+      "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+        "triggerMarker": "def _new_project_chat(",
+        "remedyMarker": "BSA429_NEW_CHAT_TRANSITION_UNVERIFIED",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "BSA429_SOURCE_TASK_CHAT_NOT_FRESH"
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def _verified_cross_task_conversation_collision("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "BSA429_CROSS_TASK_CHROME_CONVERSATION_QUARANTINED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa429_verified_chrome_conversation_transition.py",
+          "kind": "python",
+          "marker": "test_click_without_navigation_fails_before_a_send"
+        },
+        {
+          "path": "tests/test_bsa429_verified_chrome_conversation_transition.py",
+          "kind": "python",
+          "marker": "test_proved_cross_task_chat_collision_is_durable_nonacademic_quarantine"
+        },
+        {
+          "path": "tests/test_bsa429_verified_chrome_conversation_transition.py",
+          "kind": "python",
+          "marker": "test_replay_original_a106_hint0_and_hint1_colliding_journals"
+        },
+        {
+          "path": "tests/test_bsa429_verified_chrome_conversation_transition.py",
+          "kind": "python",
+          "marker": "test_json_send_does_not_claim_old_reply_until_new_chat_url_exists"
+        },
+        {
+          "path": "tests/test_bsa429_verified_chrome_conversation_transition.py",
+          "kind": "python",
+          "marker": "test_generating_predecessor_is_transient_in_real_worker_loop"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After Dell regressions and newest dual exact-head Windows CI pass, protected PR merge and clean Dell owner refresh. Recheck source-bound original HMAC count 106/429 and bounded non-Codex BSA415 Chrome single-tab verified clean chat before any new task Send; never replay the earlier journals. Keep independent original Serway PDF/HMAC academic signer separate, no Codex, paid API, new scheduler or learner publishing. The existing BSA400 scheduled monitor is not an automatic code author."
     }
   ]
 }
