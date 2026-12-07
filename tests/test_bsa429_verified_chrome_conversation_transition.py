@@ -32,9 +32,15 @@ class NewProjectChatMustBeProved(TestCase):
             monotonic=lambda: 0.0)
 
     def test_click_without_navigation_fails_before_a_send(self):
-        with self.assertRaisesRegex(protocol.AuthorHold,
-                                    "BSA429_NEW_CHAT_TRANSITION_UNVERIFIED"):
-            self.b.check_ready("a" * 64)
+        from unittest.mock import patch
+        # The BSA430 fallback may be disallowed; this is still zero Sends.
+        with patch.object(self.b,"_navigate_pinned_project_draft",
+                          side_effect=protocol.AuthorHold(
+                              "BSA430_FALLBACK_POLICY_DENIED")) as fallback:
+            with self.assertRaisesRegex(protocol.AuthorHold,
+                                        "BSA430_FALLBACK_POLICY_DENIED"):
+                self.b.check_ready("a" * 64)
+        fallback.assert_called_once_with(self.old)
         self.assertEqual(self.w.newchat.clicks, 1)
         self.assertEqual(self.w.send.clicks, 0)
         self.assertEqual(self.b._url(), self.old)
@@ -61,7 +67,7 @@ class NewProjectChatMustBeProved(TestCase):
             # The old assistant DOM has not unloaded: never treat as fresh.
         self.w.newchat.click_input=navigate
         with self.assertRaisesRegex(protocol.AuthorHold,
-                                    "BSA429_NEW_CHAT_TRANSITION_UNVERIFIED"):
+                                    "BSA430_VERIFIED_PROJECT_DRAFT_UNAVAILABLE"):
             self.b.check_ready("b" * 64)
         self.assertEqual(self.w.send.clicks, 0)
 
@@ -71,7 +77,7 @@ class NewProjectChatMustBeProved(TestCase):
             self.w.url.text=PROJECT_URL + "/c/another-existing-chat"
         self.w.newchat.click_input=navigate
         with self.assertRaisesRegex(protocol.AuthorHold,
-                                    "BSA429_NEW_CHAT_NOT_EMPTY_PROJECT_DRAFT"):
+                                    "BSA430_NEW_CHAT_UNTRUSTED_DESTINATION"):
             self.b.check_ready("b" * 64)
         self.assertEqual(self.w.send.clicks, 0)
 

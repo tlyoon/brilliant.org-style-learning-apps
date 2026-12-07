@@ -163,13 +163,71 @@ class ExistingChromeUIABrowser:
             composer_ready=ready,
         )
 
-    def _new_project_chat(self):
-        """BSA429: prove new draft identity, not merely the same project origin.
+    def _verified_new_project_draft(self, previous_url: str)->bool:
+        """Check a truly empty, signed-in, single-tab project draft.
 
-        A click on "New chat" sometimes left the old /c/ conversation active.
-        That allowed a prior assistant's completed repair to be mislabelled
-        as the next source task's reply. Fail *before* any Send intent if the
-        browser does not actually leave that conversation and clear its text.
+        A redirect URL alone is never proof of a loaded composer. The
+        original chat can linger in UIA during SPA or full-page transitions.
+        """
+        self.attach()  # also reverify the exact original HWND/PID/single tab
+        current=self._url()
+        if current==previous_url:
+            return False
+        if current!=PROJECT_URL+"/project":
+            raise protocol.AuthorHold("BSA430_NEW_CHAT_UNTRUSTED_DESTINATION")
+        if not self._auth().authenticated:
+            return False  # page still loading: keep original Send untouched
+        labels=[b.window_text().strip().casefold() for b in self._items("Button")]
+        if any(s in ("stop generating", "stop response", "stop") for s in labels):
+            return False
+        if any(t.window_text().strip()=="ChatGPT said:"
+               for t in self._items("Text")):
+            return False
+        try:
+            if self._composer().window_text().strip():
+                raise protocol.AuthorHold("BSA430_NEW_CHAT_UNSENT_USER_DRAFT")
+        except protocol.AuthorHold as exc:
+            if str(exc)=="BSA430_NEW_CHAT_UNSENT_USER_DRAFT":
+                raise
+            return False
+        return True
+
+    def _navigate_pinned_project_draft(self, original_url: str)->None:
+        """BSA430 fallback after a real clicked New-chat failed to navigate.
+
+        Only one verified automation-owned previous /c/ chat is eligible.
+        Does not Send a model request or create another browser tab/profile.
+        """
+        self.attach()
+        if (self._url()!=original_url or
+                not original_url.startswith(PROJECT_URL+"/c/")
+                or not self._auth().authenticated):
+            raise protocol.AuthorHold("BSA430_FALLBACK_ORIGINAL_CHAT_CHANGED")
+        buttons=[b.window_text().strip().casefold() for b in self._items("Button")]
+        if any(s in ("stop generating", "stop response", "stop",
+                     "log in", "sign in") for s in buttons):
+            raise protocol.AuthorHold("BSA430_FALLBACK_ACTIVE_OR_UNAUTHENTICATED")
+        if self._composer().window_text().strip():
+            raise protocol.AuthorHold("BSA430_FALLBACK_USER_DRAFT_PRESERVED")
+        bar=[e for e in self._items("Edit") if
+             "OmniboxViewViews" in (e.element_info.class_name or "")]
+        if len(bar)!=1 or self._url()!=original_url:
+            raise protocol.AuthorHold("BSA430_FALLBACK_OMNIBOX_NOT_EXACT")
+        try:
+            from pywinauto.keyboard import send_keys
+            bar[0].set_focus()
+            bar[0].set_edit_text(PROJECT_URL+"/project")
+            send_keys("{ENTER}")
+        except Exception as exc:
+            raise protocol.AuthorHold("BSA430_FALLBACK_CHROME_NAVIGATION_FAILED") from exc
+
+    def _new_project_chat(self):
+        """Click first; if it fails, safely navigate exact pinned project home.
+
+        The original UIA New-chat button sometimes does not change the /c/
+        route. BSA429 correctly blocked this. Direct verified address-bar
+        navigation has been reproduced on the real dedicated Dell Chrome.
+        No response or Send from the old conversation may carry forward.
         """
         self.attach()
         prior_url=self._url()
@@ -187,17 +245,17 @@ class ExistingChromeUIABrowser:
         buttons[0].click_input()
         for _ in range(24):
             self._sleeper(0.25)
-            current=self._url()
-            if current==prior_url:
-                continue
-            if not self._project_is_current() or "/c/" in current:
-                raise protocol.AuthorHold("BSA429_NEW_CHAT_NOT_EMPTY_PROJECT_DRAFT")
-            if any(t.window_text().strip()=="ChatGPT said:"
-                   for t in self._items("Text")):
-                continue  # old conversation has not finished unloading
-            if not self._composer().window_text().strip():
+            if self._verified_new_project_draft(prior_url):
                 return
-        raise protocol.AuthorHold("BSA429_NEW_CHAT_TRANSITION_UNVERIFIED")
+        if self._url()==prior_url:
+            # Proven same /c/ after the actual New-chat click: recover in
+            # same dedicated tab only. Never retry the model Send.
+            self._navigate_pinned_project_draft(prior_url)
+        for _ in range(40):
+            self._sleeper(0.5)
+            if self._verified_new_project_draft(prior_url):
+                return
+        raise protocol.AuthorHold("BSA430_VERIFIED_PROJECT_DRAFT_UNAVAILABLE")
 
     def check_ready(self, job_identity: str)->BrowserAuth:
         self.attach()
