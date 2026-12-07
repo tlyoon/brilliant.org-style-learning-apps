@@ -236,6 +236,74 @@ def _clear_journaled_aged_worker_repair_draft(
     return proof
 
 
+def _reconcile_exact_old_worker_draft_on_launch(
+        state: Path, browser) -> dict | None:
+    """BSA432: startup reconciliation BEFORE selecting a new source task.
+
+    The BSA426 selector correctly SKIPS aged uncertain repairs, so cleanup
+    only in the *selected* task's main loop misses the old unsent repair
+    prompt and BSA429's nonempty-draft guard blocks the next task. Reconcile
+    the exact worker-owned draft from the old /c/ journal under one
+    singleflight BEFORE selecting another unsigned source task.
+    """
+    if (not hasattr(browser, "clear_exact_worker_owned_repair_draft")
+            or not hasattr(browser, "_url")):
+        return None  # scripted/non-UIA test adapters never edit composer
+    browser.attach()
+    live_url=browser._url()
+    if (not isinstance(live_url,str)
+            or not live_url.startswith(format_repair.PROJECT)):
+        return None
+    attempts=sorted(state.glob("attempt-*.json"))
+    if len(attempts)>500:
+        raise protocol.AuthorHold("BSA432_UNBOUNDED_OLD_DRAFT_ATTEMPT_HISTORY")
+    candidates=[]
+    for path in attempts:
+        receipt=protocol._read_json(path)
+        if (receipt.get("status")!="MODEL_REPLY_REJECTED"
+                or receipt.get("replyConfirmed") is not True
+                or receipt.get("conversationUrl")!=live_url):
+            continue
+        old=receipt.get("job")
+        if not isinstance(old,dict):
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_JOB_MISSING")
+        try:
+            original=protocol.SourceBoundJob(
+                task_id=old["taskId"],base_head=old["baseHead"],
+                source_sha=old["originalSourceSha256"],
+                candidate_sha=old["frozenCandidateSha256"],
+                signed_count=old["independentlySignedCount"],
+                activity_id=old["activityId"],kind=old["kind"],
+                surface_path=old["surfacePath"],
+                surface_sha=old["surfaceSha256"])
+        except (TypeError,KeyError,ValueError) as exc:
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_JOB_INVALID") from exc
+        if (receipt.get("jobIdentity")!=original.identity
+                or path.name!="attempt-"+original.identity+".json"
+                or original.source_sha!=SOURCE_SHA
+                or original.candidate_sha!=CANDIDATE_SHA):
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_SOURCE_IDENTITY_CHANGED")
+        raw_sha=receipt.get("modelReplySha256")
+        if not isinstance(raw_sha,str) or not protocol.SHA64.fullmatch(raw_sha):
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_REPLY_SHA_INVALID")
+        journal=format_repair.repair_path(
+            state,format_repair.repair_id(original,raw_sha))
+        if not journal.exists():
+            continue
+        pending=protocol._read_json(journal)
+        if pending.get("status")!="REPAIR_OUTCOME_UNCERTAIN":
+            continue
+        if _aged_once_only_repair_can_be_deferred(
+                state,original,receipt,pending):
+            candidates.append(original)
+    if len(candidates)>1:
+        raise protocol.AuthorHold("BSA432_AMBIGUOUS_OLD_WORKER_DRAFT_SOURCE")
+    if not candidates:
+        return None
+    return _clear_journaled_aged_worker_repair_draft(
+        state,candidates[0],browser)
+
+
 def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str | None:
     """Never infer a scientific failure from a malformed model response.
 
@@ -538,10 +606,6 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
     if (git.get("localSha") != git.get("mainSha")
             or git.get("branch") not in ("", "main")):
         raise protocol.AuthorHold("BSA415_CLEAN_PROTECTED_MAIN_REQUIRED")
-    job, surface = _verified_source_task(
-        root=root, private=private, source=source, candidate=candidate,
-        main_head=git["mainSha"],
-        state=state if continue_independent_lanes else None)
     state.mkdir(parents=True, exist_ok=True)
     started = monotonic()
     count = 0
@@ -550,6 +614,15 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
         raise protocol.AuthorHold("BSA426_UNBOUNDED_MODEL_LANE_BUDGET")
     with _singleflight(state / "singleflight.lock"):
         try:
+            if send and loop and continue_independent_lanes:
+                _reconcile_exact_old_worker_draft_on_launch(
+                    state, browser)
+            # BSA432 startup must clean only the exact old source-bound
+            # worker draft BEFORE BSA426 selects an unrelated eligible task.
+            job, surface = _verified_source_task(
+                root=root, private=private, source=source,
+                candidate=candidate, main_head=git["mainSha"],
+                state=state if continue_independent_lanes else None)
             while True:
                 if monotonic() - started > max_lease_seconds:
                     outcome = _basic_result(

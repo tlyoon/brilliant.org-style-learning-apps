@@ -51,8 +51,13 @@ time-bounded truly uncertain one-time repair is verified, helper
 task/reply/repaired request and writes a separate, evidence-bound
 `known-worker-draft-<repairIdentity>.json` receipt. After (and only after)
 actual verified empty composer, BSA431 can dispatch a different independently
-source-eligible task. Old possible Send remains unresolved and immutable;
-no academic accepted count change or learner publication is permitted.
+source-eligible task. **The same source-bound cleanup executes at fresh BSA415
+startup, before the independently eligible task queue is selected, under the
+existing singleflight lock.** Otherwise the BSA426 selector would first skip
+the old uncertain repair, never enter its cleanup branch, and leave the old
+composer blocking the new task forever. A no-send `--probe` never clears the
+composer. Old possible Send remains unresolved and immutable; no academic
+accepted count change or learner publication is permitted.
 
 ## Acceptance and release gates
 

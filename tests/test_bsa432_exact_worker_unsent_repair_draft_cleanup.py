@@ -7,6 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 import json
 import os
 import shutil
@@ -85,6 +86,76 @@ class ExactWorkerDraftOnly(TestCase):
         self.assertEqual(self.w.composer.text,self.prompt)
 
 
+class StartupRecoveryBeforeSourceQueue(TestCase):
+    def test_worker_clears_old_own_draft_before_it_selects_new_source_task(self):
+        order=[]
+        class Browser:
+            closed=False
+            def close(self):
+                self.closed=True
+        b=Browser()
+        from tests.test_bsa426_independent_lane_continuation import sample
+        job=sample(999)
+        bootstrap={
+            "status":"BSA396_PORTABLE_FIVE_GATE_BOOTSTRAP_VERIFIED",
+            "git":{"localSha":job.base_head,"mainSha":job.base_head,
+                   "branch":""},
+        }
+        with TemporaryDirectory() as tmp:
+            state=Path(tmp)
+            with (patch.object(author.g,"bootstrap",return_value=bootstrap),
+                  patch.object(author,"_reconcile_exact_old_worker_draft_on_launch",
+                               side_effect=lambda *_:order.append("startup_reconcile")) as cleanup,
+                  patch.object(author,"_verified_source_task",
+                               side_effect=lambda **_:(
+                                   order.append("source_selection") or
+                                   (job,{"en":"verified data"}))) as select,
+                  patch.object(author,"_cycle",return_value={
+                      "status":"BSA432_TEST_WORKER_AFTER_SOURCE_SELECTION"}) as cycle):
+                result=author.run(
+                    root=state,private=state,source=state,candidate=state,
+                    master=state,live_sha="c"*64,live_revision="tested",
+                    state=state,browser=b,send=True,loop=True,
+                    continue_independent_lanes=True,
+                    monotonic=lambda :0.0,sleeper=lambda _:None)
+        self.assertEqual(order,["startup_reconcile","source_selection"])
+        self.assertEqual(result["status"],
+                         "BSA432_TEST_WORKER_AFTER_SOURCE_SELECTION")
+        self.assertEqual(cleanup.call_count,1)
+        self.assertEqual(select.call_count,1)
+        self.assertEqual(cycle.call_count,1)
+        self.assertTrue(b.closed)
+
+    def test_read_only_probe_never_clears_composer(self):
+        from tests.test_bsa426_independent_lane_continuation import sample
+        job=sample(998)
+        bootstrap={
+            "status":"BSA396_PORTABLE_FIVE_GATE_BOOTSTRAP_VERIFIED",
+            "git":{"localSha":job.base_head,"mainSha":job.base_head,
+                   "branch":""},
+        }
+        class Browser:
+            def close(self):
+                pass
+        with TemporaryDirectory() as tmp:
+            state=Path(tmp)
+            with (patch.object(author.g,"bootstrap",return_value=bootstrap),
+                  patch.object(author,"_reconcile_exact_old_worker_draft_on_launch") as cleanup,
+                  patch.object(author,"_verified_source_task",
+                               return_value=(job,{"en":"verified data"})),
+                  patch.object(author,"_cycle",return_value={
+                      "status":"BSA415_AUTHENTICATED_BROWSER_PROBE_ONLY"})):
+                result=author.run(
+                    root=state,private=state,source=state,candidate=state,
+                    master=state,live_sha="c"*64,live_revision="tested",
+                    state=state,browser=Browser(),send=False,loop=False,
+                    continue_independent_lanes=True,
+                    monotonic=lambda :0.0,sleeper=lambda _:None)
+        cleanup.assert_not_called()
+        self.assertEqual(result["status"],
+                         "BSA415_AUTHENTICATED_BROWSER_PROBE_ONLY")
+
+
 class LiveOwnerIncidentReplayOnly(TestCase):
     def test_actual_pending_bsa419_receipt_can_reconstruct_exact_draft(self):
         home=Path(os.environ.get("LOCALAPPDATA",""))/"Microvid"/"BoslaBSA415"
@@ -119,6 +190,10 @@ class LiveOwnerIncidentReplayOnly(TestCase):
             shutil.copyfile(raw,state/raw.name)
             class Recorder:
                 called=0
+                def attach(self):
+                    pass
+                def _url(self):
+                    return old["conversationUrl"]
                 def clear_exact_worker_owned_repair_draft(
                         self,*,conversation_url,repair_prompt,
                         journal_prompt_sha256):
@@ -128,8 +203,8 @@ class LiveOwnerIncidentReplayOnly(TestCase):
                     assert journal_prompt_sha256==repair["promptSha256"]
                     return True
             fake=Recorder()
-            evidence=author._clear_journaled_aged_worker_repair_draft(
-                state,job,fake)
+            evidence=author._reconcile_exact_old_worker_draft_on_launch(
+                state,fake)
             self.assertEqual(fake.called,1)
             self.assertEqual(evidence["status"],
                              "BSA432_EXACT_WORKER_DRAFT_CLEARED_NO_REPLAY")
