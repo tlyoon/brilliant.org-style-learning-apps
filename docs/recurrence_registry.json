@@ -19053,6 +19053,60 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "Run all source/academic negative tests, dual hosted exact-head CI and protected main merge; then owner clean fast-forward refresh, verify signed 106 and launch separately authorized unscheduled authenticated non-Codex browser source author with bounded --continue-independent-lanes. No new scheduler, Codex, paid API, independent signer forgery, or learner publication."
+    },
+    {
+      "id": "BSA-20261207-427",
+      "class": "reviewed-original-serway-hint0-physical-meaning-verifier-absent-after-106-signed-frontier",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-420",
+        "BSA-20261207-421",
+        "BSA-20261207-423",
+        "BSA-20261207-424",
+        "BSA-20261207-426"
+      ],
+      "differenceFromLinkedIncident": "BSA426 now permits source-authenticated non-Codex proposal work to continue past an invalid ChatGPT reply, but model output still cannot independently prove or sign science. The next independently eligible 106-signed source task for the classification first hint (hints/0, a317b...) had no original-instructor-PDF/trilingual reviewed physics verifier; the source-bound deterministic proof was authored and reproduced without a model answer or fabricated acceptance.",
+      "handler": "app_generator/validation/section91_classification_hint0_complete_science_proof.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/section91_classification_hint0_complete_science_proof.py",
+        "triggerMarker": "def independently_prove_original_hint0_science(",
+        "remedyMarker": "BSA427_ORIGINAL_SERWAY_HINT0_COMPLETE_SCIENCE_PROVED_UNADMITTED",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/validation/section91_classification_hint0_complete_science_proof.py",
+            "marker": "def independently_prove_original_hint0_science("
+          },
+          {
+            "path": "app_generator/runtime/v3_verified_unsigned_science_selector.py",
+            "marker": "eligibleTasks"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa427_original_serway_hint0_science.py",
+          "kind": "python",
+          "marker": "test_source_hint_three_languages_same_physics"
+        },
+        {
+          "path": "tests/test_bsa427_original_serway_hint0_science.py",
+          "kind": "python",
+          "marker": "test_negative_zero_mass_and_zero_velocity_denied"
+        },
+        {
+          "path": "tests/test_bsa427_original_serway_hint0_science.py",
+          "kind": "python",
+          "marker": "test_current_real_instructor_pdf_when_available"
+        },
+        {
+          "path": "tests/test_bsa427_original_serway_hint0_science.py",
+          "kind": "python",
+          "marker": "test_opposite_direction_claims_denied"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After reviewed GitHub source proof and both exact-head CI contexts, merge to main and Dell source-owner refresh. Independently verify original Serway p.212 and task a317b; prepare separately reviewed HMAC signed 107th receipt using existing 106 predecessor and BSA425 acyclic stage catalog. This module alone NEVER signs science or advances 106/429. Keep BSA424 A107 explanation scientific hold and BSA426 technical author independent; no Codex, new schedules, paid API or publication."
     }
   ]
 }
