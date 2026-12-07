@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261207-426 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261207-427 | ACTIVE
+
+> BSA427 (7 Dec genuine Serway hint0 trilingual science proof, UNADMITTED): After BSA426 independent technical source-lane dispatcher protected-main merge, the first new eligible signed-106 successor was source task a317b274... classification hints/0. An original instructor PDF p.212 byte-bound proof, exact frozen EN/MS/ZH hint, canonical task ID and independent positive-mass rational vector/direction witness PASSED on real Dell source, with eight new adverse tests. This is scientific proof ONLY, not academic signature: high-water remains 106/429; future BSA425 acyclic signed-stage registration, private HMAC 107 receipt, independent reread, reviewed exact-head CI and protected main are required. No Codex, new scheduler, paid API, student publication or bypass of original A107 scientific hold. See docs/BOSLA_BSA427_ORIGINAL_SERWAY_HINT0_SOURCE_PROOF_20261207.md.
+
+
 
 > BSA426 (7 Dec independently source-eligible task dispatch after terminal model formatting failure, IN DEVELOPMENT): Signed Serway count remains 106/429 and A107 explanation remains scientific HOLD. Historical BSA415/419 next source feedback task 943ab769... had rejected original model reply and one-time format-repair reply; the browser author terminated, despite many other unrelated eligible unsigned tasks. BSA426 guards immutable signed HMAC/source queues and failed model journals, makes whole eligible roster available, keeps rejected tasks pending scientific review, and supports bounded alternate-task dispatch. Live owner source-only preview selected different hints/0 task a317b274... with 106 signed unchanged. Do not confuse source preflight and eleven focused test passes with actual author running, independent academic proof, GitHub CI/merge or a new HMAC receipt. No Codex, new scheduled task, paid provider or course publication. See docs/BOSLA_BSA426_INDEPENDENT_SOURCE_LANE_CONTINUATION_20261207.md.
 

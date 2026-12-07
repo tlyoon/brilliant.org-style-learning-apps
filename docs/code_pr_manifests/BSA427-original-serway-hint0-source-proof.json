@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA427-original-serway-hint0-source-proof",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-427",
+  "failureMode": "After signed 106 and terminal model-repair rejection, the next actually eligible hint/0 task lacked an independent original-instructor-source scientific proof; a browser-authored code proposal could not sign or academically verify it.",
+  "rootCause": "Only a generic untrusted model-code author existed for this new source task; no reviewed deterministic physics-and-trilingual source checker bound its exact frozen candidate and canonical unsigned task ID.",
+  "handler": "app_generator/validation/section91_classification_hint0_complete_science_proof.py",
+  "normalEntrypoint": "app_generator/validation/section91_classification_hint0_complete_science_proof.py",
+  "tests": [
+    "tests/test_bsa427_original_serway_hint0_science.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa427_original_serway_hint0_science.py"
+  ],
+  "originalSerwayPdfSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "taskId": "a317b274ca9c1e5ce04b4d011421228ab50abe9ebfb5f04dde7fcfe8b40c9636",
+  "sourceAcademicAcceptedBefore": 106,
+  "academicCountAfterCodeOnly": 106,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidModelAPI": true,
+  "noStudentPublication": true,
+  "independentAcademicAdmissionStillRequired": true
+}
