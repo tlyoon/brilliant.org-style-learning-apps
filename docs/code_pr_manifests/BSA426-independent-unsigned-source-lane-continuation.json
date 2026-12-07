@@ -15,6 +15,9 @@
     "tests/test_bsa415_noncodex_browser_author.py",
     "tests/test_bsa419_autonomous_rejected_proposal_repair.py"
   ],
+  "negativeTests": [
+    "tests/test_bsa426_independent_lane_continuation.py"
+  ],
   "realSignedScienceAcceptedBefore": 106,
   "academicCountAfterCodeOnly": 106,
   "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
