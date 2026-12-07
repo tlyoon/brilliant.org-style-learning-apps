@@ -168,7 +168,7 @@ def original_unfinished_attempt(
 
 
 def select_job(queue: dict, *, head: str, source_sha: str,
-               candidate_sha: str) -> SourceBoundJob:
+               candidate_sha: str, requested_task_id: str | None = None) -> SourceBoundJob:
     """Require BSA411 independently signed 429-minus-accepted source roster."""
     if (queue.get("status") != "BSA411_VERIFIED_SIGNED_EXCLUSION_PENDING_SCIENCE_PROOF"
             or queue.get("sourceSha256") != source_sha
@@ -178,7 +178,21 @@ def select_job(queue: dict, *, head: str, source_sha: str,
             or not isinstance(queue.get("firstEligible"), list)
             or not queue["firstEligible"]):
         raise AuthorHold("BSA415_UNSIGNED_SOURCE_QUEUE_NOT_PROVEN")
-    t = queue["firstEligible"][0]
+    if requested_task_id is None:
+        t = queue["firstEligible"][0]
+    else:
+        roster = queue.get("eligibleTasks")
+        if (not SHA64.fullmatch(requested_task_id)
+                or not isinstance(roster, list)
+                or len(roster) != queue.get("eligibleNotYetIndependentlyProven")
+                or len(roster) + queue.get("quarantinedCount", -1)
+                    != queue.get("pendingAcademicCount")):
+            raise AuthorHold("BSA426_FULL_UNSIGNED_ROSTER_NOT_VERIFIED")
+        hits = [row for row in roster if isinstance(row, dict)
+                and row.get("taskId") == requested_task_id]
+        if len(hits) != 1:
+            raise AuthorHold("BSA426_TASK_NOT_IN_ELIGIBLE_UNSIGNED_ROSTER")
+        t = hits[0]
     if not isinstance(t, dict):
         raise AuthorHold("BSA415_INVALID_UNSIGNED_TASK")
     job = SourceBoundJob(

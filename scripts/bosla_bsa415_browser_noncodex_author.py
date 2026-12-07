@@ -37,17 +37,103 @@ DEFAULT_STATE = (Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData/
 STATUS_FILE = "last.json"
 
 
+def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str | None:
+    """Never infer a scientific failure from a malformed model response.
+
+    A completed untrusted proposal belongs to independent review, and an
+    exhausted one-time format repair belongs to a scoped technical quarantine.
+    An uncertain or not-yet-repaired Send is NOT eligible for skipping.
+    """
+    prior = protocol.original_unfinished_attempt(state, proposed)
+    if prior is None:
+        return None
+    receipt = protocol._read_json(protocol.attempt_path(state, prior))
+    if receipt.get("jobIdentity") != prior.identity:
+        raise protocol.AuthorHold("BSA426_ORIGINAL_SEND_RECEIPT_IDENTITY_CHANGED")
+    if receipt.get("status") == "PROPOSAL_QUARANTINED":
+        return "INDEPENDENT_SCIENCE_REVIEW_PENDING"
+    if receipt.get("status") != "MODEL_REPLY_REJECTED":
+        return None
+    reply_sha = receipt.get("modelReplySha256")
+    if not isinstance(reply_sha, str) or not protocol.SHA64.fullmatch(reply_sha):
+        raise protocol.AuthorHold("BSA426_ORIGINAL_REJECTION_SHA_UNVERIFIED")
+    repair_key = format_repair.repair_id(prior, reply_sha)
+    path = format_repair.repair_path(state, repair_key)
+    if not path.exists():
+        return None  # first repair is still eligible for BSA419
+    repaired = protocol._read_json(path)
+    if (repaired.get("repairIdentity") != repair_key
+            or repaired.get("originalIdentity") != prior.identity
+            or repaired.get("originalReplySha256") != reply_sha
+            or repaired.get("originalJob") != prior.as_dict()):
+        raise protocol.AuthorHold("BSA426_REPAIR_RECEIPT_TAMPERED")
+    if repaired.get("status") == "REPAIR_MODEL_CODE_REJECTED":
+        return "TERMINAL_UNTRUSTED_CODE_FORMAT_QUARANTINE"
+    if repaired.get("status") == "REPAIR_CODE_QUARANTINED":
+        return "INDEPENDENT_SCIENCE_REVIEW_PENDING"
+    return None  # possible Send remains unresolved, never forge a terminal result
+
+
+def _select_independent_lane(*, queue: dict, state: Path,
+                             head: str, source_sha: str,
+                             candidate_sha: str) -> protocol.SourceBoundJob:
+    """Find an unattempted source-signed task without changing 106/429."""
+    roster = queue.get("eligibleTasks")
+    if (not isinstance(roster, list)
+            or not roster
+            or len(roster) != queue.get("eligibleNotYetIndependentlyProven")):
+        raise protocol.AuthorHold("BSA426_FULL_SOURCE_ELIGIBLE_ROSTER_MISSING")
+    quarantined = []
+    selected = None
+    for row in roster:
+        if not isinstance(row, dict) or not isinstance(row.get("taskId"), str):
+            raise protocol.AuthorHold("BSA426_INVALID_SOURCE_ROSTER_ENTRY")
+        proposal = protocol.select_job(
+            queue, head=head, source_sha=source_sha,
+            candidate_sha=candidate_sha, requested_task_id=row["taskId"])
+        hold = _terminal_model_lane(state, proposal)
+        if hold:
+            quarantined.append({"taskId": proposal.task_id, "reason": hold})
+            continue
+        selected = proposal
+        break
+    # Durable scoped disposition, never a fake academic admission. This is
+    # also the restart receipt for cross-session debugging of stalled lanes.
+    protocol._atomic_json(state / "lane-disposition.json", {
+        "status": ("BSA426_DISTINCT_ELIGIBLE_LANE_SELECTED" if selected
+                   else "BSA426_ALL_ELIGIBLE_MODEL_LANES_REQUIRE_REVIEW"),
+        "verifiedSourceSha256": source_sha,
+        "verifiedCandidateSha256": candidate_sha,
+        "verifiedSignedCount": queue["signedAcademicCount"],
+        "currentCodeHead": head,
+        "technicalOrReviewHolds": quarantined,
+        "selectedUnsignedTaskId": selected.task_id if selected else None,
+        "newAcademicAdmissions": 0,
+        "publicationAuthorized": False,
+        "codexUsed": False,
+    })
+    if selected is None:
+        raise protocol.AuthorHold("BSA426_ALL_ELIGIBLE_MODEL_LANES_REQUIRE_REVIEW")
+    return selected
+
+
 def _verified_source_task(*, root: Path, private: Path, source: Path,
-                          candidate: Path, main_head: str) -> tuple[
+                          candidate: Path, main_head: str,
+                          state: Path | None = None) -> tuple[
                               protocol.SourceBoundJob, object]:
     """Re-open original source, real signed owner and all canonical exclusions."""
     verified = independently_reopen_latest_signed_stage(private)
     queue = select_original_serway_unsigned_tasks(
         source_pdf=source, candidate_path=candidate,
         verified_stage=verified["stage"], current_head=verified["sourceHead"])
-    job = protocol.select_job(
-        queue, head=main_head, source_sha=SOURCE_SHA,
-        candidate_sha=CANDIDATE_SHA)
+    if state is None:
+        job = protocol.select_job(
+            queue, head=main_head, source_sha=SOURCE_SHA,
+            candidate_sha=CANDIDATE_SHA)
+    else:
+        job = _select_independent_lane(
+            queue=queue, state=state, head=main_head,
+            source_sha=SOURCE_SHA, candidate_sha=CANDIDATE_SHA)
     package = json.loads(candidate.read_bytes())
     if not isinstance(package, dict) or not isinstance(package.get("activities"), list):
         raise protocol.AuthorHold("BSA415_FROZEN_PACKAGE_ROSTER_MISSING")
@@ -194,12 +280,49 @@ def _independently_check_next_job(*, state: Path, previous: protocol.SourceBound
     return candidate_job, surface
 
 
+def _dispatch_same_frontier_independent_lane(
+    *, state: Path, previous: protocol.SourceBoundJob,
+    root: Path, private: Path, source: Path, candidate: Path,
+) -> tuple[protocol.SourceBoundJob, object] | None:
+    """Advance technical proposals, never pretend the signed count advanced."""
+    git = g.git_reconcile(root, fetch=False)
+    if (git.get("localSha") != git.get("mainSha")
+            or git.get("branch") not in ("", "main")):
+        raise protocol.AuthorHold("BSA426_VERIFIED_PROTECTED_MAIN_REQUIRED")
+    next_job, surface = _verified_source_task(
+        root=root, private=private, source=source, candidate=candidate,
+        main_head=git["localSha"], state=state)
+    if next_job.task_id == previous.task_id:
+        return None
+    if (next_job.signed_count != previous.signed_count
+            or next_job.source_sha != previous.source_sha
+            or next_job.candidate_sha != previous.candidate_sha):
+        raise protocol.AuthorHold("BSA426_SOURCE_OR_SIGNATURE_FRONTIER_CHANGED")
+    receipt = {
+        "status": "BSA426_INDEPENDENT_UNSIGNED_LANE_DISPATCHED",
+        "previousTaskId": previous.task_id,
+        "nextTaskId": next_job.task_id,
+        "verifiedSignedCount": previous.signed_count,
+        "currentMain": git["localSha"],
+        "originalSourceSha256": previous.source_sha,
+        "frozenCandidateSha256": previous.candidate_sha,
+        "newAcademicAdmissions": 0,
+        "codeMergedIntoMain": False,
+        "publicationAuthorized": False,
+    }
+    protocol._atomic_json(state / ("lane-handoff-" + previous.identity + ".json"),
+                          receipt)
+    return next_job, surface
+
+
 def run(*, root: Path, private: Path, source: Path, candidate: Path,
         master: Path, live_sha: str, live_revision: str,
         state: Path, browser: NonCodexChromeBrowser,
         send: bool, loop: bool = False, sleep_seconds: int = 60,
         monotonic=time.monotonic, sleeper=time.sleep,
-        max_lease_seconds: int = 24 * 3600) -> dict:
+        max_lease_seconds: int = 24 * 3600,
+        continue_independent_lanes: bool = False,
+        max_independent_lanes: int = 3) -> dict:
     """Stay alive for login in --loop, but never bypass the fresh-master lease."""
     boot = g.bootstrap(root, master, live_sha=live_sha,
                        live_revision=live_revision, tool="chatgpt-web",
@@ -212,10 +335,14 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
         raise protocol.AuthorHold("BSA415_CLEAN_PROTECTED_MAIN_REQUIRED")
     job, surface = _verified_source_task(
         root=root, private=private, source=source, candidate=candidate,
-        main_head=git["mainSha"])
+        main_head=git["mainSha"],
+        state=state if continue_independent_lanes else None)
     state.mkdir(parents=True, exist_ok=True)
     started = monotonic()
     count = 0
+    lane_dispatches = 1  # Includes the initial source-authenticated task.
+    if not 1 <= max_independent_lanes <= 10:
+        raise protocol.AuthorHold("BSA426_UNBOUNDED_MODEL_LANE_BUDGET")
     with _singleflight(state / "singleflight.lock"):
         try:
             while True:
@@ -273,6 +400,30 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                         "BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED"):
                         sleeper(max(10,min(sleep_seconds,3600)))
                         continue
+                    # BSA426: one malformed proposal AND its already-attempted
+                    # one-time repair cannot consume the global science queue.
+                    # Move to a distinct independently unsigned source task.
+                    if (continue_independent_lanes and repair_outcome["status"] in (
+                            "BSA419_REPAIR_MODEL_CODE_REJECTED",
+                            "BSA419_REPAIR_CODE_QUARANTINED")):
+                        if lane_dispatches >= max_independent_lanes:
+                            repair_outcome["boundedLaneBudgetExhausted"] = True
+                            protocol._atomic_json(state / STATUS_FILE, repair_outcome)
+                            return repair_outcome
+                        try:
+                            alternative = _dispatch_same_frontier_independent_lane(
+                                state=state, previous=job, root=root,
+                                private=private, source=source,
+                                candidate=candidate)
+                        except (protocol.AuthorHold, g.GateStop, OSError,
+                                ValueError, KeyError) as exc:
+                            repair_outcome["independentLaneHold"] = str(exc)[:170]
+                            protocol._atomic_json(state / STATUS_FILE, repair_outcome)
+                            return repair_outcome
+                        if alternative is not None:
+                            job, surface = alternative
+                            lane_dispatches += 1
+                            continue
                     return repair_outcome
                 if outcome["status"] in (
                     "BSA415_MODEL_PROPOSAL_QUARANTINED",
@@ -291,6 +442,28 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                     if next_verified is not None:
                         job, surface = next_verified
                         continue  # next real distinct source task in same worker
+                    # The proof is untrusted or awaiting independent review;
+                    # its review lane must not block unrelated signed-source
+                    # technical proposals. Never increase academic acceptance.
+                    if continue_independent_lanes:
+                        if lane_dispatches >= max_independent_lanes:
+                            outcome["boundedLaneBudgetExhausted"] = True
+                            protocol._atomic_json(state / STATUS_FILE, outcome)
+                            return outcome
+                        try:
+                            alternative = _dispatch_same_frontier_independent_lane(
+                                state=state, previous=job, root=root,
+                                private=private, source=source,
+                                candidate=candidate)
+                        except (protocol.AuthorHold, g.GateStop, OSError,
+                                ValueError, KeyError) as exc:
+                            outcome["independentLaneHold"] = str(exc)[:170]
+                            protocol._atomic_json(state / STATUS_FILE, outcome)
+                            return outcome
+                        if alternative is not None:
+                            job, surface = alternative
+                            lane_dispatches += 1
+                            continue
                 elif (outcome["status"] == "BSA415_BROWSER_OR_SOURCE_WORKER_HELD"
                       and str(outcome.get("errorCode", "")).startswith("BSA416_")):
                     # Transient existing-window/UIA loss is a scoped browser
@@ -325,6 +498,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--probe", action="store_true")
     p.add_argument("--loop", action="store_true")
     p.add_argument("--poll-seconds", type=int, default=60)
+    p.add_argument("--continue-independent-lanes", action="store_true")
+    p.add_argument("--max-independent-lanes", type=int, default=3)
     a = p.parse_args(argv)
     if a.existing_chrome_hwnd is None and a.profile is None and a.debug_port is None:
         a.profile = a.state_dir / "ChromeProfile"
@@ -345,7 +520,9 @@ def main(argv: list[str] | None = None) -> int:
             candidate=a.candidate, master=a.master,
             live_sha=a.live_sha, live_revision=a.live_revision,
             state=a.state_dir, browser=browser, send=not a.probe,
-            loop=a.loop, sleep_seconds=a.poll_seconds)
+            loop=a.loop, sleep_seconds=a.poll_seconds,
+            continue_independent_lanes=a.continue_independent_lanes,
+            max_independent_lanes=a.max_independent_lanes)
         print(json.dumps(report, sort_keys=True), flush=True)
         return 0 if report["status"] == "BSA415_MODEL_PROPOSAL_QUARANTINED" else 3
     except (g.GateStop, protocol.AuthorHold, OSError, KeyError,

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA426-independent-unsigned-source-lane-continuation",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-426",
+  "failureMode": "The real original Serway A108 technical model proposal and its one-time format repair both failed; BSA415 --loop returned terminal instead of dispatching other eligible independent unsigned tasks.",
+  "rootCause": "A single technical model-reply lane was treated as the global development continuation boundary. Limited first-12 preview and absence of independently verified terminal-journal subtraction could strand later source tasks.",
+  "handler": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "sourceSelector": "app_generator/runtime/v3_verified_unsigned_science_selector.py",
+  "tests": [
+    "tests/test_bsa426_independent_lane_continuation.py",
+    "tests/test_bsa415_noncodex_browser_author.py",
+    "tests/test_bsa419_autonomous_rejected_proposal_repair.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa426_independent_lane_continuation.py"
+  ],
+  "realSignedScienceAcceptedBefore": 106,
+  "academicCountAfterCodeOnly": 106,
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "candidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidModelAPI": true,
+  "noStudentPublication": true,
+  "requiresAuthenticatedRealBrowserForLiveProposal": true,
+  "independentAcademicReviewAndReceiptStillRequired": true
+}
