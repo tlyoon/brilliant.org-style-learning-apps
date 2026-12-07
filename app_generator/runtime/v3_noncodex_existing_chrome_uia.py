@@ -164,15 +164,40 @@ class ExistingChromeUIABrowser:
         )
 
     def _new_project_chat(self):
-        # Only the dedicated one-tab BOSLA window; never select existing tabs.
+        """BSA429: prove new draft identity, not merely the same project origin.
+
+        A click on "New chat" sometimes left the old /c/ conversation active.
+        That allowed a prior assistant's completed repair to be mislabelled
+        as the next source task's reply. Fail *before* any Send intent if the
+        browser does not actually leave that conversation and clear its text.
+        """
+        self.attach()
+        prior_url=self._url()
+        if "/c/" not in prior_url or not self._project_is_current():
+            raise protocol.AuthorHold("BSA429_NEW_CHAT_PREDECESSOR_NOT_VERIFIED")
         buttons=[b for b in self._items("Button") if b.window_text().strip() ==
                  "New chat in Brilliant style learning app development"]
         if len(buttons)!=1 or not buttons[0].is_enabled():
             raise protocol.AuthorHold("BSA416_PROJECT_NEW_CHAT_BUTTON_MISSING")
+        labels=[b.window_text().strip().casefold() for b in self._items("Button")]
+        if any(s in ("stop generating", "stop response", "stop") for s in labels):
+            raise protocol.AuthorHold("BSA429_NEW_CHAT_PREVIOUS_REPLY_STILL_GENERATING")
+        if self._composer().window_text().strip():
+            raise protocol.AuthorHold("BSA429_NEW_CHAT_UNSENT_USER_DRAFT")
         buttons[0].click_input()
-        self._sleeper(1)
-        if not self._project_is_current():
-            raise protocol.AuthorHold("BSA416_NEW_CHAT_ESCAPED_BOSLA_PROJECT")
+        for _ in range(24):
+            self._sleeper(0.25)
+            current=self._url()
+            if current==prior_url:
+                continue
+            if not self._project_is_current() or "/c/" in current:
+                raise protocol.AuthorHold("BSA429_NEW_CHAT_NOT_EMPTY_PROJECT_DRAFT")
+            if any(t.window_text().strip()=="ChatGPT said:"
+                   for t in self._items("Text")):
+                continue  # old conversation has not finished unloading
+            if not self._composer().window_text().strip():
+                return
+        raise protocol.AuthorHold("BSA429_NEW_CHAT_TRANSITION_UNVERIFIED")
 
     def check_ready(self, job_identity: str)->BrowserAuth:
         self.attach()
@@ -200,8 +225,23 @@ class ExistingChromeUIABrowser:
                     "https://chatgpt.com/g/"+PROJECT+"/c/")
                     or self._url()!=continue_url):
                 raise protocol.AuthorHold("BSA419_REPAIR_CONVERSATION_NOT_ORIGINAL")
-        elif "/c/" in self._url() and self._current_job!=job_identity:
-            self._new_project_chat()
+        else:
+            if "/c/" in self._url():
+                self._new_project_chat()
+            # Only an EMPTY newly opened project draft can receive a distinct
+            # scientific source task; a completed prior assistant is not
+            # evidence that a new task conversation was created.
+            if ("/c/" in self._url() or
+                    any(t.window_text().strip()=="ChatGPT said:"
+                        for t in self._items("Text"))):
+                raise protocol.AuthorHold("BSA429_SOURCE_TASK_CHAT_NOT_FRESH")
+            labels=[b.window_text().strip().casefold()
+                    for b in self._items("Button")]
+            if any(s in ("stop generating", "stop response", "stop")
+                   for s in labels):
+                raise protocol.AuthorHold("BSA429_PRE_SEND_REPLY_STILL_GENERATING")
+            if self._composer().window_text().strip():
+                raise protocol.AuthorHold("BSA429_SOURCE_TASK_UNSENT_DRAFT")
         if (not isinstance(prompt,str)
                 or not 10<len(prompt.encode("utf8"))<12_000):
             raise protocol.AuthorHold("BSA416_INVALID_MODEL_PROMPT_SIZE")
@@ -232,7 +272,7 @@ class ExistingChromeUIABrowser:
         except Exception as exc:
             raise protocol.AuthorHold("BSA416_UIA_COMPOSER_NOT_READY_BEFORE_SEND") from exc
         self._prepared=(job_identity,sha256(prompt.encode("utf8")).hexdigest(),
-                        send[0],self.hwnd)
+                        send[0],self.hwnd,self._url())
         self._current_job=job_identity
 
     @staticmethod
@@ -385,6 +425,11 @@ class ExistingChromeUIABrowser:
                 self._prepared[1]!=sha256(prompt.encode("utf8")).hexdigest()
                 or self._prepared[3]!=self.hwnd):
             raise protocol.AuthorHold("BSA416_SEND_NOT_PREPARED_FOR_EXACT_TASK")
+        start_url=self._prepared[4]
+        if (reply_kind=="json" and
+                (not start_url.startswith(PROJECT_URL+"/")
+                 or "/c/" in start_url)):
+            raise protocol.AuthorHold("BSA429_JSON_SEND_NOT_FROM_NEW_PROJECT_DRAFT")
         try:
             if not self._auth().authenticated:
                 raise protocol.AuthorHold("BSA416_AUTH_LOST_BEFORE_SEND")
@@ -397,8 +442,18 @@ class ExistingChromeUIABrowser:
             raise protocol.AuthorHold("BSA419_UNKNOWN_RESPONSE_PROTOCOL")
         end=self._monotonic()+max(0,min(wait_seconds,180))
         while self._monotonic()<end:
-            reply=(self._candidate_reply() if reply_kind=="json"
-                   else self.candidate_format_repair())
+            if reply_kind=="json":
+                # A new task's reply cannot be the last assistant from the
+                # original /c/ chat, or an old cached project-page response.
+                # Require a newly allocated source-project conversation ID.
+                current=self._url()
+                if (not current.startswith(PROJECT_URL+"/c/")
+                        or current==start_url):
+                    self._sleeper(2)
+                    continue
+                reply=self._candidate_reply()
+            else:
+                reply=self.candidate_format_repair()
             if reply is not None:
                 return reply,self._url()
             self._sleeper(2)

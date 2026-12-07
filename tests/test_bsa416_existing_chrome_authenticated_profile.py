@@ -139,6 +139,12 @@ class ExistingChromeUIAIntegration(TestCase):
             json.dumps({"kind":"BOSLA_CODE_PROPOSAL","taskId":self.job,"files":[]}),
             "Latest response",
         ]
+        # A source-bound fresh draft receives a NEW /c/ only after Send.
+        original_click=self.win.send.click_input
+        def open_fresh_reply():
+            original_click()
+            self.win.url.text=a.PROJECT_URL+"/c/new-verified-task"
+        self.win.send.click_input=open_fresh_reply
         reply,url=self.adapter.send_once(self.job,self.prompt,journal_written=True)
         self.assertEqual(self.win.sent,1)
         self.assertIn("BOSLA_CODE_PROPOSAL",reply)
