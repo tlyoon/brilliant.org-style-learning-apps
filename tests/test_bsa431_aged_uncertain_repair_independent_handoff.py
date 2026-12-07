@@ -147,6 +147,8 @@ class UncertainRepairScope(TestCase):
                            ) as repair_once,
               patch.object(author,"_terminal_model_lane",
                            return_value="BSA431_AGED_UNCERTAIN_REPAIR_DEFERRED_NO_RESEND"),
+              patch.object(author,"_clear_journaled_aged_worker_repair_draft",
+                           return_value={"status":"BSA432_COMPOSER_ALREADY_EMPTY_NO_REPLAY"}) as cleanup,
               patch.object(author,"_dispatch_same_frontier_independent_lane",
                            return_value=(self.second,{"en":"different"})) as handoff):
             result=author.run(
@@ -159,6 +161,7 @@ class UncertainRepairScope(TestCase):
         self.assertEqual(result["status"],"BSA431_TEST_NEXT_ELIGIBLE_TASK_STARTED")
         self.assertEqual(cycles.call_count,2)
         self.assertEqual(repair_once.call_count,1)
+        cleanup.assert_called_once()
         handoff.assert_called_once()
         self.assertEqual(cycles.call_args_list[1].kwargs["job"].task_id,
                          self.second.task_id)

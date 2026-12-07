@@ -14,11 +14,13 @@
     "tests/test_bsa400_dell_no_codex_continuation.py",
     "tests/test_bsa429_verified_chrome_conversation_transition.py",
     "tests/test_bsa430_verified_project_navigation_fallback.py",
-    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py"
+    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py",
+    "tests/test_bsa432_exact_worker_unsent_repair_draft_cleanup.py"
   ],
   "negativeTests": [
     "tests/test_bsa431_persistent_existing_task_author_broker.py",
-    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py"
+    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py",
+    "tests/test_bsa432_exact_worker_unsent_repair_draft_cleanup.py"
   ],
   "realVerifiedMasterSha256": "2b71855d5a8d606c7249c1852ee8352b89601e01338b3bcd9c34ecc516e3abe8",
   "realVerifiedMasterRevision": "2026-12-04T06:47:37.971Z",
@@ -34,5 +36,7 @@
   "modelCodeStillQuarantined": true,
   "independentAcademicReviewAndReceiptStillRequired": true,
   "persistentDriveAttestationRenewalStillUnresolved": true,
-  "automaticCodeReviewAndMergeStillUnresolved": true
+  "automaticCodeReviewAndMergeStillUnresolved": true,
+  "technicalDraftCleanupRequiresExactJournalSha256": true,
+  "historicalUncertainRepairNeverReplayed": true
 }

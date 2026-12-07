@@ -169,6 +169,73 @@ def _aged_once_only_repair_can_be_deferred(
     return age >= required
 
 
+def _clear_journaled_aged_worker_repair_draft(
+        state: Path, current: protocol.SourceBoundJob, browser) -> dict:
+    """BSA432: resolve only the known unsent worker-owned composer residue.
+
+    The original model and one-time repair Sends remain UNKNOWN/rejected as
+    originally journaled; this operation never sends or signs anything.
+    """
+    prior=protocol.original_unfinished_attempt(state,current)
+    if prior is None:
+        raise protocol.AuthorHold("BSA432_UNCERTAIN_REPAIR_JOB_NOT_FOUND")
+    receipt=protocol._read_json(protocol.attempt_path(state,prior))
+    raw_sha=receipt.get("modelReplySha256")
+    if not isinstance(raw_sha,str) or not protocol.SHA64.fullmatch(raw_sha):
+        raise protocol.AuthorHold("BSA432_ORIGINAL_REPLY_SHA_INVALID")
+    key=format_repair.repair_id(prior,raw_sha)
+    journal=format_repair.repair_path(state,key)
+    repair=protocol._read_json(journal)
+    if not _aged_once_only_repair_can_be_deferred(
+            state,prior,receipt,repair):
+        raise protocol.AuthorHold("BSA432_UNCERTAIN_REPAIR_NOT_AGED_OR_BOUND")
+    if repair.get("repairMode")!="original_chat":
+        raise protocol.AuthorHold("BSA432_ONLY_ORIGINAL_CHAT_DRAFT_CAN_BE_CLEARED")
+    if not hasattr(browser,"clear_exact_worker_owned_repair_draft"):
+        raise protocol.AuthorHold("BSA432_REVIEWED_CHROME_DRAFT_ADAPTER_REQUIRED")
+    original_raw=format_repair.original_reply_path(state,raw_sha).read_text(
+        encoding="utf8")
+    paths=format_repair.source_paths(original_raw)
+    expected_prompt=format_repair.repair_prompt(prior,raw_sha,paths)
+    expected_sha=repair.get("promptSha256")
+    if (not isinstance(expected_sha,str)
+            or format_repair.digest(expected_prompt)!=expected_sha):
+        raise protocol.AuthorHold("BSA432_REPAIR_PROMPT_JOURNAL_MISMATCH")
+    target=state/("known-worker-draft-"+key+".json")
+    proof={
+        "status":"BSA432_EXACT_WORKER_DRAFT_CLEAR_INTENT",
+        "repairIdentity":key,
+        "originalIdentity":prior.identity,
+        "originalTaskId":prior.task_id,
+        "originalReplySha256":raw_sha,
+        "expectedPromptSha256":expected_sha,
+        "originalConversationUrl":receipt["conversationUrl"],
+        "originalSourceSha256":prior.source_sha,
+        "frozenCandidateSha256":prior.candidate_sha,
+        "independentlySignedBefore":prior.signed_count,
+        "originalRepairStillUncertain":True,
+        "newModelSends":0,"newAcademicAdmissions":0,
+        "publicationAuthorized":False,
+    }
+    if target.exists() or target.is_symlink():
+        previous=protocol._read_json(target)
+        if (previous.get("repairIdentity")!=key
+                or previous.get("expectedPromptSha256")!=expected_sha
+                or previous.get("originalIdentity")!=prior.identity):
+            raise protocol.AuthorHold("BSA432_WORKER_DRAFT_CLEAR_EVIDENCE_TAMPERED")
+    else:
+        protocol._atomic_json(target,proof)
+    cleared=browser.clear_exact_worker_owned_repair_draft(
+        conversation_url=receipt["conversationUrl"],
+        repair_prompt=expected_prompt,
+        journal_prompt_sha256=expected_sha)
+    proof["status"]=(
+        "BSA432_EXACT_WORKER_DRAFT_CLEARED_NO_REPLAY" if cleared
+        else "BSA432_COMPOSER_ALREADY_EMPTY_NO_REPLAY")
+    protocol._atomic_json(target,proof)
+    return proof
+
+
 def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str | None:
     """Never infer a scientific failure from a malformed model response.
 
@@ -561,6 +628,8 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                                                       repair_outcome)
                                 return repair_outcome
                             try:
+                                _clear_journaled_aged_worker_repair_draft(
+                                    state, job, browser)
                                 alternative = _dispatch_same_frontier_independent_lane(
                                     state=state, previous=job, root=root,
                                     private=private, source=source,
