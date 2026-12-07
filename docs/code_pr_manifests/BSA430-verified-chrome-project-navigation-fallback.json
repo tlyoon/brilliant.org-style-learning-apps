@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA430-verified-chrome-project-navigation-fallback",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-430",
+  "failureMode": "Actual protected-main BSA429 owner Dell no-send probe correctly found cross-task same-ChatGPT-conversation collision, selected a distinct source task then was blocked by real New-chat UIA click failing to leave old /c/ after 6 seconds; next task could not be sent safely without manual direct project navigation.",
+  "rootCause": "BSA429 fail-closed navigation checker lacked a safe, source-constant, exact-tab address-bar fallback. Native ChatGPT project New chat UIA button may be inert and page route loads before account/composer settle. Controller did not recover this verified local browser navigation failure.",
+  "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa430_verified_project_navigation_fallback.py",
+    "tests/test_bsa429_verified_chrome_conversation_transition.py",
+    "tests/test_bsa416_existing_chrome_authenticated_profile.py",
+    "tests/test_bsa428_completed_chatgpt_reply_recovery.py",
+    "tests/test_bsa426_independent_lane_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa430_verified_project_navigation_fallback.py"
+  ],
+  "realSignedScienceBefore": 106,
+  "academicCountAfterCodeOnly": 106,
+  "realOriginalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "realPostMergeOriginalTaskId": "1eccd855a9e2090d3c2a44b851c541ae5da88f81fea84dac53424f8a9b9aa635",
+  "noDuplicateSendAllowed": true,
+  "noNewScheduledTasks": true,
+  "noCodex": true,
+  "noPaidModelAPI": true,
+  "noStudentPublication": true,
+  "independentAcademicReviewAndReceiptStillRequired": true
+}

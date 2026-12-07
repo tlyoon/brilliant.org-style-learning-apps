@@ -19229,6 +19229,69 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After Dell regressions and newest dual exact-head Windows CI pass, protected PR merge and clean Dell owner refresh. Recheck source-bound original HMAC count 106/429 and bounded non-Codex BSA415 Chrome single-tab verified clean chat before any new task Send; never replay the earlier journals. Keep independent original Serway PDF/HMAC academic signer separate, no Codex, paid API, new scheduler or learner publishing. The existing BSA400 scheduled monitor is not an automatic code author."
+    },
+    {
+      "id": "BSA-20261207-430",
+      "class": "chrome-project-new-chat-uia-button-inert-while-verified-exact-project-address-bar-navigation-succeeds",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-416",
+        "BSA-20261207-419",
+        "BSA-20261207-426",
+        "BSA-20261207-428",
+        "BSA-20261207-429"
+      ],
+      "differenceFromLinkedIncident": "After protected BSA429 main merge, actual Dell-115 source queue correctly quarantined the cross-task same-chat collision and selected 1eccd855... as an independent science task. But a real no-send UIA probe found clicking in-project New chat failed to change the old /c/ URL, causing an intentional BSA429_NEW_CHAT_TRANSITION_UNVERIFIED hold. In the exact dedicated owner one-tab Chrome and verified old account, no generation/unsent draft, direct navigation through the existing Chrome Omnibox to the hardcoded Bosla /project URL succeeded; profile/composer became ready after further settling. Genuine subsequent BSA415 new source task sent once from that new project draft and received a distinct /c/ conversation, but its untrusted reply was rejected with strict invalid JSON.",
+      "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+        "triggerMarker": "def _navigate_pinned_project_draft(",
+        "remedyMarker": "BSA430_VERIFIED_PROJECT_DRAFT_UNAVAILABLE",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "def _new_project_chat("
+          },
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "self._navigate_pinned_project_draft(prior_url)"
+          },
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "def _verified_new_project_draft("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa430_verified_project_navigation_fallback.py",
+          "kind": "python",
+          "marker": "test_real_button_failure_falls_back_to_exact_signed_in_bosla_draft"
+        },
+        {
+          "path": "tests/test_bsa430_verified_project_navigation_fallback.py",
+          "kind": "python",
+          "marker": "test_loading_url_without_profile_or_composer_cannot_pass_early"
+        },
+        {
+          "path": "tests/test_bsa430_verified_project_navigation_fallback.py",
+          "kind": "python",
+          "marker": "test_fallback_never_abandons_an_unsent_user_draft"
+        },
+        {
+          "path": "tests/test_bsa430_verified_project_navigation_fallback.py",
+          "kind": "python",
+          "marker": "test_no_direct_navigation_if_browser_fingerprint_changes_after_click"
+        },
+        {
+          "path": "tests/test_bsa430_verified_project_navigation_fallback.py",
+          "kind": "python",
+          "marker": "test_fallback_keyboard_failure_must_not_send_model"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After reviewed Dell BSA4 regression, latest exact-head protected Windows push+PR CI and separate reviewed merge, refresh Dell clean owner checkout only when worker idle. Verify BSA415 existing real signed task journals and continue a source-eligible new ChatGPT proposal with verified project route/unique /c/ conversation, never repeat earlier send. Genuine signed academic count still 106/429 until independent original-source HMAC admission; BSA400 scheduled read-only controller alone does not author code. No Codex, paid API, new schedule or learner publication."
     }
   ]
 }
