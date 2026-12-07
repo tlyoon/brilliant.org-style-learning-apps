@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261207-427 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261207-428 | ACTIVE
+
+> BSA428 (7 Dec independently completed Chrome model reply recovery, CI PENDING): Live 106-signed BSA415 hints/0 dedicated one-tab authenticated Chrome completed 21.5k assistant model reply, but old UIA reader concatenated unrelated code-language 'JSON' UI node and ChatGPT disclaimer, falsely preserving SEND_OUTCOME_UNCERTAIN for hundreds of loops. BSA428 strips exact known UI decoration only, preserves last assistant origin/stream gates, recognizes complete malformed output as REJECTED rather than replayable, and guards fresh/original once-only BSA419 repair modes against old assistant reuse. Independent real browser readback verified recovered request identity and correctly rejected model Python due BSA415_UNREVIEWED_MODEL_IMPORT. Nine new adversarial UIA/restart/stream tests and eight BSA417 plus 14 BSA419 tests passed. CI, protected integration, Dell owner refresh and actual unchanged-journal correction still required; academic HMAC remains 106/429, no Codex, new schedule, paid API or learner publication. See docs/BOSLA_BSA428_COMPLETED_CHROME_REPLY_RECOVERY_20261207.md.
+
+
 
 > BSA427 (7 Dec genuine Serway hint0 trilingual science proof, UNADMITTED): After BSA426 independent technical source-lane dispatcher protected-main merge, the first new eligible signed-106 successor was source task a317b274... classification hints/0. An original instructor PDF p.212 byte-bound proof, exact frozen EN/MS/ZH hint, canonical task ID and independent positive-mass rational vector/direction witness PASSED on real Dell source, with eight new adverse tests. This is scientific proof ONLY, not academic signature: high-water remains 106/429; future BSA425 acyclic signed-stage registration, private HMAC 107 receipt, independent reread, reviewed exact-head CI and protected main are required. No Codex, new scheduler, paid API, student publication or bypass of original A107 scientific hold. See docs/BOSLA_BSA427_ORIGINAL_SERWAY_HINT0_SOURCE_PROOF_20261207.md.
 

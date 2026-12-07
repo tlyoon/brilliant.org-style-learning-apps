@@ -93,7 +93,14 @@ class FragmentedSourceBoundModelReplyTests(TestCase):
             "You said:","Validate the JSON please",
             "ChatGPT said:","I cannot validate the proposed source",
             "Latest response"]
-        self.assertIsNone(self.browser._candidate_reply())
+        # A fully completed later non-JSON assistant response must now be
+        # recorded as an explicit untrusted rejection, NEVER mistaken for
+        # the earlier valid proposal or a still-running ambiguous Send.
+        reply=self.browser._candidate_reply()
+        self.assertEqual(reply,"I cannot validate the proposed source")
+        with TemporaryDirectory() as tmp:
+            with self.assertRaises(protocol.AuthorHold):
+                protocol.parse_untrusted_proposal(reply,self.j,Path(tmp))
 
     def test_streaming_partial_reply_is_not_replayed_or_promoted(self):
         self.window.stop=True
