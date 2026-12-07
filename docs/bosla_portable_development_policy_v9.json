@@ -9,6 +9,7 @@
   "authorizedHosts": [],
   "codexAllowed": false,
   "unattendedSchedulerAuthorized": false,
+  "existingTaskCreativeBrokerAuthorized": true,
   "mainCodePRIntegrationAuthorized": true,
   "publicCoursePublicationAuthorized": false,
   "academicAcceptanceRequiresSignedEvidence": true,

@@ -371,8 +371,24 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     try:
         result = run_once(lease=a.lease)
+        # BSA431 scoped extension of the *existing* interactive Windows task.
+        # BSA400.run_once remains read-only; this separately authorized
+        # sidecar has its own live-master/Chrome/process/science checks.
+        # It cannot sign academic evidence, execute untrusted model source,
+        # merge code or create a new scheduled task.
+        from scripts import bosla_bsa431_existing_task_author_broker as broker
+        dispatch = broker.reconcile(root=ROOT, lease=a.lease,
+                                    controller=result)
+        result["existingTaskCreativeAuthorDispatch"] = dispatch
+        result["nextCreativeCodeWorkerStarted"] = (
+            dispatch.get("workerStarted") is True)
+        if dispatch.get("status") == "BSA431_EXISTING_AUTHOR_REPAIR_UNCERTAIN":
+            result["authorStatusAccuratelyReported"] = (
+                "PROCESS_ALIVE_BUT_NOT_MAKING_VERIFIED_PROGRESS")
         print(json.dumps(result, sort_keys=True), flush=True)
-        return 0 if not result["isolatedBlockers"] else 3
+        return 0 if (not result["isolatedBlockers"]
+                     and dispatch.get("status") !=
+                         "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD") else 3
     except (Hold, governor.GateStop, OSError, ValueError, TypeError, KeyError) as exc:
         code = str(exc) if isinstance(exc, Hold) else (
             exc.code if isinstance(exc, governor.GateStop)

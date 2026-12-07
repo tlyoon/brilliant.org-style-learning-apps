@@ -124,6 +124,186 @@ def _verified_cross_task_conversation_collision(
     return False
 
 
+def _aged_once_only_repair_can_be_deferred(
+        state: Path, original: protocol.SourceBoundJob, receipt: dict,
+        repair: dict, *, now: datetime | None = None,
+        minimum_age_seconds: int = 20 * 60) -> bool:
+    """BSA431: independent work can proceed while an old Send stays UNKNOWN.
+
+    The repair itself is never declared failed or retried. The existing UIA
+    adapter independently refuses leaving an actively generating chat, an
+    unsent draft, or an unverifiable project conversation. This simply frees
+    other disjoint source-bound work, not the uncertain academic task.
+    """
+    if (receipt.get("status") != "MODEL_REPLY_REJECTED"
+            or receipt.get("replyConfirmed") is not True
+            or receipt.get("jobIdentity") != original.identity
+            or repair.get("status") != "REPAIR_OUTCOME_UNCERTAIN"
+            or repair.get("possibleSend") is not True
+            or repair.get("replyConfirmed") is not False):
+        return False
+    raw_sha = receipt.get("modelReplySha256")
+    if not isinstance(raw_sha, str) or not protocol.SHA64.fullmatch(raw_sha):
+        raise protocol.AuthorHold("BSA431_UNVERIFIED_ORIGINAL_REPAIR_SHA")
+    key = format_repair.repair_id(original, raw_sha)
+    if (repair.get("repairIdentity") != key
+            or repair.get("originalIdentity") != original.identity
+            or repair.get("originalReplySha256") != raw_sha
+            or repair.get("originalJob") != original.as_dict()
+            or repair.get("originalConversationUrl") != receipt.get("conversationUrl")
+            or repair.get("repairMode") not in ("original_chat", "fresh_project")):
+        raise protocol.AuthorHold("BSA431_UNCERTAIN_REPAIR_JOURNAL_TAMPERED")
+    raw_time = repair.get("createdAtUtc") or receipt.get("recordedAtUtc")
+    try:
+        started = datetime.fromisoformat(raw_time)
+    except (ValueError, KeyError, TypeError) as exc:
+        raise protocol.AuthorHold("BSA431_UNDATED_UNCERTAIN_REPAIR") from exc
+    now = now or datetime.now(timezone.utc)
+    if started.tzinfo is None or now.tzinfo is None or started > now:
+        raise protocol.AuthorHold("BSA431_UNCERTAIN_REPAIR_CLOCK_INVALID")
+    age = (now - started).total_seconds()
+    # Legacy repair receipts have no createdAtUtc; require a longer age
+    # before selecting other tasks to avoid a fresh repair being interrupted.
+    required = (minimum_age_seconds if repair.get("createdAtUtc")
+                else max(minimum_age_seconds, 40 * 60))
+    return age >= required
+
+
+def _clear_journaled_aged_worker_repair_draft(
+        state: Path, current: protocol.SourceBoundJob, browser) -> dict:
+    """BSA432: resolve only the known unsent worker-owned composer residue.
+
+    The original model and one-time repair Sends remain UNKNOWN/rejected as
+    originally journaled; this operation never sends or signs anything.
+    """
+    prior=protocol.original_unfinished_attempt(state,current)
+    if prior is None:
+        raise protocol.AuthorHold("BSA432_UNCERTAIN_REPAIR_JOB_NOT_FOUND")
+    receipt=protocol._read_json(protocol.attempt_path(state,prior))
+    raw_sha=receipt.get("modelReplySha256")
+    if not isinstance(raw_sha,str) or not protocol.SHA64.fullmatch(raw_sha):
+        raise protocol.AuthorHold("BSA432_ORIGINAL_REPLY_SHA_INVALID")
+    key=format_repair.repair_id(prior,raw_sha)
+    journal=format_repair.repair_path(state,key)
+    repair=protocol._read_json(journal)
+    if not _aged_once_only_repair_can_be_deferred(
+            state,prior,receipt,repair):
+        raise protocol.AuthorHold("BSA432_UNCERTAIN_REPAIR_NOT_AGED_OR_BOUND")
+    if repair.get("repairMode")!="original_chat":
+        raise protocol.AuthorHold("BSA432_ONLY_ORIGINAL_CHAT_DRAFT_CAN_BE_CLEARED")
+    if not hasattr(browser,"clear_exact_worker_owned_repair_draft"):
+        raise protocol.AuthorHold("BSA432_REVIEWED_CHROME_DRAFT_ADAPTER_REQUIRED")
+    original_raw=format_repair.original_reply_path(state,raw_sha).read_text(
+        encoding="utf8")
+    paths=format_repair.source_paths(original_raw)
+    expected_prompt=format_repair.repair_prompt(prior,raw_sha,paths)
+    expected_sha=repair.get("promptSha256")
+    if (not isinstance(expected_sha,str)
+            or format_repair.digest(expected_prompt)!=expected_sha):
+        raise protocol.AuthorHold("BSA432_REPAIR_PROMPT_JOURNAL_MISMATCH")
+    target=state/("known-worker-draft-"+key+".json")
+    proof={
+        "status":"BSA432_EXACT_WORKER_DRAFT_CLEAR_INTENT",
+        "repairIdentity":key,
+        "originalIdentity":prior.identity,
+        "originalTaskId":prior.task_id,
+        "originalReplySha256":raw_sha,
+        "expectedPromptSha256":expected_sha,
+        "originalConversationUrl":receipt["conversationUrl"],
+        "originalSourceSha256":prior.source_sha,
+        "frozenCandidateSha256":prior.candidate_sha,
+        "independentlySignedBefore":prior.signed_count,
+        "originalRepairStillUncertain":True,
+        "newModelSends":0,"newAcademicAdmissions":0,
+        "publicationAuthorized":False,
+    }
+    if target.exists() or target.is_symlink():
+        previous=protocol._read_json(target)
+        if (previous.get("repairIdentity")!=key
+                or previous.get("expectedPromptSha256")!=expected_sha
+                or previous.get("originalIdentity")!=prior.identity):
+            raise protocol.AuthorHold("BSA432_WORKER_DRAFT_CLEAR_EVIDENCE_TAMPERED")
+    else:
+        protocol._atomic_json(target,proof)
+    cleared=browser.clear_exact_worker_owned_repair_draft(
+        conversation_url=receipt["conversationUrl"],
+        repair_prompt=expected_prompt,
+        journal_prompt_sha256=expected_sha)
+    proof["status"]=(
+        "BSA432_EXACT_WORKER_DRAFT_CLEARED_NO_REPLAY" if cleared
+        else "BSA432_COMPOSER_ALREADY_EMPTY_NO_REPLAY")
+    protocol._atomic_json(target,proof)
+    return proof
+
+
+def _reconcile_exact_old_worker_draft_on_launch(
+        state: Path, browser) -> dict | None:
+    """BSA432: startup reconciliation BEFORE selecting a new source task.
+
+    The BSA426 selector correctly SKIPS aged uncertain repairs, so cleanup
+    only in the *selected* task's main loop misses the old unsent repair
+    prompt and BSA429's nonempty-draft guard blocks the next task. Reconcile
+    the exact worker-owned draft from the old /c/ journal under one
+    singleflight BEFORE selecting another unsigned source task.
+    """
+    if (not hasattr(browser, "clear_exact_worker_owned_repair_draft")
+            or not hasattr(browser, "_url")):
+        return None  # scripted/non-UIA test adapters never edit composer
+    browser.attach()
+    live_url=browser._url()
+    if (not isinstance(live_url,str)
+            or not live_url.startswith(format_repair.PROJECT)):
+        return None
+    attempts=sorted(state.glob("attempt-*.json"))
+    if len(attempts)>500:
+        raise protocol.AuthorHold("BSA432_UNBOUNDED_OLD_DRAFT_ATTEMPT_HISTORY")
+    candidates=[]
+    for path in attempts:
+        receipt=protocol._read_json(path)
+        if (receipt.get("status")!="MODEL_REPLY_REJECTED"
+                or receipt.get("replyConfirmed") is not True
+                or receipt.get("conversationUrl")!=live_url):
+            continue
+        old=receipt.get("job")
+        if not isinstance(old,dict):
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_JOB_MISSING")
+        try:
+            original=protocol.SourceBoundJob(
+                task_id=old["taskId"],base_head=old["baseHead"],
+                source_sha=old["originalSourceSha256"],
+                candidate_sha=old["frozenCandidateSha256"],
+                signed_count=old["independentlySignedCount"],
+                activity_id=old["activityId"],kind=old["kind"],
+                surface_path=old["surfacePath"],
+                surface_sha=old["surfaceSha256"])
+        except (TypeError,KeyError,ValueError) as exc:
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_JOB_INVALID") from exc
+        if (receipt.get("jobIdentity")!=original.identity
+                or path.name!="attempt-"+original.identity+".json"
+                or original.source_sha!=SOURCE_SHA
+                or original.candidate_sha!=CANDIDATE_SHA):
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_SOURCE_IDENTITY_CHANGED")
+        raw_sha=receipt.get("modelReplySha256")
+        if not isinstance(raw_sha,str) or not protocol.SHA64.fullmatch(raw_sha):
+            raise protocol.AuthorHold("BSA432_OLD_DRAFT_REPLY_SHA_INVALID")
+        journal=format_repair.repair_path(
+            state,format_repair.repair_id(original,raw_sha))
+        if not journal.exists():
+            continue
+        pending=protocol._read_json(journal)
+        if pending.get("status")!="REPAIR_OUTCOME_UNCERTAIN":
+            continue
+        if _aged_once_only_repair_can_be_deferred(
+                state,original,receipt,pending):
+            candidates.append(original)
+    if len(candidates)>1:
+        raise protocol.AuthorHold("BSA432_AMBIGUOUS_OLD_WORKER_DRAFT_SOURCE")
+    if not candidates:
+        return None
+    return _clear_journaled_aged_worker_repair_draft(
+        state,candidates[0],browser)
+
+
 def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str | None:
     """Never infer a scientific failure from a malformed model response.
 
@@ -160,7 +340,11 @@ def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str 
         return "TERMINAL_UNTRUSTED_CODE_FORMAT_QUARANTINE"
     if repaired.get("status") == "REPAIR_CODE_QUARANTINED":
         return "INDEPENDENT_SCIENCE_REVIEW_PENDING"
-    return None  # possible Send remains unresolved, never forge a terminal result
+    if (repaired.get("status") == "REPAIR_OUTCOME_UNCERTAIN"
+            and _aged_once_only_repair_can_be_deferred(
+                state, prior, receipt, repaired)):
+        return "BSA431_AGED_UNCERTAIN_REPAIR_DEFERRED_NO_RESEND"
+    return None  # unknown Send remains unresolved, never fabricate completion
 
 
 def _select_independent_lane(*, queue: dict, state: Path,
@@ -422,10 +606,6 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
     if (git.get("localSha") != git.get("mainSha")
             or git.get("branch") not in ("", "main")):
         raise protocol.AuthorHold("BSA415_CLEAN_PROTECTED_MAIN_REQUIRED")
-    job, surface = _verified_source_task(
-        root=root, private=private, source=source, candidate=candidate,
-        main_head=git["mainSha"],
-        state=state if continue_independent_lanes else None)
     state.mkdir(parents=True, exist_ok=True)
     started = monotonic()
     count = 0
@@ -434,6 +614,15 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
         raise protocol.AuthorHold("BSA426_UNBOUNDED_MODEL_LANE_BUDGET")
     with _singleflight(state / "singleflight.lock"):
         try:
+            if send and loop and continue_independent_lanes:
+                _reconcile_exact_old_worker_draft_on_launch(
+                    state, browser)
+            # BSA432 startup must clean only the exact old source-bound
+            # worker draft BEFORE BSA426 selects an unrelated eligible task.
+            job, surface = _verified_source_task(
+                root=root, private=private, source=source,
+                candidate=candidate, main_head=git["mainSha"],
+                state=state if continue_independent_lanes else None)
             while True:
                 if monotonic() - started > max_lease_seconds:
                     outcome = _basic_result(
@@ -487,6 +676,47 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                     if repair_outcome["status"] in (
                         "BSA419_REPAIR_OUTCOME_UNCERTAIN",
                         "BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED"):
+                        # BSA431: an old unresolved one-time repair must remain
+                        # unresolved and must NEVER be resent. After bounded
+                        # source-authenticated aging, unrelated science task
+                        # proposals may advance using a NEW guarded chat.
+                        # The strict BSA429/BSA430 UIA gate still forbids
+                        # navigating away while the model is generating or
+                        # a user-owned draft is present.
+                        can_defer = False
+                        if (continue_independent_lanes and
+                                repair_outcome["status"] ==
+                                    "BSA419_REPAIR_OUTCOME_UNCERTAIN"):
+                            try:
+                                can_defer = (_terminal_model_lane(state, job) ==
+                                    "BSA431_AGED_UNCERTAIN_REPAIR_DEFERRED_NO_RESEND")
+                            except (protocol.AuthorHold, OSError, ValueError) as exc:
+                                repair_outcome["independentLaneHold"] = str(exc)[:170]
+                                protocol._atomic_json(state / STATUS_FILE,
+                                                      repair_outcome)
+                        if can_defer:
+                            if lane_dispatches >= max_independent_lanes:
+                                repair_outcome["boundedLaneBudgetExhausted"] = True
+                                protocol._atomic_json(state / STATUS_FILE,
+                                                      repair_outcome)
+                                return repair_outcome
+                            try:
+                                _clear_journaled_aged_worker_repair_draft(
+                                    state, job, browser)
+                                alternative = _dispatch_same_frontier_independent_lane(
+                                    state=state, previous=job, root=root,
+                                    private=private, source=source,
+                                    candidate=candidate)
+                            except (protocol.AuthorHold, g.GateStop, OSError,
+                                    ValueError, KeyError) as exc:
+                                repair_outcome["independentLaneHold"] = str(exc)[:170]
+                                protocol._atomic_json(state / STATUS_FILE,
+                                                      repair_outcome)
+                                return repair_outcome
+                            if alternative is not None:
+                                job, surface = alternative
+                                lane_dispatches += 1
+                                continue
                         sleeper(max(10,min(sleep_seconds,3600)))
                         continue
                     # BSA426: one malformed proposal AND its already-attempted

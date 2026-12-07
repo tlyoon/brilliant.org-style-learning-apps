@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA432-exact-worker-owned-stale-repair-draft-recovery",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-432",
+  "failureMode": "Real Dell original BSA415 worker exceeded 240 BSA419_REPAIR_OUTCOME_UNCERTAIN cycles; exact model-owned prior repair prompt remained in old Chrome composer and BSA429/BSA430 rightly refused to abandon the nonempty draft, starving all independent task handoffs.",
+  "rootCause": "BSA419 was journaled as possible one-time Send without confirmed reply, but ProseMirror retained unchanged repair prompt; BSA431 aged uncertain selector cannot navigate away because only safe generic nonempty-draft handling is strict refusal. Distinguish immutable exact worker-owned prompt from arbitrary user draft.",
+  "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa432_exact_worker_unsent_repair_draft_cleanup.py",
+    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa432_exact_worker_unsent_repair_draft_cleanup.py"
+  ],
+  "originalSourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "signedScience": 106,
+  "noDuplicateSend": true,
+  "noUserDraftDeletion": true,
+  "noCodex": true,
+  "noPaidAIAPI": true,
+  "noNewScheduledTasks": true,
+  "noAcademicSigning": true,
+  "noCoursePublication": true,
+  "noUnreviewedGitHubMerge": true
+}

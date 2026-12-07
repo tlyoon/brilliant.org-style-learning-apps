@@ -147,6 +147,52 @@ class ExistingChromeUIABrowser:
             raise protocol.AuthorHold("BSA416_CHAT_COMPOSER_NOT_UNIQUE")
         return controls[0]
 
+    def clear_exact_worker_owned_repair_draft(
+            self, *, conversation_url: str, repair_prompt: str,
+            journal_prompt_sha256: str) -> bool:
+        """BSA432: clear ONLY an exact stale BOSLA worker draft, never Send.
+
+        An uncertain BSA419 one-time repair may leave its *own* prompt in the
+        ProseMirror composer. Its immutable intent remains uncertain and is
+        NEVER retried. Clear the exact known model-owned draft only when its
+        journaled SHA, normalized full text, old chat identity, single owner
+        Chrome window and no-generation guards all agree. A different draft
+        is user-owned and must not be modified.
+        """
+        self.attach()
+        if (not isinstance(repair_prompt,str) or
+                not 100<len(repair_prompt.encode("utf8"))<12_000 or
+                sha256(repair_prompt.encode("utf8")).hexdigest()
+                    != journal_prompt_sha256):
+            raise protocol.AuthorHold("BSA432_UNVERIFIED_WORKER_PROMPT_SHA")
+        if (not isinstance(conversation_url,str)
+                or not conversation_url.startswith(PROJECT_URL+"/c/")
+                or self._url()!=conversation_url
+                or not self._auth().authenticated):
+            raise protocol.AuthorHold("BSA432_REPAIR_BROWSER_IDENTITY_CHANGED")
+        names=[b.window_text().strip().casefold()
+               for b in self._items("Button")]
+        if any(x in ("stop generating","stop response","stop") for x in names):
+            raise protocol.AuthorHold("BSA432_ACTIVE_REPAIR_MUST_NOT_BE_INTERRUPTED")
+        editor=self._composer()
+        normalize=lambda v:v.replace("\r\n","\n").strip()
+        original=editor.window_text()
+        if not normalize(original):
+            return False
+        if normalize(original)!=normalize(repair_prompt):
+            raise protocol.AuthorHold("BSA432_UNSENT_USER_DRAFT_PRESERVED")
+        try:
+            editor.set_edit_text("")
+            for _ in range(20):
+                if not normalize(self._composer().window_text()):
+                    return True
+                self._sleeper(0.15)
+        except protocol.AuthorHold:
+            raise
+        except Exception as exc:
+            raise protocol.AuthorHold("BSA432_EXACT_WORKER_DRAFT_CLEAR_FAILED") from exc
+        raise protocol.AuthorHold("BSA432_WORKER_DRAFT_NOT_CLEARED")
+
     def _auth(self)->BrowserAuth:
         self.attach()
         buttons=[b.window_text().strip() for b in self._items("Button")]

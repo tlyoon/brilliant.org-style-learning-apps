@@ -30,3 +30,39 @@ The portable governor must pass wrong-master, tampered-policy, wrong-GitHub-orig
 
 ## 5. Historical safeguards
 The previous Dell-115-specific BSA394/BSA395 contracts, their exact SHA-bound controller bytes, source receipts and regression tests remain tracked for auditing and originally authorized science-owner compatibility. The new portable startup replaces them **for future code development**, rather than modifying their immutable review identities. Do not use the historic Dell-only entrypoint as the only permissible code-development bootstrap. A later portable scientific-owner migration needs its own independent source/receipt verification.
+
+## 6. BSA431 scoped owner-authorized continuation on the EXISTING Windows task (7 December 2026)
+
+The owner requested that Bosla actually continue code development without
+another chat prompt, not merely identify the next task. This amendment
+implements a narrowly scoped exception using ONLY the already installed,
+interactive Windows task `BoslaBSA400-NoCodex-Dell115`. It does not authorize
+creation of a new scheduled task, general unattended jobs, Codex, new paid
+model API services, password export, or course publication. The existing
+BSA400 deterministic signed-source verifier and all its original read-only
+requirements remain in force. After a verified BSA400 cycle, a separately
+reviewed BSA431 broker can launch the preexisting BSA415 non-Codex worker in
+the same verified signed-in Chrome session when the process is truly absent.
+
+This executable sidecar must independently verify an authenticated Google
+Drive master attestation no older than 24 hours and not expired; a matching
+reviewed master SHA and local bytes; current clean protected GitHub main;
+original Serway source/frozen candidate SHA; signed independent science
+evidence; a uniquely bound owner Chrome process/window in the same interactive
+desktop; and a complete process inventory proving no other BSA415 author
+exists. It atomically records actual dispatch intent and the observed native
+process PID. Already-running or stalled workers must not be described as
+newly started or scientifically progressing. Fail closed on expired Drive
+attestation, authentication loss, UI identity changes, uncertain competing
+workers, unknown Git state, or any attempt to expand tool authorization.
+
+BSA415 generated code remains UNTRUSTED, quarantined and separately reviewed.
+BSA431 cannot sign HMAC academic evidence, merge unreviewed code, approve
+scientific correctness, or release student content. The separate authenticated
+master reader is a necessary future dependency for genuinely uninterrupted
+operation across expired leases and new sessions; a cached Drive mirror is not
+treated as current. A persistent execution claim is valid only when the
+existing scheduled task is shown to invoke BSA431 and a native BSA415 PID
+starts without a new interactive ChatGPT instruction. Fully autonomous
+independent science review and verified GitHub merging require their own
+reviewed subsequent development stage and proof.

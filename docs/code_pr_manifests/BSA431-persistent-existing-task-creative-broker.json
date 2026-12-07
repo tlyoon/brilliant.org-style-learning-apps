@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA431-persistent-existing-task-creative-broker",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261207-431",
+  "failureMode": "Universal contract mandates actual next-task dispatch but existing Dell-115 scheduled BSA400 is read-only and cannot restore BSA415 non-Codex author after chat session or process exits. BSA415 was separately manually launched and observed spinning hundreds of BSA419 uncertain repair cycles; read-only controller continued reporting missing creative worker.",
+  "rootCause": "Architectural separation of scheduler and creative author; generic v9 policy prohibited unattended tasks, while special existing Windows task had an exception solely for deterministic checks. No separately reviewed, owner-scoped existing-task creative worker broker or actual PID handoff.",
+  "handler": "scripts/bosla_bsa431_existing_task_author_broker.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_bsa429_verified_chrome_conversation_transition.py",
+    "tests/test_bsa430_verified_project_navigation_fallback.py",
+    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py",
+    "tests/test_bsa432_exact_worker_unsent_repair_draft_cleanup.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py",
+    "tests/test_bsa432_exact_worker_unsent_repair_draft_cleanup.py"
+  ],
+  "realVerifiedMasterSha256": "2b71855d5a8d606c7249c1852ee8352b89601e01338b3bcd9c34ecc516e3abe8",
+  "realVerifiedMasterRevision": "2026-12-04T06:47:37.971Z",
+  "originalSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "verifiedScientificHighWater": 106,
+  "originalBSA400DeterministicRunnerRemainsReadOnly": true,
+  "existingWindowsScheduledTaskName": "BoslaBSA400-NoCodex-Dell115",
+  "newScheduledTasks": 0,
+  "noCodex": true,
+  "noPaidModelAPI": true,
+  "noStudentPublication": true,
+  "modelCodeStillQuarantined": true,
+  "independentAcademicReviewAndReceiptStillRequired": true,
+  "persistentDriveAttestationRenewalStillUnresolved": true,
+  "automaticCodeReviewAndMergeStillUnresolved": true,
+  "technicalDraftCleanupRequiresExactJournalSha256": true,
+  "historicalUncertainRepairNeverReplayed": true
+}
