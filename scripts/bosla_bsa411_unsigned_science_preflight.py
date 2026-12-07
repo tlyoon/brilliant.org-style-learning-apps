@@ -17,7 +17,7 @@ from app_generator.runtime.v3_long_horizon_development import (
     read_long_horizon_development,
 )
 from app_generator.runtime.v3_incremental_signed_science_progress import (
-    STAGES, validate_independent_stage,
+    current_stage_catalog, validate_independent_stage,
 )
 from app_generator.runtime.v3_verified_unsigned_science_selector import (
     select_original_serway_unsigned_tasks,
@@ -30,7 +30,11 @@ def independently_reopen_latest_signed_stage(private: Path) -> dict:
     head = cp.get("gitHead")
     if not isinstance(head, str) or not governor.SHA40.fullmatch(head):
         raise ValueError("BSA411_INDEPENDENT_OWNER_SOURCE_HEAD_REQUIRED")
-    for count, modname, frontier_key, method_name in STAGES:
+    # Reopen the reviewed catalog at each call rather than capture a
+    # stale stage tuple when this Python worker first imported the module.
+    # A GitHub update during a long-running Chrome session cannot cause
+    # a previous signed high-water to be silently reused.
+    for count, modname, frontier_key, method_name in current_stage_catalog():
         module = import_module(modname)
         frontier = private / "long-horizon-development" / getattr(
             module, frontier_key)

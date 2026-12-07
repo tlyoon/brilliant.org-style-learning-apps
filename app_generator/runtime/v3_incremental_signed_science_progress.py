@@ -16,6 +16,7 @@ import re
 from typing import Any
 
 from app_generator.runtime.v3_long_horizon_development import read_long_horizon_development
+from app_generator.runtime.v3_reviewed_signed_science_stage_catalog import reviewed_extension_entries
 
 _SHA = re.compile(r"[0-9a-f]{64}\Z")
 _HEAD = re.compile(r"[0-9a-f]{40}\Z")
@@ -110,6 +111,29 @@ STAGES = (
  (15,"app_generator.runtime.v3_third_law_academic_batch_admission","_FRONTIER","verify_third_law_batch_across_git_heads"),
 )
 
+# BSA425: preserve importability even if a FUTURE reviewed catalog is
+# temporarily malformed or the file is unavailable. No JSON/file I/O,
+# dynamic verifier imports, or GitHub checks may occur at module import.
+# A controller that cannot import cannot diagnose or recover its own
+# source configuration, reproducing the native bootstrap deadlock.
+# Historical STAGES remains stable and immutable for old callers/tests;
+# live workers must call current_stage_catalog() within the signed-proof
+# verification boundary. A broken catalog fails CLOSED only that lane.
+_HISTORICAL_STAGES = STAGES
+
+
+def current_stage_catalog() -> tuple[tuple[int, str, str, str], ...]:
+    """Re-read protected data on EACH scheduler/long-running worker cycle.
+
+    An already running non-Codex browser worker may have imported this
+    module before a newly reviewed source update. Never keep its old
+    module-level STAGES snapshot after a verified Git checkout moves.
+    The catalog alone cannot grant any science admission; each private
+    HMAC frontier must be independently reopened by the caller.
+    """
+    return reviewed_extension_entries() + _HISTORICAL_STAGES
+
+
 def validate_independent_stage(*, result:dict[str,Any],head:str,
                                expected_count:int)->dict[str,Any]:
     """Strictly validate the *result of an executed independent verifier*."""
@@ -187,7 +211,7 @@ def reconcile_independent_science(*,private:Path,state:dict[str,Any],
     if check.get("gitHead")!=head:
         raise ValueError("BSA303_SOURCE_HEAD_NOT_CURRENT")
     attempted=[]
-    for count,modname,frontier_key,verification_name in STAGES:
+    for count,modname,frontier_key,verification_name in current_stage_catalog():
         module=import_module(modname)
         frontier=private/"long-horizon-development"/getattr(module,frontier_key)
         if not frontier.is_file() or frontier.is_symlink():

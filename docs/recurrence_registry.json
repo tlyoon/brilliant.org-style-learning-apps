@@ -18935,6 +18935,64 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "Protect unsigned A107 by independent original instructor PDF trilingual correction hold; keep original immutable frozen candidate. Via reviewed PR and CI install source selector quarantine for A107 while leaving it pending, then dispatch other next eligible unsigned task with predecessor genuine 106, avoiding whole-pipeline stall. Do not fake A107 acceptance, no Codex, API, new scheduled tasks or student publication."
+    },
+    {
+      "id": "BSA-20261207-425",
+      "class": "signed-science-verifier-registration-changes-central-tuple-and-breaks-absolute-ci-stage-index-tests",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-421",
+        "BSA-20261207-422",
+        "BSA-20261207-423",
+        "BSA-20261207-424"
+      ],
+      "differenceFromLinkedIncident": "Original instructor Serway HMAC A106 signed with main integration and 323 tasks remained. Adding its verifier to the static STAGES tuple shifted all historical numeric-index CI tests, causing nine hosted failures. PR269 repaired historical offsets but its own test still demanded STAGES[0]==106, recreating the same blocker on a real 107th acceptance. MicroGen_AI_Web Yoga6 shows an analogous bootstrap dependency in a separately installed native runtime: pinned old controller rejects code changes needed to update itself, and PR-specific fixed SHA watchers fail after merge-order drift. BOSLA does not have that exact native copy today, but does have the stage-tuple/CI self-maintenance cycle and offline read-only scheduler lacking a code author.",
+      "handler": "app_generator/runtime/v3_reviewed_signed_science_stage_catalog.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_reviewed_signed_science_stage_catalog.py",
+        "triggerMarker": "def reviewed_extension_entries(",
+        "remedyMarker": "BSA425_REVIEWED_ACYCLIC_SCIENCE_FRONTIER_CATALOG",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "STAGES = reviewed_extension_entries() + STAGES"
+          },
+          {
+            "path": "scripts/bosla_bsa411_unsigned_science_preflight.py",
+            "marker": "independently_reopen_latest_signed_stage("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa425_acyclic_signed_science_stage_catalog.py",
+          "kind": "python",
+          "marker": "test_existing_protected_repo_has_empty_unadmitted_extension"
+        },
+        {
+          "path": "tests/test_bsa425_acyclic_signed_science_stage_catalog.py",
+          "kind": "python",
+          "marker": "test_source_reviewed_107_then_108_is_newest_first"
+        },
+        {
+          "path": "tests/test_bsa425_acyclic_signed_science_stage_catalog.py",
+          "kind": "python",
+          "marker": "test_cannot_skip_future_107_or_overwrite_historical_106"
+        },
+        {
+          "path": "tests/test_bsa425_acyclic_signed_science_stage_catalog.py",
+          "kind": "python",
+          "marker": "test_corrupted_future_hmac_is_hold_not_silent_downgrade"
+        },
+        {
+          "path": "tests/test_bsa425_acyclic_signed_science_stage_catalog.py",
+          "kind": "python",
+          "marker": "test_no_positional_stage_assertion_in_repo_tests"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After reviewed exact-head push+PR CI and protected main merge, refresh Dell-115 owner, reverify original Serway HMAC 106 plus unsigned A107 equal-mass source hold, dispatch next eligible source-bound proof without replay or signing the blocked A107. Future separately reviewed A107+ verifier modules register by append-only catalog row rather than editing STAGES, preserving historical CI tests. Do not claim fully unattended code author while read-only BSA400 worker remains without creative development. No Codex, new schedules, paid API or learner publishing."
     }
   ]
 }
