@@ -7,6 +7,7 @@ code NEVER certifies scientific correctness.
 from __future__ import annotations
 
 from hashlib import sha256
+from datetime import datetime, timezone
 from pathlib import Path
 import json
 import re
@@ -161,6 +162,7 @@ def create_repair_intent(state:Path,*,original:protocol.SourceBoundJob,
        "originalReplySha256":raw_sha,"originalConversationUrl":url,
        "promptSha256":digest(prompt),
        "status":"REPAIR_SEND_INTENT_DURABLY_RECORDED",
+       "createdAtUtc":datetime.now(timezone.utc).isoformat(),
        "possibleSend":True,"replyConfirmed":False,
        "scientificAcceptanceAdvanced":False,"newScheduledTasks":0,
        "paidApiCalls":0,"noCodex":True,"publicationAuthorized":False,

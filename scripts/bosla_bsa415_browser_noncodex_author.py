@@ -124,6 +124,51 @@ def _verified_cross_task_conversation_collision(
     return False
 
 
+def _aged_once_only_repair_can_be_deferred(
+        state: Path, original: protocol.SourceBoundJob, receipt: dict,
+        repair: dict, *, now: datetime | None = None,
+        minimum_age_seconds: int = 20 * 60) -> bool:
+    """BSA431: independent work can proceed while an old Send stays UNKNOWN.
+
+    The repair itself is never declared failed or retried. The existing UIA
+    adapter independently refuses leaving an actively generating chat, an
+    unsent draft, or an unverifiable project conversation. This simply frees
+    other disjoint source-bound work, not the uncertain academic task.
+    """
+    if (receipt.get("status") != "MODEL_REPLY_REJECTED"
+            or receipt.get("replyConfirmed") is not True
+            or receipt.get("jobIdentity") != original.identity
+            or repair.get("status") != "REPAIR_OUTCOME_UNCERTAIN"
+            or repair.get("possibleSend") is not True
+            or repair.get("replyConfirmed") is not False):
+        return False
+    raw_sha = receipt.get("modelReplySha256")
+    if not isinstance(raw_sha, str) or not protocol.SHA64.fullmatch(raw_sha):
+        raise protocol.AuthorHold("BSA431_UNVERIFIED_ORIGINAL_REPAIR_SHA")
+    key = format_repair.repair_id(original, raw_sha)
+    if (repair.get("repairIdentity") != key
+            or repair.get("originalIdentity") != original.identity
+            or repair.get("originalReplySha256") != raw_sha
+            or repair.get("originalJob") != original.as_dict()
+            or repair.get("originalConversationUrl") != receipt.get("conversationUrl")
+            or repair.get("repairMode") not in ("original_chat", "fresh_project")):
+        raise protocol.AuthorHold("BSA431_UNCERTAIN_REPAIR_JOURNAL_TAMPERED")
+    raw_time = repair.get("createdAtUtc") or receipt.get("recordedAtUtc")
+    try:
+        started = datetime.fromisoformat(raw_time)
+    except (ValueError, KeyError, TypeError) as exc:
+        raise protocol.AuthorHold("BSA431_UNDATED_UNCERTAIN_REPAIR") from exc
+    now = now or datetime.now(timezone.utc)
+    if started.tzinfo is None or now.tzinfo is None or started > now:
+        raise protocol.AuthorHold("BSA431_UNCERTAIN_REPAIR_CLOCK_INVALID")
+    age = (now - started).total_seconds()
+    # Legacy repair receipts have no createdAtUtc; require a longer age
+    # before selecting other tasks to avoid a fresh repair being interrupted.
+    required = (minimum_age_seconds if repair.get("createdAtUtc")
+                else max(minimum_age_seconds, 40 * 60))
+    return age >= required
+
+
 def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str | None:
     """Never infer a scientific failure from a malformed model response.
 
@@ -160,7 +205,11 @@ def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str 
         return "TERMINAL_UNTRUSTED_CODE_FORMAT_QUARANTINE"
     if repaired.get("status") == "REPAIR_CODE_QUARANTINED":
         return "INDEPENDENT_SCIENCE_REVIEW_PENDING"
-    return None  # possible Send remains unresolved, never forge a terminal result
+    if (repaired.get("status") == "REPAIR_OUTCOME_UNCERTAIN"
+            and _aged_once_only_repair_can_be_deferred(
+                state, prior, receipt, repaired)):
+        return "BSA431_AGED_UNCERTAIN_REPAIR_DEFERRED_NO_RESEND"
+    return None  # unknown Send remains unresolved, never fabricate completion
 
 
 def _select_independent_lane(*, queue: dict, state: Path,
@@ -487,6 +536,45 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                     if repair_outcome["status"] in (
                         "BSA419_REPAIR_OUTCOME_UNCERTAIN",
                         "BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED"):
+                        # BSA431: an old unresolved one-time repair must remain
+                        # unresolved and must NEVER be resent. After bounded
+                        # source-authenticated aging, unrelated science task
+                        # proposals may advance using a NEW guarded chat.
+                        # The strict BSA429/BSA430 UIA gate still forbids
+                        # navigating away while the model is generating or
+                        # a user-owned draft is present.
+                        can_defer = False
+                        if (continue_independent_lanes and
+                                repair_outcome["status"] ==
+                                    "BSA419_REPAIR_OUTCOME_UNCERTAIN"):
+                            try:
+                                can_defer = (_terminal_model_lane(state, job) ==
+                                    "BSA431_AGED_UNCERTAIN_REPAIR_DEFERRED_NO_RESEND")
+                            except (protocol.AuthorHold, OSError, ValueError) as exc:
+                                repair_outcome["independentLaneHold"] = str(exc)[:170]
+                                protocol._atomic_json(state / STATUS_FILE,
+                                                      repair_outcome)
+                        if can_defer:
+                            if lane_dispatches >= max_independent_lanes:
+                                repair_outcome["boundedLaneBudgetExhausted"] = True
+                                protocol._atomic_json(state / STATUS_FILE,
+                                                      repair_outcome)
+                                return repair_outcome
+                            try:
+                                alternative = _dispatch_same_frontier_independent_lane(
+                                    state=state, previous=job, root=root,
+                                    private=private, source=source,
+                                    candidate=candidate)
+                            except (protocol.AuthorHold, g.GateStop, OSError,
+                                    ValueError, KeyError) as exc:
+                                repair_outcome["independentLaneHold"] = str(exc)[:170]
+                                protocol._atomic_json(state / STATUS_FILE,
+                                                      repair_outcome)
+                                return repair_outcome
+                            if alternative is not None:
+                                job, surface = alternative
+                                lane_dispatches += 1
+                                continue
                         sleeper(max(10,min(sleep_seconds,3600)))
                         continue
                     # BSA426: one malformed proposal AND its already-attempted

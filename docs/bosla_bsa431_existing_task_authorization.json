@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "taskName": "BoslaBSA400-NoCodex-Dell115",
+  "scope": "existing-interactive-windows-task-browser-proposal-only",
+  "ownerDirectiveDate": "2026-12-07",
+  "ownerDirective": "Existing long-horizon Bosla code development must actually launch the next authorized code-writing task without repeated prompts; no new scheduled tasks.",
+  "existingWindowsTaskOnly": true,
+  "nonCodexChromeProposalWorkerAllowed": true,
+  "newScheduledTasksAuthorized": false,
+  "codexAllowed": false,
+  "paidModelApiCallsAllowed": false,
+  "unreviewedModelCodeMayBeExecuted": false,
+  "automaticGitHubMergeAuthorized": false,
+  "scientificHmacAdmissionAuthorized": false,
+  "publicCoursePublicationAuthorized": false,
+  "freshAuthenticatedMasterLeaseRequired": true,
+  "requireRealSignedSerwayEvidence": true,
+  "limitedToExistingAuthenticatedChromeUIA": true,
+  "independentScientificReviewStillRequired": true,
+  "requiredNormalEntrypoint": "scripts.bosla_bsa431_existing_task_author_broker"
+}

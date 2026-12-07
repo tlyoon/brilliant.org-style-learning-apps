@@ -100,6 +100,7 @@ def validate_project_policy(root: Path = ROOT, *, tool: str = "chatgpt-web") -> 
             or policy.get("authorizedHosts") != []
             or policy.get("codexAllowed") is not False
             or policy.get("unattendedSchedulerAuthorized") is not False
+            or policy.get("existingTaskCreativeBrokerAuthorized") is not True
             or policy.get("mainCodePRIntegrationAuthorized") is not True
             or policy.get("publicCoursePublicationAuthorized") is not False
             or policy.get("allowedRemote") != REMOTE
@@ -124,6 +125,7 @@ def validate_project_policy(root: Path = ROOT, *, tool: str = "chatgpt-web") -> 
             "host": socket.gethostname(), "hostRestricted": False,
             "tool": requested, "codexAllowed": False,
             "schedulerAuthorized": False,
+            "existingTaskCreativeBrokerAuthorized": True,
             "policyHashes": actual}
 
 

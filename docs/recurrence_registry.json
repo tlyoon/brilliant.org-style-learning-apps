@@ -19292,6 +19292,75 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After reviewed Dell BSA4 regression, latest exact-head protected Windows push+PR CI and separate reviewed merge, refresh Dell clean owner checkout only when worker idle. Verify BSA415 existing real signed task journals and continue a source-eligible new ChatGPT proposal with verified project route/unique /c/ conversation, never repeat earlier send. Genuine signed academic count still 106/429 until independent original-source HMAC admission; BSA400 scheduled read-only controller alone does not author code. No Codex, paid API, new schedule or learner publication."
+    },
+    {
+      "id": "BSA-20261207-431",
+      "class": "persistent-existing-windows-scheduled-task-missing-browser-author-dispatch-and-infinite-uncertain-repair-loop",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261206-415",
+        "BSA-20261207-419",
+        "BSA-20261207-426",
+        "BSA-20261207-429",
+        "BSA-20261207-430"
+      ],
+      "differenceFromLinkedIncident": "The universal Drive v7.1 master already requires actual next stage dispatch but the persistent interactive 15-minute BSA400 native scheduled task only performs read-only checks, holds automaticNovelCodeAuthorAvailable=false and cannot launch BSA415. On 7 Dec signed source science remained 106/429 while separately manually launched BSA415 repeated BSA419_REPAIR_OUTCOME_UNCERTAIN more than 200 times for the same A107 task; a running PID was falsely reassuring. No generic unattended/new scheduled task or paid API was authorized. The owner requested a narrowly reviewed existing-task non-Codex proposal launcher and a bounded separate eligible lane rather than another status-only response.",
+      "handler": "scripts/bosla_bsa431_existing_task_author_broker.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa431_existing_task_author_broker.py",
+        "triggerMarker": "def reconcile(",
+        "remedyMarker": "BSA431_AUTHOR_PROCESS_LAUNCHED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "existingTaskCreativeAuthorDispatch"
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "BSA431_AGED_UNCERTAIN_REPAIR_DEFERRED_NO_RESEND"
+          },
+          {
+            "path": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+            "marker": "createdAtUtc"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa431_persistent_existing_task_author_broker.py",
+          "kind": "python",
+          "marker": "test_actual_author_process_started_not_just_next_action_identified"
+        },
+        {
+          "path": "tests/test_bsa431_persistent_existing_task_author_broker.py",
+          "kind": "python",
+          "marker": "test_already_running_worker_never_spawns_duplicate"
+        },
+        {
+          "path": "tests/test_bsa431_persistent_existing_task_author_broker.py",
+          "kind": "python",
+          "marker": "test_expired_remote_attestation_denies_creative_work"
+        },
+        {
+          "path": "tests/test_bsa431_persistent_existing_task_author_broker.py",
+          "kind": "python",
+          "marker": "test_existing_bsa400_main_calls_broker_after_signed_readonly_sweep"
+        },
+        {
+          "path": "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py",
+          "kind": "python",
+          "marker": "test_aged_uncertain_repair_skips_only_technical_lane_no_signature"
+        },
+        {
+          "path": "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py",
+          "kind": "python",
+          "marker": "test_live_loop_dispatches_distinct_task_without_replaying_old_repair"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "Run full Dell BSA4 adversarial regression and portable v9 policy SHA pin review, exact head GitHub push and PR Windows CI and protected merge. Refresh Dell owner checkout only with no active worker. Independently attest exactly the existing signed-in Chrome PID/HWND interactive user, write local BSA431 browser binding, and verify existing BSA400 Windows Task Scheduler launches BSA415 when no competing worker; never create a new scheduled task. Journal only one model Send per source task, keep uncertain repair unresolved while selecting independent tasks, and never sign science or merge unreviewed proposals. An authenticated Drive attestation renewal mechanism and independently verified PR integration still require their own reviewed stage."
     }
   ]
 }
