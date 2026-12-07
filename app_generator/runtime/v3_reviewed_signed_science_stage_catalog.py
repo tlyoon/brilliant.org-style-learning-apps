@@ -57,7 +57,7 @@ def reviewed_extension_entries(
     repo = root if root is not None else Path(__file__).resolve().parents[2]
     file = repo / CATALOG
     if (file.is_symlink() or not file.is_file()
-            or file.stat().st_size > 50_000 or file.stat().st_size < 30):
+            or file.stat().st_size > 256_000 or file.stat().st_size < 30):
         _held("REVIEWED_REGISTRY_MISSING_OR_UNSAFE")
     try:
         raw = json.loads(file.read_text(encoding="utf-8"))
@@ -69,7 +69,7 @@ def reviewed_extension_entries(
             or type(raw["historicalLatestSigned"]) is not int
             or raw["historicalLatestSigned"] != LATEST_LEGACY_STAGE
             or not isinstance(raw["extensions"], list)
-            or len(raw["extensions"]) > 150):
+            or len(raw["extensions"]) > TOTAL - LATEST_LEGACY_STAGE):
         _held("REVIEWED_REGISTRY_SCHEMA_OR_SCOPE_INVALID")
     next_count = LATEST_LEGACY_STAGE
     existing_tasks: set[str] = set()

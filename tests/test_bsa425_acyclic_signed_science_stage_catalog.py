@@ -95,6 +95,14 @@ class ReviewedScienceCatalog(TestCase):
         self.assertEqual(stages[-1][1],
                          "app_generator.runtime.v3_future_a107_academic_admission")
 
+    def test_all_323_future_stages_fit_through_final_429(self):
+        # Prevent an arbitrary low registry-byte or item count from
+        # becoming the next long-horizon blocker after real progress.
+        root=self.catalog([binding(i) for i in range(107,430)])
+        rows=reviewed_extension_entries(root=root)
+        self.assertEqual(len(rows),323)
+        self.assertEqual([rows[0][0],rows[-1][0]],[429,107])
+
     def test_cannot_skip_future_107_or_overwrite_historical_106(self):
         for nums in ([108],[106],[105],[107,109],[108,107]):
             with self.subTest(nums=nums):
