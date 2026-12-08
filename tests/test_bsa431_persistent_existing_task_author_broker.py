@@ -37,6 +37,7 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
             "scope": b.EXPECTED_SCOPE,
             "existingWindowsTaskOnly": True,
             "nonCodexChromeProposalWorkerAllowed": True,
+            "existingUserChromeNewWindowRecoveryAllowed": True,
             "newScheduledTasksAuthorized": False,
             "codexAllowed": False,
             "paidModelApiCallsAllowed": False,

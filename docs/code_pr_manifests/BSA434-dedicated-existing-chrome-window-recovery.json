@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA434-dedicated-existing-chrome-window-recovery",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": true,
+  "registryIncidentId": "BSA-20261208-434",
+  "rootCause": "Existing BSA431 scheduled controller held on missing HWND even when same original authenticated Chrome PID remained running, because only remaining Chrome windows were shared multi-tab user-owned windows. No safe executable scoped one-tab window recreation and rebind path existed.",
+  "failureMode": "BSA431_BOUND_CHROME_WINDOW_GONE prevented persistent non-Codex BSA415 creative worker from relaunching after Chrome automation window closed; legacy browser recovery refused user multi-tab window (correct), but did not provision safe dedicated replacement.",
+  "handler": "scripts/bosla_bsa434_dedicated_chrome_window_recovery.py",
+  "normalEntrypoint": "scripts/bosla_bsa431_existing_task_author_broker.py",
+  "tests": [
+    "tests/test_bsa434_dedicated_chrome_window_recovery.py",
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_bsa433_native_author_status_checkpoint.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa434_dedicated_chrome_window_recovery.py"
+  ],
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "scientificAccepted": 106,
+  "noNewScheduledTasks": true,
+  "noNewBrowserProfile": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "originalModelSendsNotReplayed": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true
+}
