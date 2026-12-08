@@ -382,6 +382,7 @@ def _checkpoint_verified_native_author(
         "BSA431_AUTHOR_PROCESS_LAUNCHED",
         "BSA431_EXISTING_AUTHOR_PROCESS_VERIFIED",
         "BSA431_EXISTING_AUTHOR_REPAIR_UNCERTAIN",
+        "BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE",
         "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD",
     }
     if status not in allowed:
@@ -416,6 +417,17 @@ def _checkpoint_verified_native_author(
     elif status=="BSA431_EXISTING_AUTHOR_REPAIR_UNCERTAIN":
         actual["status"]="BSA433_NATIVE_AUTHOR_RUNNING_REPAIR_UNCERTAIN"
         actual["nativeAuthorPid"]=dispatch.get("existingPid")
+    elif status=="BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE":
+        # A PID is present, but its bound Chrome HWND has lost exclusivity
+        # or authentication. Preserve this distinction across controller
+        # restarts; never claim the model author is working successfully.
+        actual["status"]="BSA433_NATIVE_AUTHOR_PROCESS_ALIVE_BROWSER_UNSAFE"
+        actual["nativeAuthorPid"]=dispatch.get("existingPid")
+        actual["nativeAuthorProcessPresent"]=True
+        actual["nativeAuthorHold"]=dispatch.get("errorCode","UNVERIFIED")
+        if (type(actual["nativeAuthorPid"]) is not int
+                or actual["nativeAuthorPid"]<=0):
+            raise Hold("BSA436_UNVERIFIED_UNSAFE_AUTHOR_PID")
     else:
         # No false creative progress when broker did not start or verify PID.
         actual["status"]=original_status
