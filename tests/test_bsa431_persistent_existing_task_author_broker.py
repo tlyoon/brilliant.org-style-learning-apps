@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+from itertools import cycle
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -82,8 +83,13 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
                          return_value={"localSha": HEAD,"mainSha": HEAD,"branch":""}),
             patch.object(b.governor, "_load_json",
                          return_value={"verifiedSourceSha256":"c"*64}),
+            # BSA436 reopens original source SHA after browser recovery:
+            # keep the test's immutable owner fixtures available for both
+            # independent reads (not only the first preflight).
             patch.object(b.previous, "_hash_file",
-                         side_effect=[b.previous.SOURCE_SHA,b.previous.CANDIDATE_SHA]),
+                         side_effect=cycle((
+                             b.previous.SOURCE_SHA,
+                             b.previous.CANDIDATE_SHA))),
             patch.object(b.previous, "_live_lease",return_value=self.fresh),
         ]
         for patcher in self._patches:

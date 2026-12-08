@@ -19681,10 +19681,55 @@
           "path": "tests/test_bsa436_shared_window_handoff.py",
           "kind": "python",
           "marker": "test_existing_user_window_disappearance_forbids_rebind"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_second_user_window_appears_during_candidate_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_old_user_window_closes_during_candidate_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_new_window_becomes_foreign_on_final_auth_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_another_window_appears_after_initial_inventory_recheck"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_worker_appears_during_window_recovery_no_second_launch"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_owner_revokes_shared_recovery_during_window_creation"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_original_source_changes_during_window_recovery"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_fresh_drive_lease_expires_during_window_recovery"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_drive_revision_changed_while_recovery_ongoing"
         }
       ],
       "lastValidatedDate": "2026-12-08",
-      "nextAction": "Phase-one truthful health is already in draft PR #282. Phase-two candidate safely exits only its own BSA415 process on exact BSA416_MULTI_TAB, preserves all old Send/repair receipts, and designs a separate owner-opt-in once-only shared-HWND new-window request under original BSA431 clean main/Drive/current 106 science/no-worker proof. The new owner permission is explicitly FALSE, so no shared browser recovery occurs on deployment without a separately reviewed authorization. Verify full bounded historical tests and latest exact GitHub push/PR Windows CI, independent review, and a stacked protected integration; never replace user tabs, auto-merge, sign academic evidence or publish students."
+      "nextAction": "Resumed security hardening before broker acceptance: verify exact final HWND set, repeat authenticated empty one-tab proof, original signed source SHA/Drive lease/owner permission, and zero workers AFTER recovery. Continue protected CI and independent PR review for #282 then #283, preserve original user windows and possible-Send receipts. Shared-window recovery owner scope defaults false; no live installation without explicit permission. Academic acceptance still 106/429."
     }
   ]
 }

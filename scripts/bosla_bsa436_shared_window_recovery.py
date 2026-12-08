@@ -169,10 +169,36 @@ def restore_shared_dedicated_window(
             except (protocol.AuthorHold,previous_recovery.ChromeRecoveryHold):
                 sleep(1)
                 continue
+            # Chrome windows are user-owned and can change *during* UIA
+            # validation. Do not use the earlier snapshot to claim that
+            # our candidate is still the only new window or that old user
+            # windows still exist. Never choose among competing windows.
+            after_validation=discover(chrome_pid)
+            if (not isinstance(after_validation,set)
+                    or not baseline.issubset(after_validation)
+                    or after_validation-baseline != {hwnd}):
+                raise SharedWindowHold(
+                    "BSA436_WINDOW_INVENTORY_CHANGED_DURING_VALIDATION")
             if (not (zero_workers or _zero_workers)()
                     or assert_shared(chrome_pid,old_hwnd) is not True
                     or broker._binding(state)!=(chrome_pid,old_hwnd,session_id)):
                 raise SharedWindowHold("BSA436_PRE_REBIND_IDENTITY_OR_WORKER_CHANGED")
+            # Revalidate authenticated one-tab empty-draft state after the
+            # source/worker/binding checks, not only before those checks.
+            # This second read-only UIA check cannot protect against every
+            # external concurrent click but closes the known stale-snapshot
+            # gap without navigating or modifying any user Chrome window.
+            try:
+                validate(chrome_pid,hwnd)
+            except (protocol.AuthorHold,previous_recovery.ChromeRecoveryHold) as exc:
+                raise SharedWindowHold(
+                    "BSA436_NEW_WINDOW_CHANGED_BEFORE_REBIND") from exc
+            final_windows=discover(chrome_pid)
+            if (not isinstance(final_windows,set)
+                    or not baseline.issubset(final_windows)
+                    or final_windows-baseline != {hwnd}):
+                raise SharedWindowHold(
+                    "BSA436_WINDOW_INVENTORY_CHANGED_BEFORE_REBIND")
             previous_recovery._write_browser_binding(
                 state,chrome_pid,hwnd,session_id)
             item.update(status="BSA436_WINDOW_VERIFIED_AND_REBOUND",

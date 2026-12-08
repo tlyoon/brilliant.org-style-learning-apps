@@ -45,6 +45,37 @@ No original chat gets moved or deleted. BSA435 independent evidence and
 provider API, new scheduler, unreviewed model code merge, independent science
 HMAC bypass, source mutation, or student publication.
 
+### Native race hardening — resumed work on 8 December 2026
+
+A safe initial empty, signed-in, single-tab Chrome UIA verification is not
+sufficient when the user can create/close other windows or change the candidate
+window during validation. BSA436 now takes a fresh HWND inventory *after*
+the first candidate verification; it demands that all original user windows
+remain and **exactly one** new candidate window exists. It rechecks the
+worker, previous shared-tab refusal and original binding, then performs a
+second read-only authenticated/empty draft verification plus a final HWND
+snapshot immediately before rebinding. Any new foreign window, disappearing
+user window or authentication change causes an explicit durable HOLD; the
+one-shot Chrome launch journal is not replayed or erased.
+
+The parent BSA431 broker also independently reopens the original protected
+main, immutable instructor Serway source/frozen candidate, signed science
+frontier, fresh authenticated Drive lease and revocable owner permission
+after *either* new-window recovery path. It forbids writer dispatch when a
+second real worker appears, the original academic source changes, the Drive
+lease expires/changes, or approval is withdrawn during the window request.
+Original Drive SHA/revision are copied into immutable values so mutable
+receipt aliases cannot conceal a source change. These checks do not approve
+live window recovery, which remains explicitly disabled by default.
+
+New adversarial regression cases cover a second user Chrome window created
+during verification, closure of an original user window, a candidate changing
+to an untrusted draft, a second new window on final recheck, a newly running
+worker during recovery, revocation of owner policy, original Serway SHA
+mutation, Drive lease expiry, and changed Drive source revision. All hold
+before a replacement code writer launch; no protected or user Chrome actions
+are performed in tests.
+
 A successful feature test does NOT prove any real new Chrome window was
 opened, nor does it authorize active code development. Before activation:
 complete latest-head Windows push and PR CI, independently review this

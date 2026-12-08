@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from datetime import timedelta
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -78,7 +79,7 @@ class ExactSharedWindowRecoveryTests(TestCase):
         self.assertTrue(before.issubset(self.existing))
         self.assertEqual(len(self.requests),1)
         self.assertEqual(self.requests[0][1],old.NEW_WINDOW_URL)
-        self.assertEqual(self.validations,[(self.pid,self.new)])
+        self.assertEqual(self.validations,[(self.pid,self.new)]*2)
         self.assertEqual(broker._binding(self.state),
                          (self.pid,self.new,self.session))
         records=list(self.state.glob(r.INTENT_PREFIX+"*.json"))
@@ -139,6 +140,55 @@ class ExactSharedWindowRecoveryTests(TestCase):
             self.existing.add(self.new)
         with self.assertRaisesRegex(r.SharedWindowHold,"USER_WINDOW_DISAPPEARED"):
             self.restore(launch=disturbed)
+        self.assertEqual(broker._binding(self.state),
+                         (self.pid,self.old,self.session))
+
+    def test_second_user_window_appears_during_candidate_verification(self):
+        def concurrent(pid,hwnd):
+            self.validations.append((pid,hwnd))
+            self.existing.add(self.new+1)
+        with self.assertRaisesRegex(
+                r.SharedWindowHold,
+                "WINDOW_INVENTORY_CHANGED_DURING_VALIDATION"):
+            self.restore(verify=concurrent)
+        self.assertEqual(len(self.requests),1)
+        self.assertEqual(broker._binding(self.state),
+                         (self.pid,self.old,self.session))
+
+    def test_old_user_window_closes_during_candidate_verification(self):
+        def concurrent(pid,hwnd):
+            self.validations.append((pid,hwnd))
+            self.existing.remove(131484)
+        with self.assertRaisesRegex(
+                r.SharedWindowHold,
+                "WINDOW_INVENTORY_CHANGED_DURING_VALIDATION"):
+            self.restore(verify=concurrent)
+        self.assertEqual(broker._binding(self.state),
+                         (self.pid,self.old,self.session))
+
+    def test_new_window_becomes_foreign_on_final_auth_verification(self):
+        calls=[0]
+        def changed(pid,hwnd):
+            calls[0]+=1
+            if calls[0]==2:
+                raise old.ChromeRecoveryHold("FOREIGN_CHAT_OR_DRAFT")
+        with self.assertRaisesRegex(
+                r.SharedWindowHold,"NEW_WINDOW_CHANGED_BEFORE_REBIND"):
+            self.restore(verify=changed)
+        self.assertEqual(calls[0],2)
+        self.assertEqual(broker._binding(self.state),
+                         (self.pid,self.old,self.session))
+
+    def test_another_window_appears_after_initial_inventory_recheck(self):
+        observed=[0]
+        def inventory(pid):
+            observed[0]+=1
+            if observed[0]==4:
+                self.existing.add(self.new+1)
+            return set(self.existing)
+        with self.assertRaisesRegex(
+                r.SharedWindowHold,"WINDOW_INVENTORY_CHANGED_BEFORE_REBIND"):
+            self.restore(inventory=inventory)
         self.assertEqual(broker._binding(self.state),
                          (self.pid,self.old,self.session))
 
@@ -276,6 +326,107 @@ class BrokerSharedChromeHandoffTests(ExistingSchedulerCreativeDispatchTests):
         self.assertEqual(verified,
                          [(14076,30017974,1),(14076,742118,1)])
         self.assertEqual(len(self.launched),1)
+
+    def test_worker_appears_during_window_recovery_no_second_launch(self):
+        self.conf["existingUserChromeSharedWindowRecoveryAllowed"]=True
+        self.save_conf()
+        seen=[]
+        def check(pid,hwnd,session):
+            if hwnd==30017974:
+                raise broker.protocol.AuthorHold(r.SHARED_CODE)
+        result=broker.reconcile(
+            root=self.root,state=self.state,lease=self.lease,
+            controller=self.controller,now=self._now(),processes=[],
+            session_check=check,start_worker=self.start,
+            recover_shared_window=lambda **args:(14076,742118,1),
+            post_recovery_processes=lambda:[self.process(18656)])
+        self.assertEqual(result["status"],
+                         "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD")
+        self.assertIn("CREATIVE_AUTHOR_APPEARED",result["errorCode"])
+        self.assertFalse(self.launched)
+
+    def test_owner_revokes_shared_recovery_during_window_creation(self):
+        self.conf["existingUserChromeSharedWindowRecoveryAllowed"]=True
+        self.save_conf()
+        def check(pid,hwnd,session):
+            if hwnd==30017974:
+                raise broker.protocol.AuthorHold(r.SHARED_CODE)
+        def revoke(**kwargs):
+            self.conf["existingUserChromeSharedWindowRecoveryAllowed"]=False
+            self.save_conf()
+            return (14076,742118,1)
+        result=broker.reconcile(
+            root=self.root,state=self.state,lease=self.lease,
+            controller=self.controller,now=self._now(),processes=[],
+            session_check=check,start_worker=self.start,
+            recover_shared_window=revoke)
+        self.assertEqual(result["status"],
+                         "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD")
+        self.assertIn("OWNER_SHARED_WINDOW_SCOPE_REVOKED",result["errorCode"])
+        self.assertFalse(self.launched)
+
+    def test_original_source_changes_during_window_recovery(self):
+        self.conf["existingUserChromeSharedWindowRecoveryAllowed"]=True
+        self.save_conf()
+        def check(pid,hwnd,session):
+            if hwnd==30017974:
+                raise broker.protocol.AuthorHold(r.SHARED_CODE)
+        with patch.object(broker.previous,"_hash_file",side_effect=[
+                broker.previous.SOURCE_SHA,broker.previous.CANDIDATE_SHA,
+                "f"*64,broker.previous.CANDIDATE_SHA]):
+            result=broker.reconcile(
+                root=self.root,state=self.state,lease=self.lease,
+                controller=self.controller,now=self._now(),processes=[],
+                session_check=check,start_worker=self.start,
+                recover_shared_window=lambda **kwargs:(14076,742118,1))
+        self.assertEqual(result["status"],
+                         "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD")
+        self.assertIn("ORIGINAL_SOURCE_OR_CANDIDATE_MISMATCH",
+                      result["errorCode"])
+        self.assertFalse(self.launched)
+
+    def test_fresh_drive_lease_expires_during_window_recovery(self):
+        self.conf["existingUserChromeSharedWindowRecoveryAllowed"]=True
+        self.save_conf()
+        def check(pid,hwnd,session):
+            if hwnd==30017974:
+                raise broker.protocol.AuthorHold(r.SHARED_CODE)
+        def expire(**kwargs):
+            self.fresh["validUntilUtc"]=(
+                self._now()-timedelta(seconds=1)).isoformat()
+            return (14076,742118,1)
+        result=broker.reconcile(
+            root=self.root,state=self.state,lease=self.lease,
+            controller=self.controller,now=self._now(),processes=[],
+            session_check=check,start_worker=self.start,
+            recover_shared_window=expire)
+        self.assertEqual(result["status"],
+                         "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD")
+        self.assertIn("EXPIRED_CREATIVE_AUTHOR_DRIVE_LEASE",
+                      result["errorCode"])
+        self.assertFalse(self.launched)
+
+    def test_drive_revision_changed_while_recovery_ongoing(self):
+        self.conf["existingUserChromeSharedWindowRecoveryAllowed"]=True
+        self.save_conf()
+        def check(pid,hwnd,session):
+            if hwnd==30017974:
+                raise broker.protocol.AuthorHold(r.SHARED_CODE)
+        def swap_revision(**kwargs):
+            # Same dict simulates a mutable credential receipt. Immutable
+            # snapshot must detect even aliasing, no model launch.
+            self.fresh["masterRevision"]="2026-12-08T00:00:00Z"
+            return (14076,742118,1)
+        result=broker.reconcile(
+            root=self.root,state=self.state,lease=self.lease,
+            controller=self.controller,now=self._now(),processes=[],
+            session_check=check,start_worker=self.start,
+            recover_shared_window=swap_revision)
+        self.assertEqual(result["status"],
+                         "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD")
+        self.assertIn("DRIVE_SOURCE_CHANGED_DURING_RECOVERY",
+                      result["errorCode"])
+        self.assertFalse(self.launched)
 
     def test_no_second_author_when_old_worker_is_running(self):
         self.conf["existingUserChromeSharedWindowRecoveryAllowed"]=True
