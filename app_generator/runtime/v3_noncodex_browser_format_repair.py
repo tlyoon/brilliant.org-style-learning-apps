@@ -201,6 +201,9 @@ def record_repair_reply(state:Path,*,original:protocol.SourceBoundJob,
     if reply is None:
         result.update(status="REPAIR_OUTCOME_UNCERTAIN",replyConfirmed=False)
     else:
+        # BSA435: retain exact repair response even when parsing succeeds.
+        # Archive only model bytes, not browser cookies or chat credentials.
+        protocol.archive_untrusted_rejected_reply(state, reply)
         result.update(replyConfirmed=True,replySha256=digest(reply))
         try:
             files,_=extract_repaired_files(

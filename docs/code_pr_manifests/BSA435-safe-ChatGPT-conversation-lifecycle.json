@@ -1,0 +1,30 @@
+{
+  "changeId": "BSA435-safe-chatgpt-conversation-lifecycle",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261208-435",
+  "rootCause": "BSA415 spawned task and repair project conversations, but had no review-bound lifecycle; valid proposal and repair reply raw bytes were not always preserved, and deleting chats after parsing would destroy unresolved Send/format repair or audit evidence.",
+  "failureMode": "Unbounded project chat accumulation and potentially irreversible loss of original/repair ChatGPT conversation evidence if manually or automatically deleted prematurely.",
+  "handler": "scripts/bosla_bsa435_conversation_lifecycle.py",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa435_safe_conversation_lifecycle.py",
+    "tests/test_bsa431_persistent_existing_task_author_broker.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa435_safe_conversation_lifecycle.py"
+  ],
+  "scientificAccepted": 106,
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "automaticProjectChatArchiveOnlyAfterIndependentReview": true,
+  "remoteDeletionEverPerformed": false,
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true
+}
