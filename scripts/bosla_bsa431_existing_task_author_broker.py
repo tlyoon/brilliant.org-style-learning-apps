@@ -21,6 +21,7 @@ import time
 from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
 from app_generator.runtime.v3_noncodex_existing_chrome_uia import ExistingChromeUIABrowser
 from scripts import bosla_bsa400_continuation_supervisor as previous
+from scripts import bosla_bsa434_dedicated_chrome_window_recovery as recovery
 from scripts import bosla_portable_development_governor as governor
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,7 @@ def _authorization(root: Path) -> dict:
         "scope": EXPECTED_SCOPE,
         "existingWindowsTaskOnly": True,
         "nonCodexChromeProposalWorkerAllowed": True,
+        "existingUserChromeNewWindowRecoveryAllowed": True,
         "newScheduledTasksAuthorized": False,
         "codexAllowed": False,
         "paidModelApiCallsAllowed": False,
@@ -205,7 +207,7 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
               lease: Path = previous.LEASE, controller: dict,
               now: datetime | None = None,
               processes=None, session_check=None,
-              start_worker=None) -> dict:
+              start_worker=None, recover_window=None) -> dict:
     """At most one verified creative subprocess per existing scheduler cycle.
 
     No attempt to reset uncertain model Sends. Their immutable journals are
@@ -266,7 +268,22 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
                 previous._write(state / "last.json", report)
                 return report
             check = session_check or _validate_chrome_session
-            check(chrome_pid, hwnd, session_id)
+            try:
+                check(chrome_pid, hwnd, session_id)
+            except DispatchHold as exc:
+                if str(exc) != "BSA431_BOUND_CHROME_WINDOW_GONE":
+                    raise  # Auth loss, shared tabs and PID mismatch are NOT recoverable.
+                if session_check is not None and recover_window is None:
+                    raise  # Artificial/test validators cannot launch real Chrome.
+                remedy = (recover_window or
+                          recovery.restore_missing_dedicated_window)
+                chrome_pid, hwnd, session_id = remedy(
+                    state=state, chrome_pid=chrome_pid,
+                    old_hwnd=hwnd, session_id=session_id)
+                # Do not launch a creative model worker until the newly
+                # bound one-tab ChatGPT window passes the ORIGINAL identity
+                # and authenticated UIA checks again.
+                check(chrome_pid, hwnd, session_id)
             args = [
                 sys.executable, "-B", "-u", "-m", RUNNER_MODULE,
                 "--master", str(previous.MASTER),
@@ -313,7 +330,8 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
                 codeReviewAndMergeStillRequired=True)
             previous._write(state / "last.json", report)
             return report
-        except (DispatchHold, previous.Hold, governor.GateStop,
+        except (DispatchHold, recovery.ChromeRecoveryHold,
+                previous.Hold, governor.GateStop,
                 protocol.AuthorHold, OSError, ValueError, KeyError) as exc:
             code = (exc.code if isinstance(exc, governor.GateStop)
                     else str(exc)[:180])

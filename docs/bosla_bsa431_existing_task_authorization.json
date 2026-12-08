@@ -6,6 +6,7 @@
   "ownerDirective": "Existing long-horizon Bosla code development must actually launch the next authorized code-writing task without repeated prompts; no new scheduled tasks.",
   "existingWindowsTaskOnly": true,
   "nonCodexChromeProposalWorkerAllowed": true,
+  "existingUserChromeNewWindowRecoveryAllowed": true,
   "newScheduledTasksAuthorized": false,
   "codexAllowed": false,
   "paidModelApiCallsAllowed": false,

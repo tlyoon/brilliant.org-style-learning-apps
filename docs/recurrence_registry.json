@@ -19471,6 +19471,69 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After full Dell BSA4 regression, executable registry and latest exact-head hosted Windows push+PR CI, protected merge and clean Dell checkout refresh only during safe author window, verify actual next existing BSA400 scheduled run writes post-broker source-science-with-native-author statuses into BOTH durable BSA400 checkpoints, preserving BSA413 read-only science hold and original 106/429 signed highwater, with no fake 107, duplicate worker, paid API, Codex, new scheduled task or learner publication."
+    },
+    {
+      "id": "BSA-20261208-434",
+      "class": "bsa431-stale-verified-dedicated-chrome-window-hwnd-with-shared-user-multi-tab-browser-available",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-429",
+        "BSA-20261207-430",
+        "BSA-20261207-431",
+        "BSA-20261207-432",
+        "BSA-20261207-433"
+      ],
+      "differenceFromLinkedIncident": "On 8 Dec actual existing Dell-115 BSA400 task still ran every 15 minutes, but failed to relaunch BSA415 with BSA431_BOUND_CHROME_WINDOW_GONE. Original Chrome PID14076 remained alive in same interactive session; its visible HWND131484 was a 29-tab shared window. Existing BSA416 correctly rejected using it, and no native worker was running; BSA431 had no safe new one-tab same-session window recovery path. Signed Serway remained 106/429.",
+      "handler": "scripts/bosla_bsa434_dedicated_chrome_window_recovery.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa434_dedicated_chrome_window_recovery.py",
+        "triggerMarker": "def restore_missing_dedicated_window(",
+        "remedyMarker": "BSA434_WINDOW_VERIFIED_AND_REBOUND",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
+            "marker": "recovery.restore_missing_dedicated_window"
+          },
+          {
+            "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
+            "marker": "BSA431_BOUND_CHROME_WINDOW_GONE"
+          },
+          {
+            "path": "scripts/bosla_bsa434_dedicated_chrome_window_recovery.py",
+            "marker": "BSA434_WINDOW_REQUEST_PENDING_NO_RETRY"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa434_dedicated_chrome_window_recovery.py",
+          "kind": "python",
+          "marker": "test_one_new_window_only_exact_project_and_atomic_binding"
+        },
+        {
+          "path": "tests/test_bsa434_dedicated_chrome_window_recovery.py",
+          "kind": "python",
+          "marker": "test_ambiguous_request_never_replays_chrome_launch"
+        },
+        {
+          "path": "tests/test_bsa434_dedicated_chrome_window_recovery.py",
+          "kind": "python",
+          "marker": "test_multiple_new_windows_are_ambiguous_and_never_bind"
+        },
+        {
+          "path": "tests/test_bsa434_dedicated_chrome_window_recovery.py",
+          "kind": "python",
+          "marker": "test_broker_recovers_only_real_missing_hwnd_then_launches_worker"
+        },
+        {
+          "path": "tests/test_bsa434_dedicated_chrome_window_recovery.py",
+          "kind": "python",
+          "marker": "test_unchanged_shared_tab_guard_does_not_trigger_new_window"
+        }
+      ],
+      "lastValidatedDate": "2026-12-08",
+      "nextAction": "Pass full Dell BSA4 regression, recurrence contract, reviewed manifest, exact-head hosted Windows push+PR CI, protected merge. Install clean main on owner Dell only when existing BSA400 task idle and no BSA415 worker. Recheck original Chrome PID14076 and local bounded Drive master lease; trigger existing Windows task to prove it creates exactly one fresh verified authenticated single-tab BOSLA window in the existing Chrome profile (not sharing existing 29-tab window), updates SHA-bound local binding, and dispatches BSA415 without prompting. Preserve all user Chrome tabs and academic HMAC count 106; no new scheduled tasks, Codex, paid APIs, auto unreviewed merge or learner release."
     }
   ]
 }
