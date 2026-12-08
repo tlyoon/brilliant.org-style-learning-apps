@@ -400,6 +400,10 @@ def record_reply(state_dir: Path, job: SourceBoundJob, reply: str | None,
                            errorCode=str(exc),
                            modelReplySha256=_digest(reply.encode("utf8")))
         else:
+            # BSA435: even a well-formed model proposal needs exact original
+            # untrusted bytes for independent audit and safe future archiving.
+            # Parsing files alone is NOT a complete response archive.
+            archive_untrusted_rejected_reply(state_dir, reply)
             package = {
                 "schemaVersion": 1, "status": "QUARANTINED_UNTRUSTED_CODE",
                 "job": job.as_dict(), "jobIdentity": job.identity,

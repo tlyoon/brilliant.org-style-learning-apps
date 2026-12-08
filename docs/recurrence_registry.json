@@ -19534,6 +19534,73 @@
       ],
       "lastValidatedDate": "2026-12-08",
       "nextAction": "Pass full Dell BSA4 regression, recurrence contract, reviewed manifest, exact-head hosted Windows push+PR CI, protected merge. Install clean main on owner Dell only when existing BSA400 task idle and no BSA415 worker. Recheck original Chrome PID14076 and local bounded Drive master lease; trigger existing Windows task to prove it creates exactly one fresh verified authenticated single-tab BOSLA window in the existing Chrome profile (not sharing existing 29-tab window), updates SHA-bound local binding, and dispatches BSA415 without prompting. Preserve all user Chrome tabs and academic HMAC count 106; no new scheduled tasks, Codex, paid APIs, auto unreviewed merge or learner release."
+    },
+    {
+      "id": "BSA-20261208-435",
+      "class": "unbounded-source-bound-project-conversation-retention-and-loss-of-complete-reply-evidence",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-428",
+        "BSA-20261207-429",
+        "BSA-20261207-431",
+        "BSA-20261207-432",
+        "BSA-20261208-434"
+      ],
+      "differenceFromLinkedIncident": "BSA415 generated new model proposal and repair ChatGPT project conversations without a complete review-bound archive/delete lifecycle; even successful source proposals and format repairs could lose their full raw text once files were extracted. Removing chats immediately could destroy uncertain Send, repair and independent reviewer evidence. No exact one-tab UIA Archive bound to external review and one-shot archive journal existed.",
+      "handler": "scripts/bosla_bsa435_conversation_lifecycle.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa435_conversation_lifecycle.py",
+        "triggerMarker": "def reconcile(",
+        "remedyMarker": "BSA435_CONVERSATION_LIFECYCLE_RECONCILED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "lifecycle.reconcile("
+          },
+          {
+            "path": "app_generator/runtime/v3_noncodex_browser_science_worker.py",
+            "marker": "archive_untrusted_rejected_reply(state_dir, reply)"
+          },
+          {
+            "path": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+            "marker": "protocol.archive_untrusted_rejected_reply(state, reply)"
+          },
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "def archive_exact_current_chat_once("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa435_safe_conversation_lifecycle.py",
+          "kind": "python",
+          "marker": "test_verified_closed_review_and_all_original_bytes_allows_archive_only"
+        },
+        {
+          "path": "tests/test_bsa435_safe_conversation_lifecycle.py",
+          "kind": "python",
+          "marker": "test_uncertain_send_never_archive_even_with_fabricated_review"
+        },
+        {
+          "path": "tests/test_bsa435_safe_conversation_lifecycle.py",
+          "kind": "python",
+          "marker": "test_ambiguous_click_is_never_retried"
+        },
+        {
+          "path": "tests/test_bsa435_safe_conversation_lifecycle.py",
+          "kind": "python",
+          "marker": "test_explicit_delete_approval_and_90_days_only_reports_never_deletes"
+        },
+        {
+          "path": "tests/test_bsa435_safe_conversation_lifecycle.py",
+          "kind": "python",
+          "marker": "test_successful_repair_response_also_preserves_exact_raw"
+        }
+      ],
+      "lastValidatedDate": "2026-12-08",
+      "nextAction": "Pass full Dell BSA4 historical suite, executable recurrence contract, native reviewed manifest, exact-head Windows push+PR CI, protected main merge and clean owner Dell deployment without stopping the active BSA415 worker. Verify the native BSA415 normal loop writes read-only conversation-lifecycle-index and does not archive any existing unresolved, unreviewed or unverified chat. Only an independently authenticated final review and an exact one-tab active project conversation can trigger a single UIA Archive request; never auto-delete or invent independent reviewer evidence. Signed Serway remains 106/429."
     }
   ]
 }

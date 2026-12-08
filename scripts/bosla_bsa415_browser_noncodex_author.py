@@ -24,6 +24,7 @@ from app_generator.runtime.v3_verified_unsigned_science_selector import (
     select_original_serway_unsigned_tasks,
 )
 from scripts import bosla_portable_development_governor as g
+from scripts import bosla_bsa435_conversation_lifecycle as lifecycle
 from scripts.bosla_bsa411_unsigned_science_preflight import (
     independently_reopen_latest_signed_stage,
 )
@@ -642,6 +643,24 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                 outcome.update(executedAtUtc=datetime.now(timezone.utc).isoformat(),
                                cycle=count, loopMode=loop)
                 protocol._atomic_json(state / STATUS_FILE, outcome)
+                # BSA435: classify every bounded set of model-owned chats
+                # and archive the CURRENT chat only after exact raw bytes,
+                # dependent format-repair completion and external independent
+                # review have all been verified. No Delete control exists.
+                if (count == 1 or count % 15 == 0
+                        or outcome.get("journalStatus") in (
+                            "PROPOSAL_QUARANTINED","MODEL_REPLY_REJECTED")):
+                    try:
+                        lifecycle.reconcile(
+                            state=state, browser=browser if send else None,
+                            archive_allowed=(send and
+                                lifecycle.owner_scope_allows_archive(root)))
+                    except (lifecycle.LifecycleHold, protocol.AuthorHold,
+                            OSError,ValueError) as exc:
+                        # Cleanup must NEVER discard a source-bound Send or
+                        # block independent academic work.
+                        outcome["conversationLifecycleHold"]=str(exc)[:165]
+                        protocol._atomic_json(state / STATUS_FILE,outcome)
                 if not loop:
                     return outcome
                 # BSA419 eliminates the historical terminal-on-rejection

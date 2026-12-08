@@ -209,6 +209,74 @@ class ExistingChromeUIABrowser:
             composer_ready=ready,
         )
 
+    def _archive_menu_button_for_current_chat(self):
+        """BSA435: fail closed if Chrome does not expose a unique CHAT menu.
+
+        A generic browser/side-panel "More" is deliberately insufficient;
+        we must not archive an unrelated project chat or user tab.
+        """
+        names={"chat options","conversation options",
+               "more options for this chat","more options for conversation"}
+        choices=[e for e in self._items("Button")
+                 if e.window_text().strip().casefold() in names]
+        if len(choices)!=1:
+            raise protocol.AuthorHold("BSA435_EXACT_CHAT_ARCHIVE_MENU_UNVERIFIED")
+        return choices[0]
+
+    def preflight_archive_exact_current_chat(self, target: str)->None:
+        """Only the currently visible, signed-in, idle, one-tab BOSLA chat."""
+        self.attach()
+        if (not isinstance(target,str)
+                or not target.startswith(PROJECT_URL+"/c/")
+                or self._url()!=target
+                or not self._auth().authenticated):
+            raise protocol.AuthorHold("BSA435_ARCHIVE_WRONG_OR_UNAUTHENTICATED_CHAT")
+        if self._composer().window_text().strip():
+            raise protocol.AuthorHold("BSA435_UNSENT_DRAFT_MUST_NOT_BE_ARCHIVED")
+        names=[e.window_text().strip().casefold()
+               for e in self._items("Button")]
+        if any(n in ("stop","stop generating","stop response") for n in names):
+            raise protocol.AuthorHold("BSA435_ACTIVE_MODEL_GENERATION_MUST_FINISH")
+        self._archive_menu_button_for_current_chat()
+
+    def archive_exact_current_chat_once(self,target: str)->bool:
+        """BSA435: one real UIA Archive, never Delete; caller journals first.
+
+        The exact chat menu and Archive option are independently verified.
+        If a click outcome is ambiguous, report an explicit HOLD; the
+        caller's durable intent prevents another click.
+        """
+        self.preflight_archive_exact_current_chat(target)
+        try:
+            self._archive_menu_button_for_current_chat().click_input()
+            self._sleeper(0.3)
+            options=[e for kind in ("MenuItem","Button")
+                     for e in self._items(kind)
+                     if e.window_text().strip().casefold() in
+                        ("archive","archive chat","archive conversation")]
+            if len(options)!=1:
+                raise protocol.AuthorHold("BSA435_EXACT_ARCHIVE_MENU_ITEM_UNVERIFIED")
+            options[0].click_input()
+        except protocol.AuthorHold:
+            raise
+        except Exception as exc:
+            raise protocol.AuthorHold("BSA435_ARCHIVE_CLICK_OUTCOME_UNCERTAIN") from exc
+        for _ in range(12):
+            self._sleeper(0.3)
+            try:
+                url=self._url()
+                notices=[e.window_text().strip().casefold()
+                         for e in self._items("Text")]
+                confirmed=any(n in ("chat archived","conversation archived",
+                                    "archived chat","chat moved to archive")
+                              for n in notices)
+                if url!=target and confirmed:
+                    return True
+            except protocol.AuthorHold:
+                # The navigation might be mid-flight. No automatic re-click.
+                continue
+        raise protocol.AuthorHold("BSA435_ARCHIVE_OUTCOME_UNCERTAIN_NO_RETRY")
+
     def _verified_new_project_draft(self, previous_url: str)->bool:
         """Check a truly empty, signed-in, single-tab project draft.
 

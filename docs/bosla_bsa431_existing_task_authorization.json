@@ -7,6 +7,8 @@
   "existingWindowsTaskOnly": true,
   "nonCodexChromeProposalWorkerAllowed": true,
   "existingUserChromeNewWindowRecoveryAllowed": true,
+  "automatedConversationArchiveAfterVerifiedEvidenceAllowed": true,
+  "automatedConversationDeletionAuthorized": false,
   "newScheduledTasksAuthorized": false,
   "codexAllowed": false,
   "paidModelApiCallsAllowed": false,
