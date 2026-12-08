@@ -4,13 +4,14 @@ from __future__ import annotations
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 import json
 
 from scripts import bosla_bsa436_shared_window_recovery as r
 from scripts import bosla_bsa434_dedicated_chrome_window_recovery as old
 from scripts import bosla_bsa431_existing_task_author_broker as broker
 from scripts import bosla_bsa415_browser_noncodex_author as author
-from tests.test_bsa415_noncodex_browser_author import job
+from tests.test_bsa415_noncodex_browser_author import job, FakeBrowser
 from tests.test_bsa431_persistent_existing_task_author_broker import (
     ExistingSchedulerCreativeDispatchTests,
 )
@@ -189,6 +190,37 @@ class WorkerSelfDisengageTests(TestCase):
                              '{"status":"SEND_OUTCOME_UNCERTAIN"}')
             self.assertEqual(json.loads((state/"last.json").read_text())["status"],
                              "BSA436_SOURCE_AUTHOR_DISENGAGED_SHARED_WINDOW")
+
+    def test_shared_browser_exit_precedes_all_chat_lifecycle_work(self):
+        # The first cycle used to call BSA435 archival housekeeping before
+        # noticing a shared foreign two-tab Chrome window. Regression: the
+        # worker may only release its local handles and checkpoint the hold.
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            state=root/"state"
+            j=job()
+            browser=FakeBrowser(ready=True)
+            git={"localSha":j.base_head,"mainSha":j.base_head,"branch":""}
+            reply={"status":"BSA415_BROWSER_OR_SOURCE_WORKER_HELD",
+                   "errorCode":r.SHARED_CODE,"taskId":j.task_id}
+            with patch.object(author.g,"bootstrap",return_value={
+                    "status":"BSA396_PORTABLE_FIVE_GATE_BOOTSTRAP_VERIFIED",
+                    "git":git}), \
+                 patch.object(author,"_verified_source_task",
+                              return_value=(j,{"en":"source-bound test"})), \
+                 patch.object(author,"_cycle",return_value=reply), \
+                 patch.object(author.lifecycle,"reconcile") as lifecycle:
+                result=author.run(
+                    root=root,private=root,source=root/"source.pdf",
+                    candidate=root/"candidate.json",master=root/"master.md",
+                    live_sha=j.source_sha,live_revision="synthetic",
+                    state=state,browser=browser,send=True,loop=True,
+                    monotonic=lambda:0,sleeper=lambda _secs:None)
+            self.assertEqual(
+                result["status"],"BSA436_SOURCE_AUTHOR_DISENGAGED_SHARED_WINDOW")
+            self.assertEqual(browser.close_count,1)
+            self.assertEqual(browser.send_count,0)
+            lifecycle.assert_not_called()
 
     def test_transient_ui_readiness_does_not_retire_worker(self):
         with TemporaryDirectory() as folder:

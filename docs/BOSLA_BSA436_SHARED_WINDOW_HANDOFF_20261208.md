@@ -3,6 +3,11 @@
 Date: 8 December 2026. Parent incident: https://github.com/tlyoon/brilliant.org-style-learning-apps/issues/281.
 This feature is stacked on draft PR #282 (truthful creative-author liveness).
 
+New defense-in-depth regression (8 Dec 2026): exact multi-tab hold now exits
+BEFORE BSA435 archival/conversation lifecycle reconciliation and closes only
+the local UIA wrapper. A dedicated fault-injection test asserts that the
+lifecycle function is never invoked and no model Send is made.
+
 The old BSA415 process stayed alive after the one-tab Chrome project window
 was modified into a two-tab window displaying an unrelated project.
 The real strict BSA416 guard correctly refuses this browser. A healthy

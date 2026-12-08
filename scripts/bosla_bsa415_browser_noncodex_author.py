@@ -669,6 +669,16 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                 outcome.update(executedAtUtc=datetime.now(timezone.utc).isoformat(),
                                cycle=count, loopMode=loop)
                 protocol._atomic_json(state / STATUS_FILE, outcome)
+                # BSA436: shared or foreign user browser is an ABSOLUTE
+                # no-interaction boundary. Exit before the BSA435 archival
+                # reconciliation can make any attempt to inspect chat menus.
+                # The browser.close() finally block only clears local UIA
+                # handles and never closes the user's actual Chrome.
+                if loop:
+                    disengage = _disengage_unusable_shared_window(
+                        state, job, outcome)
+                    if disengage is not None:
+                        return disengage
                 # BSA435: classify every bounded set of model-owned chats
                 # and archive the CURRENT chat only after exact raw bytes,
                 # dependent format-repair completion and external independent
@@ -689,10 +699,6 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                         protocol._atomic_json(state / STATUS_FILE,outcome)
                 if not loop:
                     return outcome
-                disengage=_disengage_unusable_shared_window(
-                    state,job,outcome)
-                if disengage is not None:
-                    return disengage
                 # BSA419 eliminates the historical terminal-on-rejection
                 # branch: a malformed model answer is a CONTINUE event to
                 # a new, separately journaled repair, not a whole-run stop.
