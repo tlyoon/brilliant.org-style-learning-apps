@@ -38,6 +38,7 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
             "existingWindowsTaskOnly": True,
             "nonCodexChromeProposalWorkerAllowed": True,
             "existingUserChromeNewWindowRecoveryAllowed": True,
+            "existingUserChromeSharedWindowRecoveryAllowed": False,
             "automatedConversationArchiveAfterVerifiedEvidenceAllowed": True,
             "automatedConversationDeletionAuthorized": False,
             "newScheduledTasksAuthorized": False,

@@ -19625,6 +19625,14 @@
           {
             "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
             "marker": "BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE"
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "BSA436_SOURCE_AUTHOR_DISENGAGED_SHARED_WINDOW"
+          },
+          {
+            "path": "scripts/bosla_bsa436_shared_window_recovery.py",
+            "marker": "BSA436_WINDOW_VERIFIED_AND_REBOUND"
           }
         ]
       },
@@ -19648,10 +19656,35 @@
           "path": "tests/test_bsa433_native_author_status_checkpoint.py",
           "kind": "python",
           "marker": "test_unsafe_worker_without_native_pid_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_unknown_chrome_request_never_relaunched"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_scope_opt_in_required_before_any_browser_action"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_no_second_author_when_old_worker_is_running"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_terminal_shared_browser_holds_preserve_send_journals"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_existing_user_window_disappearance_forbids_rebind"
         }
       ],
       "lastValidatedDate": "2026-12-08",
-      "nextAction": "This first phase only fixes honest liveness reporting through fresh read-only HWND/auth verification and durable BSA433 explicit process-alive/browser-unsafe state. No process kill, replacement Chrome window, model Send, admission or automatic scientific progress. Implement separately reviewed fail-closed worker retirement and distinct permission for new one-tab window when old HWND is present but shared; preserve user tabs and immutable Send journals. Run full regression, current exact-head Windows push+PR CI, independent review and protected merge before clean Dell deployment. Academic signed 106/429 unchanged."
+      "nextAction": "Phase-one truthful health is already in draft PR #282. Phase-two candidate safely exits only its own BSA415 process on exact BSA416_MULTI_TAB, preserves all old Send/repair receipts, and designs a separate owner-opt-in once-only shared-HWND new-window request under original BSA431 clean main/Drive/current 106 science/no-worker proof. The new owner permission is explicitly FALSE, so no shared browser recovery occurs on deployment without a separately reviewed authorization. Verify full bounded historical tests and latest exact GitHub push/PR Windows CI, independent review, and a stacked protected integration; never replace user tabs, auto-merge, sign academic evidence or publish students."
     }
   ]
 }
