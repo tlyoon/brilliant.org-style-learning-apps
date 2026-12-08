@@ -247,12 +247,19 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
     def test_existing_bsa400_main_calls_broker_after_signed_readonly_sweep(self):
         base={"isolatedBlockers":[{"lane":"nextScientificProofAuthor"}],
               "nextCreativeCodeWorkerStarted":False}
+        def persist(a,d):
+            a["nextCreativeCodeWorkerStarted"]=d["workerStarted"]
+            a["existingTaskCreativeAuthorDispatch"]=d
+            return a
         with patch.object(s,"run_once",return_value=base),\
              patch.object(b,"reconcile",return_value={
                  "status":"BSA431_AUTHOR_PROCESS_LAUNCHED","workerStarted":True}),\
+             patch.object(s,"_checkpoint_verified_native_author",
+                          side_effect=persist) as persist_call,\
              patch("builtins.print") as output:
             code=s.main(["--once"])
         self.assertEqual(code,3)  # audit's original blocker remains visible
+        persist_call.assert_called_once()
         self.assertTrue(base["nextCreativeCodeWorkerStarted"])
         self.assertEqual(base["existingTaskCreativeAuthorDispatch"]["status"],
                          "BSA431_AUTHOR_PROCESS_LAUNCHED")

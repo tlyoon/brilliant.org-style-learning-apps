@@ -364,6 +364,83 @@ def _record_terminal_hold(state_dir: Path, report: dict) -> dict:
         return output
 
 
+def _checkpoint_verified_native_author(
+        audited: dict, dispatch: dict, *, state_dir: Path = STATE_DIR) -> dict:
+    """BSA433: commit the ACTUAL author outcome after BSA400's read-only sweep.
+
+    The original BSA400 run_once checkpoint legitimately reports an absent
+    creative worker BEFORE the separately authorized broker starts/checks
+    one. If that pre-broker state is left as the durable last-completed
+    checkpoint, subsequent scheduled cycles misleadingly claim that no
+    creative author exists even though the verified native PID is present.
+    Keep both truths: read-only science hold and post-broker process state.
+    """
+    if not isinstance(audited,dict) or not isinstance(dispatch,dict):
+        raise Hold("BSA433_AUTHOR_OR_AUDIT_NOT_A_RECORD")
+    status=dispatch.get("status")
+    allowed={
+        "BSA431_AUTHOR_PROCESS_LAUNCHED",
+        "BSA431_EXISTING_AUTHOR_PROCESS_VERIFIED",
+        "BSA431_EXISTING_AUTHOR_REPAIR_UNCERTAIN",
+        "BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD",
+    }
+    if status not in allowed:
+        raise Hold("BSA433_UNKNOWN_BROKER_DISPATCH_STATUS")
+    if (audited.get("newAcademicAdmissions") != 0
+            or audited.get("publicationAuthorized") is not False
+            or dispatch.get("newAcademicAdmissions") != 0
+            or dispatch.get("publicationAuthorized") is not False
+            or dispatch.get("automaticCodeMerge") is not False
+            or dispatch.get("codexUsed") is not False):
+        raise Hold("BSA433_UNVERIFIED_SCIENCE_OR_CODE_MERGE")
+    actual=dict(audited)
+    original_status=actual.get("status")
+    actual["readOnlyScienceSweepStatus"]=original_status
+    actual["existingTaskCreativeAuthorDispatch"]=dispatch
+    actual["nextCreativeCodeWorkerStarted"]=(status=="BSA431_AUTHOR_PROCESS_LAUNCHED")
+    actual["existingCreativeCodeWorkerActive"]=(status in (
+        "BSA431_AUTHOR_PROCESS_LAUNCHED",
+        "BSA431_EXISTING_AUTHOR_PROCESS_VERIFIED",
+        "BSA431_EXISTING_AUTHOR_REPAIR_UNCERTAIN",
+    ))
+    actual["verifiedCreativeCodeProgress"]=False
+    actual["newAcademicAdmissions"]=0
+    actual["publicationAuthorized"]=False
+    actual["codeMergedByScheduledController"]=False
+    if status=="BSA431_AUTHOR_PROCESS_LAUNCHED":
+        actual["status"]="BSA433_NATIVE_AUTHOR_LAUNCHED_SCIENCE_UNADMITTED"
+        actual["nativeAuthorPid"]=dispatch.get("startedPid")
+    elif status=="BSA431_EXISTING_AUTHOR_PROCESS_VERIFIED":
+        actual["status"]="BSA433_NATIVE_AUTHOR_RUNNING_SCIENCE_UNADMITTED"
+        actual["nativeAuthorPid"]=dispatch.get("existingPid")
+    elif status=="BSA431_EXISTING_AUTHOR_REPAIR_UNCERTAIN":
+        actual["status"]="BSA433_NATIVE_AUTHOR_RUNNING_REPAIR_UNCERTAIN"
+        actual["nativeAuthorPid"]=dispatch.get("existingPid")
+    else:
+        # No false creative progress when broker did not start or verify PID.
+        actual["status"]=original_status
+        actual["nativeAuthorHold"]=dispatch.get("errorCode","UNVERIFIED")
+    pid=actual.get("nativeAuthorPid")
+    if (actual["existingCreativeCodeWorkerActive"]
+            and (type(pid) is not int or pid<=0)):
+        raise Hold("BSA433_NATIVE_AUTHOR_PID_MISSING")
+    # Leave original isolated science issues intact; signed progress and
+    # independent code review are NOT implied by an author's process PID.
+    completed=state_dir/"last-completed.json"
+    live=state_dir/"last.json"
+    with _singleflight(state_dir/"singleflight.lock"):
+        previous=_read(completed) if completed.is_file() else {}
+        for key in ("currentMainSha","scientificAccepted","completedUtc"):
+            if (key not in previous or previous.get(key) != audited.get(key)):
+                raise Hold("BSA433_CONCURRENT_SCIENCE_CHECKPOINT_CHANGED")
+        if (previous.get("newAcademicAdmissions")!=0
+                or previous.get("publicationAuthorized") is not False):
+            raise Hold("BSA433_STALE_CHECKPOINT_NOT_VERIFIED")
+        _write(completed,actual)
+        _write(live,actual)
+    return actual
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--once", action="store_true", required=True)
@@ -379,12 +456,7 @@ def main(argv: list[str] | None = None) -> int:
         from scripts import bosla_bsa431_existing_task_author_broker as broker
         dispatch = broker.reconcile(root=ROOT, lease=a.lease,
                                     controller=result)
-        result["existingTaskCreativeAuthorDispatch"] = dispatch
-        result["nextCreativeCodeWorkerStarted"] = (
-            dispatch.get("workerStarted") is True)
-        if dispatch.get("status") == "BSA431_EXISTING_AUTHOR_REPAIR_UNCERTAIN":
-            result["authorStatusAccuratelyReported"] = (
-                "PROCESS_ALIVE_BUT_NOT_MAKING_VERIFIED_PROGRESS")
+        result = _checkpoint_verified_native_author(result, dispatch)
         print(json.dumps(result, sort_keys=True), flush=True)
         return 0 if (not result["isolatedBlockers"]
                      and dispatch.get("status") !=

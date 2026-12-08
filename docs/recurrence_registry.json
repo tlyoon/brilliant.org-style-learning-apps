@@ -19419,6 +19419,58 @@
       ],
       "lastValidatedDate": "2026-12-07",
       "nextAction": "After full Dell BSA4 regression, latest exact-head GitHub push and PR Windows CI and protected merge, on idle owner Dell refresh. Reverify Chrome exact old source-bound non-generating repair and signed science count 106; safely exit old BSA415 worker without touching Chrome or user draft, trigger existing BSA400 scheduled task and verify it actually launches BSA415 and clears ONLY exact journal-matched own pending repair composer (not other user draft), leaving original repair possible Send ambiguous and proceeding to independent eligible Serway task. Never add scheduler, paid APIs, Codex, unreviewed GitHub merge, science signature or course publication."
+    },
+    {
+      "id": "BSA-20261207-433",
+      "class": "bsa400-readonly-prebroker-last-completed-checkpoint-claims-code-author-absent-even-after-native-bsa431-confirms-running-pid",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261207-431",
+        "BSA-20261207-432"
+      ],
+      "differenceFromLinkedIncident": "Actual Dell existing Task Scheduler BSA400 ran 23:27 and installed BSA431 launched PID18896, cleared exact old worker repair and dispatched a distinct source-bound task. Next automatic 23:31 run recognized PID18896 and prevented duplicate. But BSA400 last-completed.json persisted the earlier read-only run_once status BSA413_UNRESOLVED_CREATIVE_WORKER_ABSENT because main had only in-memory broker annotations; BSA431 last.json correctly recorded existing author, producing circular inconsistent recovery state across sessions.",
+      "handler": "scripts/bosla_bsa400_continuation_supervisor.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa400_continuation_supervisor.py",
+        "triggerMarker": "def _checkpoint_verified_native_author(",
+        "remedyMarker": "BSA433_NATIVE_AUTHOR_RUNNING_REPAIR_UNCERTAIN",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "result = _checkpoint_verified_native_author(result, dispatch)"
+          },
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "readOnlyScienceSweepStatus"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa433_native_author_status_checkpoint.py",
+          "kind": "python",
+          "marker": "test_native_scheduler_launch_is_durably_visible_to_next_cycle"
+        },
+        {
+          "path": "tests/test_bsa433_native_author_status_checkpoint.py",
+          "kind": "python",
+          "marker": "test_existing_author_is_not_described_as_newly_started"
+        },
+        {
+          "path": "tests/test_bsa433_native_author_status_checkpoint.py",
+          "kind": "python",
+          "marker": "test_changed_concurrent_scientific_checkpoint_cannot_be_overwritten"
+        },
+        {
+          "path": "tests/test_bsa433_native_author_status_checkpoint.py",
+          "kind": "python",
+          "marker": "test_model_cannot_forge_academic_admission_or_code_merge"
+        }
+      ],
+      "lastValidatedDate": "2026-12-07",
+      "nextAction": "After full Dell BSA4 regression, executable registry and latest exact-head hosted Windows push+PR CI, protected merge and clean Dell checkout refresh only during safe author window, verify actual next existing BSA400 scheduled run writes post-broker source-science-with-native-author statuses into BOTH durable BSA400 checkpoints, preserving BSA413 read-only science hold and original 106/429 signed highwater, with no fake 107, duplicate worker, paid API, Codex, new scheduled task or learner publication."
     }
   ]
 }
