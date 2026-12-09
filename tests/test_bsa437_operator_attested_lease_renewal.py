@@ -175,6 +175,6 @@ class OperatorVerifiedLeaseTests(TestCase):
         controller._write(self.lease, {
             **body, "integritySha256": controller._digest(body)})
         original = self.lease.read_bytes()
-        with self.assertRaises((controller.Hold, governor.GateStop)):
+        with self.assertRaises((controller.Hold, governor.GateStop, renewal.RenewalHold)):
             self.attempt()
         self.assertEqual(self.lease.read_bytes(), original)
