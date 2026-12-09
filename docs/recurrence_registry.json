@@ -19609,8 +19609,7 @@
       "rootCauseFamily": "integration-readiness",
       "relatedIncidentIds": [
         "BSA-20261207-431",
-        "BSA-20261206-413",
-        "BSA-20261208-436"
+        "BSA-20261206-413"
       ],
       "differenceFromLinkedIncident": "BSA400 intentionally allows read-only historical SHA-pinned verification after a 24-hour authenticated Google Drive master lease expires. BSA431 correctly forbids launching an untrusted model writer with that stale proof. The lease is only renewable from a distinct, actual authenticated connector observation, not from the scheduler timestamp or cached metadata. On 9 December the existing task logged BSA431_EXPIRED_CREATIVE_AUTHOR_DRIVE_LEASE while independently accepted original Serway science remained 106/429.",
       "handler": "scripts/bosla_bsa437_operator_attested_lease_renewal.py",
