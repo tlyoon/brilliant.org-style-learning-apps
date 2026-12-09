@@ -19601,6 +19601,59 @@
       ],
       "lastValidatedDate": "2026-12-08",
       "nextAction": "Pass full Dell BSA4 historical suite, executable recurrence contract, native reviewed manifest, exact-head Windows push+PR CI, protected main merge and clean owner Dell deployment without stopping the active BSA415 worker. Verify the native BSA415 normal loop writes read-only conversation-lifecycle-index and does not archive any existing unresolved, unreviewed or unverified chat. Only an independently authenticated final review and an exact one-tab active project conversation can trigger a single UIA Archive request; never auto-delete or invent independent reviewer evidence. Signed Serway remains 106/429."
+    },
+    {
+      "id": "BSA-20261209-437",
+      "class": "expired-authenticated-drive-master-lease-blocks-creative-broker",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-431",
+        "BSA-20261206-413",
+        "BSA-20261208-436"
+      ],
+      "differenceFromLinkedIncident": "BSA400 intentionally allows read-only historical SHA-pinned verification after a 24-hour authenticated Google Drive master lease expires. BSA431 correctly forbids launching an untrusted model writer with that stale proof. The lease is only renewable from a distinct, actual authenticated connector observation, not from the scheduler timestamp or cached metadata. On 9 December the existing task logged BSA431_EXPIRED_CREATIVE_AUTHOR_DRIVE_LEASE while independently accepted original Serway science remained 106/429.",
+      "handler": "scripts/bosla_bsa437_operator_attested_lease_renewal.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa437_operator_attested_lease_renewal.py",
+        "triggerMarker": "BSA431_EXPIRED_CREATIVE_AUTHOR_DRIVE_LEASE",
+        "remedyMarker": "BSA437_OPERATOR_ATTESTED_LEASE_RENEWED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa437_operator_attested_lease_renewal.py",
+            "marker": "def renew("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa437_operator_attested_lease_renewal.py",
+          "kind": "python",
+          "marker": "test_valid_fresh_source_bound_observation_replaces_expired_lease"
+        },
+        {
+          "path": "tests/test_bsa437_operator_attested_lease_renewal.py",
+          "kind": "python",
+          "marker": "test_stale_observation_does_not_become_new_fresh_lease"
+        },
+        {
+          "path": "tests/test_bsa437_operator_attested_lease_renewal.py",
+          "kind": "python",
+          "marker": "test_remote_sha_change_requires_reviewed_rotation"
+        },
+        {
+          "path": "tests/test_bsa437_operator_attested_lease_renewal.py",
+          "kind": "python",
+          "marker": "test_corrupt_preexisting_receipt_is_not_overwritten"
+        },
+        {
+          "path": "tests/test_bsa437_operator_attested_lease_renewal.py",
+          "kind": "python",
+          "marker": "test_source_byte_mismatch_holds_without_writing"
+        }
+      ],
+      "lastValidatedDate": "2026-12-09",
+      "nextAction": "This is only a proposed operator-mediated renewal handoff, NOT a credential-less automatic Drive renewal or a live Dell change. Obtain independent code review and exact-head Windows CI, protected main merge and clean owner Dell deployment. The session operator must first obtain a genuinely fresh authenticated Google Drive connector metadata read and supply its actual UTC observation within five minutes. The script does not authenticate Google, start a worker or sign science. After legitimate lease renewal re-check safe browser identity and BSA431 creative preconditions, never replay uncertain Sends. Scientific signed 106/429 unchanged."
     }
   ]
 }
