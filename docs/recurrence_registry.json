@@ -12783,7 +12783,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "Interactive 06 fell through to a missing proof producer after A40. Its frozen equal-energy prompt requires ranking signed momentum components, which the existing momentum-magnitude proof and the bounded V36 answer evidence do not establish.",
-      "relatedIncidentIds": ["BSA-20261128-318", "BSA-20261129-324", "BSA-20261129-325", "BSA-20261129-326"],
+      "relatedIncidentIds": [
+        "BSA-20261128-318",
+        "BSA-20261129-324",
+        "BSA-20261129-325",
+        "BSA-20261129-326"
+      ],
       "differenceFromLinkedIncident": "A41 derives the signed-square relation and evaluates two exact rational rankings that defeat ordering by magnitude. It binds the V20 trilingual prompt, item labels and explanation to the single original Serway source and matches the fifteenth V36 row using the regenerated canonical task ID. Owner admission follows A1-A38 and A40, with A39 isolated.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_signed_momentum_ranking_explanation_academic_admission.py",
@@ -12805,16 +12810,51 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_exact_signed_order_defeats_magnitude_order"},
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_exact_revised_candidate_locales_roles_and_order"},
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_source_digest_premises_and_extraction_rechecked"},
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_executor_rows_admit_after_interruption_and_reprove_across_heads"},
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_admit"},
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_failed_a41_preserves_independently_verified_a40"},
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v96_signed_momentum_ranking_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_fifteenth_partition"}
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_signed_order_defeats_magnitude_order"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_revised_candidate_locales_roles_and_order"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_source_digest_premises_and_extraction_rechecked"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_executor_rows_admit_after_interruption_and_reprove_across_heads"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_wrong_signed_row_cannot_admit"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_failed_a41_preserves_independently_verified_a40"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v96_signed_momentum_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fifteenth_partition"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head CI and the read-only owner test against original Serway and the fifteenth signed V36 partition. Normal continuation admits A41 after independently verified A1-A38 and A40 and reopens the origin and current heads. A39 stays isolated and all 90 full activity gates remain open."
     },
@@ -12824,7 +12864,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The normal continuation stopped after A41 because it had no producer for the complete Interactive 07 explanation. This task orders momentum magnitudes for the three declared masses at common positive kinetic energy.",
-      "relatedIncidentIds": ["BSA-20261128-318", "BSA-20261129-325", "BSA-20261129-326", "BSA-20261129-327"],
+      "relatedIncidentIds": [
+        "BSA-20261128-318",
+        "BSA-20261129-325",
+        "BSA-20261129-326",
+        "BSA-20261129-327"
+      ],
       "differenceFromLinkedIncident": "A42 eliminates speed to derive the opposing speed and momentum magnitude orders at the exact mass ratios. It requires the revised EN/MS/ZH surfaces, the original selected source and the canonical explanation row in the sixteenth signed V36 partition. Owner readback verifies the A41 chain and recomputes original and current V36 proofs.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_momentum_magnitude_ranking_explanation_academic_admission.py",
@@ -12850,19 +12895,66 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_exact_magnitude_order_is_reverse_of_speed_order"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_exact_v20_locales_and_answer_key"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_original_source_and_candidate_are_rechecked"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_production_partition_admits_after_interruption_and_reproves_across_heads"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_admit"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_duplicate_task_in_verified_predecessor_cannot_admit"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_a42_readback_requires_signed_frontier"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_bad_a42_preserves_independently_verified_a41"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v97_momentum_magnitude_ranking_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_sixteenth_partition"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_magnitude_order_is_reverse_of_speed_order"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_v20_locales_and_answer_key"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_original_source_and_candidate_are_rechecked"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_production_partition_admits_after_interruption_and_reproves_across_heads"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_wrong_signed_row_cannot_admit"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_duplicate_task_in_verified_predecessor_cannot_admit"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_a42_readback_requires_signed_frontier"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_bad_a42_preserves_independently_verified_a41"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v97_momentum_magnitude_ranking_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_sixteenth_partition"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original-source test on Yoga6. Normal continuation admits A42 after verified A1-A38, A40 and A41, then reopens the proof across Git heads before reporting progress. The next separate task is the Interactive 08 conservation explanation. A39 stays isolated and all 90 full activity gates stay open."
     },
@@ -12872,7 +12964,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The A42 continuation identifies Interactive 08 as the next explanation task. Its four selection statements distinguish equal and opposite contact forces, a conserved system total, and the instantaneous momentum rate of each puck.",
-      "relatedIncidentIds": ["BSA-20261128-319", "BSA-20261129-324", "BSA-20261129-325", "BSA-20261129-328"],
+      "relatedIncidentIds": [
+        "BSA-20261128-319",
+        "BSA-20261129-324",
+        "BSA-20261129-325",
+        "BSA-20261129-328"
+      ],
       "differenceFromLinkedIncident": "A43 binds the V20 trilingual selection exercise and original Serway Pitfall Prevention 9.1 reference. Variable-force rational models derive instantaneous and average rates and falsify conservation of either puck's momentum. Owner admission verifies the canonical explanation task from the seventeenth signed V36 partition after A42.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_conservation_selection_explanation_academic_admission.py",
@@ -12898,19 +12995,66 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_exact_variable_force_changes_pucks_but_preserves_nonzero_total"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_full_locales_and_choices_reject_mutations_even_with_updated_package_pin"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_source_identity_premises_and_named_note_fail_closed"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_production_v36_row_survives_interruption_and_reproves_both_heads"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_create_receipt"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_duplicate_task_cannot_create_receipt"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a43_readback"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_bad_a43_preserves_independently_verified_a42"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v98_conservation_selection_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_seventeenth_partition"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_variable_force_changes_pucks_but_preserves_nonzero_total"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_full_locales_and_choices_reject_mutations_even_with_updated_package_pin"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_and_named_note_fail_closed"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_production_v36_row_survives_interruption_and_reproves_both_heads"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_wrong_signed_row_cannot_create_receipt"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_duplicate_task_cannot_create_receipt"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a43_readback"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_bad_a43_preserves_independently_verified_a42"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v98_conservation_selection_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_seventeenth_partition"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original-source test on Yoga6. Normal continuation admits A43 after verified A1-A38 and A40-A42, then independently reopens the original and current code-head proofs. A39 remains isolated and all 90 full activity gates stay open."
     },
@@ -12920,7 +13064,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The normal controller reached the missing Interactive 09 explanation producer after A43. The matching exercise requires a joint proof of the momentum rate, vector reversal, and distinct kinetic-energy conversions.",
-      "relatedIncidentIds": ["BSA-20261129-320", "BSA-20261129-325", "BSA-20261129-326", "BSA-20261129-329"],
+      "relatedIncidentIds": [
+        "BSA-20261129-320",
+        "BSA-20261129-325",
+        "BSA-20261129-326",
+        "BSA-20261129-329"
+      ],
       "differenceFromLinkedIncident": "A44 evaluates spring compression and inelastic sticking for two exact closed-pair models, including one with nonzero total momentum. It uses the exact V20 trilingual matching surfaces and the canonical explanation row from the eighteenth signed V36 partition. The owner reopens A43 and the origin and current V36 evidence before counting A44.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_mechanics_models_explanation_academic_admission.py",
@@ -12946,19 +13095,66 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_exact_force_rate_momentum_reversal_and_two_energy_conversions"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_trilingual_surfaces_and_placements_fail_even_with_recomputed_package_pin"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_changes_fail_closed"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_production_v36_row_recovers_interruption_and_reproves_across_heads"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_wrong_signed_row_cannot_create_receipt"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_missing_predecessor_digest_and_duplicate_task_fail_before_writing"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a44_readback"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_bad_a44_preserves_independently_verified_a43"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v99_mechanics_models_explanation.py", "kind": "python", "marker": "test_original_serway_and_signed_eighteenth_partition"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_exact_force_rate_momentum_reversal_and_two_energy_conversions"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_trilingual_surfaces_and_placements_fail_even_with_recomputed_package_pin"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_changes_fail_closed"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_production_v36_row_recovers_interruption_and_reproves_across_heads"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_wrong_signed_row_cannot_create_receipt"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_missing_predecessor_digest_and_duplicate_task_fail_before_writing"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a44_readback"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_bad_a44_preserves_independently_verified_a43"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v99_mechanics_models_explanation.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_eighteenth_partition"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only owner reproof against the original Serway PDF and eighteenth signed V36 partition. Normal continuation admits A44 after verified A1-A38 and A40-A43, then independently reopens the original and current code-head proofs. A39 remains isolated and all 90 full activity gates stay open."
     },
@@ -12968,7 +13164,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The normal controller reached the first trilingual task after the A44 mechanism. The Malay MCQ01 prompt can describe similar drones without establishing equal mass. The correct answer label has a separate canonical equivalence task with unambiguous clauses.",
-      "relatedIncidentIds": ["BSA-20261127-292", "BSA-20261128-312", "BSA-20261129-325", "BSA-20261129-330"],
+      "relatedIncidentIds": [
+        "BSA-20261127-292",
+        "BSA-20261128-312",
+        "BSA-20261129-325",
+        "BSA-20261129-330"
+      ],
       "differenceFromLinkedIncident": "A45 parses the entire correct-answer label separately in English, Malay and Chinese. It compares all five semantic roles to the source momentum law, with exact opposite-velocity cases and controls that vary only mass or direction. It binds the label task in the first signed partition after independent A44 readback.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_vector_option_meaning_academic_admission.py",
@@ -12994,18 +13195,61 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_full_option_semantics_and_independent_vector_controls"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_pin"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_required_source_premises_and_mutation_during_extraction"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_production_v36_row_survives_interruption_and_reproves_both_heads"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_signed_wrong_row_cannot_create_receipt"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_predecessor_digest_and_resealed_meaning_are_independently_checked"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_owner_cli_rejects_unverified_result_and_progress_preserves_a44"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v100_vector_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_first_partition_reprove_correct_option"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_full_option_semantics_and_independent_vector_controls"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_pin"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_required_source_premises_and_mutation_during_extraction"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_row_survives_interruption_and_reproves_both_heads"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_wrong_row_cannot_create_receipt"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_digest_and_resealed_meaning_are_independently_checked"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_rejects_unverified_result_and_progress_preserves_a44"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v100_vector_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_first_partition_reprove_correct_option"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the opt-in original Serway and first signed V36 partition reproof on Yoga6. The normal controller admits A45 only after independent A44 readback. Keep MCQ01 prompt equivalence, A39 and all 90 activity gates open."
     },
@@ -13015,7 +13259,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "After A45 the controller pointed to the MCQ01 explanation. Its Malay similarity premise allows unequal masses, and equal opposite speeds then leave nonzero total momentum. MCQ02 has a separate complete explanation equivalence task pending owner proof.",
-      "relatedIncidentIds": ["BSA-20261127-293", "BSA-20261128-312", "BSA-20261129-325", "BSA-20261129-331"],
+      "relatedIncidentIds": [
+        "BSA-20261127-293",
+        "BSA-20261128-312",
+        "BSA-20261129-325",
+        "BSA-20261129-331"
+      ],
       "differenceFromLinkedIncident": "A46 parses the complete dimensional explanation in all three locales, derives the mass and velocity exponent sum and verifies vector direction and magnitude with rational controls. It uses the explanation equivalence row in the second signed V36 partition, which differs from the scientific task for the same text, and requires independently reverified A45.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_si_explanation_meaning_academic_admission.py",
@@ -13041,20 +13290,71 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_complete_explanation_matches_exact_si_and_vector_derivation"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_wrong_meanings_and_extra_clauses_fail_even_with_recomputed_candidate_pin"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_mcq01_malay_explanation_allows_noncancelling_momenta"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_production_v36_rows_restart_and_reproof_on_both_heads"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_signed_science_row_cannot_substitute_for_explanation_translation"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_resealed_current_wrong_translation_digest_preserves_prior_frontier"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_locale_meaning_are_independently_checked"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a46_readback"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v101_si_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_second_partition_reprove_si_explanation"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_explanation_matches_exact_si_and_vector_derivation"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_wrong_meanings_and_extra_clauses_fail_even_with_recomputed_candidate_pin"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_mcq01_malay_explanation_allows_noncancelling_momenta"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_rows_restart_and_reproof_on_both_heads"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_science_row_cannot_substitute_for_explanation_translation"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_current_wrong_translation_digest_preserves_prior_frontier"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_locale_meaning_are_independently_checked"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a46_readback"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v101_si_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_second_partition_reprove_si_explanation"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only reproof against the original Serway source and second signed V36 partition. The normal controller can admit A46 after independent A45 readback, then independently recheck both code heads. MCQ02 correct-answer equivalence is the next development task. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     },
@@ -13064,7 +13364,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The normal controller identified MCQ02 correct-answer equivalence as the next unimplemented source-bound task. A46 verifies the explanation surface, while the distinct correct-answer label still requires a proof producer and signed owner readback.",
-      "relatedIncidentIds": ["BSA-20261127-294", "BSA-20261129-325", "BSA-20261129-331", "BSA-20261129-332"],
+      "relatedIncidentIds": [
+        "BSA-20261127-294",
+        "BSA-20261129-325",
+        "BSA-20261129-331",
+        "BSA-20261129-332"
+      ],
       "differenceFromLinkedIncident": "A47 checks the complete opt-a clauses in each locale against independently derived SI exponents and exact vector controls for a moving particle. It rederives the option task ID from the V20 candidate and matches it to the production second V36 partition, which omits surfacePath. Verified A46 is required before admission.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_si_option_meaning_academic_admission.py",
@@ -13090,20 +13395,71 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_full_option_meaning_derives_units_dimensions_and_vector_properties"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_moving_particle_scope_and_correct_option_identity_are_bound"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a46"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_vector_claim_are_rechecked"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a47_readback"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v102_si_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_second_partition_reprove_si_option"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_full_option_meaning_derives_units_dimensions_and_vector_properties"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_moving_particle_scope_and_correct_option_identity_are_bound"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_writes"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_alias_cannot_create_option_receipt"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_duplicate_current_row_preserves_a46"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_vector_claim_are_rechecked"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a47_readback"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v102_si_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_second_partition_reprove_si_option"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the second signed V36 partition. The normal controller admits A47 after independently reverified A46 and checks both code heads. The MCQ02 prompt equivalence task follows verified A47. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     },
@@ -13113,7 +13469,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The controller stopped at MCQ02 prompt equivalence after A47. The prompt has its own pending second-partition V36 task and needs a proof of the full question in each locale.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-332", "BSA-20261129-333"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261129-332",
+        "BSA-20261129-333"
+      ],
       "differenceFromLinkedIncident": "A48 verifies the moving-particle scope, the request to select the correct ledger entry and the three properties asked for in each locale. It derives the unit, dimensions and vector behavior from the original Serway momentum law, matches the signed prompt task and requires independently reverified A47.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_si_prompt_meaning_academic_admission.py",
@@ -13139,20 +13500,71 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_full_prompt_equivalence_is_supported_by_exact_si_vector_controls"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_activity_identity_and_all_prompt_locales_are_required"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_signed_option_alias_cannot_create_prompt_receipt"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a47"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_question_claim_are_rechecked"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a48_readback"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v103_si_prompt_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_second_partition_reprove_si_prompt"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_full_prompt_equivalence_is_supported_by_exact_si_vector_controls"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_activity_identity_and_all_prompt_locales_are_required"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_writes"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_option_alias_cannot_create_prompt_receipt"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_duplicate_current_row_preserves_a47"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_question_claim_are_rechecked"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a48_readback"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v103_si_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_second_partition_reprove_si_prompt"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the second signed V36 partition. Normal continuation admits A48 after independently reverified A47 and reopens both code heads. MCQ03 explanation equivalence follows verified A48. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     },
@@ -13162,7 +13574,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The bounded owner repair supplied a local implementation failure classification without a specific error marker. The normal controller had no producer for the separate MCQ03 explanation equivalence task after A48. The Chinese clause explicitly states an increase while English and Malay state steady change in the direction of motion.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-332", "BSA-20261129-334"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261129-332",
+        "BSA-20261129-334"
+      ],
       "differenceFromLinkedIncident": "A49 checks the complete EN/MS/ZH explanation and uses exact vector models to derive a steady positive magnitude rate under constant aligned force. Opposing, perpendicular, variable and zero force controls preserve that scope. A49 binds the canonical equivalence row in the third signed V36 partition and independently reverified A48.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_newton_explanation_meaning_academic_admission.py",
@@ -13188,20 +13605,71 @@
         ]
       },
       "regressions": [
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_complete_explanation_equivalence_uses_conditional_momentum_increase"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_activity_identity_prompt_context_and_all_explanation_locales_are_required"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_signed_science_alias_cannot_create_explanation_meaning_receipt"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a48"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_conditional_claim_are_rechecked"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a49_readback"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v104_newton_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_third_partition_reprove_newton_explanation_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_explanation_equivalence_uses_conditional_momentum_increase"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_activity_identity_prompt_context_and_all_explanation_locales_are_required"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_writes"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_science_alias_cannot_create_explanation_meaning_receipt"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_duplicate_current_row_preserves_a48"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_conditional_claim_are_rechecked"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a49_readback"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v104_newton_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_third_partition_reprove_newton_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the third signed V36 partition. Normal continuation admits A49 after independently reverified A48 and reopens both code heads. MCQ03 correct-answer equivalence follows verified A49. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     },
@@ -13211,34 +13679,102 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The owner reported a local implementation defect without a specific error marker. The controller identifies MCQ03 correct-answer equivalence as the next missing producer. Its label is a distinct signed V36 task from the MCQ03 explanation.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-333", "BSA-20261129-335"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261129-333",
+        "BSA-20261129-335"
+      ],
       "differenceFromLinkedIncident": "A50 checks both complete clauses of opt-a in English, Malay and Chinese. It derives continuous momentum magnitude increase under constant aligned force and uses a changing-force control to distinguish the instantaneous derivative from the interval average. The third signed V36 partition must contain the canonical option-label row and owner admission requires independently reverified A49.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_newton_option_meaning_academic_admission.py",
         "triggerMarker": "BSA336_V36_NEWTON_OPTION_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_newton_option_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_newton_option_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_newton_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_newton_option_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_complete_label_meaning_follows_instantaneous_rate_and_continuous_growth"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_prompt_scope_correct_key_and_all_label_locales_are_required"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a49"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_meaning_are_rechecked"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a50_readback"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v105_newton_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_third_partition_reprove_newton_option_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_label_meaning_follows_instantaneous_rate_and_continuous_growth"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_prompt_scope_correct_key_and_all_label_locales_are_required"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_writes"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_alias_cannot_create_option_receipt"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_duplicate_current_row_preserves_a49"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_meaning_are_rechecked"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a50_readback"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v105_newton_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_third_partition_reprove_newton_option_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only A50 original Serway reproof of the third signed V36 partition. Normal continuation admits A50 after independent A49 readback and reopens both code heads. MCQ03 prompt equivalence follows verified A50. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     },
@@ -13248,34 +13784,102 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The owner reported a local implementation failure without a specific error marker. Normal continuation names the MCQ03 question after A50, but has no producer to establish that all three complete prompts ask about the same instantaneous law under the same force conditions.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-334", "BSA-20261129-336"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261129-334",
+        "BSA-20261129-336"
+      ],
       "differenceFromLinkedIncident": "A51 parses the complete force scenario and question in English, Malay and Chinese. Two exact source-law vector models derive the steady increase under constant nonzero aligned force. Zero, opposing, perpendicular and varying forces falsify broader interpretations. A51 binds the canonical prompt row in the third signed V36 partition and independently reverified A50.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_newton_prompt_meaning_academic_admission.py",
         "triggerMarker": "BSA337_V36_NEWTON_PROMPT_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_newton_prompt_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_newton_prompt_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_newton_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_newton_prompt_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_complete_prompt_meaning_and_exact_newton_scope"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_complete_question_and_third_activity_required"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_signed_option_alias_cannot_create_prompt_receipt"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a50"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_meaning_are_rechecked"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a51_readback"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v106_newton_prompt_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_third_partition_reprove_newton_prompt_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_prompt_meaning_and_exact_newton_scope"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_question_and_third_activity_required"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_writes"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_option_alias_cannot_create_prompt_receipt"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_duplicate_current_row_preserves_a50"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_meaning_are_rechecked"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a51_readback"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v106_newton_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_third_partition_reprove_newton_prompt_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-29",
       "nextAction": "Run exact-head hosted CI and the read-only A51 original Serway reproof of the third signed V36 partition. Normal continuation admits A51 after independent A50 readback and verifies both code heads. MCQ04 explanation equivalence follows verified A51. The MCQ01 prompt and explanation equivalence tasks, A39 and all 90 full activity gates stay open."
     },
@@ -13285,34 +13889,102 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The owner reported a local implementation defect without an exact marker. The normal controller identifies MCQ04 explanation equivalence as the missing producer after A51. A31 covers the separate scientific explanation obligation and cannot satisfy the canonical trilingual row.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261128-298", "BSA-20261129-325", "BSA-20261129-337"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261128-298",
+        "BSA-20261129-325",
+        "BSA-20261129-337"
+      ],
       "differenceFromLinkedIncident": "A52 checks all three complete explanations for possible vector cancellation during motion and positive additive scalar energy. Two exact oblique opposite-velocity cases and unequal-mass and stationary controls distinguish the scope of the claims. The canonical fourth signed V36 row and independently reverified A51 bind admission.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_glider_explanation_meaning_academic_admission.py",
         "triggerMarker": "BSA338_V36_GLIDER_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_glider_explanation_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_glider_explanation_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_glider_explanation_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_glider_explanation_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_glider_explanation_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_glider_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_glider_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_glider_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_glider_explanation_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_complete_explanation_meaning_and_exact_glider_controls"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_activity_identity_and_all_explanation_locales_are_required"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_signed_science_alias_cannot_create_explanation_receipt"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a51"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_meaning_are_rechecked"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a52_readback"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v107_glider_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fourth_partition_reprove_glider_explanation_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_explanation_meaning_and_exact_glider_controls"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_activity_identity_and_all_explanation_locales_are_required"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_identity_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_writes"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_science_alias_cannot_create_explanation_receipt"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_duplicate_current_row_preserves_a51"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_meaning_are_rechecked"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a52_readback"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v107_glider_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fourth_partition_reprove_glider_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fourth signed V36 partition. The normal controller admits A52 after independent A51 readback and verifies both code heads. MCQ04 correct-answer equivalence follows verified A52. The isolated tasks and all 90 full activity gates stay open."
     },
@@ -13322,34 +13994,102 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The tracked continuation stops after A52 at MCQ04 correct-answer equivalence. The owner supplied a local implementation failure classification without an exact error marker. The Malay prompt permits similar gliders without explicitly establishing equal mass.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-331", "BSA-20261130-338"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261129-331",
+        "BSA-20261130-338"
+      ],
       "differenceFromLinkedIncident": "A53 checks the separate complete English, Malay and Chinese label of opt-a. Two exact opposed-motion models derive zero system momentum and positive total kinetic energy under equal mass and opposite velocities. Unequal mass, unequal speed, same direction and rest test the scope. Admission binds the canonical option row in the fourth signed V36 partition and independently verified A52. MCQ04 prompt equivalence stays open.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_glider_option_meaning_academic_admission.py",
         "triggerMarker": "BSA339_V36_GLIDER_OPTION_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_glider_option_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_glider_option_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_glider_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_glider_option_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_label_equivalence_and_exact_momentum_energy_controls"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_correct_option_prompt_identity_and_all_locales_are_required"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_source_binding_premises_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_writes"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_resealed_duplicate_current_row_preserves_a52"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a53_readback"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v108_glider_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fourth_partition_reprove_glider_option_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_label_equivalence_and_exact_momentum_energy_controls"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_correct_option_prompt_identity_and_all_locales_are_required"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_source_binding_premises_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_writes"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_alias_cannot_create_option_receipt"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_resealed_duplicate_current_row_preserves_a52"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_claim_are_rechecked"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a53_readback"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v108_glider_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fourth_partition_reprove_glider_option_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fourth signed V36 partition. The normal controller admits A53 after independent A52 readback and verifies both code heads. MCQ05 explanation equivalence follows verified A53. The isolated tasks and all 90 full activity gates stay open."
     },
@@ -13359,35 +14099,107 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The tracked continuation after A53 calls for MCQ05 explanation equivalence. The owner reported a local implementation defect without an exact error marker. A32 already covers a different science task on the same explanation surface.",
-      "relatedIncidentIds": ["BSA-20261129-325", "BSA-20261129-326", "BSA-20261129-329", "BSA-20261130-339"],
+      "relatedIncidentIds": [
+        "BSA-20261129-325",
+        "BSA-20261129-326",
+        "BSA-20261129-329",
+        "BSA-20261130-339"
+      ],
       "differenceFromLinkedIncident": "A54 parses the complete English, Malay and Chinese explanations for the third-law cause, individual acceleration and momentum exchange, the cited misconception and whole-system conservation. Exact vector models test internal force cancellation and the scope of the conclusion. Admission selects the distinct equivalence task from the fifth signed V36 partition and requires independently verified A53.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_third_law_explanation_meaning_academic_admission.py",
         "triggerMarker": "BSA340_V36_THIRD_LAW_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_third_law_explanation_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_third_law_explanation_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_third_law_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_third_law_explanation_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_complete_locale_equivalence_and_exact_pair_physics"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_nonopposing_impulse_cannot_support_the_explanation"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_changed_law_causal_relation_and_scope_fail_even_with_recomputed_digest"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_incomplete_locales_wrong_citation_and_legacy_malay_wording_are_rejected"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_source_premises_pitfall_and_both_pins_fail_closed"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_same_surface_a32_science_alias_cannot_create_a54_receipt"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_duplicate_current_row_isolates_a54_and_preserves_a53"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a54_readback"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v109_third_law_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_explanation_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_locale_equivalence_and_exact_pair_physics"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_nonopposing_impulse_cannot_support_the_explanation"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_changed_law_causal_relation_and_scope_fail_even_with_recomputed_digest"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_incomplete_locales_wrong_citation_and_legacy_malay_wording_are_rejected"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_source_premises_pitfall_and_both_pins_fail_closed"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_same_surface_a32_science_alias_cannot_create_a54_receipt"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_duplicate_current_row_isolates_a54_and_preserves_a53"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_claim_are_rechecked"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a54_readback"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v109_third_law_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 partition. The normal controller admits A54 after independent A53 readback and rederives the proof at the origin and current heads. MCQ05 correct-answer equivalence follows verified A54. All 90 full activity gates stay open."
     },
@@ -13397,35 +14209,107 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The tracked continuation stops at MCQ05 correct-answer equivalence after A54. The owner reported a local implementation defect without a specific error marker. The fifth partition has separate tasks for the correct label, the explanation and the three signed distractor science proofs.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261130-339", "BSA-20261130-340"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261130-339",
+        "BSA-20261130-340"
+      ],
       "differenceFromLinkedIncident": "A55 parses the complete EN/MS/ZH correct label and proves why the two instantaneous vector momentum rates sum to zero. An exact parallel-force control has equal magnitudes and a nonzero sum. Admission resolves the option through its canonical fifth-partition task ID after independently verified A54.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_third_law_option_meaning_academic_admission.py",
         "triggerMarker": "BSA341_V36_THIRD_LAW_OPTION_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_third_law_option_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_third_law_option_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_third_law_option_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_third_law_option_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_complete_labels_and_exact_vector_rate_cancellation"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_force_sign_or_symbolic_coefficient_regression_is_rejected"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_wrong_key_or_incomplete_label_fails"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_source_pin_premises_unique_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_signed_explanation_alias_cannot_create_option_receipt"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_duplicate_current_row_isolates_a55_and_preserves_a54"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a55_readback"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v110_third_law_option_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_option_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_labels_and_exact_vector_rate_cancellation"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_force_sign_or_symbolic_coefficient_regression_is_rejected"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_wrong_key_or_incomplete_label_fails"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_source_pin_premises_unique_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_explanation_alias_cannot_create_option_receipt"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_duplicate_current_row_isolates_a55_and_preserves_a54"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_claim_are_rechecked"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a55_readback"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v110_third_law_option_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_option_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 option row. The normal owner controller admits A55 after independently verified A54 and rederives the proof at the origin and current heads. MCQ05 prompt equivalence follows verified A55. All 90 full activity gates stay open."
     },
@@ -13435,36 +14319,112 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The owner reported a local implementation defect without an exact error marker. The tracked continuation stops at MCQ05 prompt equivalence after A55. The prompt is a separate task from the correct option and explanation in the fifth signed V36 partition.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261129-337", "BSA-20261130-341"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261129-337",
+        "BSA-20261130-341"
+      ],
       "differenceFromLinkedIncident": "A56 checks the complete question across EN/MS/ZH, including the absence of external forces and the change in each particle's momentum. The proof derives why total linear momentum stays fixed, with exact controls for zero interaction, balanced nonzero external forces and a nonzero external impulse. Its admission resolves the canonical prompt task after independently verified A55.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_third_law_prompt_meaning_academic_admission.py",
         "triggerMarker": "BSA342_V36_THIRD_LAW_PROMPT_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_third_law_prompt_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_third_law_prompt_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_third_law_prompt_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_third_law_prompt_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_complete_questions_and_exact_momentum_controls"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_force_sign_and_control_regressions_fail"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_digest"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_missing_and_truncated_locale_and_wrong_activity_fail"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_source_pin_premises_unique_anchor_and_mid_read_mutation"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_signed_option_alias_cannot_create_prompt_receipt"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_duplicate_current_row_isolates_a56_and_preserves_a55"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_signed_same_surface_science_cannot_create_prompt_receipt"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_claim_are_rechecked"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a56_readback"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_active_registry_entry_has_executable_dispatch"},
-        {"path": "tests/test_v111_third_law_prompt_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_prompt_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_questions_and_exact_momentum_controls"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_force_sign_and_control_regressions_fail"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_semantic_mutations_fail_even_with_recomputed_candidate_digest"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_missing_and_truncated_locale_and_wrong_activity_fail"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_source_pin_premises_unique_anchor_and_mid_read_mutation"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_production_v36_restart_reproves_both_heads_without_rewriting"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_option_alias_cannot_create_prompt_receipt"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_duplicate_current_row_isolates_a56_and_preserves_a55"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_signed_same_surface_science_cannot_create_prompt_receipt"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_claim_are_rechecked"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a56_readback"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_active_registry_entry_has_executable_dispatch"
+        },
+        {
+          "path": "tests/test_v111_third_law_prompt_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_fifth_partition_reprove_third_law_prompt_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the fifth signed V36 prompt row. The normal owner controller admits A56 after independently verified A55 and rederives the proof at the origin and current heads. MCQ06 explanation equivalence follows verified A56. All 90 full activity gates stay open."
     },
@@ -13474,35 +14434,107 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The owner reported a local implementation defect without an exact error marker. The tracked continuation ends at A56, leaving the MCQ06 explanation equivalence task without a producer or admission. Its surface is shared with the distinct A33 scientific meaning task.",
-      "relatedIncidentIds": ["BSA-20261129-325", "BSA-20261128-317", "BSA-20261130-340", "BSA-20261130-342"],
+      "relatedIncidentIds": [
+        "BSA-20261129-325",
+        "BSA-20261128-317",
+        "BSA-20261130-340",
+        "BSA-20261130-342"
+      ],
       "differenceFromLinkedIncident": "A57 interprets the complete EN/MS/ZH explanation. Exact equal-speed models show how mass orders momentum magnitudes, how heading changes momentum, and how kinetic energy stays fixed on rotation or reversal. A57 binds the cited Serway example and the distinct equivalence row in signed V36 partition six after independently verified A56.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_equal_speed_explanation_meaning_academic_admission.py",
         "triggerMarker": "BSA343_V36_EQUAL_SPEED_EXPLANATION_MEANING_TASK_NOT_REPROVEN",
         "remedyMarker": "proof = independently_prove_equal_speed_explanation_meaning(source_pdf=source, candidate_path=candidate)",
         "normalEntryPoints": [
-          {"path": "app_generator/runtime/v3_autonomous_academic_advancement.py", "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"},
-          {"path": "scripts/auto_advance_bosla_academic_frontier.py", "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"},
-          {"path": "scripts/show_bosla_long_horizon.py", "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"},
-          {"path": "app_generator/runtime/v3_incremental_signed_science_progress.py", "marker": "app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission"}
+          {
+            "path": "app_generator/runtime/v3_autonomous_academic_advancement.py",
+            "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/auto_advance_bosla_academic_frontier.py",
+            "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "scripts/show_bosla_long_horizon.py",
+            "marker": "from app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission import"
+          },
+          {
+            "path": "app_generator/runtime/v3_incremental_signed_science_progress.py",
+            "marker": "app_generator.runtime.v3_equal_speed_explanation_meaning_academic_admission"
+          }
         ]
       },
       "regressions": [
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_complete_explanations_agree_with_exact_vector_and_scalar_models"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_scalar_or_direction_regression_cannot_produce_proof"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_locale_meaning_drift_fails_even_with_a_recomputed_candidate_pin"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_incomplete_or_extended_explanation_fails"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_exact_source_premises_anchor_and_cited_example_are_required"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_real_v36_row_shape_admits_then_read_only_restart_reproves_both_heads"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_same_surface_science_row_cannot_be_admitted_as_equivalence"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_failed_current_head_isolates_a57_and_preserves_a56_progress"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_predecessor_and_resealed_model_digest_are_rechecked"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_owner_cli_requires_independent_a57_readback"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_recurrence_contract_covers_normal_dispatch"},
-        {"path": "tests/test_v112_equal_speed_explanation_meaning.py", "kind": "python", "marker": "test_original_serway_and_signed_sixth_partition_reprove_equal_speed_explanation_meaning"},
-        {"path": "tests/test_v50_bosla_autonomous_academic_advance.py", "kind": "python", "marker": "test_idempotent_restart_does_not_reissue_old_proofs"}
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_complete_explanations_agree_with_exact_vector_and_scalar_models"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_scalar_or_direction_regression_cannot_produce_proof"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_locale_meaning_drift_fails_even_with_a_recomputed_candidate_pin"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_incomplete_or_extended_explanation_fails"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_exact_source_premises_anchor_and_cited_example_are_required"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_real_v36_row_shape_admits_then_read_only_restart_reproves_both_heads"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_same_surface_science_row_cannot_be_admitted_as_equivalence"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_failed_current_head_isolates_a57_and_preserves_a56_progress"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_predecessor_and_resealed_model_digest_are_rechecked"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_owner_cli_requires_independent_a57_readback"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_recurrence_contract_covers_normal_dispatch"
+        },
+        {
+          "path": "tests/test_v112_equal_speed_explanation_meaning.py",
+          "kind": "python",
+          "marker": "test_original_serway_and_signed_sixth_partition_reprove_equal_speed_explanation_meaning"
+        },
+        {
+          "path": "tests/test_v50_bosla_autonomous_academic_advance.py",
+          "kind": "python",
+          "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
+        }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Run exact-head hosted CI and the read-only original Serway reproof of the sixth signed V36 explanation equivalence row. Normal owner admission requires independently verified A56 and reproof at the origin and current heads. MCQ06 correct-answer equivalence follows verified A57. All 90 full activity gates stay open."
     },
@@ -14464,7 +15496,12 @@
       "status": "active",
       "rootCauseFamily": "academic-evidence",
       "noveltyExplanation": "The owner classified the failure as a local implementation defect. The tracked continuation ends at the MCQ09 correct-answer handler and has no executable proof for the separate prompt equivalence row.",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261130-350", "BSA-20261130-352"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261130-350",
+        "BSA-20261130-352"
+      ],
       "differenceFromLinkedIncident": "A67 interprets the complete prompt in three languages. The exact spring trajectory separates the approach, maximum deflection and rebound. A moving finite receiver tests the explicit stop premise. A67 binds the canonical prompt ID and A66 binds the correct-option ID.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_spring_buffer_prompt_meaning_academic_admission.py",
@@ -14546,7 +15583,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Require exact hosted CI, read-only original Serway reproof in V36 partition nine and independent A66 readback before authentic owner A67 admission. Reprove A67 at the receipt's origin and current heads. Interactive 01 classification prompt equivalence follows verified A67. All 90 full activity gates stay open."
     },
@@ -14555,7 +15595,11 @@
       "class": "interactive01_scalar_vector_prompt_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-325", "BSA-20261130-353"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-325",
+        "BSA-20261130-353"
+      ],
       "differenceFromLinkedIncident": "The progression after the MCQ09 prompt needs a proof for the first interactive instruction. A68 checks classification of every quantity by magnitude and spatial direction. Rotation, reversal, speed scaling and rest distinguish the vectors from mass and kinetic energy. The canonical prompt equivalence row shares its surface digest with a separate scientific-meaning row.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_classification_prompt_meaning_academic_admission.py",
@@ -14642,7 +15686,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Require exact hosted CI, read-only original Serway reproof in V36 partition ten and independent A67 readback before owner admission. Reprove A68 at the receipt's origin and current heads. Interactive 01 answer-logic equivalence follows verified A68. The explanation's equal-mass omission keeps that task open, and all 90 full activity gates stay open."
     },
@@ -14833,7 +15880,10 @@
           "marker": "test_original_serway_rechecks_signed_429_task_roster_and_rejects_mutated_partition"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "Require hosted CI on the exact committed head and run the ordinary owner V1 through V36 continuation. Reopen the private original Serway PDF, rederive all signed V36 rows and independently read back subsequent academic admission. All 90 full activity gates stay open."
     },
@@ -14842,7 +15892,11 @@
       "class": "interactive02_dimension_match_prompt_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261129-321", "BSA-20261129-325", "BSA-20261130-356"],
+      "relatedIncidentIds": [
+        "BSA-20261129-321",
+        "BSA-20261129-325",
+        "BSA-20261130-356"
+      ],
       "differenceFromLinkedIncident": "A70 checks the complete Interactive 02 prompts and the three matches for physical definition and base SI dimensions. The A37 explanation and the scientific task for the prompt have different canonical IDs. A70 uses the same production row schema as A69 in a different signed V36 partition.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_dimension_match_prompt_meaning_academic_admission.py",
@@ -14909,7 +15963,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, reprove the original Serway source and canonical prompt row in signed V36 partition eleven. Normal continuation requires independent A69 readback before admitting A70 and independently rechecks the origin and current heads. Interactive 02 answer-logic equivalence is the next development task. All 90 full activity gates stay open."
     },
@@ -14918,7 +15975,11 @@
       "class": "interactive02_dimension_match_answer_logic_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261128-312", "BSA-20261130-356", "BSA-20261130-359"],
+      "relatedIncidentIds": [
+        "BSA-20261128-312",
+        "BSA-20261130-356",
+        "BSA-20261130-359"
+      ],
       "differenceFromLinkedIncident": "A71 interprets the full answer logic and tests instantaneous position and momentum rates. It requires its own canonical equivalence row in signed V36 partition eleven and independent A70 readback. The scientific row on the same surface shares its digest but has a distinct canonical ID.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_dimension_match_answer_logic_meaning_academic_admission.py",
@@ -14990,7 +16051,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, reprove the original Serway source and the canonical answer-logic equivalence row in signed V36 partition eleven. Independently reopen A70 and admit A71 through the normal owner controller. Read back A71 at the origin and current heads. Interactive 02 explanation equivalence is the next task to evaluate. All 90 full activity gates stay open."
     },
@@ -14999,7 +16063,11 @@
       "class": "interactive02_dimension_match_explanation_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261128-312", "BSA-20261129-325", "BSA-20261130-360"],
+      "relatedIncidentIds": [
+        "BSA-20261128-312",
+        "BSA-20261129-325",
+        "BSA-20261130-360"
+      ],
       "differenceFromLinkedIncident": "A71 checks the answer logic. A72 interprets the explanation on a separate surface and tests why the momentum quotient has force dimensions even when the instantaneous net force is zero. Admission matches the distinct canonical explanation equivalence row in partition eleven and binds independently reverified A71.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_dimension_match_explanation_meaning_academic_admission.py",
@@ -15076,7 +16144,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, reprove the original Serway source and the canonical explanation equivalence row in signed V36 partition eleven. The normal owner controller independently reopens A71, admits A72 and reads back the origin and current heads. All 90 full activity gates stay open."
     },
@@ -15085,7 +16156,12 @@
       "class": "interactive03_momentum_properties_prompt_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-323", "BSA-20261129-325", "BSA-20261130-361"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-323",
+        "BSA-20261129-325",
+        "BSA-20261130-361"
+      ],
       "differenceFromLinkedIncident": "The A73 proof interprets the complete multi-select prompt and its four statements in each locale. It derives the vector and SI properties, checks the claim of alternative momentum forms against the original Serway premise, and binds the canonical prompt equivalence row in signed V36 partition twelve. The scientific explanation remains a separate isolated task.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_momentum_properties_prompt_meaning_academic_admission.py",
@@ -15167,7 +16243,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, reprove the original Serway source and the canonical prompt equivalence row in signed V36 partition twelve. The normal owner controller independently reopens A72, admits A73 and rechecks the receipt at the origin and current heads. All 90 full activity gates stay open."
     },
@@ -15176,7 +16255,12 @@
       "class": "interactive03_momentum_properties_answer_logic_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261128-312", "BSA-20261129-325", "BSA-20261130-362"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261128-312",
+        "BSA-20261129-325",
+        "BSA-20261130-362"
+      ],
       "differenceFromLinkedIncident": "A74 covers the full EN/MS/ZH answer logic and its distinct canonical V36 row. The exact spring and inelastic interactions test conversion to potential and internal energy while preserving total linear momentum. The separate explanation still misclassifies potential energy.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_momentum_properties_answer_logic_meaning_academic_admission.py",
@@ -15253,7 +16337,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-11-30",
       "nextAction": "After exact hosted CI, the owner independently reverifies A73, reproves the canonical answer-logic equivalence row against the original Serway PDF and signed V36 partition twelve, and checks signed A74 at its origin and current heads. Interactive 04 prompt equivalence follows verified A74. All 90 full activity gates stay open."
     },
@@ -15262,7 +16349,12 @@
       "class": "interactive04_contrast_prompt_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261128-312", "BSA-20261129-322", "BSA-20261130-363"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261128-312",
+        "BSA-20261129-322",
+        "BSA-20261130-363"
+      ],
       "differenceFromLinkedIncident": "A38 checks the Interactive 04 scientific explanation. The distinct A75 prompt task interprets the complete classification instruction and all four item meanings in EN/MS/ZH. Exact controls test vector cancellation, scalar addition and both energy conversions. A75 requires independently verified A74 and its own canonical row in signed V36 partition thirteen.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_contrast_prompt_meaning_academic_admission.py",
@@ -15349,7 +16441,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, independently reverify A74 and reprove the A75 prompt against the original Serway PDF and canonical row in signed V36 partition thirteen. The normal owner controller admits A75 and independently reads back the origin and current heads. Evaluate Interactive 04 answer-logic equivalence after verified A75. All 90 full activity gates stay open."
     },
@@ -15358,7 +16453,12 @@
       "class": "interactive04_contrast_answer_logic_trilingual_meaning_proof_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261127-285", "BSA-20261129-322", "BSA-20261129-325", "BSA-20261201-364"],
+      "relatedIncidentIds": [
+        "BSA-20261127-285",
+        "BSA-20261129-322",
+        "BSA-20261129-325",
+        "BSA-20261201-364"
+      ],
       "differenceFromLinkedIncident": "A76 checks the complete EN/MS/ZH answer logic and its own canonical task row in signed V36 partition thirteen. Unequal masses test possible cancellation with unequal speeds and a residual with equal speeds. Exact rotation, speed scaling and contact models test the two formulas, scalar addition, momentum transfer and the conversion of kinetic energy.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_contrast_answer_logic_meaning_academic_admission.py",
@@ -15440,7 +16540,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, independently reverify A75 and reprove the A76 answer logic against the original Serway PDF and canonical row in signed V36 partition thirteen. The normal owner controller admits A76 and independently reads its receipt at the origin and current heads. Interactive 04 explanation equivalence follows verified A76. All 90 full activity gates stay open."
     },
@@ -15649,7 +16752,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "Require exact hosted CI, independently verify A77, rerun the original Serway proof against signed V36 partition fourteen, then admit A78 and independently read it at the origin and current code heads. Evaluate Interactive 05 explanation equivalence after verified A78. All 90 full activity gates stay open."
     },
@@ -15749,7 +16855,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independently verified A78, run the original Serway proof against signed V36 partition fourteen, admit A79 and recheck the predecessor chain and the receipt at both heads. Evaluate Interactive 06 explanation equivalence after verified A79. All 90 full activity gates stay open."
     },
@@ -15758,7 +16867,11 @@
       "class": "interactive06_explanation_equivalence_producer_missing",
       "status": "active",
       "rootCauseFamily": "academic-evidence",
-      "relatedIncidentIds": ["BSA-20261201-368", "BSA-20261201-366", "BSA-20261129-327"],
+      "relatedIncidentIds": [
+        "BSA-20261201-368",
+        "BSA-20261201-366",
+        "BSA-20261129-327"
+      ],
       "differenceFromLinkedIncident": "A80 derives the equal-energy magnitude relation and the signed x-component order from the original Serway source. It interprets every English, Malay and Chinese explanation sentence and binds a distinct equivalence row in signed V36 partition fifteen after independent A79 readback.",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/v3_signed_momentum_ranking_explanation_meaning_academic_admission.py",
@@ -15850,7 +16963,10 @@
           "marker": "test_idempotent_restart_does_not_reissue_old_proofs"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI and independently verified A79, reprove the original Serway explanation against signed V36 partition fifteen, admit A80 and independently read it at both heads. Evaluate Interactive 06 prompt equivalence after verified A80. All 90 full activity gates stay open."
     },
@@ -16214,7 +17330,11 @@
       "class": "owner_v36_five_stage_child_masked_native_release_gate_failure",
       "status": "active",
       "rootCauseFamily": "integration-readiness",
-      "relatedIncidentIds": ["BSA-20261127-294", "BSA-20261130-355", "BSA-20261130-358"],
+      "relatedIncidentIds": [
+        "BSA-20261127-294",
+        "BSA-20261130-355",
+        "BSA-20261130-358"
+      ],
       "differenceFromLinkedIncident": "The failure on 99ddb9013216 emitted BSA355_OWNER_V36_COMPLETION_CONTRACT_UNVERIFIED after writing V1 through V5 and before creating V6 attestations. The pinned child discarded the native ValueError code and the normal worker did not forward the nested stop. BSA358 covered a later GitHub GET on the public draft, while V6 used a separate read that flattened transport errors and missing runs. The original child code cannot be recovered from the saved log.",
       "automaticRemedy": {
         "runtimePath": "scripts/run_v3_yoga6_recovery_worker.py",
@@ -16259,7 +17379,10 @@
           "marker": "test_original_serway_rechecks_signed_429_task_roster_and_rejects_mutated_partition"
         }
       ],
-      "applicableEnvironments": ["yoga6", "github-ci"],
+      "applicableEnvironments": [
+        "yoga6",
+        "github-ci"
+      ],
       "lastValidatedDate": "2026-12-01",
       "nextAction": "After exact hosted CI, rerun the normal Yoga6 rebuild through V6 and V36. Reopen the original Serway PDF and compare all eighteen current-head signed partitions before continuing independent academic admission. Preserve the classified child code if the live gate still stops. The separate A83 proof and all 90 full activity gates remain open."
     },
@@ -17743,9 +18866,21 @@
       ],
       "differenceFromLinkedIncident": "BSA400/401 only reliably recheck existing 89 signed academic tasks; no next original-source-grounded scientific proof author exists. BSA402 introduces three real canonical Interactive09 EN/MS/ZH matching target semantic proofs grounded in the exact selected Serway PDF and exact rational vector/scalar SI model, plus separate CI-V36-linked potential 90th signed admission. The source science and tests pass, but scientific advancement remains ACTIVE and not claimed until independent owner-private receipt and readback pass.",
       "regressions": [
-        {"path": "tests/test_bsa402_mechanics_targets_meaning.py", "kind": "python", "marker": "test_all_three_trilingual_labels_refer_to_distinct_si_quantities"},
-        {"path": "tests/test_bsa402_mechanics_targets_meaning.py", "kind": "python", "marker": "test_mistranslated_force_momentum_or_energy_label_fails"},
-        {"path": "tests/test_bsa402_academic_target0_admission.py", "kind": "python", "marker": "test_missing_inconsistent_or_duplicate_predecessor_blocks_signature"}
+        {
+          "path": "tests/test_bsa402_mechanics_targets_meaning.py",
+          "kind": "python",
+          "marker": "test_all_three_trilingual_labels_refer_to_distinct_si_quantities"
+        },
+        {
+          "path": "tests/test_bsa402_mechanics_targets_meaning.py",
+          "kind": "python",
+          "marker": "test_mistranslated_force_momentum_or_energy_label_fails"
+        },
+        {
+          "path": "tests/test_bsa402_academic_target0_admission.py",
+          "kind": "python",
+          "marker": "test_missing_inconsistent_or_duplicate_predecessor_blocks_signature"
+        }
       ],
       "nextAction": "After exact-head hosted PR/push CI, run the existing portable original-source V36 on the same code head, verify signed BSA274 registry and old 89 proof receipts, admit only the new canonical target0 task and independently read back 90/429. If successful, verify protected GitHub main merge and Dell refreshed source audit. No Codex, new paid provider, alternative source PDF or student publication."
     },
@@ -18182,10 +19317,12 @@
         "runtimePath": "app_generator/runtime/v3_verified_unsigned_science_selector.py",
         "triggerMarker": "if task_id in accepted:",
         "remedyMarker": "BSA411_ALREADY_SIGNED_TASK_RESELECTED",
-        "normalEntryPoints": [{
-          "path": "scripts/bosla_bsa411_unsigned_science_preflight.py",
-          "marker": "select_original_serway_unsigned_tasks("
-        }]
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa411_unsigned_science_preflight.py",
+            "marker": "select_original_serway_unsigned_tasks("
+          }
+        ]
       },
       "handlerPreconditions": "Live authenticated Google Drive v7.1 current pin; clean verified Git checkout; original Serway PDF SHA; frozen V20 candidate SHA; HMAC independent owner source-frontier verifier; 429 canonical task roster.",
       "regressions": [
@@ -19835,6 +20972,124 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "The isolated Dell candidate has 49/49 focused tests and positive READ-ONLY authenticated live-BOSLA-window proof. Complete full historical Dell regression, exact-head hosted push/PR CI, source and origin review, protected main merge and clean guarded Dell deployment. Then start/observe the existing approved 15-minute BSA400 scheduler and prove a real safe BSA415 author PID and durable source-bound next action. No new project ID, user tab takeover, model Send replay, paid API, HMAC science admission, or publication permitted. Signed academic frontier remains 106/429."
+    },
+    {
+      "id": "BSA-20261210-441",
+      "class": "original-model-output-exceeds-authenticated-fresh-project-repair-size-and-restarts-same-source-task",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-419",
+        "BSA-20261207-431",
+        "BSA-20261210-439"
+      ],
+      "differenceFromLinkedIncident": "BSA419 created one-shot repair of format-invalid original model replies and BSA431 let old one-time uncertain repair defer after source-bound aging. In this distinct real 10 Dec Dell incident the prior reply itself is larger than the one-shot fresh-project repair prompt cap, so no repair intent or Send ever exists; a generic BSA419_REPAIR_PROMPT_TOO_LONG exited the normal creative worker before the BSA426 independent-lane handoff and repeated on each BSA400 schedule. BSA441 defers precisely that unsent oversized repair, records its original hash and selects a different source-authenticated unsigned task within the same bounded loop.",
+      "handler": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+        "triggerMarker": "BSA419_REPAIR_PROMPT_TOO_LONG",
+        "remedyMarker": "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+            "marker": "def drive_repair_cycle("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def _dispatch_same_frontier_independent_lane("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_actual_size_failure_is_pre_send_and_explicitly_deferred"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_no_exclusion_preserves_original_unresolved_task"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_normal_worker_runs_next_task_same_session_not_just_status"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_one_lane_budget_has_no_second_send_or_dispatch"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_exclusion_cannot_skip_a_different_source_task"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "Complete Dell BSA4 historical regression, exact-head GitHub Windows push+PR CI, reviewed protected merge and idle Dell deployment. Run existing schedule and verify creative worker actually dispatches a distinct real source-bound task while oversized original repair is preserved UNSENT. Signed science remains 106/429 pending independent original instructor PDF scientific approval; no user Chrome mutation or second Send."
+    },
+    {
+      "id": "BSA-20261210-442",
+      "class": "two-or-more-oversized-original-replies-revisit-earlier-source-tasks-across-worker-restarts",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-441",
+        "BSA-20261207-419",
+        "BSA-20261207-426"
+      ],
+      "differenceFromLinkedIncident": "BSA441 excludes only the current oversized source task during one handoff. If a second independently eligible task has an equally oversized original response, the selector can bounce to the first unresolved task; on the next BSA400 scheduled run the in-memory exclusion vanishes entirely. BSA442 records only exact original authenticated pre-Send technical size holds, binds entries to original receipt SHA, source, candidate, historical original 40-hex Send head and signed frontier; uses BSA418 to reopen immutable original receipts after protected code merges, and discards exclusions only after genuine source/frontier changes or a validated repair journal. It never claims scientific signoff.",
+      "handler": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
+        "triggerMarker": "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND",
+        "remedyMarker": "BSA442_VERIFIED_PERSISTENT_UNSENT_OVERSIZE_HOLD",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
+            "marker": "def record("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def _select_independent_lane("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def run("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_persistent_a_then_b_deferrals_select_c_not_a"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_normal_worker_records_old_head_and_runs_distinct_task"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_modified_original_reply_hash_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_ambiguous_send_never_becomes_deferral"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_no_distinct_source_task_is_explicit_bounded_hold"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "Isolated BSA442 stacked on unmerged BSA441 exact head; focused test suites 37/37 PASS including historical original Send after Git merge. Run full BSA4 history, recurrence manifest validations and hosted exact-head CI. Obtain independent protected code review and authorized integration of both changes; run existing BSA400 only after guarded idle Dell deploy. No science HMAC, model reply replay, extra scheduler or student publication. Signed academic frontier 106/429."
     },
     {
       "id": "BSA-20261210-443",

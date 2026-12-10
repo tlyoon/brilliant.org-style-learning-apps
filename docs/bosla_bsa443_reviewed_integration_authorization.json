@@ -41,7 +41,7 @@
     },
     {
       "number": 289,
-      "headSha": "8e526ca5bad2641f91d20b9f73f8ebbad18b432c",
+      "headSha": "87edbd771880ecd46e22c5dfa1ac2782bd6b9663",
       "initialBase": "feature/bsa441-oversized-repair-next-source-lane",
       "dependsOn": 288,
       "allowedPaths": [
