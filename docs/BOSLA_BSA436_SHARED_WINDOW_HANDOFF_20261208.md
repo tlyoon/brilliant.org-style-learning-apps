@@ -1,7 +1,7 @@
 # BSA436 phase two — proposed safe shared-HWND handoff
 
 Date: 8 December 2026. Parent incident: https://github.com/tlyoon/brilliant.org-style-learning-apps/issues/281.
-This feature is stacked on draft PR #282 (truthful creative-author liveness).
+The initial code review was stacked on PR #282. After PR #282 merged into protected main on 10 December 2026 (commit 08d2538), this PR #283 was retargeted directly to updated main for a fresh exact-base/head check.
 
 New defense-in-depth regression (8 Dec 2026): exact multi-tab hold now exits
 BEFORE BSA435 archival/conversation lifecycle reconciliation and closes only
@@ -82,3 +82,23 @@ complete latest-head Windows push and PR CI, independently review this
 change and source policy, establish exact scoped owner approval, protected
 merge, clean Dell-115 deployment when the previous worker is absent, and
 capture native one-shot window/worker evidence. Scientific count remains 106/429.
+
+### Protected integration gate — 10 December 2026
+
+The owner-directed, source-reviewed **read-only** health-reporting stage was
+integrated as protected GitHub PR #282 (merge commit `08d2538`) and was
+installed in a clean, idle Dell-115 controller checkout. This PR #283 remains
+a separate follow-on containing the tested shared-window exit/recovery path.
+The owner policy's `existingUserChromeSharedWindowRecoveryAllowed` is still
+**FALSE**; merging this code does not grant native shared-tab recovery or an
+untrusted model Send. The subsequent lost-original-PID BSA438 repair in
+PR #285 is a separate downstream stack stage, not included here.
+
+A fresh CI run must verify the PR #283 patch against protected main after
+this base transition, not reuse the earlier successful PR event against the
+old phase-one feature branch. The pre-retargeted 10 December canceled workflow
+was an interrupted CI attempt, not a source-code regression; it must not be
+reported as PASS. The next guard remains exact-head Windows/push+PR tests,
+source review, protected PR merge, source readback and clean Dell installation.
+Neither this feature, code review, nor CI can sign original Serway science;
+independent academic high-water remains **106/429**.
