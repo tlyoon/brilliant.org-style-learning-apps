@@ -21208,6 +21208,67 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "BSA444 isolated Dell-115 candidate for standing reviewed code PR integration. Verify hostile tests, recurrence gate, full BSA4 historical and exact-head GitHub push/PR CI; protected review/merge and guarded Dell deploy via existing scheduler. Independent reviewer is mandatory, no model self review, student publication or source-science signing. Original 106/429 unchanged."
+    },
+    {
+      "id": "BSA-20261210-445",
+      "class": "single-owner-repository-has-no-independent-github-review-provider-so-standing-reviewed-pr-auto-merge-stalls",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-444",
+        "BSA-20261210-443",
+        "BSA-20261207-431"
+      ],
+      "differenceFromLinkedIncident": "BSA443 automatically merged exact two owner-SHA-pinned source repairs, but required new manual allowlists for later PRs. BSA444 required one or two different write-authorized GitHub reviewers for every source PR. The actual collaborator API has only the owner tlyoon, so there is no available independent reviewer; the algorithm skips every unreviewed PR even with green dual CI. BSA445 adds an expressly owner-delegated, separately labeled machine-CI path for only NEW owner-authored non-model validation modules and adversarial test files, with 12-file cap, protected-file denylists, no existing Python modifications, all exact CI/manifest/source/idle/crash gates intact, and core code still subject to real independent GitHub reviews.",
+      "handler": "scripts/bosla_bsa444_general_reviewed_integration.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa444_general_reviewed_integration.py",
+        "triggerMarker": "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR",
+        "remedyMarker": "OWNER_DELEGATED_DUAL_CI",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "from scripts import bosla_bsa444_general_reviewed_integration as standing"
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "def _owner_delegated_low_risk("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "def reconcile("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_delegated_new_validation_module_merged_with_dual_ci"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_delegated_rejects_raw_bsa415_model_files"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_delegated_never_modifies_existing_python"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_delegated_review_objection_blocks_even_with_green_ci"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_delegated_cannot_touch_controller_even_if_owner"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "Candidate stacked on BSA444 PR #291. Finish Dell focused and full BSA4 historical, lint/recurrence contract and exact-head hosted push+PR CI. Genuine protected exact-SHA review or owner-authorized bootstrap integration of #291 and BSA445 in dependency order, then guarded idle Dell deployment under the existing BSA400 task. Automated owner-delegated lane applies only to new validation code and tests; core still needs independent peer review, no raw model promotion, original academic 106/429."
     }
   ]
 }

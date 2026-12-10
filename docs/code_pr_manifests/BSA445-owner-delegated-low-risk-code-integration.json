@@ -1,0 +1,34 @@
+{
+  "changeId": "BSA445-owner-delegated-low-risk-github-ci-integration",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261210-445",
+  "rootCause": "BSA444 standing reviewer-required technical PR integration has no independent write-authorized reviewer in a one-collaborator GitHub repo and repeats the green-CI/no-merge deadlock.",
+  "failureMode": "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR despite genuine dual hosted CI on owner-authored low-risk new validation and test PRs.",
+  "handler": "scripts/bosla_bsa444_general_reviewed_integration.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa444_standing_approved_code_integration.py",
+    "tests/test_bsa443_reviewed_integration_broker.py",
+    "tests/test_regression_contract.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa444_standing_approved_code_integration.py"
+  ],
+  "scientificAccepted": 106,
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedModelCodeExecution": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "noUserChromeMutation": true,
+  "requireIndependentGitHubReviewsForCore": true,
+  "requireExactHeadDualCIForOwnerDelegatedLowRisk": true,
+  "cannotMergeExistingPython": true,
+  "cannotMergeRawBSA415ModelFiles": true,
+  "maxOwnerDelegatedChangedFiles": 12,
+  "dependentUnmergedPr": 291
+}

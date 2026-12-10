@@ -5,6 +5,18 @@
   "mode": "standing-independently-reviewed-technical-code-pr-only",
   "standingReviewedCodeIntegrationAuthorized": true,
   "requireGithubIndependentApproval": true,
+  "ownerDelegatedLowRiskMachineCiRouteAuthorized": true,
+  "ownerDelegatedOnlyOwnAuthoredPrs": "tlyoon",
+  "ownerDelegatedMayModifyExistingPython": false,
+  "ownerDelegatedMayPromoteRawBsa415ModelFiles": false,
+  "ownerDelegatedRequiresManifestAndAdversarialTests": true,
+  "ownerDelegatedMaxChangedFiles": 12,
+  "ownerDelegatedCodePrefixes": [
+    "app_generator/validation/"
+  ],
+  "ownerDelegatedTestPrefixes": [
+    "tests/test_bsa"
+  ],
   "requireReviewerNotPrAuthor": true,
   "requireExactHeadReviewCommit": true,
   "requireReviewedCollaboratorPermission": true,
@@ -34,7 +46,9 @@
     "docs/bosla_bsa400_owner_authorization.json",
     "docs/bosla_bsa431_existing_task_authorization.json",
     "docs/bosla_bsa443_reviewed_integration_authorization.json",
+    "docs/bosla_bsa443_reviewed_integration_pin.json",
     "docs/bosla_bsa444_reviewed_integration_authorization.json",
+    "docs/bosla_bsa444_reviewed_integration_pin.json",
     "docs/bosla_portable_development_policy_v9.json"
   ],
   "requireEveryPRSeparateCIMergeProof": true
