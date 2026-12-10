@@ -222,7 +222,11 @@
     "v26All222ENMSZHScientificSurfacesScannedWithoutFalseAcademicPASS": true,
     "v26SourceBoundIncorrectFormulaAndAnswerReferencesFailClosed": true,
     "v26NoDiagramIn91StillRequiresSourceCoverageProof": true,
-    "v26RestartSafePerNineActivitySignedEvidencePartitions": true
+    "v26RestartSafePerNineActivitySignedEvidencePartitions": true,
+    "bsa443OwnerExactShaScopedReviewedCodeIntegrationInNormalBSA400": true,
+    "bsa443UnreviewedRawModelCodeNeverAutomaticallyMerged": true,
+    "bsa443PreMergeIntentAndCrashSafeNoReplayReconciliation": true,
+    "bsa443ProtectedMainCIAndIdleWorkerDeploymentRequired": true
   },
   "terminalExternalStatuses": [
     "BLOCKED_EXTERNAL",

@@ -320,6 +320,11 @@ NORMAL_RECOVERY_REQUIREMENTS = (
     "v26SourceBoundIncorrectFormulaAndAnswerReferencesFailClosed",
     "v26NoDiagramIn91StillRequiresSourceCoverageProof",
     "v26RestartSafePerNineActivitySignedEvidencePartitions",
+    # BSA443: user-authorized reviewed-code integration is a NORMAL stage.
+    "bsa443OwnerExactShaScopedReviewedCodeIntegrationInNormalBSA400",
+    "bsa443UnreviewedRawModelCodeNeverAutomaticallyMerged",
+    "bsa443PreMergeIntentAndCrashSafeNoReplayReconciliation",
+    "bsa443ProtectedMainCIAndIdleWorkerDeploymentRequired",
 )
 NORMAL_RECOVERY_TERMINAL = (
     "BLOCKED_EXTERNAL", "BLOCKED_EXTERNAL_REVIEW_TRANSPORT",
