@@ -1,0 +1,36 @@
+{
+  "changeId": "BSA439-exact-dual-project-id-url",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261210-439",
+  "rootCause": "ChatGPT's live router stripped the nonidentity descriptive slug from the exact original BOSLA g-p-6aaa9eee1a2c81918790af188ada29cf project URL. The BSA416/BSA430 full-slug-only adapter incorrectly called the existing authenticated, isolated Chrome window untrusted.",
+  "failureMode": "BSA430_NEW_CHAT_UNTRUSTED_DESTINATION during BSA415, then BSA431_SIGNED_IN_ONE_TAB_CHATGPT_REQUIRED every 15-minute controller cycle at a verified same-ID shortened /project URL.",
+  "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+  "normalEntrypoint": "scripts/bosla_bsa431_existing_task_author_broker.py",
+  "tests": [
+    "tests/test_bsa439_exact_dual_project_identity.py",
+    "tests/test_bsa430_verified_project_navigation_fallback.py",
+    "tests/test_bsa429_verified_chrome_conversation_transition.py",
+    "tests/test_bsa416_existing_chrome_authenticated_profile.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa439_exact_dual_project_identity.py"
+  ],
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "scientificAccepted": 106,
+  "currentProjectId": "g-p-6aaa9eee1a2c81918790af188ada29cf",
+  "realDellReadOnlyCandidateAuthenticationVerified": true,
+  "newProjectIdsTrusted": 0,
+  "newOriginOrQueryFragmentTrusted": false,
+  "noChromeInteractionDuringLiveProbe": true,
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "noRemoteChatDeletion": true
+}
