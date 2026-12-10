@@ -21,5 +21,8 @@
   "limitedToExistingAuthenticatedChromeUIA": true,
   "independentScientificReviewStillRequired": true,
   "requiredNormalEntrypoint": "scripts.bosla_bsa431_existing_task_author_broker",
-  "existingUserChromeSharedWindowRecoveryAllowed": false
+  "existingUserChromeSharedWindowRecoveryAllowed": false,
+  "existingUserChromeLostProcessRecoveryAllowed": true,
+  "ownerLostProcessRecoveryDirectiveDate": "2026-12-10",
+  "ownerLostProcessRecoveryScope": "Only when original signed Chrome PID is conclusively absent, there are zero BSA415 workers, one trusted normal (non-Selenium) default-profile Chrome root is proven, new unique one-tab authenticated BOSLA project window is empty, all original user HWNDs remain unchanged, journal permits exactly one request, full source/lease/main gates recheck; never take over existing Chrome windows."
 }
