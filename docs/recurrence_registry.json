@@ -19778,6 +19778,63 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "This is a new candidate on isolated feature branch stacked on PR #283 then #282, not a deployed live recovery. Require full Windows exact-head CI, focused and 43-module historical Dell BSA4 regression, genuinely independent code and browser safety review, protected integration in dependency order, clean Dell-115 guarded deploy. Only then may the distinctly owner-approved lost-PID recovery attempt ONE new default-profile Chrome /project window with original existing HWNDs preserved and zero worker. Never commandeer multi-tab Chrome/Moodle, replay uncertain model Sends, merge unreviewed code or sign scientific 107. Original signed Serway remains 106/429."
+    },
+    {
+      "id": "BSA-20261210-439",
+      "class": "signed-in-original-chatgpt-project-id-slugless-navigation-misclassified-as-foreign",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-430",
+        "BSA-20261208-436",
+        "BSA-20261210-438"
+      ],
+      "differenceFromLinkedIncident": "BSA430 handled an unchanged full-slug /c/ route after clicking New chat; BSA436 handled shared multitab Chrome; BSA438 recovered a vanished original Chrome PID. The new authenticated Dell HWND was created and verified correctly, but the real ChatGPT router later dropped only the project URL's human-readable slug, retaining exactly the same immutable g-p-<32hex> ID. Original BSA416 full-slug-only _auth returned false and BSA430 rejected the exact-ID /project route. The original source and HMAC proof, unrelated user/Moodle Chrome, unsent drafts and model Send journals were not invalidated.",
+      "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+        "triggerMarker": "BSA431_SIGNED_IN_ONE_TAB_CHATGPT_REQUIRED",
+        "remedyMarker": "_trusted_project_draft",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "def _trusted_project_draft("
+          },
+          {
+            "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
+            "marker": "_validate_chrome_session"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_actual_short_project_route_is_authenticated"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_short_route_after_authentic_new_chat_is_accepted"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_other_project_id_is_not_a_trusted_page"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_source_bound_json_send_recognizes_short_reply_conversation"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_short_project_does_not_remove_draft_or_interrupt_generation"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "The isolated Dell candidate has 49/49 focused tests and positive READ-ONLY authenticated live-BOSLA-window proof. Complete full historical Dell regression, exact-head hosted push/PR CI, source and origin review, protected main merge and clean guarded Dell deployment. Then start/observe the existing approved 15-minute BSA400 scheduler and prove a real safe BSA415 author PID and durable source-bound next action. No new project ID, user tab takeover, model Send replay, paid API, HMAC science admission, or publication permitted. Signed academic frontier remains 106/429."
     }
   ]
 }
