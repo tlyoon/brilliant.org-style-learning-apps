@@ -1,9 +1,10 @@
-"""BSA444: standing merger for independently GitHub-approved technical PRs.
+"""BSA444/BSA445: narrowly owner-delegated or peer-approved technical merges.
 
-This broker is *not* a raw-model-output author/reviewer. An actual distinct
-write-permission GitHub reviewer must approve the exact current commit, and
-both hosted GitHub validations must succeed before guarded integration.
-Independent source science HMAC and student publication are never authorized.
+A genuinely independent GitHub reviewer is mandatory for core/runtime changes.
+BSA445 separately permits *only* owner-authored, new non-model validation
+modules and new adversarial tests after exact-head dual GitHub CI verification.
+Owner-delegated machine validation is never presented as human GitHub review.
+Raw BSA415 model replies, scientific HMAC and publication remain unauthorized.
 """
 from __future__ import annotations
 
@@ -50,6 +51,14 @@ def owner_policy(root: Path) -> dict:
         "mode":"standing-independently-reviewed-technical-code-pr-only",
         "standingReviewedCodeIntegrationAuthorized":True,
         "requireGithubIndependentApproval":True,
+        "ownerDelegatedLowRiskMachineCiRouteAuthorized":True,
+        "ownerDelegatedOnlyOwnAuthoredPrs":"tlyoon",
+        "ownerDelegatedMayModifyExistingPython":False,
+        "ownerDelegatedMayPromoteRawBsa415ModelFiles":False,
+        "ownerDelegatedRequiresManifestAndAdversarialTests":True,
+        "ownerDelegatedMaxChangedFiles":12,
+        "ownerDelegatedCodePrefixes":["app_generator/validation/"],
+        "ownerDelegatedTestPrefixes":["tests/test_bsa"],
         "requireReviewerNotPrAuthor":True,
         "requireExactHeadReviewCommit":True,
         "requireReviewedCollaboratorPermission":True,
@@ -74,7 +83,9 @@ def owner_policy(root: Path) -> dict:
             "docs/bosla_bsa400_owner_authorization.json",
             "docs/bosla_bsa431_existing_task_authorization.json",
             "docs/bosla_bsa443_reviewed_integration_authorization.json",
+            "docs/bosla_bsa443_reviewed_integration_pin.json",
             "docs/bosla_bsa444_reviewed_integration_authorization.json",
+            "docs/bosla_bsa444_reviewed_integration_pin.json",
             "docs/bosla_portable_development_policy_v9.json"],
         "requireEveryPRSeparateCIMergeProof":True,
     }
@@ -105,9 +116,8 @@ def _check_controller(controller: dict,root: Path) -> dict:
 def _open_prs(root: Path, policy: dict) -> list[dict]:
     data=g._gh_json(root,[
         "pr","list","--repo",REPO,"--state","open",
-        # Avoid starvation by hundreds of old unreviewed PRs: search only
-        # actual GitHub-approved PRs before applying the bounded queue cap.
-        "--search","review:approved",
+        # Review-approved and owner-delegated source validation PRs must
+        # both be discoverable. Never silently discard the second category.
         "--limit",str(policy["maxOpenPRsConsidered"]),"--json",
         "number,headRefOid,headRefName,baseRefName,baseRefOid,"
         "isDraft,reviewDecision,mergeStateStatus,createdAt,author"])
@@ -145,6 +155,27 @@ def _change_scope(root:Path, pr_number:int,policy:dict) -> int:
             or "docs/recurrence_registry.json" not in names
             or "docs/FAILURE_TO_FIX_LEDGER.md" not in names):
         raise ReviewHold("BSA444_REGISTERED_TECHNICAL_RECOVERY_EVIDENCE_MISSING")
+    # BSA445: Only *new* non-model validation modules + new BSA regression
+    # tests may use owner's standing machine-CI authorization. Source/core
+    # controller changes still require genuinely distinct GitHub reviewers.
+    # No model-worker bsa415_* payload can be silently promoted.
+    added_code=[row for row in files if isinstance(row,dict)
+                and row.get("filename","").startswith(
+                    tuple(policy["ownerDelegatedCodePrefixes"]))]
+    low_risk=(len(files)<=policy["ownerDelegatedMaxChangedFiles"]
+              and added_code
+              and any(n.startswith(tuple(policy["ownerDelegatedTestPrefixes"]))
+                      for n in names)
+              and all((row.get("filename","").startswith(
+                             ("docs/","tests/","app_generator/validation/"))
+                       and (not row["filename"].endswith(".py")
+                            or row.get("status")=="added")
+                       and not row["filename"].startswith(
+                           ("app_generator/validation/bsa415_",
+                            "tests/test_bsa415_")))
+                      for row in files))
+    if low_risk:
+        return 0  # Distinctly labeled owner-delegated CI, NOT human review.
     high_risk=any(n.startswith(("scripts/","app_generator/runtime/"))
                   for n in names)
     return (policy["minimumIndependentApprovalsControllerCore"]
@@ -192,6 +223,35 @@ def _independent_approvals(root: Path, pr:dict, required:int) -> list[str]:
     return reviewers
 
 
+def _owner_delegated_low_risk(root:Path, pr:dict, policy:dict) -> None:
+    """Owner-delegated CI is NOT a GitHub code review or science approval."""
+    author=pr.get("author")
+    login=author.get("login") if isinstance(author,dict) else None
+    if (login != policy["ownerDelegatedOnlyOwnAuthoredPrs"]
+            or pr.get("reviewDecision") not in ("",None,"REVIEW_REQUIRED")):
+        raise ReviewHold("BSA445_OWNER_SCOPE_OR_REVIEW_OBJECTION")
+    reviews=g._gh_json(root,["api",
+        f"repos/{REPO}/pulls/{pr['number']}/reviews?per_page=100"])
+    if not isinstance(reviews,list) or len(reviews)>100:
+        raise ReviewHold("BSA445_UNVERIFIED_REVIEW_OBJECTION_HISTORY")
+    latest={}
+    for record in reviews:
+        if not isinstance(record,dict) or not isinstance(record.get("user"),dict):
+            raise ReviewHold("BSA445_MALFORMED_REVIEW_HISTORY")
+        who=record["user"].get("login")
+        state=record.get("state")
+        date=record.get("submitted_at")
+        if (not isinstance(who,str) or not who
+                or state not in ("APPROVED","CHANGES_REQUESTED",
+                                 "COMMENTED","DISMISSED","PENDING")):
+            raise ReviewHold("BSA445_MALFORMED_REVIEW_HISTORY")
+        if who not in latest or str(date or "") >= str(
+                latest[who].get("submitted_at") or ""):
+            latest[who]=record
+    if any(v.get("state")=="CHANGES_REQUESTED" for v in latest.values()):
+        raise ReviewHold("BSA445_UNRESOLVED_INDEPENDENT_REVIEW_OBJECTION")
+
+
 def _checkpoint(state:Path, body:dict) -> dict:
     result={**body,"recordedUtc":datetime.now(timezone.utc).isoformat(),
             "newAcademicAdmissions":0,"studentPublicationAuthorized":False,
@@ -205,8 +265,13 @@ def _intent_file(state:Path,number:int) -> Path:
     return state/f"bsa444-reviewed-merge-intent-{number}.json"
 
 
-def _record_intent(state:Path,number:int,head:str,before:str) -> None:
-    body=dict(status="BSA444_INDEPENDENTLY_REVIEWED_PR_MERGE_INTENT",
+def _record_intent(state:Path,number:int,head:str,before:str,
+                   mode:str="INDEPENDENT_GITHUB_REVIEW") -> None:
+    if mode not in ("INDEPENDENT_GITHUB_REVIEW","OWNER_DELEGATED_DUAL_CI"):
+        raise ReviewHold("BSA445_UNKNOWN_INTEGRATION_AUTHORIZATION")
+    body=dict(status=("BSA444_INDEPENDENTLY_REVIEWED_PR_MERGE_INTENT"
+                     if mode=="INDEPENDENT_GITHUB_REVIEW" else
+                     "BSA445_OWNER_DELEGATED_PR_MERGE_INTENT"),
               number=number,headSha=head,mainBefore=before,
               newAcademicAdmissions=0,studentPublicationAuthorized=False)
     path=_intent_file(state,number)
@@ -250,7 +315,9 @@ def _recover_pending_inner(*,root:Path,state:Path) -> dict:
                 before=data.get("mainBefore")
                 if (type(number) is not int or number<1
                         or path!=_intent_file(state,number)
-                        or data.get("status")!="BSA444_INDEPENDENTLY_REVIEWED_PR_MERGE_INTENT"
+                        or data.get("status") not in (
+                            "BSA444_INDEPENDENTLY_REVIEWED_PR_MERGE_INTENT",
+                            "BSA445_OWNER_DELEGATED_PR_MERGE_INTENT")
                         or not SHA40.fullmatch(str(head))
                         or not SHA40.fullmatch(str(before))
                         or data.get("newAcademicAdmissions")!=0
@@ -289,7 +356,7 @@ def _recover_pending_inner(*,root:Path,state:Path) -> dict:
 
 
 def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) -> dict:
-    """Progress any independently approved reviewed technical PR; bounded."""
+    """Bounded peer-reviewed or owner-delegated technical PR continuation."""
     with legacy._singleflight(state):
         try:
             policy=owner_policy(root)
@@ -304,7 +371,13 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                             or row.get("mergeStateStatus")!="CLEAN"):
                         continue
                     needed=_change_scope(root,row["number"],policy)
-                    reviewers=_independent_approvals(root,row,needed)
+                    if needed:
+                        reviewers=_independent_approvals(root,row,needed)
+                        authorization_mode="INDEPENDENT_GITHUB_REVIEW"
+                    else:
+                        _owner_delegated_low_risk(root,row,policy)
+                        reviewers=[]
+                        authorization_mode="OWNER_DELEGATED_DUAL_CI"
                     head=row["headRefOid"]
                     proof=integrator.premerge_review(root,row["number"],head)
                     if (proof.get("mainBefore")!=git["mainSha"]
@@ -315,15 +388,18 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                         return _checkpoint(state,dict(
                             status="BSA444_STANDING_APPROVED_CODE_ELIGIBLE",
                             pr=row["number"],headSha=head,reviewers=reviewers,
+                            authorizationMode=authorization_mode,
                             automaticCodeMerge=False))
                     legacy._worker_inventory()
-                    _record_intent(state,row["number"],head,git["mainSha"])
+                    _record_intent(state,row["number"],head,git["mainSha"],
+                                   mode=authorization_mode)
                     merged=integrator.merge_verified_pr(root,row["number"],
                                                         head,execute=True)
                     legacy._refresh(root,merged["mainBefore"],merged["mainAfter"])
                     return _checkpoint(state,dict(
                         status="BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED",
                         pr=row["number"],headSha=head,reviewers=reviewers,
+                        authorizationMode=authorization_mode,
                         mainBefore=merged["mainBefore"],
                         mainAfter=merged["mainAfter"],
                         automaticCodeMerge=True,

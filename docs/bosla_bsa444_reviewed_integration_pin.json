@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
   "policyFile": "docs/bosla_bsa444_reviewed_integration_authorization.json",
-  "sha256": "ba0f62e7b494a7d80f88c9083d93647dfceaef6bd68d31c25af3b5c1dcc279ac",
-  "source": "10 December 2026 user-authorized standing merger only for independently approved technical code, not raw model output or scientific admission"
+  "sha256": "3936a02e9b7e041a1c59edfefaa1c09f5bc7833ab11f7e4b792432de75a262ac",
+  "source": "10 December 2026 owner-authorized peer-review or strictly bounded low-risk machine-validated integration; no raw model code or scientific admission"
 }

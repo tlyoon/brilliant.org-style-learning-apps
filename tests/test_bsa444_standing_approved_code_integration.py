@@ -282,13 +282,108 @@ class StandingIndependentReviewTests(TestCase):
                     b.ReviewHold,"BSA444_NO_INDEPENDENT_CURRENT_HEAD_REVIEW"):
                 b._independent_approvals(self.root,self.pr,1)
 
-    def test_github_review_search_excludes_unapproved_queue_starvation(self):
+    def test_github_queue_includes_owner_delegated_prs_without_review(self):
         with patch.object(b.g,"_gh_json",return_value=[]) as gh:
             self.assertEqual([],b._open_prs(self.root,self.policy))
         argv=gh.call_args.args[1]
-        self.assertIn("review:approved",argv)
-        self.assertIn("--search",argv)
+        self.assertNotIn("review:approved",argv)
+        self.assertIn("--limit",argv)
         self.assertIn("50",argv)
+
+    def _owner_lowrisk(self):
+        self.pr["author"]={"login":"tlyoon"}
+        self.pr["reviewDecision"]="REVIEW_REQUIRED"
+        self.paths=[
+            "app_generator/validation/bsa445_verified_new_proof.py",
+            "tests/test_bsa445_new_proof.py",
+            "docs/code_pr_manifests/BSA445-proof.json",
+            "docs/recurrence_registry.json",
+            "docs/FAILURE_TO_FIX_LEDGER.md"]
+        self.review=dict(user={"login":"external"},state="COMMENTED",
+                         commit_id=HEAD,submitted_at="2026-12-10T02:00:00Z")
+
+    def test_owner_delegated_new_validation_module_merged_with_dual_ci(self):
+        self._owner_lowrisk()
+        out,proof,merge,worker,refresh=self._call(execute=True)
+        self.assertEqual(out["status"],
+                         "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED")
+        self.assertEqual(out["authorizationMode"],"OWNER_DELEGATED_DUAL_CI")
+        self.assertEqual(out["reviewers"],[])
+        self.assertEqual(out["newAcademicAdmissions"],0)
+        self.assertFalse(out["studentPublicationAuthorized"])
+        proof.assert_called_once()
+        merge.assert_called_once_with(self.root,291,HEAD,execute=True)
+        intent=b._read(b._intent_file(self.state,291))
+        self.assertEqual(intent["status"],
+                         "BSA445_OWNER_DELEGATED_PR_MERGE_INTENT")
+
+    def test_owner_delegated_dry_run_does_not_merge(self):
+        self._owner_lowrisk()
+        out,_,merge,worker,refresh=self._call(execute=False)
+        self.assertEqual(out["authorizationMode"],"OWNER_DELEGATED_DUAL_CI")
+        self.assertFalse(out["automaticCodeMerge"])
+        merge.assert_not_called()
+        worker.assert_not_called()
+        refresh.assert_not_called()
+
+    def test_owner_delegated_rejects_foreign_author(self):
+        self._owner_lowrisk()
+        self.pr["author"]={"login":"attacker"}
+        out,_,merge,_,_=self._call()
+        self.assertIn("BSA445_OWNER_SCOPE_OR_REVIEW_OBJECTION",
+                      str(out["technicalReviewHolds"]))
+        merge.assert_not_called()
+
+    def test_owner_delegated_rejects_raw_bsa415_model_files(self):
+        self._owner_lowrisk()
+        self.paths[0]="app_generator/validation/bsa415_model_proposal.py"
+        out,_,merge,_,_=self._call()
+        self.assertIn("BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED",
+                      str(out["technicalReviewHolds"]))
+        merge.assert_not_called()
+
+    def test_owner_delegated_never_modifies_existing_python(self):
+        self._owner_lowrisk()
+        original=self._github
+        def altered(root,args):
+            if "/files?per_page=100" in " ".join(args):
+                return [dict(filename=n,status=(
+                    "modified" if n.startswith("app_generator/validation/")
+                    else "added")) for n in self.paths]
+            return original(root,args)
+        with patch.object(b.g,"_gh_json",side_effect=altered),\
+             patch.object(b.g,"git_reconcile",return_value=self.git),\
+             patch.object(b.integrator,"merge_verified_pr") as merge:
+            out=b.reconcile(root=self.root,state=self.state,
+                            controller=self.controller,execute=True)
+        self.assertIn("BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED",
+                      str(out["technicalReviewHolds"]))
+        merge.assert_not_called()
+
+    def test_owner_delegated_review_objection_blocks_even_with_green_ci(self):
+        self._owner_lowrisk()
+        self.review["state"]="CHANGES_REQUESTED"
+        out,_,merge,_,_=self._call()
+        self.assertIn("BSA445_UNRESOLVED_INDEPENDENT_REVIEW_OBJECTION",
+                      str(out["technicalReviewHolds"]))
+        merge.assert_not_called()
+
+    def test_owner_delegated_ci_failure_blocks_before_intent(self):
+        self._owner_lowrisk()
+        self.proof["ci"]={"status":"BSA396_CI_NOT_GREEN"}
+        out,_,merge,_,_=self._call()
+        self.assertIn("BSA444_EXACT_PROTECTED_CODE_GATE_UNVERIFIED",
+                      str(out["technicalReviewHolds"]))
+        self.assertFalse(b._intent_file(self.state,291).exists())
+        merge.assert_not_called()
+
+    def test_owner_delegated_cannot_touch_controller_even_if_owner(self):
+        self._owner_lowrisk()
+        self.paths.append("scripts/bosla_bsa400_continuation_supervisor.py")
+        out,_,merge,_,_=self._call()
+        self.assertIn("BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED",
+                      str(out["technicalReviewHolds"]))
+        merge.assert_not_called()
 
     def test_no_approved_pr_is_safe_no_merge_and_not_science_acceptance(self):
         with patch.object(b.g,"_gh_json",return_value=[]),\
