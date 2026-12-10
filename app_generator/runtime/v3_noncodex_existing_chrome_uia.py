@@ -16,6 +16,30 @@ from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
 
 PROJECT="g-p-6aaa9eee1a2c81918790af188ada29cf-brilliant-style-learning-app-development"
 PROJECT_URL="https://chatgpt.com/g/"+PROJECT
+# The live ChatGPT router also emits this exact, slugless project-ID URL.
+# Only these two pinned spellings of the SAME project ID are trusted.
+PROJECT_ID="g-p-6aaa9eee1a2c81918790af188ada29cf"
+PROJECT_ID_URL="https://chatgpt.com/g/"+PROJECT_ID
+TRUSTED_PROJECT_BASES=(PROJECT_URL,PROJECT_ID_URL)
+
+
+def _trusted_project_url(url: str)->bool:
+    return isinstance(url,str) and any(
+        url==base or url.startswith(base+"/") for base in TRUSTED_PROJECT_BASES)
+
+
+def _trusted_project_chat(url: str)->bool:
+    return isinstance(url,str) and any(
+        url.startswith(base+"/c/") and
+        re.fullmatch(r"[A-Za-z0-9_-]{1,100}",url[len(base)+3:]) is not None
+        for base in TRUSTED_PROJECT_BASES)
+
+
+def _trusted_project_draft(url: str)->bool:
+    return isinstance(url,str) and url in {
+        base+"/project" for base in TRUSTED_PROJECT_BASES}
+
+
 SEND_MARKER="BOSLA_CODE_PROPOSAL"
 _MAX_REPLY=125_000
 
@@ -91,8 +115,7 @@ class ExistingChromeUIABrowser:
         site, active generation, or a nonempty user draft.
         """
         self.attach()
-        if (not isinstance(target,str) or not target.startswith(
-                "https://chatgpt.com/g/"+PROJECT+"/c/") or len(target)>350):
+        if (not _trusted_project_chat(target) or len(target)>350):
             raise protocol.AuthorHold("BSA419_UNTRUSTED_REPAIR_NAVIGATION_TARGET")
         bar=[e for e in self._items("Edit") if
              "OmniboxViewViews" in (e.element_info.class_name or "")]
@@ -107,6 +130,8 @@ class ExistingChromeUIABrowser:
             "https://chatgpt.com/",
             "https://chatgpt.com/g/"+PROJECT,
             "https://chatgpt.com/g/"+PROJECT+"/project",
+            PROJECT_ID_URL,
+            PROJECT_ID_URL+"/project",
         }
         if current not in allowed:
             raise protocol.AuthorHold("BSA419_NO_NAVIGATION_FROM_UNRELATED_CHAT")
@@ -134,7 +159,7 @@ class ExistingChromeUIABrowser:
 
     def _project_is_current(self)->bool:
         url=self._url()
-        return url.startswith(PROJECT_URL+"/") or url==PROJECT_URL
+        return _trusted_project_url(url)
 
     def _items(self,kind):
         return self._win.descendants(control_type=kind)
@@ -166,7 +191,7 @@ class ExistingChromeUIABrowser:
                     != journal_prompt_sha256):
             raise protocol.AuthorHold("BSA432_UNVERIFIED_WORKER_PROMPT_SHA")
         if (not isinstance(conversation_url,str)
-                or not conversation_url.startswith(PROJECT_URL+"/c/")
+                or not _trusted_project_chat(conversation_url)
                 or self._url()!=conversation_url
                 or not self._auth().authenticated):
             raise protocol.AuthorHold("BSA432_REPAIR_BROWSER_IDENTITY_CHANGED")
@@ -227,7 +252,7 @@ class ExistingChromeUIABrowser:
         """Only the currently visible, signed-in, idle, one-tab BOSLA chat."""
         self.attach()
         if (not isinstance(target,str)
-                or not target.startswith(PROJECT_URL+"/c/")
+                or not _trusted_project_chat(target)
                 or self._url()!=target
                 or not self._auth().authenticated):
             raise protocol.AuthorHold("BSA435_ARCHIVE_WRONG_OR_UNAUTHENTICATED_CHAT")
@@ -287,7 +312,7 @@ class ExistingChromeUIABrowser:
         current=self._url()
         if current==previous_url:
             return False
-        if current!=PROJECT_URL+"/project":
+        if not _trusted_project_draft(current):
             raise protocol.AuthorHold("BSA430_NEW_CHAT_UNTRUSTED_DESTINATION")
         if not self._auth().authenticated:
             return False  # page still loading: keep original Send untouched
@@ -314,7 +339,7 @@ class ExistingChromeUIABrowser:
         """
         self.attach()
         if (self._url()!=original_url or
-                not original_url.startswith(PROJECT_URL+"/c/")
+                not _trusted_project_chat(original_url)
                 or not self._auth().authenticated):
             raise protocol.AuthorHold("BSA430_FALLBACK_ORIGINAL_CHAT_CHANGED")
         buttons=[b.window_text().strip().casefold() for b in self._items("Button")]
@@ -345,7 +370,7 @@ class ExistingChromeUIABrowser:
         """
         self.attach()
         prior_url=self._url()
-        if "/c/" not in prior_url or not self._project_is_current():
+        if not _trusted_project_chat(prior_url):
             raise protocol.AuthorHold("BSA429_NEW_CHAT_PREDECESSOR_NOT_VERIFIED")
         buttons=[b for b in self._items("Button") if b.window_text().strip() ==
                  "New chat in Brilliant style learning app development"]
@@ -393,8 +418,7 @@ class ExistingChromeUIABrowser:
         if continue_url is not None:
             # A format repair must continue EXACTLY the old A106 conversation.
             # Never append to any other private ChatGPT conversation.
-            if (not continue_url.startswith(
-                    "https://chatgpt.com/g/"+PROJECT+"/c/")
+            if (not _trusted_project_chat(continue_url)
                     or self._url()!=continue_url):
                 raise protocol.AuthorHold("BSA419_REPAIR_CONVERSATION_NOT_ORIGINAL")
         else:
@@ -599,8 +623,7 @@ class ExistingChromeUIABrowser:
             raise protocol.AuthorHold("BSA416_SEND_NOT_PREPARED_FOR_EXACT_TASK")
         start_url=self._prepared[4]
         if (reply_kind=="json" and
-                (not start_url.startswith(PROJECT_URL+"/")
-                 or "/c/" in start_url)):
+                not _trusted_project_draft(start_url)):
             raise protocol.AuthorHold("BSA429_JSON_SEND_NOT_FROM_NEW_PROJECT_DRAFT")
         try:
             if not self._auth().authenticated:
@@ -619,7 +642,7 @@ class ExistingChromeUIABrowser:
                 # original /c/ chat, or an old cached project-page response.
                 # Require a newly allocated source-project conversation ID.
                 current=self._url()
-                if (not current.startswith(PROJECT_URL+"/c/")
+                if (not _trusted_project_chat(current)
                         or current==start_url):
                     self._sleeper(2)
                     continue
