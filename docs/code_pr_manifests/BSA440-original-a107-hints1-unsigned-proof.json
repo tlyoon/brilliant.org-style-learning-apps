@@ -1,0 +1,35 @@
+{
+  "changeId": "BSA440-original-a107-hints1-unsigned-proof-candidate",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261210-440",
+  "rootCause": "A107 hints/1 original source-bound scientific interpretation is not independently proven; its browser model code is quarantined and must undergo separate code review and original instructor-PDF scientific evaluation.",
+  "failureMode": "At real source-bound signed A106 frontier, a model-generated semantic proof with conditional source-witness assumptions cannot be promoted to independent original-PDF science review, academic HMAC admission or student release.",
+  "handler": "app_generator/validation/bsa415_equal_ke_momentum_proof.py",
+  "normalEntrypoint": "app_generator/validation/bsa415_equal_ke_momentum_proof.py",
+  "tests": [
+    "tests/test_bsa415_equal_ke_momentum_proof.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa415_equal_ke_momentum_proof.py"
+  ],
+  "scientificAccepted": 106,
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "sourceBoundTaskId": "5796075f65c675c72da3a70703a4a093e341ff6ca1128c3026b68d8748018351",
+  "surfaceSha256": "bd0fffe7397bf9c794d53b56a5d19f8496c600ba44e93da91d7346bdb4bd5078",
+  "modelReplySha256": "94e1d3ed58f05c268fec082ef45531762d9c598e9c4b8161ec781c2ec02f753f",
+  "originalPdfScienceIndependentlyVerified": false,
+  "scienceHmacAdmissionAuthorized": false,
+  "unsignedConditionalProofOnly": true,
+  "codeFilesFromModelShaVerified": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noNewScheduledTasks": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "noUserBrowserMutation": true
+}
