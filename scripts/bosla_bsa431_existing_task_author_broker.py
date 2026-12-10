@@ -22,6 +22,7 @@ from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
 from app_generator.runtime.v3_noncodex_existing_chrome_uia import ExistingChromeUIABrowser
 from scripts import bosla_bsa400_continuation_supervisor as previous
 from scripts import bosla_bsa434_dedicated_chrome_window_recovery as recovery
+from scripts import bosla_bsa436_shared_window_recovery as shared_recovery
 from scripts import bosla_portable_development_governor as governor
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +76,10 @@ def _authorization(root: Path) -> dict:
     }
     if any(data.get(k) != v for k, v in expected.items()):
         raise DispatchHold("BSA431_EXISTING_TASK_OWNER_SCOPE_NOT_AUTHORIZED")
+    # New, distinct permission: NEVER infer shared/foreign tab recovery
+    # from the existing missing-HWND-only BSA434 owner authorization.
+    if type(data.get("existingUserChromeSharedWindowRecoveryAllowed")) is not bool:
+        raise DispatchHold("BSA436_SHARED_WINDOW_SCOPE_NOT_EXPLICIT")
     return data
 
 
@@ -209,12 +214,14 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
               lease: Path = previous.LEASE, controller: dict,
               now: datetime | None = None,
               processes=None, session_check=None,
-              start_worker=None, recover_window=None) -> dict:
+              start_worker=None, recover_window=None,
+              recover_shared_window=None, post_recovery_processes=None) -> dict:
     """At most one verified creative subprocess per existing scheduler cycle.
 
     No attempt to reset uncertain model Sends. Their immutable journals are
     a mandatory input to BSA415's existing no-replay reconciler.
     """
+    observed_time_injected = now is not None
     now = now or datetime.now(timezone.utc)
     state.mkdir(parents=True, exist_ok=True)
     with previous._singleflight(state / "singleflight.lock"):
@@ -226,6 +233,11 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
                 raise DispatchHold("BSA431_UNREVIEWED_PORTABLE_SCHEDULER_POLICY")
             git = _checked_science_and_git(root, controller)
             fresh = _checked_lease(root, lease, now)
+            # Immutable local scalars: the returned receipt may be a
+            # mutable fixture or an updated remote-backed dict while Chrome
+            # is recovering; never compare two aliases of the same object.
+            original_master_sha = fresh["masterSha256"]
+            original_master_revision = fresh["masterRevision"]
             chrome_pid, hwnd, session_id = _binding(state)
             running = (processes if processes is not None
                        else _windows_processes())
@@ -293,22 +305,70 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
                 previous._write(state / "last.json", report)
                 return report
             check = session_check or _validate_chrome_session
+            recovered_kind = None
             try:
                 check(chrome_pid, hwnd, session_id)
-            except DispatchHold as exc:
-                if str(exc) != "BSA431_BOUND_CHROME_WINDOW_GONE":
-                    raise  # Auth loss, shared tabs and PID mismatch are NOT recoverable.
-                if session_check is not None and recover_window is None:
-                    raise  # Artificial/test validators cannot launch real Chrome.
-                remedy = (recover_window or
-                          recovery.restore_missing_dedicated_window)
-                chrome_pid, hwnd, session_id = remedy(
-                    state=state, chrome_pid=chrome_pid,
-                    old_hwnd=hwnd, session_id=session_id)
-                # Do not launch a creative model worker until the newly
-                # bound one-tab ChatGPT window passes the ORIGINAL identity
-                # and authenticated UIA checks again.
-                check(chrome_pid, hwnd, session_id)
+            except (DispatchHold,protocol.AuthorHold) as exc:
+                if str(exc) == shared_recovery.SHARED_CODE:
+                    if auth["existingUserChromeSharedWindowRecoveryAllowed"] is not True:
+                        raise DispatchHold(
+                            "BSA436_SHARED_WINDOW_RECOVERY_NOT_OWNER_APPROVED")
+                    if session_check is not None and recover_shared_window is None:
+                        raise  # A test stub cannot launch native Chrome by default.
+                    remedy=(recover_shared_window or
+                            shared_recovery.restore_shared_dedicated_window)
+                    chrome_pid,hwnd,session_id=remedy(
+                        state=state,chrome_pid=chrome_pid,
+                        old_hwnd=hwnd,session_id=session_id,
+                        owner_authorized=True)
+                    check(chrome_pid,hwnd,session_id)
+                    recovered_kind = "shared"
+                elif str(exc) == "BSA431_BOUND_CHROME_WINDOW_GONE":
+                    if session_check is not None and recover_window is None:
+                        raise  # Artificial/test validators cannot launch real Chrome.
+                    remedy=(recover_window or
+                            recovery.restore_missing_dedicated_window)
+                    chrome_pid,hwnd,session_id=remedy(
+                        state=state,chrome_pid=chrome_pid,
+                        old_hwnd=hwnd,session_id=session_id)
+                    check(chrome_pid,hwnd,session_id)
+                    recovered_kind = "missing"
+                else:
+                    raise  # Wrong PID/login/one-tab foreign chat not recoverable.
+            if recovered_kind is not None:
+                # A new HWND may take ~45 seconds to authenticate. Do not
+                # transfer the ORIGINAL pre-recovery source/lease/PID proof
+                # unexamined to the next native creative writer launch.
+                # A revoked scope, newly running worker, changed signed
+                # frontier/main, or expired original Drive receipt is a HOLD.
+                after_auth = _authorization(root)
+                if (recovered_kind == "shared" and
+                        after_auth["existingUserChromeSharedWindowRecoveryAllowed"]
+                        is not True):
+                    raise DispatchHold(
+                        "BSA436_OWNER_SHARED_WINDOW_SCOPE_REVOKED")
+                if (recovered_kind == "missing" and
+                        after_auth["existingUserChromeNewWindowRecoveryAllowed"]
+                        is not True):
+                    raise DispatchHold(
+                        "BSA434_OWNER_MISSING_WINDOW_SCOPE_REVOKED")
+                # Reconciliation is independent of the transient Chrome
+                # window state, never a model-generated science receipt.
+                _checked_science_and_git(root,controller)
+                refreshed = _checked_lease(
+                    root,lease,
+                    now if observed_time_injected else datetime.now(timezone.utc))
+                if (refreshed.get("masterSha256") != original_master_sha
+                        or refreshed.get("masterRevision") != original_master_revision):
+                    raise DispatchHold("BSA436_DRIVE_SOURCE_CHANGED_DURING_RECOVERY")
+                repeated = (
+                    post_recovery_processes()
+                    if post_recovery_processes is not None else
+                    processes if processes is not None else
+                    _windows_processes())
+                if not isinstance(repeated,(list,tuple)) or len(repeated)!=0:
+                    raise DispatchHold(
+                        "BSA436_CREATIVE_AUTHOR_APPEARED_BEFORE_LAUNCH")
             args = [
                 sys.executable, "-B", "-u", "-m", RUNNER_MODULE,
                 "--master", str(previous.MASTER),
@@ -356,6 +416,7 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
             previous._write(state / "last.json", report)
             return report
         except (DispatchHold, recovery.ChromeRecoveryHold,
+                shared_recovery.SharedWindowHold,
                 previous.Hold, governor.GateStop,
                 protocol.AuthorHold, OSError, ValueError, KeyError) as exc:
             code = (exc.code if isinstance(exc, governor.GateStop)

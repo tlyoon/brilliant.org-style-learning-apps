@@ -19625,6 +19625,14 @@
           {
             "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
             "marker": "BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE"
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "BSA436_SOURCE_AUTHOR_DISENGAGED_SHARED_WINDOW"
+          },
+          {
+            "path": "scripts/bosla_bsa436_shared_window_recovery.py",
+            "marker": "BSA436_WINDOW_VERIFIED_AND_REBOUND"
           }
         ]
       },
@@ -19648,10 +19656,80 @@
           "path": "tests/test_bsa433_native_author_status_checkpoint.py",
           "kind": "python",
           "marker": "test_unsafe_worker_without_native_pid_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_unknown_chrome_request_never_relaunched"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_scope_opt_in_required_before_any_browser_action"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_no_second_author_when_old_worker_is_running"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_terminal_shared_browser_holds_preserve_send_journals"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_existing_user_window_disappearance_forbids_rebind"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_second_user_window_appears_during_candidate_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_old_user_window_closes_during_candidate_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_new_window_becomes_foreign_on_final_auth_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_another_window_appears_after_initial_inventory_recheck"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_worker_appears_during_window_recovery_no_second_launch"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_owner_revokes_shared_recovery_during_window_creation"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_original_source_changes_during_window_recovery"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_fresh_drive_lease_expires_during_window_recovery"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_drive_revision_changed_while_recovery_ongoing"
         }
       ],
       "lastValidatedDate": "2026-12-08",
-      "nextAction": "This first phase only fixes honest liveness reporting through fresh read-only HWND/auth verification and durable BSA433 explicit process-alive/browser-unsafe state. No process kill, replacement Chrome window, model Send, admission or automatic scientific progress. Implement separately reviewed fail-closed worker retirement and distinct permission for new one-tab window when old HWND is present but shared; preserve user tabs and immutable Send journals. Run full regression, current exact-head Windows push+PR CI, independent review and protected merge before clean Dell deployment. Academic signed 106/429 unchanged."
+      "nextAction": "Resumed security hardening before broker acceptance: verify exact final HWND set, repeat authenticated empty one-tab proof, original signed source SHA/Drive lease/owner permission, and zero workers AFTER recovery. Continue protected CI and independent PR review for #282 then #283, preserve original user windows and possible-Send receipts. Shared-window recovery owner scope defaults false; no live installation without explicit permission. Academic acceptance still 106/429."
     }
   ]
 }

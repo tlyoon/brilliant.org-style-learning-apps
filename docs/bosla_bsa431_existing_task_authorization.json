@@ -20,5 +20,6 @@
   "requireRealSignedSerwayEvidence": true,
   "limitedToExistingAuthenticatedChromeUIA": true,
   "independentScientificReviewStillRequired": true,
-  "requiredNormalEntrypoint": "scripts.bosla_bsa431_existing_task_author_broker"
+  "requiredNormalEntrypoint": "scripts.bosla_bsa431_existing_task_author_broker",
+  "existingUserChromeSharedWindowRecoveryAllowed": false
 }
