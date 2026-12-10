@@ -311,8 +311,25 @@ def drive_repair_cycle(*,state:Path,current:protocol.SourceBoundJob,
     if not send:
         return {**result,"status":"BSA419_AUTHENTICATED_FORMAT_REPAIR_READY",
                 "sendAttempted":False}
-    prompt=repair_prompt(
-        original,sha,paths,raw_context=(raw if mode=="fresh_project" else None))
+    # BSA441: real Dell-115 held indefinitely when an old rejected 16-kB
+    # model reply was to be included in a new, separately authenticated chat.
+    # Do not truncate source evidence, pretend a repair was attempted, or
+    # write an ambiguous-send intent. Only THIS exact pre-Send size hold may
+    # permit a different, independently verified academic work lane.
+    try:
+        prompt=repair_prompt(
+            original,sha,paths,raw_context=(raw if mode=="fresh_project" else None))
+    except protocol.AuthorHold as exc:
+        if mode!="fresh_project" or str(exc)!="BSA419_REPAIR_PROMPT_TOO_LONG":
+            raise
+        return {**result,
+            "status":"BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND",
+            "technicalHold":str(exc),
+            "originalReplySha256":sha,
+            "repairIdentity":key,
+            "replyConfirmed":False,"sendAttempted":False,
+            "originalReplyPreserved":True,"noDuplicateSend":True,
+            "independentReviewStillRequired":True}
     # Complete composer/button preflight BEFORE journal, to avoid false Send.
     browser.prepare_send(
         key,prompt,continue_url=(url if mode=="original_chat" else None))

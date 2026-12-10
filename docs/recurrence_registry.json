@@ -19835,6 +19835,63 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "The isolated Dell candidate has 49/49 focused tests and positive READ-ONLY authenticated live-BOSLA-window proof. Complete full historical Dell regression, exact-head hosted push/PR CI, source and origin review, protected main merge and clean guarded Dell deployment. Then start/observe the existing approved 15-minute BSA400 scheduler and prove a real safe BSA415 author PID and durable source-bound next action. No new project ID, user tab takeover, model Send replay, paid API, HMAC science admission, or publication permitted. Signed academic frontier remains 106/429."
+    },
+    {
+      "id": "BSA-20261210-441",
+      "class": "original-model-output-exceeds-authenticated-fresh-project-repair-size-and-restarts-same-source-task",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-419",
+        "BSA-20261207-431",
+        "BSA-20261210-439"
+      ],
+      "differenceFromLinkedIncident": "BSA419 created one-shot repair of format-invalid original model replies and BSA431 let old one-time uncertain repair defer after source-bound aging. In this distinct real 10 Dec Dell incident the prior reply itself is larger than the one-shot fresh-project repair prompt cap, so no repair intent or Send ever exists; a generic BSA419_REPAIR_PROMPT_TOO_LONG exited the normal creative worker before the BSA426 independent-lane handoff and repeated on each BSA400 schedule. BSA441 defers precisely that unsent oversized repair, records its original hash and selects a different source-authenticated unsigned task within the same bounded loop.",
+      "handler": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+        "triggerMarker": "BSA419_REPAIR_PROMPT_TOO_LONG",
+        "remedyMarker": "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+            "marker": "def drive_repair_cycle("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def _dispatch_same_frontier_independent_lane("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_actual_size_failure_is_pre_send_and_explicitly_deferred"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_no_exclusion_preserves_original_unresolved_task"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_normal_worker_runs_next_task_same_session_not_just_status"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_one_lane_budget_has_no_second_send_or_dispatch"
+        },
+        {
+          "path": "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+          "kind": "python",
+          "marker": "test_exclusion_cannot_skip_a_different_source_task"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "Complete Dell BSA4 historical regression, exact-head GitHub Windows push+PR CI, reviewed protected merge and idle Dell deployment. Run existing schedule and verify creative worker actually dispatches a distinct real source-bound task while oversized original repair is preserved UNSENT. Signed science remains 106/429 pending independent original instructor PDF scientific approval; no user Chrome mutation or second Send."
     }
   ]
 }

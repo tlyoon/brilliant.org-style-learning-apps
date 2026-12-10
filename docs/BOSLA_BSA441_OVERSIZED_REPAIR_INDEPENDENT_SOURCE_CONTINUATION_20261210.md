@@ -1,0 +1,21 @@
+# BSA441 ? oversized original-model fresh-project repair, no replay, independent lane continuation
+
+Date: 10 December 2026. **Source-grounded candidate, not live deployment.**
+
+## Actual observed blocker
+- Dell-115 remained online, original `BoslaBSA400-NoCodex-Dell115` 15-minute scheduler ran, then launched new native BSA415 worker PID19716 at 18:49 MYT with the reviewed existing Chrome HWND/PID. The worker exited at 18:50 on `BSA419_REPAIR_PROMPT_TOO_LONG`, matching an earlier 18:35 cycle. No independently accepted scientific progress beyond **106/429**.
+- The BSA419 normal path authenticates the same ChatGPT project and original rejected model receipt. When it is on an existing empty project home rather than the original conversation, it builds a one-shot repair prompt by inserting the *entire* original rejected model output. Some real model outputs are 15?26 kB, above the existing 12 kB composer limit. `repair_prompt` raises before durable Send; BSA415 converts this to a generic terminal hold, so the next BSA400 dispatch selects the same unsigned task again. Repeating this is NOT long-horizon development.
+- The original model response, exact SHA, original instructor source, frozen candidate, original immutable one-send receipt and any existing format-repair intent must be preserved, not truncated, re-sent, erased or silently treated as academic rejection.
+
+## Narrow normal-path mitigation
+- BSA419 now catches **only** `BSA419_REPAIR_PROMPT_TOO_LONG` in the exact authenticated `fresh_project` branch **before** any Send or repair journal. It returns `BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND` with source-bound original reply SHA, original repair key, no Send, no code-integrated claim, no scientific HMAC and source still review-required. If the original conversation is reachable, normal bounded BSA419 repair still works.
+- BSA415's existing in-session source-selection and dispatch path handles that specific status and, within its already authorized bounded `--continue-independent-lanes` allowance, excludes only the **current 64-hex source-bound task ID** and reopens the original Serway source, frozen candidate and independently signed frontier to dispatch an eligible *different* task. The exclusion is documented in the durable `lane-disposition.json` with no new academic admission. Missing/forged task ID or mismatched previous task fail closed.
+- The browser's original BSA416/BSA429/BSA430 one-tab account, user draft, active generation, project ID, project conversation and no duplicate Send gates remain in place before any later independent model request. No replacement Chrome profile, user tab takeover, paid API, Codex or student publication.
+- Each source task remains unresolved and eligible for later review. If no distinct eligible lane exists or the 3-lane budget is reached, stop with an exact bounded hold rather than pretending progress.
+
+## Verification and next action
+- Dell-115 isolated worktree, protected main base `3e3fe69a912409ab0fe6bd62725e5d309f90283e`: **42/42** focused BSA419/BSA426/BSA431 plus new adverse BSA441 tests PASSED. Adverse tests include actual 17 kB synthetic previous reply, preserved hashes/journals, zero Send or browser changes, original-chat repair remains available, unauthenticated page rejected, invalid source ID rejected, no task-ID substitution, strict lane budget, and **verified distinct task dispatched in the same run**.
+- This source patch is not installed on the live Dell BSA415 until independently reviewed PR, real historical BSA4 regression, exact-head push+PR GitHub Windows CI, protected merge and guarded idle controller deploy all pass.
+- Immediately after guarded deploy, run the existing scheduled BSA400, verify actual new BSA415 PID and a distinct real source-bound task rather than `BSA419_REPAIR_PROMPT_TOO_LONG`. Scientific acceptance remains **106/429** until a separate independent original instructor Serway PDF science reviewer approves A107. The user requested autonomous continuation without nudges under the Universal Contract v7.1.
+
+Original source SHA `cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50`; frozen candidate SHA `454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38`. Drive master v7.1 pin unchanged.
