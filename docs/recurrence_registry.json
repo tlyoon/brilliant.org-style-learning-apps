@@ -19730,6 +19730,54 @@
       ],
       "lastValidatedDate": "2026-12-08",
       "nextAction": "Resumed security hardening before broker acceptance: verify exact final HWND set, repeat authenticated empty one-tab proof, original signed source SHA/Drive lease/owner permission, and zero workers AFTER recovery. Continue protected CI and independent PR review for #282 then #283, preserve original user windows and possible-Send receipts. Shared-window recovery owner scope defaults false; no live installation without explicit permission. Academic acceptance still 106/429."
+    },
+    {
+      "id": "BSA-20261210-438",
+      "class": "original-owner-bound-chrome-process-exited-while-separate-default-and-moodle-chrome-profiles-still-run",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-431",
+        "BSA-20261208-434",
+        "BSA-20261208-436"
+      ],
+      "differenceFromLinkedIncident": "Earlier BSA434 only re-created a missing one-tab HWND within the SAME still-living original Chrome PID. BSA436 handles a shared HWND with the SAME living PID. The actual 10 December Dell-115 owner Chrome PID14076 was completely absent, even though current normal default-profile root13688 and separate Moodle Selenium Chrome root16156 both existed. A new PID requires a separate verified profile source, one-shot journal, global HWND preservation and distinct owner scope, not a stale binding overwrite.",
+      "handler": "scripts/bosla_bsa438_lost_chrome_process_recovery.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa438_lost_chrome_process_recovery.py",
+        "triggerMarker": "BSA431_CHROME_PROCESS_NO_LONGER_AVAILABLE",
+        "remedyMarker": "BSA438_NEW_PROCESS_WINDOW_VERIFIED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
+            "marker": "lost_recovery.restore_lost_process_window"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_exact_unique_authenticated_window_rebinds_only_new_window"
+        },
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_unrelated_moodle_selenium_profile_never_selected"
+        },
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_one_shot_unknown_outcome_never_relaunches"
+        },
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_revoked_scope_after_browser_creation_blocks_writer"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "This is a new candidate on isolated feature branch stacked on PR #283 then #282, not a deployed live recovery. Require full Windows exact-head CI, focused and 43-module historical Dell BSA4 regression, genuinely independent code and browser safety review, protected integration in dependency order, clean Dell-115 guarded deploy. Only then may the distinctly owner-approved lost-PID recovery attempt ONE new default-profile Chrome /project window with original existing HWNDs preserved and zero worker. Never commandeer multi-tab Chrome/Moodle, replay uncertain model Sends, merge unreviewed code or sign scientific 107. Original signed Serway remains 106/429."
     }
   ]
 }
