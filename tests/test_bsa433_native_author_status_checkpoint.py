@@ -92,6 +92,34 @@ class NativeAuthorStatusCheckpointTests(TestCase):
         self.assertFalse(r["publicationAuthorized"])
         self.assert_durable_same(r)
 
+    def test_alive_worker_with_shared_chrome_does_not_claim_creative_health(self):
+        d={"status":"BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE",
+           "workerStarted":False,"existingPid":11200,
+           "errorCode":"BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW",
+           "newAcademicAdmissions":0,"publicationAuthorized":False,
+           "automaticCodeMerge":False,"codexUsed":False}
+        r=self.persist(d)
+        self.assertEqual(r["status"],
+                         "BSA433_NATIVE_AUTHOR_PROCESS_ALIVE_BROWSER_UNSAFE")
+        self.assertEqual(r["nativeAuthorPid"],11200)
+        self.assertTrue(r["nativeAuthorProcessPresent"])
+        self.assertFalse(r["existingCreativeCodeWorkerActive"])
+        self.assertFalse(r["verifiedCreativeCodeProgress"])
+        self.assertEqual(r["scientificAccepted"],106)
+        self.assertEqual(r["newAcademicAdmissions"],0)
+        self.assert_durable_same(r)
+
+    def test_unsafe_worker_without_native_pid_is_rejected(self):
+        d={"status":"BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE",
+           "errorCode":"BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW",
+           "newAcademicAdmissions":0,"publicationAuthorized":False,
+           "automaticCodeMerge":False,"codexUsed":False}
+        with self.assertRaisesRegex(s.Hold,
+                                    "BSA436_UNVERIFIED_UNSAFE_AUTHOR_PID"):
+            self.persist(d)
+        self.assertEqual(
+            s._read(self.state/"last.json")["scientificAccepted"],106)
+
     def test_failed_broker_does_not_claim_a_real_author(self):
         d={"status":"BSA431_EXISTING_TASK_AUTHOR_DISPATCH_HELD",
            "errorCode":"BSA431_EXPIRED_CREATIVE_AUTHOR_DRIVE_LEASE",

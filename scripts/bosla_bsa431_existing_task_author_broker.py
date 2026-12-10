@@ -258,6 +258,29 @@ def reconcile(*, root: Path = ROOT, state: Path = STATE,
                     maximum=80_000)
                     if (state.parent / "BoslaBSA415" / "last.json").is_file()
                     else {})
+                # BSA436: an existing PID + correct command line does not
+                # imply its previously private HWND remains a safe one-tab
+                # authenticated BOSLA project window. A user can open an
+                # unrelated second tab while the worker is alive. Read-only
+                # session verification must be fresh on EVERY scheduled cycle.
+                # Do not navigate, close Chrome, kill the worker or launch a
+                # replacement: preserving uncertain Sends takes precedence.
+                try:
+                    (session_check or _validate_chrome_session)(
+                        chrome_pid, hwnd, session_id)
+                except (DispatchHold, protocol.AuthorHold) as exc:
+                    report = _base_report(
+                        "BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE",
+                        existingPid=actual.pid,
+                        observedAuthorStatus=current.get("status"),
+                        observedTaskId=current.get("taskId"),
+                        errorCode=str(exc)[:180],
+                        processAliveButBrowserUnsafe=True,
+                        progressNotClaimed=True,
+                        currentMain=git["mainSha"],
+                        masterAttestationExpiresUtc=fresh["validUntilUtc"])
+                    previous._write(state / "last.json", report)
+                    return report
                 report = _base_report(
                     "BSA431_EXISTING_AUTHOR_PROCESS_VERIFIED",
                     existingPid=actual.pid,
