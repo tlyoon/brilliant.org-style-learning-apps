@@ -159,6 +159,7 @@ class OversizedOriginalRepairTests(TestCase):
                   {"status": "BSA415_PREVIOUS_PROPOSAL_REVIEW_REQUIRED"},
                   {"status": "BSA441_TEST_DISTINCT_SOURCE_TASK_EXECUTED"},
               ]) as cycle,
+              patch.object(author.deferrals, "record", return_value=None),
               patch.object(author.protocol, "original_unfinished_attempt",
                            return_value=self.first),
               patch.object(author.protocol, "_read_json",
@@ -200,6 +201,7 @@ class OversizedOriginalRepairTests(TestCase):
                            return_value=(self.first, "surface")),
               patch.object(author, "_cycle", return_value={
                   "status": "BSA415_PREVIOUS_PROPOSAL_REVIEW_REQUIRED"}),
+              patch.object(author.deferrals, "record", return_value=None),
               patch.object(author.protocol, "original_unfinished_attempt",
                            return_value=self.first),
               patch.object(author.protocol, "_read_json",

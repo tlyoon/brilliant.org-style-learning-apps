@@ -20,6 +20,7 @@ from app_generator.runtime.v3_noncodex_browser_adapter import NonCodexChromeBrow
 from app_generator.runtime.v3_noncodex_existing_chrome_uia import ExistingChromeUIABrowser
 from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
 from app_generator.runtime import v3_noncodex_browser_format_repair as format_repair
+from app_generator.runtime import bsa442_oversized_deferral_registry as deferrals
 from app_generator.runtime.v3_verified_unsigned_science_selector import (
     select_original_serway_unsigned_tasks,
 )
@@ -362,19 +363,33 @@ def _select_independent_lane(*, queue: dict, state: Path,
             or not roster
             or len(roster) != queue.get("eligibleNotYetIndependentlyProven")):
         raise protocol.AuthorHold("BSA426_FULL_SOURCE_ELIGIBLE_ROSTER_MISSING")
-    quarantined = []
-    selected = None
+    # BSA442: verify every queued job against its signed source roster before
+    # allowing a persisted technical hold to suppress a future browser Send.
+    # The old BSA441 single-ID exclusion would bounce A -> B -> A if two
+    # oversized original replies were encountered in the same or next run.
+    source_jobs = {}
     for row in roster:
         if not isinstance(row, dict) or not isinstance(row.get("taskId"), str):
             raise protocol.AuthorHold("BSA426_INVALID_SOURCE_ROSTER_ENTRY")
         proposal = protocol.select_job(
             queue, head=head, source_sha=source_sha,
             candidate_sha=candidate_sha, requested_task_id=row["taskId"])
-        # BSA441: exclude only the source-task whose full raw response
-        # cannot fit a standalone repair prompt. No repair Send took place.
-        if proposal.task_id == exclude_task_id:
-            quarantined.append({"taskId":proposal.task_id,
-                "reason":"BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND"})
+        if proposal.task_id in source_jobs:
+            raise protocol.AuthorHold("BSA442_DUPLICATE_SOURCE_TASK_ID")
+        source_jobs[proposal.task_id] = proposal
+    deferred_ids = deferrals.active_ids(
+        state, head=head, source_sha=source_sha,
+        candidate_sha=candidate_sha, signed_count=queue["signedAcademicCount"],
+        eligible_jobs=source_jobs)
+    quarantined = []
+    selected = None
+    for row in roster:
+        proposal = source_jobs[row["taskId"]]
+        if proposal.task_id == exclude_task_id or proposal.task_id in deferred_ids:
+            quarantined.append({"taskId": proposal.task_id,
+                "reason": (deferrals.ACTIVE_STATUS
+                           if proposal.task_id in deferred_ids else
+                           "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND")})
             continue
         hold = _terminal_model_lane(state, proposal)
         if hold:
@@ -748,6 +763,17 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                     protocol._atomic_json(state / STATUS_FILE,repair_outcome)
                     if repair_outcome["status"] == (
                             "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND"):
+                        # Persist a SHA-bound pre-Send deferral before attempting
+                        # another lane; BSA400's next 15-min launch must not
+                        # retry this task or bounce between multiple holds.
+                        try:
+                            deferrals.record(state, job=job, outcome=repair_outcome)
+                        except (protocol.AuthorHold, OSError, ValueError) as exc:
+                            repair_outcome["status"] = (
+                                "BSA442_DEFERRAL_EVIDENCE_REQUIRED")
+                            repair_outcome["errorCode"] = str(exc)[:170]
+                            protocol._atomic_json(state / STATUS_FILE, repair_outcome)
+                            return repair_outcome
                         # Same original signed frontier, but a different task.
                         # The original rejected reply stays untouched; no
                         # truncated repair or write-ahead Send is invented.
