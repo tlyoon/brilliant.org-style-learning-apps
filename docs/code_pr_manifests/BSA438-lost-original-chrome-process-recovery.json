@@ -1,0 +1,41 @@
+{
+  "changeId": "BSA438-lost-original-chrome-process-recovery",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261210-438",
+  "rootCause": "Original SHA-bound one-tab BOSLA Chrome PID 14076 is absent; BSA434 missing-HWND and BSA436 shared-HWND recovery require the original process alive.",
+  "failureMode": "Fresh master lease and signed original science pass, but BSA431_CHROME_PROCESS_NO_LONGER_AVAILABLE prevents every BSA415 creative dispatch; current default Chrome profile and separate Moodle Selenium profile remain distinct.",
+  "handler": "scripts/bosla_bsa438_lost_chrome_process_recovery.py",
+  "normalEntrypoint": "scripts/bosla_bsa431_existing_task_author_broker.py",
+  "tests": [
+    "tests/test_bsa438_lost_chrome_process_recovery.py",
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_bsa436_shared_window_handoff.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa438_lost_chrome_process_recovery.py"
+  ],
+  "scientificAccepted": 106,
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "originalChromePid": 14076,
+  "originalChromeHwnd": 92539112,
+  "verifiedNormalChromeRootPidAtIncident": 13688,
+  "unrelatedMoodleSeleniumChromeRootPidAtIncident": 16156,
+  "lostProcessOwnerScopeProposed": true,
+  "sharedChromeRecoveryOwnerAuthorizedAtBuild": false,
+  "browserActionAlreadyExecutedOnUserPC": false,
+  "codeInstalledOnLiveController": false,
+  "independentCodeReviewReceived": false,
+  "noUserTabTakeover": true,
+  "noModelSendReplay": true,
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "noRemoteChatDeletion": true
+}
