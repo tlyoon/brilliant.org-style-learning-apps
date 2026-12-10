@@ -19933,6 +19933,11 @@
         {
           "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
           "kind": "python",
+          "marker": "test_normal_worker_records_old_head_and_runs_distinct_task"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
           "marker": "test_modified_original_reply_hash_fails_closed"
         },
         {
@@ -19947,7 +19952,7 @@
         }
       ],
       "lastValidatedDate": "2026-12-10",
-      "nextAction": "Isolated BSA442 stacked on unmerged BSA441 exact head; focused test suites 36/36 PASS including historical original Send after Git merge. Run full BSA4 history, recurrence manifest validations and hosted exact-head CI. Obtain independent protected code review and authorized integration of both changes; run existing BSA400 only after guarded idle Dell deploy. No science HMAC, model reply replay, extra scheduler or student publication. Signed academic frontier 106/429."
+      "nextAction": "Isolated BSA442 stacked on unmerged BSA441 exact head; focused test suites 37/37 PASS including historical original Send after Git merge. Run full BSA4 history, recurrence manifest validations and hosted exact-head CI. Obtain independent protected code review and authorized integration of both changes; run existing BSA400 only after guarded idle Dell deploy. No science HMAC, model reply replay, extra scheduler or student publication. Signed academic frontier 106/429."
     }
   ]
 }

@@ -214,6 +214,64 @@ class MultiTaskOversizedRecovery(TestCase):
             eligible_jobs={self.a.task_id:self.a})
         self.assertNotIn(self.a.task_id, ids)
 
+
+    def test_normal_worker_records_old_head_and_runs_distinct_task(self):
+        # Exercise the real BSA415 normal-loop integration instead of only
+        # calling the ledger directly. No Chrome Send or scientific signing.
+        from tests.test_bsa441_oversized_repair_continues_independent_lane import FakeBrowser
+        historic = replace(self.a, base_head="a"*40)
+        current = protocol.attempt_path(self.state, self.a)
+        prior_receipt = protocol._read_json(current)
+        current.unlink()
+        prior_receipt["job"] = historic.as_dict()
+        prior_receipt["jobIdentity"] = historic.identity
+        protocol._atomic_json(
+            protocol.attempt_path(self.state, historic), prior_receipt)
+        outcome = self._reply_outcome(historic)
+        outcome.update(replyConfirmed=False, originalReplyPreserved=True,
+                       noDuplicateSend=True)
+        boot = {
+            "status": "BSA396_PORTABLE_FIVE_GATE_BOOTSTRAP_VERIFIED",
+            "git": {"localSha": self.a.base_head,
+                    "mainSha": self.a.base_head, "branch": ""}
+        }
+        browser = FakeBrowser(repair.PROJECT.rsplit("/c/", 1)[0] + "/project")
+        with (
+            patch.object(author.g, "bootstrap", return_value=boot),
+            patch.object(author, "_verified_source_task",
+                         return_value=(self.a, {"en": "old"})),
+            patch.object(author, "_cycle", side_effect=[
+                {"status": "BSA415_PREVIOUS_PROPOSAL_REVIEW_REQUIRED"},
+                {"status": "BSA442_SECOND_REAL_SOURCE_TASK_SELECTED"},
+            ]) as cycle,
+            patch.object(author.format_repair, "drive_repair_cycle",
+                         return_value=outcome) as repair_cycle,
+            patch.object(author, "_dispatch_same_frontier_independent_lane",
+                         return_value=(self.b, {"en": "new"})) as handoff,
+            patch.object(author, "_reconcile_exact_old_worker_draft_on_launch",
+                         return_value=None),
+            patch.object(author.lifecycle, "reconcile", return_value=None),
+        ):
+            result = author.run(
+                root=self.state, private=self.state, source=self.state,
+                candidate=self.state, master=self.state,
+                live_sha="c"*64, live_revision="test", state=self.state,
+                browser=browser, send=True, loop=True,
+                continue_independent_lanes=True, max_independent_lanes=2,
+                monotonic=lambda: 0.0, sleeper=lambda _: None)
+        self.assertEqual(result["status"],
+                         "BSA442_SECOND_REAL_SOURCE_TASK_SELECTED")
+        self.assertEqual(cycle.call_count, 2)
+        self.assertEqual(repair_cycle.call_count, 1)
+        self.assertEqual(handoff.call_args.kwargs["exclude_task_id"],
+                         self.a.task_id)
+        stored = protocol._read_json(self.state / ledger.FILE)
+        self.assertEqual(stored["deferrals"][0]["originalIdentity"],
+                         historic.identity)
+        self.assertFalse(protocol.attempt_path(self.state, self.a).exists())
+        self.assertEqual(browser.sent, 0)
+        self.assertEqual(browser.closed, 1)
+
     def test_original_receipt_missing_fails_closed_not_fake_review(self):
         ledger.record(self.state, job=self.a, outcome=self._reply_outcome(self.a))
         protocol.attempt_path(self.state, self.a).unlink()

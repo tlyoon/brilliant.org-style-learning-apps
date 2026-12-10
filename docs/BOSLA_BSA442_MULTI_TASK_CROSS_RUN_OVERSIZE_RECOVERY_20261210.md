@@ -15,7 +15,7 @@ Date: 10 December 2026. **Source-grounded isolated code candidate, not live.** S
 
 ## QA gates
 - At first focused run the new code revealed fixture incompatibility (legacy tests use a valid 40-hex Git head, not 64-hex; unittest's internal _outcome name collided with a test helper). Both issues were repaired without relaxing real source validation.
-- Isolated focused BSA442+BSA441+BSA426: **36/36 passed** on Dell-115 after historical cross-head fix with real test interpreter. Includes A -> B -> C across restarts, signed scope invalidation, tampering, uncertain Send, no source task, and completed repair journal.
+- Isolated focused BSA442+BSA441+BSA426: **37/37 passed** on Dell-115 after historical cross-head fix with real test interpreter. Includes A -> B -> C across restarts, signed scope invalidation, tampering, uncertain Send, no source task, and completed repair journal.
 - Need full historical BSA4 regression, recurrence/manifest check, and exact hosted Windows CI on final branch head. This proposal is **not merged or deployed**; original science remains **106/429**, 323 remaining.
 
 ## Integration
