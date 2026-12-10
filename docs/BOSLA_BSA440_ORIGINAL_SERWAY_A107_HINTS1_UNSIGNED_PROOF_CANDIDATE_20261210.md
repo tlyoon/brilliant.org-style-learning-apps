@@ -1,0 +1,19 @@
+# BSA440 ? original Serway A107 hints/1, UNSIGNED source-conditional proof candidate
+
+Date 10 December 2026. The long-horizon BSA415 worker on Dell-115, native PID10372, was verified alive after protected BSA439 route repair and authored a proposal in an independent lane after its preceding original one-time BSA419 repair was confirmed rejected. This document does **not** constitute scientific signoff.
+
+## Frozen evidence and strict boundary
+- Signed independent original Serway frontier **106/429** (323 remaining); never alter acceptance, original instructor PDF, course publication or student materials.
+- Existing original PDF exact SHA `cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50`; frozen candidate SHA `454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38`.
+- BSA415's exact independent task `5796075f65c675c72da3a70703a4a093e341ff6ca1128c3026b68d8748018351`, activity `act-mcq-07-equal-ke-momentum-relation`, surface `hints/1`, surface SHA `bd0fffe7397bf9c794d53b56a5d19f8496c600ba44e93da91d7346bdb4bd5078`.
+- Source-bound original model response captured and quarantined at 2026-12-10T07:46:34.467378+00:00; original reply SHA `94e1d3ed58f05c268fec082ef45531762d9c598e9c4b8161ec781c2ec02f753f`.
+- Exactly two model-produced code files were transported byte-for-byte into a **separate review worktree**, with path whitelist, exact per-file SHA, parseable Python AST, restricted standard-library imports and no shell/network/file/process execution calls. The isolated review branch does not run on the live BSA400 or touch the existing Chrome account.
+- Proposed module `app_generator/validation/bsa415_equal_ke_momentum_proof.py`, SHA `0034cee9d371cc532a42150aa147bfa2f489ec1b7957db7fc8f14a1aa307ec10`. Proposed tests `tests/test_bsa415_equal_ke_momentum_proof.py`, SHA `43934eddac2e7a73b1e14c36b0fc57e34ff70631a18572ed905b16db3ee764d5`.
+
+## Technical source-conditional result, NOT independent academic evidence
+This candidate checks the exact SHA of *supplied* original-PDF and frozen input bytes. It does not extract the PDF itself and cannot independently authenticate whether a supplied text span really came from the original Serway page. The source witness explicitly rejects absent momentum/kinetic equations in supplied text; it does not certify the extraction. Actual mathematical relation under positive mass and nonrelativistic mechanics is `K=|p|^2/(2m)`. For fixed **positive** energy, momentum magnitude rises with the square root of mass, but for fixed zero energy momentum magnitude remains zero; direction does not follow from K. The generated code flags the frozen EN/MS/ZH wording's implicit magnitude and energy-positivity qualifications for a separate real-source scientific reviewer.
+
+20/20 new synthetic and adversarial unittests passed in the isolated Dell-115 worktree, including exact independent bytes/hash, forged text rejection, foreign/mutated language versions, wrong energy/momentum equations, K=0 exception and language-slot checks. These synthetic fixture tests must NOT be represented as real original-PDF scientific PASS.
+
+## Required independent acceptance and integration chain
+Independent academic reviewer must inspect **original instructor PDF** and independently resolve source excerpt provenance, physics meaning, multilingual accuracy and whether frozen hints/1 wording or explanation needs correction. The model code is untrusted and cannot itself sign the science HMAC or admit A107. Only after separate code safety review, current-head Windows CI, full BSA4 regression, and protected GitHub integration may this validator be treated as an available unsigned verification aid. The active BSA415 worker and its other source-bound messages must remain isolated and must not be restarted because of this code branch. The signed count remains 106/429.

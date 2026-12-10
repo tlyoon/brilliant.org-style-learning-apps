@@ -19835,6 +19835,53 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "The isolated Dell candidate has 49/49 focused tests and positive READ-ONLY authenticated live-BOSLA-window proof. Complete full historical Dell regression, exact-head hosted push/PR CI, source and origin review, protected main merge and clean guarded Dell deployment. Then start/observe the existing approved 15-minute BSA400 scheduler and prove a real safe BSA415 author PID and durable source-bound next action. No new project ID, user tab takeover, model Send replay, paid API, HMAC science admission, or publication permitted. Signed academic frontier remains 106/429."
+    },
+    {
+      "id": "BSA-20261210-440",
+      "class": "unsigned-source-conditional-original-a107-hints1-physics-proposal-awaits-independent-pdf-review",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-439",
+        "BSA-20261210-438"
+      ],
+      "differenceFromLinkedIncident": "BSA439 restored safe same-immutable-project authenticated Chrome navigation; BSA438 recovered the vanished Chrome process. BSA415 then completed an independent A107 hints/1 source-bound model code proposal, but proposed semantic proofs are not original-PDF attribution, independent physics review or HMAC admission. This technical proof candidate requires separate source-grounded scientific signoff.",
+      "handler": "app_generator/validation/bsa415_equal_ke_momentum_proof.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/bsa415_equal_ke_momentum_proof.py",
+        "triggerMarker": "BSA415_MODEL_PROPOSAL_QUARANTINED",
+        "remedyMarker": "PENDING_INDEPENDENT_ORIGINAL_PDF_REVIEW",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/validation/bsa415_equal_ke_momentum_proof.py",
+            "marker": "def build_proof("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa415_equal_ke_momentum_proof.py",
+          "kind": "python",
+          "marker": "test_conditional_proof_is_explicitly_unsigned"
+        },
+        {
+          "path": "tests/test_bsa415_equal_ke_momentum_proof.py",
+          "kind": "python",
+          "marker": "test_positive_energy_requires_increasing_magnitude"
+        },
+        {
+          "path": "tests/test_bsa415_equal_ke_momentum_proof.py",
+          "kind": "python",
+          "marker": "test_zero_kinetic_energy_exception"
+        },
+        {
+          "path": "tests/test_bsa415_equal_ke_momentum_proof.py",
+          "kind": "python",
+          "marker": "test_wrong_original_pdf_bytes_fail_closed"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "A107 hints/1 untrusted but SHA-bound model code candidate must pass independent source/safety review, original instructor PDF scientific extraction and physics/EN-MS-ZH verification (separate from these synthetic tests), historical regression and exact-head hosted CI before protected integration. Do NOT claim 107 accepted, execute model code in the live writer, replay original BSA419 unknown Send, create scheduler, publish, or alter owner Chrome. Active native BSA415 source-bound loop remains separate; signed science is 106/429."
     }
   ]
 }
