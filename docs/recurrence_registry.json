@@ -19603,6 +19603,135 @@
       "nextAction": "Pass full Dell BSA4 historical suite, executable recurrence contract, native reviewed manifest, exact-head Windows push+PR CI, protected main merge and clean owner Dell deployment without stopping the active BSA415 worker. Verify the native BSA415 normal loop writes read-only conversation-lifecycle-index and does not archive any existing unresolved, unreviewed or unverified chat. Only an independently authenticated final review and an exact one-tab active project conversation can trigger a single UIA Archive request; never auto-delete or invent independent reviewer evidence. Signed Serway remains 106/429."
     },
     {
+      "id": "BSA-20261208-436",
+      "class": "live-author-process-misclassified-while-chrome-window-became-shared",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-431",
+        "BSA-20261208-434"
+      ],
+      "differenceFromLinkedIncident": "BSA431 previously verified only PID and argv when a native author was running. BSA434 can restore only a genuinely missing HWND. In a real 8 December Dell test an initially dedicated one-tab BOSLA HWND became a two-tab window showing a different project, while the same BSA415 process remained alive and repeatedly held BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW. Reporting process presence as creative-author health strands long-horizon progress and risks confusing future automation.",
+      "handler": "scripts/bosla_bsa431_existing_task_author_broker.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa431_existing_task_author_broker.py",
+        "triggerMarker": "BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW",
+        "remedyMarker": "BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "BSA433_NATIVE_AUTHOR_PROCESS_ALIVE_BROWSER_UNSAFE"
+          },
+          {
+            "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
+            "marker": "BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE"
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "BSA436_SOURCE_AUTHOR_DISENGAGED_SHARED_WINDOW"
+          },
+          {
+            "path": "scripts/bosla_bsa436_shared_window_recovery.py",
+            "marker": "BSA436_WINDOW_VERIFIED_AND_REBOUND"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa431_persistent_existing_task_author_broker.py",
+          "kind": "python",
+          "marker": "test_running_worker_unsafe_shared_window_is_not_creative_progress"
+        },
+        {
+          "path": "tests/test_bsa431_persistent_existing_task_author_broker.py",
+          "kind": "python",
+          "marker": "test_running_worker_missing_auth_is_not_healthy"
+        },
+        {
+          "path": "tests/test_bsa433_native_author_status_checkpoint.py",
+          "kind": "python",
+          "marker": "test_alive_worker_with_shared_chrome_does_not_claim_creative_health"
+        },
+        {
+          "path": "tests/test_bsa433_native_author_status_checkpoint.py",
+          "kind": "python",
+          "marker": "test_unsafe_worker_without_native_pid_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_unknown_chrome_request_never_relaunched"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_scope_opt_in_required_before_any_browser_action"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_no_second_author_when_old_worker_is_running"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_terminal_shared_browser_holds_preserve_send_journals"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_existing_user_window_disappearance_forbids_rebind"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_second_user_window_appears_during_candidate_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_old_user_window_closes_during_candidate_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_new_window_becomes_foreign_on_final_auth_verification"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_another_window_appears_after_initial_inventory_recheck"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_worker_appears_during_window_recovery_no_second_launch"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_owner_revokes_shared_recovery_during_window_creation"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_original_source_changes_during_window_recovery"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_fresh_drive_lease_expires_during_window_recovery"
+        },
+        {
+          "path": "tests/test_bsa436_shared_window_handoff.py",
+          "kind": "python",
+          "marker": "test_drive_revision_changed_while_recovery_ongoing"
+        }
+      ],
+      "lastValidatedDate": "2026-12-08",
+      "nextAction": "Resumed security hardening before broker acceptance: verify exact final HWND set, repeat authenticated empty one-tab proof, original signed source SHA/Drive lease/owner permission, and zero workers AFTER recovery. Continue protected CI and independent PR review for #282 then #283, preserve original user windows and possible-Send receipts. Shared-window recovery owner scope defaults false; no live installation without explicit permission. Academic acceptance still 106/429."
+    },
+    {
       "id": "BSA-20261209-437",
       "class": "expired-authenticated-drive-master-lease-blocks-creative-broker",
       "status": "active",
@@ -19653,6 +19782,111 @@
       ],
       "lastValidatedDate": "2026-12-09",
       "nextAction": "This is only a proposed operator-mediated renewal handoff, NOT a credential-less automatic Drive renewal or a live Dell change. Obtain independent code review and exact-head Windows CI, protected main merge and clean owner Dell deployment. The session operator must first obtain a genuinely fresh authenticated Google Drive connector metadata read and supply its actual UTC observation within five minutes. The script does not authenticate Google, start a worker or sign science. After legitimate lease renewal re-check safe browser identity and BSA431 creative preconditions, never replay uncertain Sends. Scientific signed 106/429 unchanged."
+    },
+    {
+      "id": "BSA-20261210-438",
+      "class": "original-owner-bound-chrome-process-exited-while-separate-default-and-moodle-chrome-profiles-still-run",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-431",
+        "BSA-20261208-434",
+        "BSA-20261208-436"
+      ],
+      "differenceFromLinkedIncident": "Earlier BSA434 only re-created a missing one-tab HWND within the SAME still-living original Chrome PID. BSA436 handles a shared HWND with the SAME living PID. The actual 10 December Dell-115 owner Chrome PID14076 was completely absent, even though current normal default-profile root13688 and separate Moodle Selenium Chrome root16156 both existed. A new PID requires a separate verified profile source, one-shot journal, global HWND preservation and distinct owner scope, not a stale binding overwrite.",
+      "handler": "scripts/bosla_bsa438_lost_chrome_process_recovery.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa438_lost_chrome_process_recovery.py",
+        "triggerMarker": "BSA431_CHROME_PROCESS_NO_LONGER_AVAILABLE",
+        "remedyMarker": "BSA438_NEW_PROCESS_WINDOW_VERIFIED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
+            "marker": "lost_recovery.restore_lost_process_window"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_exact_unique_authenticated_window_rebinds_only_new_window"
+        },
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_unrelated_moodle_selenium_profile_never_selected"
+        },
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_one_shot_unknown_outcome_never_relaunches"
+        },
+        {
+          "path": "tests/test_bsa438_lost_chrome_process_recovery.py",
+          "kind": "python",
+          "marker": "test_revoked_scope_after_browser_creation_blocks_writer"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "This is a new candidate on isolated feature branch stacked on PR #283 then #282, not a deployed live recovery. Require full Windows exact-head CI, focused and 43-module historical Dell BSA4 regression, genuinely independent code and browser safety review, protected integration in dependency order, clean Dell-115 guarded deploy. Only then may the distinctly owner-approved lost-PID recovery attempt ONE new default-profile Chrome /project window with original existing HWNDs preserved and zero worker. Never commandeer multi-tab Chrome/Moodle, replay uncertain model Sends, merge unreviewed code or sign scientific 107. Original signed Serway remains 106/429."
+    },
+    {
+      "id": "BSA-20261210-439",
+      "class": "signed-in-original-chatgpt-project-id-slugless-navigation-misclassified-as-foreign",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-430",
+        "BSA-20261208-436",
+        "BSA-20261210-438"
+      ],
+      "differenceFromLinkedIncident": "BSA430 handled an unchanged full-slug /c/ route after clicking New chat; BSA436 handled shared multitab Chrome; BSA438 recovered a vanished original Chrome PID. The new authenticated Dell HWND was created and verified correctly, but the real ChatGPT router later dropped only the project URL's human-readable slug, retaining exactly the same immutable g-p-<32hex> ID. Original BSA416 full-slug-only _auth returned false and BSA430 rejected the exact-ID /project route. The original source and HMAC proof, unrelated user/Moodle Chrome, unsent drafts and model Send journals were not invalidated.",
+      "handler": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+        "triggerMarker": "BSA431_SIGNED_IN_ONE_TAB_CHATGPT_REQUIRED",
+        "remedyMarker": "_trusted_project_draft",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_noncodex_existing_chrome_uia.py",
+            "marker": "def _trusted_project_draft("
+          },
+          {
+            "path": "scripts/bosla_bsa431_existing_task_author_broker.py",
+            "marker": "_validate_chrome_session"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_actual_short_project_route_is_authenticated"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_short_route_after_authentic_new_chat_is_accepted"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_other_project_id_is_not_a_trusted_page"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_source_bound_json_send_recognizes_short_reply_conversation"
+        },
+        {
+          "path": "tests/test_bsa439_exact_dual_project_identity.py",
+          "kind": "python",
+          "marker": "test_short_project_does_not_remove_draft_or_interrupt_generation"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "The isolated Dell candidate has 49/49 focused tests and positive READ-ONLY authenticated live-BOSLA-window proof. Complete full historical Dell regression, exact-head hosted push/PR CI, source and origin review, protected main merge and clean guarded Dell deployment. Then start/observe the existing approved 15-minute BSA400 scheduler and prove a real safe BSA415 author PID and durable source-bound next action. No new project ID, user tab takeover, model Send replay, paid API, HMAC science admission, or publication permitted. Signed academic frontier remains 106/429."
     }
   ]
 }

@@ -589,6 +589,32 @@ def _dispatch_same_frontier_independent_lane(
     return next_job, surface
 
 
+def _disengage_unusable_shared_window(
+        state: Path, job: protocol.SourceBoundJob,
+        outcome: dict) -> dict | None:
+    """Stop only this worker on irreversible exclusive-window loss.
+
+    Exit naturally: the UIA browser.close() resets local handles and does not
+    close Chrome. All original Send/repair journals stay untouched, including
+    any ongoing or ambiguous model reply. Never click Send or replay a request.
+    """
+    if (outcome.get("status")!="BSA415_BROWSER_OR_SOURCE_WORKER_HELD"
+            or outcome.get("errorCode")!=
+                "BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW"):
+        return None
+    result={**outcome,
+        "status":"BSA436_SOURCE_AUTHOR_DISENGAGED_SHARED_WINDOW",
+        "nativeWorkerExiting":True,
+        "modelSendsReplayed":False,
+        "userTabsOrDraftsModified":False,
+        "existingImmutableSendJournalsPreserved":True,
+        "newAcademicAdmissions":0,
+        "publicationAuthorized":False,
+    }
+    protocol._atomic_json(state/STATUS_FILE,result)
+    return result
+
+
 def run(*, root: Path, private: Path, source: Path, candidate: Path,
         master: Path, live_sha: str, live_revision: str,
         state: Path, browser: NonCodexChromeBrowser,
@@ -643,6 +669,16 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                 outcome.update(executedAtUtc=datetime.now(timezone.utc).isoformat(),
                                cycle=count, loopMode=loop)
                 protocol._atomic_json(state / STATUS_FILE, outcome)
+                # BSA436: shared or foreign user browser is an ABSOLUTE
+                # no-interaction boundary. Exit before the BSA435 archival
+                # reconciliation can make any attempt to inspect chat menus.
+                # The browser.close() finally block only clears local UIA
+                # handles and never closes the user's actual Chrome.
+                if loop:
+                    disengage = _disengage_unusable_shared_window(
+                        state, job, outcome)
+                    if disengage is not None:
+                        return disengage
                 # BSA435: classify every bounded set of model-owned chats
                 # and archive the CURRENT chat only after exact raw bytes,
                 # dependent format-repair completion and external independent

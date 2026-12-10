@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+from itertools import cycle
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -38,6 +39,7 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
             "existingWindowsTaskOnly": True,
             "nonCodexChromeProposalWorkerAllowed": True,
             "existingUserChromeNewWindowRecoveryAllowed": True,
+            "existingUserChromeSharedWindowRecoveryAllowed": False,
             "automatedConversationArchiveAfterVerifiedEvidenceAllowed": True,
             "automatedConversationDeletionAuthorized": False,
             "newScheduledTasksAuthorized": False,
@@ -81,8 +83,13 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
                          return_value={"localSha": HEAD,"mainSha": HEAD,"branch":""}),
             patch.object(b.governor, "_load_json",
                          return_value={"verifiedSourceSha256":"c"*64}),
+            # BSA436 reopens original source SHA after browser recovery:
+            # keep the test's immutable owner fixtures available for both
+            # independent reads (not only the first preflight).
             patch.object(b.previous, "_hash_file",
-                         side_effect=[b.previous.SOURCE_SHA,b.previous.CANDIDATE_SHA]),
+                         side_effect=cycle((
+                             b.previous.SOURCE_SHA,
+                             b.previous.CANDIDATE_SHA))),
             patch.object(b.previous, "_live_lease",return_value=self.fresh),
         ]
         for patcher in self._patches:
@@ -121,7 +128,7 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
             root=self.root,state=self.state,lease=self.lease,
             controller=self.controller,now=NOW,
             processes=kwargs.pop("processes",[]),
-            session_check=self.checked,start_worker=self.start,**kwargs)
+            session_check=kwargs.pop("session_check",self.checked),start_worker=self.start,**kwargs)
 
     def test_actual_author_process_started_not_just_next_action_identified(self):
         r=self.dispatch()
@@ -152,7 +159,34 @@ class ExistingSchedulerCreativeDispatchTests(TestCase):
         self.assertFalse(r["workerStarted"])
         self.assertEqual(r["existingPid"],18656)
         self.assertFalse(self.launched)
-        self.assertFalse(self.chrome_checked)
+        self.assertEqual(self.chrome_checked,[(14076,30017974,1)])
+
+    def test_running_worker_unsafe_shared_window_is_not_creative_progress(self):
+        def shared_window(pid, hwnd, session):
+            raise b.DispatchHold("BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW")
+        r=self.dispatch(
+            processes=[self.process(18656)],session_check=shared_window)
+        self.assertEqual(r["status"],"BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE")
+        self.assertEqual(r["existingPid"],18656)
+        self.assertEqual(r["errorCode"],
+                         "BSA416_REFUSE_SHARED_MULTI_TAB_BROWSER_WINDOW")
+        self.assertTrue(r["processAliveButBrowserUnsafe"])
+        self.assertTrue(r["progressNotClaimed"])
+        self.assertEqual(r["newAcademicAdmissions"],0)
+        self.assertFalse(r["workerStarted"])
+        self.assertFalse(self.launched)
+        self.assertEqual(
+            json.loads((self.state/"last.json").read_text())["status"],
+            "BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE")
+
+    def test_running_worker_missing_auth_is_not_healthy(self):
+        def logged_out(pid,hwnd,session):
+            raise b.DispatchHold("BSA431_SIGNED_IN_ONE_TAB_CHATGPT_REQUIRED")
+        r=self.dispatch(
+            processes=[self.process(18656)],session_check=logged_out)
+        self.assertEqual(r["status"],"BSA431_EXISTING_AUTHOR_BROWSER_UNSAFE")
+        self.assertIn("SIGNED_IN_ONE_TAB",r["errorCode"])
+        self.assertFalse(self.launched)
 
     def test_repeated_uncertain_worker_is_reported_not_counted(self):
         old=self.state.parent/"BoslaBSA415"

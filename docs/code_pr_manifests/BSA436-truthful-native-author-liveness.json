@@ -1,0 +1,32 @@
+{
+  "changeId": "BSA436-truthful-native-author-liveness",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261208-436",
+  "rootCause": "An alive source-bound browser author was classified as healthy by BSA431 without validating its previously dedicated now-shared/foreign Chrome window.",
+  "failureMode": "False persistent author health prevents further safe autonomous dispatch after BSA416 rejects the now multi-tab foreign browser.",
+  "handler": "scripts/bosla_bsa431_existing_task_author_broker.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_bsa433_native_author_status_checkpoint.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_bsa433_native_author_status_checkpoint.py"
+  ],
+  "scientificAccepted": 106,
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "doesNotRetireLiveWorker": true,
+  "doesNotOpenOrNavigateBrowser": true,
+  "needsSeparateRecoveryAuthorization": true
+}
