@@ -19903,7 +19903,7 @@
         "BSA-20261207-419",
         "BSA-20261207-426"
       ],
-      "differenceFromLinkedIncident": "BSA441 excludes only the current oversized source task during one handoff. If a second independently eligible task has an equally oversized original response, the selector can bounce to the first unresolved task; on the next BSA400 scheduled run the in-memory exclusion vanishes entirely. BSA442 records only exact original authenticated pre-Send technical size holds, binds entries to original receipt SHA, source, candidate, 40-hex protected head and signed frontier, rechecks the original receipt before each exclusion, and discards exclusions after a new head or validated repair journal. It never claims scientific signoff.",
+      "differenceFromLinkedIncident": "BSA441 excludes only the current oversized source task during one handoff. If a second independently eligible task has an equally oversized original response, the selector can bounce to the first unresolved task; on the next BSA400 scheduled run the in-memory exclusion vanishes entirely. BSA442 records only exact original authenticated pre-Send technical size holds, binds entries to original receipt SHA, source, candidate, historical original 40-hex Send head and signed frontier; uses BSA418 to reopen immutable original receipts after protected code merges, and discards exclusions only after genuine source/frontier changes or a validated repair journal. It never claims scientific signoff.",
       "handler": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
@@ -19947,7 +19947,7 @@
         }
       ],
       "lastValidatedDate": "2026-12-10",
-      "nextAction": "Isolated BSA442 stacked on unmerged BSA441 exact head; focused test suites 33/33 PASS. Run full BSA4 history, recurrence manifest validations and hosted exact-head CI. Obtain independent protected code review and authorized integration of both changes; run existing BSA400 only after guarded idle Dell deploy. No science HMAC, model reply replay, extra scheduler or student publication. Signed academic frontier 106/429."
+      "nextAction": "Isolated BSA442 stacked on unmerged BSA441 exact head; focused test suites 36/36 PASS including historical original Send after Git merge. Run full BSA4 history, recurrence manifest validations and hosted exact-head CI. Obtain independent protected code review and authorized integration of both changes; run existing BSA400 only after guarded idle Dell deploy. No science HMAC, model reply replay, extra scheduler or student publication. Signed academic frontier 106/429."
     }
   ]
 }

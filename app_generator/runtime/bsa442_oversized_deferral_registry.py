@@ -2,8 +2,9 @@
 
 This registry records *technical* holds, never scientific acceptance. It prevents
 A -> B -> A ping-pong when several model replies exceed the browser composer
-limit. Entries are scoped to the exact main head, signed frontier and original
-source hashes. Each exclusion is rechecked against the immutable original
+limit. Entries preserve their original model-Send commit while matching the
+current signed frontier and original source hashes across later Git merges.
+Each exclusion is rechecked against the immutable original
 model rejection and exact repair identity before it can influence selection.
 """
 from pathlib import Path
@@ -54,8 +55,18 @@ def _load(state: Path) -> dict | None:
 
 
 def _validated_entries(state: Path, ledger: dict, scope: dict) -> dict:
-    if any(ledger.get(key) != val for key, val in scope.items()):
-        return {}  # A new verified main/source/frontier may retry the old task.
+    # A Git code merge changes the current head, but cannot erase an older
+    # immutable model Send. BSA418 deliberately reuses source/task identity
+    # across commits; BSA442 must not reselect the same oversize reply merely
+    # because the reviewed repair itself was integrated to main.
+    prior_head = ledger.get("baseHead")
+    if (not isinstance(prior_head, str)
+            or re.fullmatch(r"[0-9a-f]{40}", prior_head) is None):
+        raise protocol.AuthorHold("BSA442_DEFERRAL_HEAD_PROVENANCE_INVALID")
+    stable = ("schemaVersion", "originalSourceSha256",
+              "frozenCandidateSha256", "signedAcademicCount")
+    if any(ledger.get(key) != scope[key] for key in stable):
+        return {}  # Only a genuinely changed source/frontier resets holds.
     validated = {}
     for row in ledger["deferrals"]:
         if not isinstance(row, dict):
@@ -80,16 +91,24 @@ def _validated_entries(state: Path, ledger: dict, scope: dict) -> dict:
 
 def _original_receipt_matches(state: Path, job: protocol.SourceBoundJob,
                               entry: dict) -> bool:
-    if (job.task_id != entry["taskId"]
-            or job.identity != entry["originalIdentity"]
-            or repair.repair_id(job, entry["originalReplySha256"])
+    # The current selected job has a NEW base_head after a protected code
+    # merge. Resolve the SINGLE historical original Send using BSA418's
+    # immutable signed-source identity (which ignores only the code head).
+    # Never reconstruct or re-send an old model request under the new head.
+    if job.task_id != entry["taskId"]:
+        raise protocol.AuthorHold("BSA442_DEFERRAL_ORIGINAL_IDENTITY_CHANGED")
+    original = protocol.original_unfinished_attempt(state, job)
+    if original is None:
+        raise protocol.AuthorHold("BSA442_ORIGINAL_REJECTION_MISSING")
+    if (original.identity != entry["originalIdentity"]
+            or repair.repair_id(original, entry["originalReplySha256"])
             != entry["repairIdentity"]):
         raise protocol.AuthorHold("BSA442_DEFERRAL_ORIGINAL_IDENTITY_CHANGED")
-    path = protocol.attempt_path(state, job)
+    path = protocol.attempt_path(state, original)
     if not path.is_file() or path.is_symlink():
         raise protocol.AuthorHold("BSA442_ORIGINAL_REJECTION_MISSING")
     receipt = protocol._read_json(path)
-    if (receipt.get("jobIdentity") != job.identity
+    if (receipt.get("jobIdentity") != original.identity
             or receipt.get("modelReplySha256")
             != entry["originalReplySha256"]):
         raise protocol.AuthorHold("BSA442_ORIGINAL_REJECTION_CHANGED")
@@ -128,14 +147,17 @@ def record(state: Path, *, job: protocol.SourceBoundJob,
     if outcome.get("sendAttempted") is not False:
         raise protocol.AuthorHold("BSA442_AMBIGUOUS_SEND_MUST_NOT_DEFER")
     sha = outcome.get("originalReplySha256")
+    original = protocol.original_unfinished_attempt(state, job)
+    if original is None:
+        raise protocol.AuthorHold("BSA442_ORIGINAL_REJECTION_MISSING")
     if (not isinstance(sha, str) or not protocol.SHA64.fullmatch(sha)
-            or outcome.get("repairIdentity") != repair.repair_id(job, sha)):
+            or outcome.get("repairIdentity") != repair.repair_id(original, sha)):
         raise protocol.AuthorHold("BSA442_ORIGINAL_REPLY_PROOF_MISSING")
     scope = _scope(job.base_head, job.source_sha,
                    job.candidate_sha, job.signed_count)
     ledger = _load(state)
     previous = _validated_entries(state, ledger, scope) if ledger else {}
-    entry = dict(taskId=job.task_id, originalIdentity=job.identity,
+    entry = dict(taskId=job.task_id, originalIdentity=original.identity,
                  originalReplySha256=sha,
                  repairIdentity=outcome["repairIdentity"], status=STATUS)
     if not _original_receipt_matches(state, job, entry):

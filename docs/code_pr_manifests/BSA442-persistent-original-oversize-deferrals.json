@@ -5,7 +5,7 @@
   "mainIntegrationRequired": true,
   "reviewedSourceBoundaries": true,
   "registryIncidentId": "BSA-20261210-442",
-  "rootCause": "Current BSA441 one-task oversize deferral excludes only the last task; multiple oversized replies permit A -> B -> A ping-pong, including across BSA400 restarts.",
+  "rootCause": "Current BSA441 one-task oversize deferral excludes only the last task; multiple oversized replies permit A -> B -> A ping-pong across BSA400 restarts. The initial BSA442 variant also recomputed the original repair key from a later Git commit, incorrectly rejecting historical model Sends after protected merges.",
   "failureMode": "BSA441 repeat-loop after multiple independent oversized original model replies; scheduled reselect of earlier source task.",
   "handler": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
   "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
@@ -31,5 +31,5 @@
   "noSourceTruncation": true,
   "dependentUnmergedPr": 288,
   "originalReceiptRevalidatedBeforeEveryExclusion": true,
-  "protectedMainScopedDeferrals": true
+  "originalSendHeadProvenanceValidatedAcrossMainMerges": true
 }

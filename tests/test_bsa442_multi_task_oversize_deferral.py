@@ -3,6 +3,7 @@
 No browser calls, model sends, independent science signatures, or protected
 integration occur. All original job identities are synthetic signed-format IDs.
 """
+from dataclasses import replace
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -72,14 +73,98 @@ class MultiTaskOversizedRecovery(TestCase):
         self.assertEqual(disposition["selectedUnsignedTaskId"], self.c.task_id)
         self.assertEqual(len(disposition["technicalOrReviewHolds"]), 2)
 
-    def test_new_main_head_cannot_inherit_stale_technical_exclusions(self):
+    def test_new_main_head_preserves_same_source_technical_exclusions(self):
         ledger.record(self.state, job=self.a, outcome=self._reply_outcome(self.a))
+        merged_a = replace(self.a, base_head="e"*40)
         from_new_head = ledger.active_ids(
-            self.state, head="e"*40, source_sha=self.a.source_sha,
+            self.state, head=merged_a.base_head,
+            source_sha=merged_a.source_sha,
+            candidate_sha=merged_a.candidate_sha,
+            signed_count=merged_a.signed_count,
+            eligible_jobs={merged_a.task_id:merged_a})
+        self.assertEqual(from_new_head, {self.a.task_id})
+
+    def test_new_source_sha_invalidates_prior_technical_exclusions(self):
+        ledger.record(self.state, job=self.a, outcome=self._reply_outcome(self.a))
+        changed_source = ledger.active_ids(
+            self.state, head="e"*40, source_sha="f"*64,
             candidate_sha=self.a.candidate_sha,
             signed_count=self.a.signed_count,
-            eligible_jobs={self.a.task_id:self.a})
-        self.assertEqual(from_new_head, set())
+            eligible_jobs={})
+        self.assertEqual(changed_source, set())
+
+    def test_historical_original_send_survives_code_merge_and_new_record(self):
+        # The real Dell original rejected response remains attached to the
+        # main SHA *before* its recovery PRs are merged; BSA418 deliberately
+        # retains that immutable original head across Git code revisions.
+        historic_a = replace(self.a, base_head="a"*40)
+        old_path = protocol.attempt_path(self.state, self.a)
+        receipt = protocol._read_json(old_path)
+        old_path.unlink()
+        receipt["job"] = historic_a.as_dict()
+        receipt["jobIdentity"] = historic_a.identity
+        protocol._atomic_json(protocol.attempt_path(self.state, historic_a),
+                              receipt)
+        # BSA442 must record the original format-repair key, NOT rebuild
+        # that key using the selected *new-head* job.
+        ledger.record(self.state, job=self.a,
+                      outcome=self._reply_outcome(historic_a))
+        stored = protocol._read_json(self.state / ledger.FILE)
+        self.assertEqual(stored["deferrals"][0]["originalIdentity"],
+                         historic_a.identity)
+        self.assertEqual(stored["deferrals"][0]["repairIdentity"],
+                         repair.repair_id(historic_a, self.raw_sha))
+        self.assertFalse(protocol.attempt_path(self.state, self.a).exists())
+
+        # Another protected integration changes HEAD again, but the original
+        # source, frozen candidate and signed predecessor are unchanged.
+        newer_a = replace(self.a, base_head="e"*40)
+        newer_b = replace(self.b, base_head="e"*40)
+        newer_c = replace(self.c, base_head="e"*40)
+        ids = ledger.active_ids(
+            self.state, head=newer_a.base_head,
+            source_sha=newer_a.source_sha,
+            candidate_sha=newer_a.candidate_sha,
+            signed_count=newer_a.signed_count,
+            eligible_jobs={newer_a.task_id: newer_a})
+        self.assertEqual(ids, {newer_a.task_id})
+        ledger.record(self.state, job=newer_b,
+                      outcome=self._reply_outcome(self.b))
+        next_job = author._select_independent_lane(
+            queue=eligible(newer_a, newer_b, newer_c),
+            state=self.state, head=newer_a.base_head,
+            source_sha=newer_a.source_sha,
+            candidate_sha=newer_a.candidate_sha)
+        self.assertEqual(next_job.task_id, newer_c.task_id)
+        self.assertFalse(protocol.attempt_path(self.state, newer_b).exists())
+        receipt = protocol._read_json(self.state / ledger.FILE)
+        self.assertEqual(len(receipt["deferrals"]), 2)
+        self.assertEqual(receipt["newAcademicAdmissions"], 0)
+        self.assertFalse(receipt["publicationAuthorized"])
+
+    def test_historical_original_reply_identity_mismatch_fails_closed(self):
+        historic_a = replace(self.a, base_head="a"*40)
+        old_path = protocol.attempt_path(self.state, self.a)
+        receipt = protocol._read_json(old_path)
+        old_path.unlink()
+        receipt["job"] = historic_a.as_dict()
+        receipt["jobIdentity"] = historic_a.identity
+        protocol._atomic_json(protocol.attempt_path(self.state, historic_a),
+                              receipt)
+        ledger.record(self.state, job=self.a,
+                      outcome=self._reply_outcome(historic_a))
+        path = self.state / ledger.FILE
+        record = protocol._read_json(path)
+        record["deferrals"][0]["originalIdentity"] = "f"*64
+        protocol._atomic_json(path,record)
+        with self.assertRaisesRegex(
+                protocol.AuthorHold, "BSA442_DEFERRAL_ORIGINAL_IDENTITY_CHANGED"):
+            ledger.active_ids(
+                self.state, head=self.a.base_head,
+                source_sha=self.a.source_sha,
+                candidate_sha=self.a.candidate_sha,
+                signed_count=self.a.signed_count,
+                eligible_jobs={self.a.task_id:self.a})
 
     def test_modified_original_reply_hash_fails_closed(self):
         ledger.record(self.state, job=self.a, outcome=self._reply_outcome(self.a))
