@@ -1,0 +1,31 @@
+{
+  "changeId": "BSA437-operator-attested-drive-lease-renewal",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261209-437",
+  "rootCause": "Existing BSA400 read-only cycles may safely continue on the pinned original master, but BSA431 creative dispatch correctly holds after the authenticated Drive lease expires; there is no reviewed operator-mediated one-shot fresh-metadata renewal.",
+  "failureMode": "Repeated 15-minute read-only cycles report BSA431_EXPIRED_CREATIVE_AUTHOR_DRIVE_LEASE and do not dispatch a new browser proposal worker.",
+  "handler": "scripts/bosla_bsa437_operator_attested_lease_renewal.py",
+  "normalEntrypoint": "scripts.bosla_bsa437_operator_attested_lease_renewal",
+  "tests": [
+    "tests/test_bsa437_operator_attested_lease_renewal.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa437_operator_attested_lease_renewal.py"
+  ],
+  "scientificAccepted": 106,
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "doesNotStartWorker": true,
+  "doesNotOpenOrNavigateBrowser": true,
+  "requiresFreshOperatorAuthenticatedDriveEvidence": true,
+  "doesNotProvideUnattendedOAuthRenewal": true
+}
