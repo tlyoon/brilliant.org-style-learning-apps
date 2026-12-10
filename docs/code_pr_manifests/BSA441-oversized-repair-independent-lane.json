@@ -29,5 +29,7 @@
   "noStudentPublication": true,
   "noUserChromeMutation": true,
   "noModelSendReplay": true,
-  "noSourceTruncation": true
+  "noSourceTruncation": true,
+  "exactSameProjectSluglessRepairRoutesAccepted": true,
+  "foreignProjectRepairRoutesRejected": true
 }

@@ -13,6 +13,7 @@ import json
 import re
 
 from app_generator.runtime import v3_noncodex_browser_science_worker as protocol
+from app_generator.runtime import v3_noncodex_existing_chrome_uia as trusted_uia
 
 KIND="BOSLA_FORMAT_REPAIR_V1"
 MAX_BYTES=125_000
@@ -150,7 +151,7 @@ def create_repair_intent(state:Path,*,original:protocol.SourceBoundJob,
     if prior.get("status")!="MODEL_REPLY_REJECTED" or key!=repair_id(original,raw_sha):
         raise protocol.AuthorHold("BSA419_UNVERIFIED_ORIGINAL_REJECTION")
     url=prior.get("conversationUrl")
-    if not isinstance(url,str) or not url.startswith(PROJECT) or len(url)>350:
+    if not trusted_uia._trusted_project_chat(url) or len(url)>350:
         raise protocol.AuthorHold("BSA419_UNVERIFIED_ORIGINAL_CONVERSATION")
     if mode not in ("original_chat","fresh_project"):
         raise protocol.AuthorHold("BSA419_UNAUTHORIZED_REPAIR_MODE")
@@ -184,11 +185,10 @@ def record_repair_reply(state:Path,*,original:protocol.SourceBoundJob,
         raise protocol.AuthorHold("BSA419_IMMUTABLE_REPAIR_JOURNAL_VIOLATED")
     mode=prior.get("repairMode","original_chat")
     if live_url:
-        project_page=PROJECT.rsplit("/c/",1)[0]+"/project"
         allowed=(live_url==prior.get("originalConversationUrl")
                  if mode=="original_chat"
-                 else (live_url.startswith(PROJECT)
-                       or (reply is None and live_url==project_page))
+                 else (trusted_uia._trusted_project_chat(live_url)
+                       or (reply is None and trusted_uia._trusted_project_draft(live_url)))
                       and len(live_url)<=350)
         if not allowed:
             raise protocol.AuthorHold("BSA419_REPAIR_BROWSER_CONVERSATION_CHANGED")
@@ -271,7 +271,6 @@ def drive_repair_cycle(*,state:Path,current:protocol.SourceBoundJob,
     # redirect deep links to its home page after session refresh; in that
     # case a new ONE-TAB project page can safely repair by including the
     # original archived raw answer in the new (distinct) prompt.
-    project_page=PROJECT.rsplit("/c/",1)[0]+"/project"
     live_url=browser._url()
     journal=repair_path(state,key)
     if journal.is_file() or journal.is_symlink():
@@ -280,9 +279,9 @@ def drive_repair_cycle(*,state:Path,current:protocol.SourceBoundJob,
     else:
         prior_repair=None
         mode=("original_chat" if live_url==url else
-              "fresh_project" if live_url==project_page else None)
+              "fresh_project" if trusted_uia._trusted_project_draft(live_url) else None)
     allowed=(live_url==url if mode=="original_chat" else
-             (live_url.startswith(PROJECT) or live_url==project_page)
+             (trusted_uia._trusted_project_chat(live_url) or trusted_uia._trusted_project_draft(live_url))
              if mode=="fresh_project" else False)
     if not browser._auth().authenticated or not allowed:
         return {**result,"status":"BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED"}

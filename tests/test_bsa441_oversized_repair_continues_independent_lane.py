@@ -236,3 +236,67 @@ class OversizedOriginalRepairTests(TestCase):
                 state=self.state, previous=self.first, root=self.state,
                 private=self.state, source=self.state, candidate=self.state,
                 exclude_task_id=self.second.task_id)
+
+    def test_real_short_original_chat_url_is_same_pinned_project(self):
+        short = "https://chatgpt.com/g/g-p-6aaa9eee1a2c81918790af188ada29cf"
+        self.prior["conversationUrl"] = short + "/c/verified-original-task-chat"
+        protocol._atomic_json(protocol.attempt_path(self.state,self.first),
+                              self.prior)
+        browser = FakeBrowser(short + "/project")
+        with patch.object(protocol, "original_unfinished_attempt",
+                          return_value=self.first):
+            out = repair.drive_repair_cycle(
+                state=self.state,current=self.first,browser=browser,
+                source_repo=self.state,send=True)
+        self.assertEqual(out["status"],
+                         "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND")
+        self.assertEqual(browser.sent,0)
+        self.assertFalse(repair.repair_path(self.state,repair.repair_id(
+            self.first,self.raw_sha)).exists())
+
+    def test_exact_slugless_source_chat_intent_preserves_unchanged_task(self):
+        short="https://chatgpt.com/g/g-p-6aaa9eee1a2c81918790af188ada29cf"
+        self.prior["conversationUrl"]=short+"/c/verified-original-task-chat"
+        key=repair.repair_id(self.first,self.raw_sha)
+        prompt=repair.repair_prompt(
+            self.first,self.raw_sha,repair.source_paths(self.raw))
+        intent=repair.create_repair_intent(
+            self.state,original=self.first,prior=self.prior,prompt=prompt,
+            key=key,mode="fresh_project")
+        self.assertEqual(intent["originalJob"],self.first.as_dict())
+        self.assertEqual(intent["originalConversationUrl"],
+                         self.prior["conversationUrl"])
+        result=repair.record_repair_reply(
+            self.state,original=self.first,key=key,reply=None,
+            paths=repair.source_paths(self.raw),repo=self.state,
+            live_url=short+"/project")
+        self.assertEqual(result["status"],"REPAIR_OUTCOME_UNCERTAIN")
+        self.assertFalse(result["replyConfirmed"])
+
+    def test_foreign_project_id_must_never_become_repair_intent(self):
+        key=repair.repair_id(self.first,self.raw_sha)
+        prompt=repair.repair_prompt(
+            self.first,self.raw_sha,repair.source_paths(self.raw))
+        original=dict(self.prior)
+        original["conversationUrl"]=(
+            "https://chatgpt.com/g/g-p-6aaa9eee1a2c81918790af188ada29ce"
+            "/c/foreign-chat")
+        with self.assertRaisesRegex(protocol.AuthorHold,
+                                    "BSA419_UNVERIFIED_ORIGINAL_CONVERSATION"):
+            repair.create_repair_intent(
+                self.state,original=self.first,prior=original,
+                prompt=prompt,key=key,mode="fresh_project")
+        self.assertFalse(repair.repair_path(self.state,key).exists())
+
+    def test_foreign_project_draft_does_not_defer_or_send(self):
+        browser=FakeBrowser(
+            "https://chatgpt.com/g/g-p-6aaa9eee1a2c81918790af188ada29ce"
+            "/project")
+        with patch.object(protocol, "original_unfinished_attempt",
+                          return_value=self.first):
+            result=repair.drive_repair_cycle(
+                state=self.state,current=self.first,browser=browser,
+                source_repo=self.state,send=True)
+        self.assertEqual(result["status"],
+                         "BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED")
+        self.assertEqual(browser.sent,0)
