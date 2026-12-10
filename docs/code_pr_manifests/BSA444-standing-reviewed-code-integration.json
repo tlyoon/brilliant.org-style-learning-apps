@@ -1,0 +1,31 @@
+{
+  "changeId": "BSA444-standing-reviewed-code-integration",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261210-444",
+  "rootCause": "BSA443's exact owner-reviewed PR allowlist permanently solved the initial #288/#289 integration but could not integrate future source-reviewed technical code without modifying the protected allowlist for every PR, recreating the approval deadlock.",
+  "failureMode": "Unknown future independently approved CI-green technical PRs cannot advance main through the scheduled BSA400 because BSA443 only recognizes exact PRs #288/#289.",
+  "handler": "scripts/bosla_bsa444_general_reviewed_integration.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa444_standing_approved_code_integration.py",
+    "tests/test_bsa443_reviewed_integration_broker.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa444_standing_approved_code_integration.py"
+  ],
+  "standingGithubExternalReviewRequired": true,
+  "exactReviewedCommitApprovalsRequired": true,
+  "independentReviewerMustHaveWritePermission": true,
+  "twoReviewersForCoreRuntime": true,
+  "ownerPolicySha256PinRequired": true,
+  "noNewScheduledTasks": true,
+  "noUnreviewedModelCodeExecution": true,
+  "noAutomaticModelSelfReview": true,
+  "noAcademicHmacSigning": true,
+  "noStudentPublication": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true
+}

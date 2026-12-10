@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "authorizedDate": "2026-12-10",
+  "mode": "standing-independently-reviewed-technical-code-pr-only",
+  "standingReviewedCodeIntegrationAuthorized": true,
+  "requireGithubIndependentApproval": true,
+  "requireReviewerNotPrAuthor": true,
+  "requireExactHeadReviewCommit": true,
+  "requireReviewedCollaboratorPermission": true,
+  "requireCurrentProtectedMain": true,
+  "requireExactPushAndPullRequestCISuccess": true,
+  "requireRegisteredTechnicalRepairManifestAndTests": true,
+  "requireCleanIdleWorkersBeforeMergeAndCheckout": true,
+  "requireDurableCrashSafeReconciliation": true,
+  "unreviewedModelCodeMayBeExecuted": false,
+  "automaticUnreviewedModelCodeMergeAuthorized": false,
+  "scientificHmacAdmissionAuthorized": false,
+  "studentPublicationAuthorized": false,
+  "newScheduledTasksAuthorized": false,
+  "paidModelApiCallsAllowed": false,
+  "codexAllowed": false,
+  "maxOpenPRsConsidered": 50,
+  "maxMergesPerScheduledRun": 1,
+  "minimumIndependentApprovalsNormal": 1,
+  "minimumIndependentApprovalsControllerCore": 2,
+  "neverMergePathPrefixes": [
+    ".github/",
+    "private/",
+    "secrets/",
+    "credentials/"
+  ],
+  "neverMergePaths": [
+    "docs/bosla_bsa400_owner_authorization.json",
+    "docs/bosla_bsa431_existing_task_authorization.json",
+    "docs/bosla_bsa443_reviewed_integration_authorization.json",
+    "docs/bosla_bsa444_reviewed_integration_authorization.json",
+    "docs/bosla_portable_development_policy_v9.json"
+  ],
+  "requireEveryPRSeparateCIMergeProof": true
+}

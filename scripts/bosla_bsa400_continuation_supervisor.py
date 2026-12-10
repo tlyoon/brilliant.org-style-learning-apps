@@ -459,6 +459,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--lease", type=Path, default=LEASE)
     a = p.parse_args(argv)
     try:
+        # BSA444: reconcile an independently approved future code PR that
+        # GitHub merged before a host crash, without repeating a mutation.
+        # This never promotes raw browser output or changes science evidence.
+        from scripts import bosla_bsa444_general_reviewed_integration as standing
+        inherited = standing.recover_pending(root=ROOT,state=STATE_DIR)
+        if inherited.get("status") == (
+                "BSA444_RECONCILED_PROTECTED_CODE_MERGE_NO_REPLAY"):
+            print(json.dumps(inherited,sort_keys=True),flush=True)
+            return 0
+        if inherited.get("status") == "BSA444_MERGE_RECONCILIATION_HELD":
+            print(json.dumps(inherited,sort_keys=True),flush=True)
+            return 3
         # BSA443: if GitHub merged the exact reviewed PR but this host
         # crashed before the guarded checkout, reconcile that prior mutation
         # BEFORE BSA400's ordinary current-main preflight. Never resubmit
@@ -499,6 +511,22 @@ def main(argv: list[str] | None = None) -> int:
                 result["nextDeterministicExecution"]="EXISTING_SCHEDULE_ONLY"
                 print(json.dumps(result,sort_keys=True),flush=True)
                 return 0
+            if code.get("status") == "BSA443_ALL_EXACT_REPAIRS_ALREADY_INTEGRATED":
+                # The owner's exact initial repairs are now merged. A standing
+                # separate, independently-GitHub-reviewed technical code lane
+                # can continue future PRs without an extra approval prompt.
+                from scripts import bosla_bsa444_general_reviewed_integration as standing
+                approved = standing.reconcile(
+                    root=ROOT,state=STATE_DIR,controller=result,execute=True)
+                result["standingReviewedCodeIntegration"] = approved
+                if approved.get("status") == (
+                        "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED"):
+                    result["status"]="BSA444_STANDING_REVIEWED_MAIN_ADVANCED"
+                    result["readOnlySweepMainBefore"]=result["currentMainSha"]
+                    result["currentMainSha"]=approved["mainAfter"]
+                    result["nextDeterministicExecution"]="EXISTING_SCHEDULE_ONLY"
+                    print(json.dumps(result,sort_keys=True),flush=True)
+                    return 0
         # BSA431 scoped extension of the *existing* interactive Windows task.
         # BSA400.run_once remains read-only; this separately authorized
         # sidecar has its own live-master/Chrome/process/science checks.

@@ -21151,6 +21151,63 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "Isolated BSA443 feature branch from main. Verify focused source/adverse tests, full historical BSA4 and recurrence contract, two exact-head GitHub CI workflows, owner-scoped code review then integrate BSA443 into protected main. Re-run existing scheduler under safe idle state: #288 exact reviewed merge+guarded Dell refresh, #289 feature-branch retarget/main CI/merge+refresh. Never auto merge other PR, replay uncertain Github mutation, sign independent science or release courses. Signed frontier remains 106/429."
+    },
+    {
+      "id": "BSA-20261210-444",
+      "class": "future-verified-technical-prs-blocked-by-static-exact-pr-owner-allowlist",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-443",
+        "BSA-20261207-431",
+        "BSA-20261207-419"
+      ],
+      "differenceFromLinkedIncident": "BSA443 removed the immediate 288/289 deadlock through SHA-pinned owner exact scope but left every future independently approved technical code PR unable to merge without adding another protected allowlist entry, recreating manual intervention. BSA444 establishes standing independent-GitHub-reviewed PR admission for any exact-head write-authorized third-party reviewed and dual-CI-green registered technical repair; core controller changes require two distinct reviewers and unsafe owner authorization/workflows are never auto-merged.",
+      "handler": "scripts/bosla_bsa444_general_reviewed_integration.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa444_general_reviewed_integration.py",
+        "triggerMarker": "BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED",
+        "remedyMarker": "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "from scripts import bosla_bsa444_general_reviewed_integration as standing"
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "def reconcile("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_source_science_signatures_never_fabricated"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_review_author_is_not_independent"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_stale_approved_commit_never_authorizes_new_head"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_two_distinct_approved_reviewers_can_review_core_code"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_startup_recovers_actual_confirmed_merge_without_replay"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "BSA444 isolated Dell-115 candidate for standing reviewed code PR integration. Verify hostile tests, recurrence gate, full BSA4 historical and exact-head GitHub push/PR CI; protected review/merge and guarded Dell deploy via existing scheduler. Independent reviewer is mandatory, no model self review, student publication or source-science signing. Original 106/429 unchanged."
     }
   ]
 }
