@@ -1,0 +1,34 @@
+{
+  "changeId": "BSA443-scoped-reviewed-code-integration",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261210-443",
+  "rootCause": "Existing BSA431 blanket no-auto-merge permission and a manually invoked BSA396 integrator strand independently CI-green protected-code repairs; the repeated BSA400 scheduler re-enters the original BSA419 oversized repair on the old main head.",
+  "failureMode": "PR288 and PR289 exact-head QA green but neither integrated/deployed, scientific frontier 106/429 and original BSA419 repeat.",
+  "handler": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa443_reviewed_integration_broker.py",
+    "tests/test_bsa431_persistent_existing_task_author_broker.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa443_reviewed_integration_broker.py"
+  ],
+  "ownerApprovedExactPRs": [
+    288,
+    289
+  ],
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedModelCodeExecution": true,
+  "noAcademicHmacSigning": true,
+  "noStudentPublication": true,
+  "noForcePush": true,
+  "protectedMainAndExactHostedCIRequired": true,
+  "otherPrsFailClosed": true,
+  "crashSafeMergeReconciliation": true,
+  "zeroCompetingWorkersRequired": true
+}

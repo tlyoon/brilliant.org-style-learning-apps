@@ -1,0 +1,24 @@
+# BSA443 — Owner-scoped automatic reviewed-code integration (10 December 2026)
+
+## Blocker and historical recurrence
+The verified BSA441 oversized original reply repair PR #288 and BSA442 cross-run, cross-commit recovery PR #289 both passed source-bound regression and hosted GitHub validation. Yet repeated BSA400 scheduler invocations kept operating on protected main `3e3fe69a912409ab0fe6bd62725e5d309f90283e` and returned BSA419_REPAIR_PROMPT_TOO_LONG because **code was not merged and deployed**. The existing BSA431 owner authorization denied generic automatic merges, while BSA396 offered only a manually invoked guarded integrator. This produces a design-level loop: test green → open PR → report → no review/integration/continuation.
+
+The 10 Dec owner's explicit instruction is to **solve this protected integration policy issue**. This is interpreted narrowly as standing authorization to integrate the named, machine-CI-verified technical recovery PRs, **not** as permission to execute raw model suggestions, grant scientific signatures, publish student content, waive branch protection, add tasks, install Codex or use paid APIs.
+
+## New dedicated authorization boundary
+- `docs/bosla_bsa443_reviewed_integration_authorization.json` and `docs/bosla_bsa443_reviewed_integration_pin.json` bind a SHA-256 pinned owner-approved **exact PR/head and file-path list** for #288 (BSA441) then #289 (BSA442). The generic BSA431 `automaticGitHubMergeAuthorized:false` **remains false**, because it applies to raw model-code promotion. The new BSA443 permission is a separate reviewed-technical-code exception, not a silent blanket override.
+- Review mode: the owner's exact SHA standing authorization together with an independently executed GitHub hosted push+pull_request CI and required adversarial registered regression gates. **No human PR review is falsely claimed**. This scoped approval is intentionally not a future unlimited code auto-merge permission.
+- BSA443 uses BSA396 protected-main verifier: GitHub branch protection and mandatory `validate`, no force-push; current clean main, exact SHA/base, non-draft, conflict-free, latest successful push and pull-request CI. Any GitHub reviews requesting changes still block. Every changed path must match the owner's exact list, including executable adversarial tests, manifest and recurrence registry.
+- Only the existing interactive Dell-115 `BoslaBSA400-NoCodex-Dell115` task can call the sidecar, **after** independent original-Serway signed-source verification. No new Windows task. The sidecar uses a kernel singleflight lock and refuses to merge/deploy while another native BSA415 worker or BSA400 controller exists. At most one reviewed PR per tick.
+- PR #289 initially targets PR #288's feature branch. Only after the authentic #288 SHA is in protected main does BSA443 retarget #289 to main; then it awaits freshly verified exact-head CI before the second merge.
+- Before each GitHub mutation write a durable intent. If GitHub merges but local Dell fast-forward fails/crashes, next existing BSA400 invocation first **reconciles** the immutable exact PR/intent/remote-main ancestry, then guarded-detaches the clean idle live checkout. Never repeats an uncertain merge.
+- If a change fails, record the exact hold in a durable checkpoint and allow independent BSA415 creative work where safe. Do not treat an open or green PR as an integrated fix; only main ancestry and actual Dell readback count.
+
+## Validation and acceptance
+- Synthetic adverse tests: bad owner SHA pin, code-execution escalation, unapproved PR paths, wrong head, failed/pending CI, absent original science proof, concurrent BSA415, stale main, wrong target branch, idempotent retry/ambiguous result, cross-restart crash recovery, normal BSA400 dispatch and prior BSA431 regression.
+- Read-only Dell-115 GitHub proof: protected main settings show admin enforcement, no force-push and required `validate`; exact PR paths match the owner-scoped policy for both PRs.
+- Code PR implementation must pass full BSA4 historical suite, 22-test regression-contract suite, source-free recurrence checker, lint, and *both exact new-head GitHub CI workflows* before protected integration.
+- **No scientific HMAC advancement** until separate original Serway physics/EN/MS/ZH proof. Last independently accepted 106/429 with 323 outstanding. No public release or student/student-data changes.
+
+## Remaining architecture boundary
+The owner has approved these specific reviewed technical repairs. A new unrelated model-authored PR is **not** automatically approved merely because it passes tests. A future independently established code-review/standing-risk-attestation lane can extend the precise allowlist, but must keep the no-unreviewed-model-code and scientific-proof boundaries. This is honest scoped automation, not a claim that the project has attained unattended scientific review.

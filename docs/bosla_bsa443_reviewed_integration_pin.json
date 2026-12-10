@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "policyFile": "docs/bosla_bsa443_reviewed_integration_authorization.json",
+  "sha256": "113c881172acb94ee1381fc57a1e0a7276c2d901a134208b6f9e6fc1806f3810",
+  "mode": "explicit-2026-12-10-owner-approved-exact-technical-repair-prs",
+  "source": "This owner-authorized scoped exception changes only code PR integration, not original science, model source quarantine, student publication, or new schedules."
+}

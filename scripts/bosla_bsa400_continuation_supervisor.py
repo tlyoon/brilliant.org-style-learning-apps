@@ -459,7 +459,46 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--lease", type=Path, default=LEASE)
     a = p.parse_args(argv)
     try:
+        # BSA443: if GitHub merged the exact reviewed PR but this host
+        # crashed before the guarded checkout, reconcile that prior mutation
+        # BEFORE BSA400's ordinary current-main preflight. Never resubmit
+        # the possibly consumed PR merge or launch a stale-source author.
+        from scripts import bosla_bsa443_reviewed_integration_broker as integration
+        recovery = integration.recover_prior_merge(root=ROOT,state=STATE_DIR)
+        if recovery.get("status") == (
+                "BSA443_CRASH_RECOVERED_GUARDED_PROTECTED_MAIN"):
+            print(json.dumps(recovery,sort_keys=True),flush=True)
+            return 0
+        if recovery.get("status") == (
+                "BSA443_INFLIGHT_MERGE_RECONCILIATION_HELD"):
+            print(json.dumps(recovery,sort_keys=True),flush=True)
+            return 3
         result = run_once(lease=a.lease)
+        # BSA443: owner's 10 Dec SCOPED exception to the old blanket
+        # no-auto-merge rule. This separately pinned sidecar may integrate
+        # only two named, exact-SHA reviewed technical recovery PRs after
+        # independently successful hosted CI, registered fault tests and
+        # strict source/worker/main gates. It never promotes raw BSA415 code,
+        # changes a science HMAC or creates another scheduled task.
+        # Old synthetic dispatch tests do not fake a signed BSA400 frontier.
+        if (type(result.get("scientificAccepted")) is int
+                and isinstance(result.get("scienceEvidence"),dict)):
+            from scripts import bosla_bsa443_reviewed_integration_broker as integration
+            code = integration.reconcile(root=ROOT, state=STATE_DIR,
+                                         controller=result, execute=True)
+            result["scopedReviewedCodeIntegration"]=code
+            if code.get("status") == (
+                    "BSA443_REVIEWED_PR_MERGED_AND_GUARDED_DEPLOYED"):
+                # Main changed during this already-running Python process.
+                # Do NOT now dispatch BSA415 from the stale pre-merge audit.
+                # The existing (not newly created) scheduled task will
+                # restart against the exact guarded main checkout.
+                result["status"]="BSA443_PROTECTED_REVIEWED_MAIN_ADVANCED"
+                result["readOnlySweepMainBefore"]=result["currentMainSha"]
+                result["currentMainSha"]=code["mainAfter"]
+                result["nextDeterministicExecution"]="EXISTING_SCHEDULE_ONLY"
+                print(json.dumps(result,sort_keys=True),flush=True)
+                return 0
         # BSA431 scoped extension of the *existing* interactive Windows task.
         # BSA400.run_once remains read-only; this separately authorized
         # sidecar has its own live-master/Chrome/process/science checks.

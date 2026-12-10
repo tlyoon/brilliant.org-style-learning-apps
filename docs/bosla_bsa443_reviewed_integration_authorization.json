@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "ownerDirectiveDate": "2026-12-10",
+  "ownerDirective": "Solve protected integration policy as a standing scoped, guarded automatic merge of independently CI-verified registered technical recovery PRs through the existing Dell-115 BSA400 task, without new scheduled tasks or unreviewed model code execution.",
+  "scope": "existing-bsa400-reviewed-technical-code-pr-integration-only",
+  "mode": "explicit-exact-pr-standing-authorization",
+  "automaticReviewedCodeMergeAuthorized": true,
+  "genericUnreviewedModelCodeMergeAuthorized": false,
+  "unreviewedModelCodeMayBeExecuted": false,
+  "scientificHmacAdmissionAuthorized": false,
+  "studentCoursePublicationAuthorized": false,
+  "newScheduledTasksAuthorized": false,
+  "codexAllowed": false,
+  "paidModelApiCallsAllowed": false,
+  "forcePushAllowed": false,
+  "requireActualProtectedMain": true,
+  "requireExactHeadPushAndPullRequestCI": true,
+  "requireIndependentHostedCodeVerification": true,
+  "requireRegisteredExecutableRecoveryAndNegativeTests": true,
+  "requireCleanIdleSourceWorktreeAndNoOtherWorkers": true,
+  "requireNoAmbiguousMergeReplay": true,
+  "requireGuardedMainReadbackAndOriginalSourceContinuity": true,
+  "maxMergesPerScheduledRun": 1,
+  "exactReviewedPullRequests": [
+    {
+      "number": 288,
+      "headSha": "17202674604c7aad9a5b42b8317d949a5fafda0d",
+      "initialBase": "main",
+      "dependsOn": null,
+      "allowedPaths": [
+        "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+        "docs/BOSLA_BSA441_OVERSIZED_REPAIR_INDEPENDENT_SOURCE_CONTINUATION_20261210.md",
+        "docs/CONTINUATION_CHECKPOINT_LATEST.md",
+        "docs/FAILURE_TO_FIX_LEDGER.md",
+        "docs/code_pr_manifests/BSA441-oversized-repair-independent-lane.json",
+        "docs/recurrence_registry.json",
+        "scripts/bosla_bsa415_browser_noncodex_author.py",
+        "tests/test_bsa441_oversized_repair_continues_independent_lane.py"
+      ]
+    },
+    {
+      "number": 289,
+      "headSha": "8e526ca5bad2641f91d20b9f73f8ebbad18b432c",
+      "initialBase": "feature/bsa441-oversized-repair-next-source-lane",
+      "dependsOn": 288,
+      "allowedPaths": [
+        "app_generator/runtime/bsa442_oversized_deferral_registry.py",
+        "docs/BOSLA_BSA442_MULTI_TASK_CROSS_RUN_OVERSIZE_RECOVERY_20261210.md",
+        "docs/CONTINUATION_CHECKPOINT_LATEST.md",
+        "docs/FAILURE_TO_FIX_LEDGER.md",
+        "docs/code_pr_manifests/BSA442-persistent-original-oversize-deferrals.json",
+        "docs/recurrence_registry.json",
+        "scripts/bosla_bsa415_browser_noncodex_author.py",
+        "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+        "tests/test_bsa442_multi_task_oversize_deferral.py"
+      ]
+    }
+  ],
+  "postIntegration": "Existing BSA400 rechecks original Serway signed 106/429 evidence; BSA415 can resume only after independently verified idle guarded main fast-forward on Dell-115. Model-generated proposals remain quarantined, not automatically promoted."
+}

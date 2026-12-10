@@ -19835,6 +19835,67 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "The isolated Dell candidate has 49/49 focused tests and positive READ-ONLY authenticated live-BOSLA-window proof. Complete full historical Dell regression, exact-head hosted push/PR CI, source and origin review, protected main merge and clean guarded Dell deployment. Then start/observe the existing approved 15-minute BSA400 scheduler and prove a real safe BSA415 author PID and durable source-bound next action. No new project ID, user tab takeover, model Send replay, paid API, HMAC science admission, or publication permitted. Signed academic frontier remains 106/429."
+    },
+    {
+      "id": "BSA-20261210-443",
+      "class": "protected-main-integration-owner-scope-deadlock-after-exact-head-ci-green",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-419",
+        "BSA-20261207-431",
+        "BSA-20261210-439"
+      ],
+      "differenceFromLinkedIncident": "BSA431 introduced the only approved existing-scheduler creative author but explicitly prohibited every GitHub merge, leaving independent reviewed CI-green BSA441/BSA442 code recovery in PRs #288/#289 while BSA400 repeatedly entered BSA419 no-progress. BSA443 introduces a separately SHA-pinned OWNER-EXACT PR approval that admits only those two named source-repaired technical commits after independent hosted push+PR CI, required registered fault tests, protected main and live worker inventory; it preserves no-unreviewed-model-code execution, no HMAC signing and no student publication.",
+      "handler": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+        "triggerMarker": "BSA443_SCOPED_INTEGRATION_HELD",
+        "remedyMarker": "BSA443_REVIEWED_PR_MERGED_AND_GUARDED_DEPLOYED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "integration.reconcile(root=ROOT"
+          },
+          {
+            "path": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+            "marker": "def recover_prior_merge("
+          },
+          {
+            "path": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+            "marker": "def reconcile("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa443_reviewed_integration_broker.py",
+          "kind": "python",
+          "marker": "test_exact_owner_approved_pr_and_ci_one_merge_one_deploy"
+        },
+        {
+          "path": "tests/test_bsa443_reviewed_integration_broker.py",
+          "kind": "python",
+          "marker": "test_crash_after_merge_recovers_only_exact_prior_owner_intent"
+        },
+        {
+          "path": "tests/test_bsa443_reviewed_integration_broker.py",
+          "kind": "python",
+          "marker": "test_tampered_owner_scope_is_rejected_before_git_api_calls"
+        },
+        {
+          "path": "tests/test_bsa443_reviewed_integration_broker.py",
+          "kind": "python",
+          "marker": "test_worker_guard_blocks_merge_without_retries"
+        },
+        {
+          "path": "tests/test_bsa443_reviewed_integration_broker.py",
+          "kind": "python",
+          "marker": "test_existing_bsa400_path_invokes_reviewed_integrator_and_fails_safe"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "Isolated BSA443 feature branch from main. Verify focused source/adverse tests, full historical BSA4 and recurrence contract, two exact-head GitHub CI workflows, owner-scoped code review then integrate BSA443 into protected main. Re-run existing scheduler under safe idle state: #288 exact reviewed merge+guarded Dell refresh, #289 feature-branch retarget/main CI/merge+refresh. Never auto merge other PR, replay uncertain Github mutation, sign independent science or release courses. Signed frontier remains 106/429."
     }
   ]
 }
