@@ -19892,6 +19892,62 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "Complete Dell BSA4 historical regression, exact-head GitHub Windows push+PR CI, reviewed protected merge and idle Dell deployment. Run existing schedule and verify creative worker actually dispatches a distinct real source-bound task while oversized original repair is preserved UNSENT. Signed science remains 106/429 pending independent original instructor PDF scientific approval; no user Chrome mutation or second Send."
+    },
+    {
+      "id": "BSA-20261210-442",
+      "class": "two-or-more-oversized-original-replies-revisit-earlier-source-tasks-across-worker-restarts",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-441",
+        "BSA-20261207-419",
+        "BSA-20261207-426"
+      ],
+      "differenceFromLinkedIncident": "BSA441 excludes only the current oversized source task during one handoff. If a second independently eligible task has an equally oversized original response, the selector can bounce to the first unresolved task; on the next BSA400 scheduled run the in-memory exclusion vanishes entirely. BSA442 records only exact original authenticated pre-Send technical size holds, binds entries to original receipt SHA, source, candidate, 40-hex protected head and signed frontier, rechecks the original receipt before each exclusion, and discards exclusions after a new head or validated repair journal. It never claims scientific signoff.",
+      "handler": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
+        "triggerMarker": "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND",
+        "remedyMarker": "BSA442_VERIFIED_PERSISTENT_UNSENT_OVERSIZE_HOLD",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/bsa442_oversized_deferral_registry.py",
+            "marker": "def record("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def _select_independent_lane("
+          },
+          {
+            "path": "scripts/bosla_bsa415_browser_noncodex_author.py",
+            "marker": "def run("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_persistent_a_then_b_deferrals_select_c_not_a"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_modified_original_reply_hash_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_ambiguous_send_never_becomes_deferral"
+        },
+        {
+          "path": "tests/test_bsa442_multi_task_oversize_deferral.py",
+          "kind": "python",
+          "marker": "test_no_distinct_source_task_is_explicit_bounded_hold"
+        }
+      ],
+      "lastValidatedDate": "2026-12-10",
+      "nextAction": "Isolated BSA442 stacked on unmerged BSA441 exact head; focused test suites 33/33 PASS. Run full BSA4 history, recurrence manifest validations and hosted exact-head CI. Obtain independent protected code review and authorized integration of both changes; run existing BSA400 only after guarded idle Dell deploy. No science HMAC, model reply replay, extra scheduler or student publication. Signed academic frontier 106/429."
     }
   ]
 }
