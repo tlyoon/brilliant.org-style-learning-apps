@@ -350,8 +350,13 @@ def _terminal_model_lane(state: Path, proposed: protocol.SourceBoundJob) -> str 
 
 def _select_independent_lane(*, queue: dict, state: Path,
                              head: str, source_sha: str,
-                             candidate_sha: str) -> protocol.SourceBoundJob:
+                             candidate_sha: str,
+                             exclude_task_id: str | None = None) -> protocol.SourceBoundJob:
     """Find an unattempted source-signed task without changing 106/429."""
+    if (exclude_task_id is not None and
+            (not isinstance(exclude_task_id,str) or
+             not protocol.SHA64.fullmatch(exclude_task_id))):
+        raise protocol.AuthorHold("BSA441_EXCLUSION_TASK_ID_NOT_SHA_BOUND")
     roster = queue.get("eligibleTasks")
     if (not isinstance(roster, list)
             or not roster
@@ -365,6 +370,12 @@ def _select_independent_lane(*, queue: dict, state: Path,
         proposal = protocol.select_job(
             queue, head=head, source_sha=source_sha,
             candidate_sha=candidate_sha, requested_task_id=row["taskId"])
+        # BSA441: exclude only the source-task whose full raw response
+        # cannot fit a standalone repair prompt. No repair Send took place.
+        if proposal.task_id == exclude_task_id:
+            quarantined.append({"taskId":proposal.task_id,
+                "reason":"BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND"})
+            continue
         hold = _terminal_model_lane(state, proposal)
         if hold:
             quarantined.append({"taskId": proposal.task_id, "reason": hold})
@@ -393,7 +404,8 @@ def _select_independent_lane(*, queue: dict, state: Path,
 
 def _verified_source_task(*, root: Path, private: Path, source: Path,
                           candidate: Path, main_head: str,
-                          state: Path | None = None) -> tuple[
+                          state: Path | None = None,
+                          exclude_task_id: str | None = None) -> tuple[
                               protocol.SourceBoundJob, object]:
     """Re-open original source, real signed owner and all canonical exclusions."""
     verified = independently_reopen_latest_signed_stage(private)
@@ -407,7 +419,8 @@ def _verified_source_task(*, root: Path, private: Path, source: Path,
     else:
         job = _select_independent_lane(
             queue=queue, state=state, head=main_head,
-            source_sha=SOURCE_SHA, candidate_sha=CANDIDATE_SHA)
+            source_sha=SOURCE_SHA, candidate_sha=CANDIDATE_SHA,
+            exclude_task_id=exclude_task_id)
     package = json.loads(candidate.read_bytes())
     if not isinstance(package, dict) or not isinstance(package.get("activities"), list):
         raise protocol.AuthorHold("BSA415_FROZEN_PACKAGE_ROSTER_MISSING")
@@ -557,15 +570,20 @@ def _independently_check_next_job(*, state: Path, previous: protocol.SourceBound
 def _dispatch_same_frontier_independent_lane(
     *, state: Path, previous: protocol.SourceBoundJob,
     root: Path, private: Path, source: Path, candidate: Path,
+    exclude_task_id: str | None = None,
 ) -> tuple[protocol.SourceBoundJob, object] | None:
     """Advance technical proposals, never pretend the signed count advanced."""
+    if (exclude_task_id is not None and
+            exclude_task_id != previous.task_id):
+        raise protocol.AuthorHold("BSA441_EXCLUSION_NOT_PREVIOUS_SOURCE_TASK")
     git = g.git_reconcile(root, fetch=False)
     if (git.get("localSha") != git.get("mainSha")
             or git.get("branch") not in ("", "main")):
         raise protocol.AuthorHold("BSA426_VERIFIED_PROTECTED_MAIN_REQUIRED")
     next_job, surface = _verified_source_task(
         root=root, private=private, source=source, candidate=candidate,
-        main_head=git["localSha"], state=state)
+        main_head=git["localSha"], state=state,
+        exclude_task_id=exclude_task_id)
     if next_job.task_id == previous.task_id:
         return None
     if (next_job.signed_count != previous.signed_count
@@ -728,6 +746,39 @@ def run(*, root: Path, private: Path, source: Path, candidate: Path,
                         executedAtUtc=datetime.now(timezone.utc).isoformat(),
                         cycle=count,loopMode=loop)
                     protocol._atomic_json(state / STATUS_FILE,repair_outcome)
+                    if repair_outcome["status"] == (
+                            "BSA441_OVERSIZED_FRESH_REPAIR_DEFERRED_NO_SEND"):
+                        # Same original signed frontier, but a different task.
+                        # The original rejected reply stays untouched; no
+                        # truncated repair or write-ahead Send is invented.
+                        if not continue_independent_lanes:
+                            return repair_outcome
+                        if lane_dispatches >= max_independent_lanes:
+                            repair_outcome["boundedLaneBudgetExhausted"] = True
+                            protocol._atomic_json(state / STATUS_FILE,
+                                                  repair_outcome)
+                            return repair_outcome
+                        try:
+                            alternative = _dispatch_same_frontier_independent_lane(
+                                state=state, previous=job, root=root,
+                                private=private, source=source,
+                                candidate=candidate,
+                                exclude_task_id=job.task_id)
+                        except (protocol.AuthorHold, g.GateStop, OSError,
+                                ValueError, KeyError) as exc:
+                            repair_outcome["independentLaneHold"] = str(exc)[:170]
+                            protocol._atomic_json(state / STATUS_FILE,
+                                                  repair_outcome)
+                            return repair_outcome
+                        if alternative is not None:
+                            job, surface = alternative
+                            lane_dispatches += 1
+                            continue
+                        repair_outcome["independentLaneHold"] = (
+                            "BSA441_NO_DISTINCT_VERIFIED_UNSIGNED_TASK")
+                        protocol._atomic_json(state / STATUS_FILE,
+                                              repair_outcome)
+                        return repair_outcome
                     if repair_outcome["status"] in (
                         "BSA419_REPAIR_OUTCOME_UNCERTAIN",
                         "BSA419_AUTHENTICATED_ORIGINAL_CHAT_REQUIRED"):

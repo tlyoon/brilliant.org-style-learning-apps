@@ -1,0 +1,35 @@
+{
+  "changeId": "BSA441-oversized-original-repair-distinct-source-handoff",
+  "schemaVersion": 1,
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261210-441",
+  "rootCause": "Original rejected ChatGPT model answer, source-bound to the original Serway 9.1 task, can exceed the 12k-character fresh project repair prompt even though the source and Chrome are fully authenticated. BSA419 returns a terminal error and BSA415 repeatedly retries the same no-op on each controller tick.",
+  "failureMode": "BSA419_REPAIR_PROMPT_TOO_LONG (observed 18:35 and 18:50 MYT) on active Dell BSA415; no independent academic progress, repeating controller restarts.",
+  "handler": "app_generator/runtime/v3_noncodex_browser_format_repair.py",
+  "normalEntrypoint": "scripts/bosla_bsa415_browser_noncodex_author.py",
+  "tests": [
+    "tests/test_bsa441_oversized_repair_continues_independent_lane.py",
+    "tests/test_bsa419_autonomous_rejected_proposal_repair.py",
+    "tests/test_bsa426_independent_lane_continuation.py",
+    "tests/test_bsa431_aged_uncertain_repair_independent_handoff.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa441_oversized_repair_continues_independent_lane.py"
+  ],
+  "scientificAccepted": 106,
+  "originalInstructorSerwaySourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedCodeAutoMerge": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "noUserChromeMutation": true,
+  "noModelSendReplay": true,
+  "noSourceTruncation": true,
+  "exactSameProjectSluglessRepairRoutesAccepted": true,
+  "foreignProjectRepairRoutesRejected": true
+}
