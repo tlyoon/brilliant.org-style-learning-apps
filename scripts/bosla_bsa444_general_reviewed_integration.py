@@ -19,6 +19,7 @@ import subprocess
 from scripts import bosla_portable_development_governor as g
 from scripts import bosla_portable_main_integrator as integrator
 from scripts import bosla_bsa443_reviewed_integration_broker as legacy
+from scripts import bosla_bsa455_stalled_integration_recovery as stalled
 from scripts.bosla_bsa400_continuation_supervisor import _write, _read
 
 REPO="tlyoon/brilliant.org-style-learning-apps"
@@ -129,11 +130,13 @@ def _open_prs(root: Path, policy: dict) -> list[dict]:
         if type(n) is not int or n < 1 or n in numbers:
             raise ReviewHold("BSA444_UNTRUSTED_PR_REVIEW_QUEUE")
         numbers.add(n)
-    return sorted(data,key=lambda x:(str(x.get("createdAt","")),x["number"]))
+    return sorted(data,key=lambda x:(str(x.get("createdAt","")),x["number"]),
+                  reverse=True)  # Newest candidates must not vanish behind old holds.
 
 
 def _change_scope(root:Path, pr_number:int,policy:dict) -> int:
-    files=g._gh_json(root,["api",f"repos/{REPO}/pulls/{pr_number}/files?per_page=100"])
+    files=g._gh_json(root,["api",f"repos/{REPO}/pulls/{pr_number}/files?per_page=100",
+                           "--jq","[.[] | {filename, status}]"])
     if not isinstance(files,list) or not 1<=len(files)<=MAX_FILES:
         raise ReviewHold("BSA444_UNBOUNDED_DIFF_SCOPE")
     names=[]
@@ -191,7 +194,8 @@ def _independent_approvals(root: Path, pr:dict, required:int) -> list[str]:
     if (not isinstance(author_login,str) or not author_login
             or not isinstance(head,str) or not SHA40.fullmatch(head)):
         raise ReviewHold("BSA444_PR_AUTHOR_OR_HEAD_UNVERIFIED")
-    reviews=g._gh_json(root,["api",f"repos/{REPO}/pulls/{pr['number']}/reviews?per_page=100"])
+    reviews=g._gh_json(root,["api",f"repos/{REPO}/pulls/{pr['number']}/reviews?per_page=100",
+                             "--jq","[.[] | {user:{login:.user.login},state,submitted_at,commit_id}]"])
     if not isinstance(reviews,list) or len(reviews)>100:
         raise ReviewHold("BSA444_UNBOUNDED_REVIEW_HISTORY")
     latest={}
@@ -231,7 +235,8 @@ def _owner_delegated_low_risk(root:Path, pr:dict, policy:dict) -> None:
             or pr.get("reviewDecision") not in ("",None,"REVIEW_REQUIRED")):
         raise ReviewHold("BSA445_OWNER_SCOPE_OR_REVIEW_OBJECTION")
     reviews=g._gh_json(root,["api",
-        f"repos/{REPO}/pulls/{pr['number']}/reviews?per_page=100"])
+        f"repos/{REPO}/pulls/{pr['number']}/reviews?per_page=100",
+        "--jq","[.[] | {user:{login:.user.login},state,submitted_at,commit_id}]"])
     if not isinstance(reviews,list) or len(reviews)>100:
         raise ReviewHold("BSA445_UNVERIFIED_REVIEW_OBJECTION_HISTORY")
     latest={}
@@ -363,12 +368,28 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
             git=_check_controller(controller,root)
             candidates=_open_prs(root,policy)
             blocked=[]
+            recovery_result=None
             for row in candidates:
                 try:
-                    if (row.get("baseRefName")!="main"
-                            or row.get("baseRefOid")!=git["mainSha"]
-                            or row.get("isDraft") is True
-                            or row.get("mergeStateStatus")!="CLEAN"):
+                    # BSA455: classify every skipped candidate. Only the existing
+                    # BSA445/peer code-scope gate may request a bounded CI repair;
+                    # no scientific admission or protected-branch bypass follows.
+                    disposition=stalled.precheck_hold(row,git["mainSha"])
+                    if disposition is not None:
+                        record={"pr":row["number"],"reason":disposition}
+                        if (disposition=="BSA455_REQUIRED_CHECK_OR_REVIEW_BLOCKED"
+                                and recovery_result is None):
+                            needed=_change_scope(root,row["number"],policy)
+                            if needed:
+                                _independent_approvals(root,row,needed)
+                            else:
+                                _owner_delegated_low_risk(root,row,policy)
+                            recovery_result=stalled.recover_cancelled_push_ci_once(
+                                root=root,state=state,pr=row,
+                                main_sha=git["mainSha"],
+                                approved_code_scope=True,execute=execute)
+                            record["ciRecovery"]=recovery_result
+                        blocked.append(record)
                         continue
                     needed=_change_scope(root,row["number"],policy)
                     if needed:
@@ -408,8 +429,12 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                     blocked.append(dict(pr=row["number"],
                                         reason=getattr(exc,"code",str(exc))[:130]))
             return _checkpoint(state,dict(
-                status="BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR",
+                status=("BSA455_CI_RECOVERY_CHECKPOINTED"
+                        if recovery_result is not None
+                        else "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR"),
                 eligibleApprovedPRs=0,technicalReviewHolds=blocked[:20],
+                ciRecoveryOutcome=recovery_result,
+                nextDeterministicExecution="EXISTING_SCHEDULE_ONLY",
                 automaticCodeMerge=False))
         except (ReviewHold,legacy.IntegrationHold,g.GateStop,OSError,ValueError,subprocess.SubprocessError) as exc:
             return _checkpoint(state,dict(

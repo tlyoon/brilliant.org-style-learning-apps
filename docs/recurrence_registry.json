@@ -21523,6 +21523,82 @@
       "regressionNote": "Real scratch-only test reproduces public SHA256 forgery without editing any owner-private receipt",
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Do not use legacy unkeyed integritySha256 as evidence of cryptographic HMAC authentication. Preserve historical 106 as previously accepted checksum-readback accounting with explicit provenance caveat, do NOT forge or roll it back. Implement owner-provisioned true HMAC or independently authenticated detached signing boundary with separately protected key outside Git and code-author workspace; reviewer independent from proposer and external code approval per current policy. Bind immutable source/candidate/task/prior-count/code-head and one-time intent, recheck source and independent proof before sign, then verify true signature and full 429 roster. Never claim signed 107 or permanent closure until actual trust root, authorized review, sign-once readback and normal controller integration."
+    },
+    {
+      "id": "BSA-20261211-455",
+      "class": "blocked-pr-ci-cancelled-silent-skip-and-no-crash-safe-retry",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-443",
+        "BSA-20261210-444",
+        "BSA-20261210-445"
+      ],
+      "differenceFromLinkedIncident": "BSA443 exact-SHA integration and BSA445 low-risk delegated machine-CI handle only CLEAN PRs. BSA444 silently continues past BLOCKED/dirty/draft/stale PRs with no classification, so cancelled latest required validate status produces recurring no-eligible-PR checkpoints. BSA455 adds fail-closed categorized holds, newest-first review selection, actual BSA444 call-site integration and exact-head cancelled-CI one-attempt durable-retry outbox, preserving independent source-review and protected merge boundaries. A second genuine production failure was reproduced: raw 82-KB gh PR file JSON under pythonw returned stdout=None (exit 0), unlike filtered filename/status (~1-KB). BSA455 queries only needed fields and rejects uncaptured stdout with a classified GateStop. The exact same SHA may appear under multiple GitHub Actions head_branch aliases; filtering out the actual newer cancelled required check on alias name would recreate the stall, so authenticate head_repository+immutable SHA and protect against foreign-fork submissions.",
+      "handler": "scripts/bosla_bsa455_stalled_integration_recovery.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa455_stalled_integration_recovery.py",
+        "triggerMarker": "BSA455_REQUIRED_CHECK_OR_REVIEW_BLOCKED",
+        "remedyMarker": "BSA455_CANCELLED_CI_RERUN_SUBMITTED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "standing.reconcile("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "stalled.recover_cancelled_push_ci_once("
+          },
+          {
+            "path": "scripts/bosla_bsa455_stalled_integration_recovery.py",
+            "marker": "def recover_cancelled_push_ci_once("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_exact_cancelled_push_run_submits_once_with_durable_intent"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_ambiguous_exit_never_replays_even_after_retry"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_blocked_owner_validation_invokes_registered_recovery_not_merge"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_draft_stacked_and_dirty_appear_as_explicit_holds"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_large_pr_patch_is_filtered_at_github_boundary"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_uncaptured_stdout_is_bounded_gate_not_unhandled_attribute_error"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_same_sha_from_alias_branch_can_recover_blocking_check"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_foreign_repository_on_same_commit_cannot_rerun"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Finish Windows regression and fault injection, verify exact-head hosted CI, acquire legitimate protected core-code review or exact-SHA owner-scoped permission, merge into protected main and guarded-refresh the native live BSA400 controller; then independently demonstrate live PR blocked-state diagnosis and one-shot recovery. Does not authorize academic signing or publication."
     }
   ]
 }
