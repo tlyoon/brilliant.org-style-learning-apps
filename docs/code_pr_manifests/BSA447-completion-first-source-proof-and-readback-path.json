@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA447-completion-first-source-proof-and-readback-path",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261211-447",
+  "rootCause": "Repeated code/browser repair and protected-PR integration left a 91-item independent science-review backlog with no first-class deterministic source-proof consumer and no signed-result-first completion state machine.",
+  "failureMode": "Normal BSA400 keeps reporting missing creative author and generates new proposals while true signed academic count is unchanged at 106/429.",
+  "handler": "app_generator/validation/bsa447_reviewed_source_rule_registry.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa447_a107_original_source_prompt.py",
+    "tests/test_bsa447_completion_first_decision.py",
+    "tests/test_bsa447_reviewed_source_rule_registry.py",
+    "tests/test_bsa446_review_first_queue.py",
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_regression_contract.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa447_a107_original_source_prompt.py",
+    "tests/test_bsa447_completion_first_decision.py",
+    "tests/test_bsa447_reviewed_source_rule_registry.py"
+  ],
+  "originalInstructorSHA256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "frozenCandidateSHA256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "canonicalA107TaskId": "66847a8e6236deb38f974aa73bef327868559e39affa63daac770053478de881",
+  "a107ReadOnlyScienceEvidenceSHA256": "8ffce762c7cf333234e3ffc5ae0d47c6fbbb8249dc169bf955bf6a987bd66b53",
+  "scientificAccepted": 106,
+  "requireIndependentOriginalPdfScienceReview": true,
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedModelCodeExecution": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "noUserChromeMutation": true,
+  "requireIndependentGithubReviewsForCore": true,
+  "cannotUseBSA445OwnerDelegatedRouteForExistingController": true,
+  "cannotInterpretSourceProofAsAcademicAcceptance": true,
+  "mustProve107Then108Then109UsingSignedReadback": true
+}

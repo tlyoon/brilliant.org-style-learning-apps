@@ -345,7 +345,65 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                         active["scientificAccepted"]):
                     raise ValueError("BSA446_SCANNED_FRONTIER_CHANGED")
                 active["reviewFirst"] = reviewed
+                # BSA447: consume verified tasks using finite, already
+                # source-pinned deterministic proof rules, NOT another model
+                # request. Evidence remains explicitly UNADMITTED. A separate
+                # independently reviewed signer is mandatory.
                 if reviewed["reviewPending"] > 0:
+                    try:
+                        from app_generator.validation import (
+                            bsa447_reviewed_source_rule_registry as source_rules,
+                            bsa447_completion_first_decision as completion)
+                        proof = source_rules.run_next_source_rule(
+                            source_queue=queue, source_pdf=SOURCE,
+                            candidate_path=CANDIDATE)
+                        if proof.get("status") == (
+                                "BSA447_REGISTERED_ORIGINAL_SOURCE_PROOF_READY_FOR_REVIEW"):
+                            plan = completion.choose_completion_action(
+                                source_sha=proof["sourceSha256"],
+                                candidate_sha=proof["candidateSha256"],
+                                task_id=proof["taskId"],
+                                signed_before=active["scientificAccepted"],
+                                pending_count=queue["pendingAcademicCount"],
+                                source_reverified=True,
+                                source_proof_status="SOURCE_GROUNDED_UNADMITTED",
+                                source_proof_task_id=proof["taskId"],
+                                independently_verified_review="NOT_REVIEWED",
+                                independently_verified_code="NOT_REVIEWED",
+                                exact_scope_admission_permission="NOT_AUTHORIZED",
+                                original_send_uncertain=(
+                                    reviewed.get("ambiguousSendCount", 0) > 0),
+                                review_backlog_count=reviewed["reviewPending"],
+                                repeated_no_gain_cycles=progress["noScienceGainCycles"])
+                            active["completionFirst"] = {
+                                "status": "BSA447_REVIEW_REQUIRED_SOURCE_PROOF_IS_REAL",
+                                "taskId": proof["taskId"],
+                                "sourceEvidenceSha256": (
+                                    proof["proofEvidence"].get("sourceEvidenceSha256")
+                                    or proof["sourceProofReceiptBodySha256"]),
+                                "sourceProofStatus": proof["sourceProofStatus"],
+                                "verifiedScientificAcceptedBefore":
+                                    active["scientificAccepted"],
+                                "completionPlan": plan,
+                                "newAcademicAdmissions": 0,
+                                "publicationAuthorized": False,
+                            }
+                        else:
+                            active["completionFirst"] = {
+                                "status": "BSA447_SOURCE_PROOF_FAMILY_NOT_REGISTERED",
+                                "newAcademicAdmissions": 0,
+                                "publicationAuthorized": False,
+                            }
+                    except (OSError, ValueError, TypeError, KeyError) as proof_exc:
+                        active["completionFirst"] = {
+                            "status": "BSA447_SOURCE_PROOF_RULE_OR_SCOPE_HELD",
+                            "errorClass": type(proof_exc).__name__,
+                            "newAcademicAdmissions": 0,
+                            "publicationAuthorized": False,
+                        }
+                        blocked.append({
+                            "lane": "sourceBoundScientificProof",
+                            "errorClass": type(proof_exc).__name__})
                     progress["primaryUnresolvedStage"] = (
                         "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
                     progress["historicalBSA413DiagnosisSuperseded"] = True
@@ -395,9 +453,18 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                 active["nextTask"] = (
                     "REPAIR_SOURCE_REVIEW_JOURNAL_NO_NEW_MODEL_SEND")
             elif review.get("reviewPending", 0) > 0:
-                active["status"] = "BSA446_INDEPENDENT_SCIENCE_REVIEW_MISSING"
-                active["nextTask"] = (
-                    "REVIEW_EXISTING_ORIGINAL_PDF_QUARANTINE_BEFORE_AUTHOR")
+                proof_stage = active.get("completionFirst", {})
+                if proof_stage.get("status") == (
+                        "BSA447_REVIEW_REQUIRED_SOURCE_PROOF_IS_REAL"):
+                    active["status"] = (
+                        "BSA447_SOURCE_PROOF_READY_EXTERNAL_REVIEW_MISSING")
+                    active["nextTask"] = (
+                        "OBTAIN_INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_AUTHORIZED_ADMISSION")
+                else:
+                    active["status"] = (
+                        "BSA447_SOURCE_PROOF_OR_REVIEW_CAPABILITY_MISSING")
+                    active["nextTask"] = (
+                        "REPAIR_REGISTERED_SOURCE_PROOF_OR_REVIEW_CONSUMER")
                 active["autonomousDevelopmentRecovery"][
                     "primaryUnresolvedStage"] = (
                         "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
