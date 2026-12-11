@@ -17,7 +17,7 @@ PIN = ROOT / "docs/bosla_portable_contract_pin_v9.json"
 MASTER_PIN = ROOT / "docs/universal_master_source_pin.json"
 AGENTS = ROOT / "AGENTS.md"
 MASTER_ID = "17g84vOa3B0GNRgle294BzpR8HQfe48ev"
-MASTER_SHA = "4236267ea2384271791250de63a6d0ea9ec5d791314e662185486b225cc623f5"
+MASTER_SHA = "5fcf942631a34b466e7f00e0e8b0a9d5fc8702d9d40decc2bb75eba83b54d4fa"
 
 
 class HeadlessCrossPcContractTest(unittest.TestCase):

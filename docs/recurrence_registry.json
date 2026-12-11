@@ -21571,6 +21571,144 @@
       ],
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Complete exact-head protected core independent review/owner commit exception and integration. Provision two genuinely distinct independent source-reviewed and owner-academic signing identities external to source worker; bind immutable source, candidate, passage, task ID, verified 429 roster and code CI; implement separate authenticated atomic sign-once writer with crash/restart, BSA425 normal verifier catalog and BSA400 next-task dispatch; only then count source-reverified signed 107/429, 108 and 109. Remain ACTIVE until real deployment. Never claim synthetic test signatures are academic approval."
+    },
+    {
+      "id": "BSA-20261211-455",
+      "class": "blocked-pr-ci-cancelled-silent-skip-and-no-crash-safe-retry",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-443",
+        "BSA-20261210-444",
+        "BSA-20261210-445"
+      ],
+      "differenceFromLinkedIncident": "BSA443 exact-SHA integration and BSA445 low-risk delegated machine-CI handle only CLEAN PRs. BSA444 silently continues past BLOCKED/dirty/draft/stale PRs with no classification, so cancelled latest required validate status produces recurring no-eligible-PR checkpoints. BSA455 adds fail-closed categorized holds, newest-first review selection, actual BSA444 call-site integration and exact-head cancelled-CI one-attempt durable-retry outbox, preserving independent source-review and protected merge boundaries. A second genuine production failure was reproduced: raw 82-KB gh PR file JSON under pythonw returned stdout=None (exit 0), unlike filtered filename/status (~1-KB). BSA455 queries only needed fields and rejects uncaptured stdout with a classified GateStop. The exact same SHA may appear under multiple GitHub Actions head_branch aliases; filtering out the actual newer cancelled required check on alias name would recreate the stall, so authenticate head_repository+immutable SHA and protect against foreign-fork submissions.",
+      "handler": "scripts/bosla_bsa455_stalled_integration_recovery.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa455_stalled_integration_recovery.py",
+        "triggerMarker": "BSA455_REQUIRED_CHECK_OR_REVIEW_BLOCKED",
+        "remedyMarker": "BSA455_CANCELLED_CI_RERUN_SUBMITTED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "standing.reconcile("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "stalled.recover_cancelled_push_ci_once("
+          },
+          {
+            "path": "scripts/bosla_bsa455_stalled_integration_recovery.py",
+            "marker": "def recover_cancelled_push_ci_once("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_exact_cancelled_push_run_submits_once_with_durable_intent"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_ambiguous_exit_never_replays_even_after_retry"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_blocked_owner_validation_invokes_registered_recovery_not_merge"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_draft_stacked_and_dirty_appear_as_explicit_holds"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_large_pr_patch_is_filtered_at_github_boundary"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_uncaptured_stdout_is_bounded_gate_not_unhandled_attribute_error"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_same_sha_from_alias_branch_can_recover_blocking_check"
+        },
+        {
+          "path": "tests/test_bsa455_stalled_integration_recovery.py",
+          "kind": "python",
+          "marker": "test_foreign_repository_on_same_commit_cannot_rerun"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Finish Windows regression and fault injection, verify exact-head hosted CI, acquire legitimate protected core-code review or exact-SHA owner-scoped permission, merge into protected main and guarded-refresh the native live BSA400 controller; then independently demonstrate live PR blocked-state diagnosis and one-shot recovery. Does not authorize academic signing or publication."
+    },
+    {
+      "id": "BSA-20261211-456",
+      "class": "single-github-collaborator-hard-review-quorum-recreates-permanent-code-integration-stall",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-443",
+        "BSA-20261210-444",
+        "BSA-20261210-445",
+        "BSA-20261211-455"
+      ],
+      "differenceFromLinkedIncident": "The earlier BSA443 exact-owner exceptions were hardcoded for #288/#289 and BSA445 delegated only new validation code. BSA455 fixes canceled CI and unreported holds but a genuine 74-test-passed, dual-CI-successful controller repair still cannot merge because BSA444 selects two unavailable write-authorized peers as the exclusive core integration route. BSA456 adds source-pinned owner exact-head technical and narrowly standing new helper alternatives while retaining all independent academic signers and actual protected GitHub checks.",
+      "handler": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+        "triggerMarker": "BSA456_EXPLICIT_OWNER_EXACT_HEAD_AUTHORIZATION_REQUIRED",
+        "remedyMarker": "BSA456_OWNER_DELEGATED_BOUNDED_DUAL_CI",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "standing.reconcile("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "owner456.standing_safe_new_technical("
+          },
+          {
+            "path": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+            "marker": "def standing_safe_new_technical("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_actual_bsa444_dispatch_falls_back_to_safe_machine_ci"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_controller_requires_real_exact_owner_receipt_for_existing_core"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_project_owner_policy_change_requires_exact_and_blocks_old_peer"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_claim_false_owner_approval_and_science_change_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_master_pin_drift_blocks_before_standing_route"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Complete current exact-head protected technical code owner-approved integration after real dual CI, no-workflow/worker checks, guarded Dell readback and live controller normal entry. Keep independent original-PDF A107 academic reviewer separate; never claim 107/429 from code-only deployment."
     }
   ]
 }
