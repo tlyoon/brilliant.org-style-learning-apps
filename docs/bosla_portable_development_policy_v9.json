@@ -23,5 +23,11 @@
   "legacyOwnerWorkflowsMayHaveHostScopedSourceEvidence": true,
   "requiredBootstrapModule": "scripts.bosla_portable_development_governor",
   "forcePushAllowed": false,
-  "blindOldDraftMergeAllowed": false
+  "blindOldDraftMergeAllowed": false,
+  "headlessBackgroundDevelopmentRequired": true,
+  "visibleConsoleLaunchAllowedByDefault": false,
+  "foregroundUiMutationRequiresScopedUserConsent": true,
+  "backgroundChildProcessConsoleSuppressionRequired": true,
+  "backgroundExecutionLogsAndExitReceiptsRequired": true,
+  "headlessHostAcceptanceRequiresRealDesktopTest": true
 }
