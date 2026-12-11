@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA455-cancelled-ci-durable-singleflight-recovery",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261211-455",
+  "rootCause": "BSA444 silently drops BLOCKED GitHub PRs before classifying the reason. The prior BSA443-445 repair only merges CLEAN PRs and cannot recover cancelled required validate checks; repeated BSA400 ticks do not resolve the CI gate. A second live failure was reproduced: Pythonw GitHub API raw PR-file JSON 82129 bytes returned stdout None, crashing r.stdout.strip(), whereas the small --jq filename/status projection worked on the same PC.",
+  "failureMode": "PR #296 exact-head CI previously succeeded but later validation cancelled, causing mergeStateStatus BLOCKED and BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR without a retry or hold explanation. The uncaptured large raw JSON further made BSA444 crash before any durable checkpoint.",
+  "handler": "scripts/bosla_bsa455_stalled_integration_recovery.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "productionCallSite": "scripts/bosla_bsa444_general_reviewed_integration.py",
+  "tests": [
+    "tests/test_bsa455_stalled_integration_recovery.py",
+    "tests/test_bsa444_standing_approved_code_integration.py",
+    "tests/test_regression_contract.py",
+    "tests/test_bsa455_stalled_integration_recovery.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa455_stalled_integration_recovery.py"
+  ],
+  "historicalIncidents": [
+    "BSA-20261210-443",
+    "BSA-20261210-444",
+    "BSA-20261210-445"
+  ],
+  "maxRerunsPerExactPrHead": 1,
+  "requiresExistingApprovedScope": true,
+  "originalGitHubOutcomeNeverReplayedIfUncertain": true,
+  "requiresExistingProtectedMergeGates": true,
+  "noOwnerPolicyExpansion": true,
+  "codeReviewRequiredForScripts": true,
+  "sourceMasterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "sourceMasterSha256": "4236267ea2384271791250de63a6d0ea9ec5d791314e662185486b225cc623f5",
+  "noAcademicAdmission": true,
+  "noStudentPublication": true,
+  "noNewScheduler": true,
+  "noCodex": true,
+  "noPaidProvider": true,
+  "noUiPopup": true,
+  "productionRawGitHubResponseBytes": 82129,
+  "productionCompactFilteredJsonVerified": true,
+  "sameCommitDifferentBranchAliasObserved": true,
+  "protectedPR296ActuallyMerged": "57f43efd0e8c4bb9a2c0540c6adee0fb795fc343",
+  "compactGithubApiProjection": true
+}

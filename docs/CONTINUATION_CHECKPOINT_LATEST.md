@@ -1,6 +1,12 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261211-453 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261211-456 | ACTIVE
+
+> BSA456 (11 Dec 2026): The universal master Section 25 was genuinely updated in Drive, new SHA 5fcf942631a34b466e7f00e0e8b0a9d5fc8702d9d40decc2bb75eba83b54d4fa independently read back; source code candidate creates separate owner-scoped exact-head and restricted new-helper GitHub dual-CI routes in the normal BSA444 controller, retaining genuine two-peer route and all scientific HMAC holds. Prior BSA455 #298 remains open/undelivered until fully reviewed integration. A completed technical PR is not a signed scientific task. 106/429.
+
+> BSA455 SECOND REPRODUCTION AND ACTUAL UNBLOCK: the quiet Dell pythonw subprocess real PR #296 file-list raw JSON 82129 bytes produced stdout=None and AttributeError, fixed by compact --jq queries + fail-closed output gate. PR #296's hosted retry succeeded; existing BSA445 exact-head guarded gate actually merged #296 into protected main 57f43efd0e8c4bb9a2c0540c6adee0fb795fc343 and refreshed Dell. This is a deployed predecessor but NOT deployment of BSA455; protected core review/CI/merge still required.
+
+> BSA455 (11 Dec 2026, CONTROLLER-CI SILENT-SKIP REGRESSION): Original real owner-authored 12-file PR #296 at exact f70c48... was BLOCKED after a later cancelled validate job. The production BSA444 controller silently skipped every non-CLEAN PR and had no crash-safe CI recovery; prior BSA443-445 repairs did not generalize this boundary. New isolated BSA455 candidate adds explicit per-PR classification and verified owner/peer scope before an exact-head, singleflight one-shot GitHub CI rerun with durable O_EXCL intent, plus normal controller connection, original failure tests, regression manifest and fault injection. Old protected review/main merge/worker gates remain binding. Do not call this live-deployed until exact-head Windows CI, genuine core approval, main merge and actual Dell guarded refresh complete. Academic frontier remains 106/429.
 
 > BSA453 (11 Dec 2026, SOURCE AUDIT CORRECTION): Authenticated Google Drive master and current original BSA421 code were reread. Actual BSA421 _v6_checkpoint uses _hash = SHA256 of public JSON body and _read_signed uses the same checksum: this does NOT cryptographically authenticate the purported signer. Prior accounts of genuine HMAC must be read as source-bound checksum+independent-derivation verification, not as evidence of a protected HMAC key. Preserve historical 106, do not claim authorized 107. New independent owner-provisioned authenticated signer and source reviewer are still missing, and the BSA452 issue remains open until safe normal-path admission.
 

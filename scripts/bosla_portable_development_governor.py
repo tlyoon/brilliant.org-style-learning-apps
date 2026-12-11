@@ -80,6 +80,8 @@ def _call(argv: list[str], *, cwd: Path, timeout: int = 90) -> str:
         raise GateStop("BSA396_REQUIRED_GIT_OR_GH_COMMAND_UNAVAILABLE") from exc
     if r.returncode:
         raise GateStop("BSA396_COMMAND_REJECTED_" + argv[0].upper().replace(".", "_"))
+    if not isinstance(r.stdout, str):
+        raise GateStop("BSA455_UNCAPTURED_GITHUB_OR_GIT_OUTPUT")
     return r.stdout.strip()
 
 

@@ -1,0 +1,29 @@
+# BSA455 — permanent corrective candidate for recurring protected-code integration stalls
+
+11 December 2026. Original symptom: GitHub PR #296 (owner-authored validation-only, 12 changed files, latest head f70c48fd4c32fde20cd5d93b1bb0e06894dfcd5b) had independently successful exact-head push + PR CI, then a newer validate run was cancelled. GitHub returned mergeStateStatus BLOCKED. The installed BSA444 integration controller silently skips every non-CLEAN PR, records no per-PR cause and never activates an eligible CI recovery. It therefore repeatedly reports NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR despite pending work.
+
+## Historical counterexamples and root cause
+
+BSA443 integrated specifically owner-authorized exact-SHA PRs #288/#289, resolving the old green-PR-no-deploy failure once. BSA444 added future independently-reviewed integration but a one-collaborator repository has no separate code reviewer. BSA445 added narrow owner-delegated exact-head dual-CI for new validation + tests only. None addresses a subsequently CANCELLED required check or the unconditional skip that hides it.
+
+## Permanent executable path
+
+The new `scripts/bosla_bsa455_stalled_integration_recovery.py` is called by the normal `scripts/bosla_bsa444_general_reviewed_integration.py` controller after the existing policy/scope/review gates. Each non-CLEAN PR has an explicit classification (stacked/draft/stale/conflict/blocked/pending); recently created requests are considered first so old drafts cannot monopolize the hold report. For an authorized BLOCKED PR, verify its *exact current SHA, branch and main base*, query only exact-head push Validate repository CI, refuse non-cancelled runs, existing active runs, and already-retried/exhausted runs, write a durable O_EXCL + fsync one-shot retry intent, and request a single windowless `gh run rerun ... --failed`. A crash, nonzero exit or ambiguous outcome MUST NOT result in another send; reconciliation is read-only. The existing BSA444 protected-main/dual-CI/worker/merge-intent gates continue to own all merges. No automatic code-review authorization is manufactured and no student/science admission follows from CI.
+
+## Verification and incomplete gates
+
+Unit and adversarial tests cover canceled-run detection, alternate heads/branches, active/passed/failed CI, exhausted attempt count, stale PR head, exact one-shot intent and uncertain/send failure, windowless subprocess flags, and the actual BSA444 normal controller call site. Historical BSA444 regression tests and repository regression contract are required; hosted exact-head Windows CI and protected core-code review or exact-SHA owner-approved exception are separately required. This candidate is not a protected-main deployment merely by existing in an isolated worktree, and BSA455 must not be marked closed until tested code is merged, refreshed, and a real live blocked case is recovered. Academic source acceptance remains 106/429 unless independently signed and read back.
+
+## Historical countermeasure closure tests
+
+Reproduce GitHub BLOCKED -> BSA444 silent continue -> repeated NO_ELIGIBLE; check the replacement emits BSA455 hold and a separately review-authorized, bounded retrier. When CI becomes CLEAN, verify BSA444's existing protected-main reconciler performs an actual merge and guarded checkout. Fault inject PR drift after discovery, wrong owner, missing independent core review, corrupt/incomplete intent, CI attempt 3, ambiguous API timeout, and crashed job. The occupied-desktop no-popup/no-focus physical test must separately be completed before claiming whole-host headlessness.
+
+## Second independently reproduced root cause: oversized GitHub JSON under pythonw
+
+Dell-115's live BSA444 read-only execution revealed a second gate failure. For PR #296's 12-file response, \`gh api repos/.../pulls/296/files?per_page=100\` produced 82,129 bytes through an ordinary captured Node child, but the actual quiet \`pythonw.exe\` + CREATE_NO_WINDOW Python capture returned success with \`stdout=None\`. The old \`bosla_portable_development_governor._call\` then unconditionally used \`r.stdout.strip()\` and raised an unhandled AttributeError; two independent read-only controller attempts reproduced it. The equivalent GitHub \`--jq '[.[] | {filename,status}]'\` projection yielded ~1 KB, and the same windowless Python runtime captured its JSON correctly. BSA455 adds compact authenticated read-only API projections and a fail-closed GateStop on missing captured output. It does not silently treat an absent capture as an empty valid review.
+
+The exact SHA f70c48fd4c32fde20cd5d93b1bb0e06894dfcd5b was then safely validated by the real *existing* BSA445 read-only owner-delegated dual-CI gate, after a read-response-only compact projection (no policy weakening). The existing guarded BSA444 integration routine actually merged PR #296 into protected main commit 57f43efd0e8c4bb9a2c0540c6adee0fb795fc343 and performed the guarded Dell checkout refresh at 2026-12-11T14:01:57Z. This proof is independent of BSA455 source integration; the new recurring-failure handler is still a separate unmerged protected-script change.
+
+A further original-case discovery: the later cancelled validation run for the same immutable PR head was associated by GitHub's Actions API with a different feature branch alias. BSA455 consequently authenticates same-repository, same-SHA push validation rather than requiring the mutable branch alias to match the PR name. Unit tests reject foreign-repository runs and prove the alias case.
+
+**Strict closure boundary:** the current-source controller still needs its own exact-head Windows CI, legitimate protected-code review or exact-SHA owner-approved exception, protected main integration, guarded Dell runtime refresh and observed live repeated-failure handling. Any independent original-Serway academic signature remains separate.
