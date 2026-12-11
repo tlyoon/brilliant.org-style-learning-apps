@@ -21269,6 +21269,130 @@
       ],
       "lastValidatedDate": "2026-12-10",
       "nextAction": "Candidate stacked on BSA444 PR #291. Finish Dell focused and full BSA4 historical, lint/recurrence contract and exact-head hosted push+PR CI. Genuine protected exact-SHA review or owner-authorized bootstrap integration of #291 and BSA445 in dependency order, then guarded idle Dell deployment under the existing BSA400 task. Automated owner-delegated lane applies only to new validation code and tests; core still needs independent peer review, no raw model promotion, original academic 106/429."
+    },
+    {
+      "id": "BSA-20261211-446",
+      "class": "science-review-backlog-starves-actual-academic-acceptance-while-code-proposals-grow",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261207-419",
+        "BSA-20261207-431",
+        "BSA-20261210-445"
+      ],
+      "differenceFromLinkedIncident": "BSA431 established an actual native creative PID and BSA445 enabled bounded technical integration, yet neither provided a reviewed scientific admission consumer. The controller still emits the old absent-worker diagnosis while its quarantined model-code evidence backlog grows, making 106/429 an endless no-gain loop. BSA446 adds source-and-frontier hash verified review-first triage, stale-diagnosis supersession and new-worker deferral; independent PDF reviewer and signing remain separate.",
+      "handler": "app_generator/validation/bsa446_review_first_queue.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/bsa446_review_first_queue.py",
+        "triggerMarker": "BSA446_REVIEW_BACKLOG_UNADMITTED",
+        "remedyMarker": "BSA446_INDEPENDENT_SCIENCE_REVIEW_MISSING",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "_review_first_requires_external_completion"
+          },
+          {
+            "path": "app_generator/validation/bsa446_review_first_queue.py",
+            "marker": "def inspect_review_backlog("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa446_review_first_queue.py",
+          "kind": "python",
+          "marker": "test_detects_read_only_review_first_and_encoding_error"
+        },
+        {
+          "path": "tests/test_bsa446_review_first_queue.py",
+          "kind": "python",
+          "marker": "test_unconfirmed_send_is_not_assigned_to_scientific_reviewer"
+        },
+        {
+          "path": "tests/test_bsa446_review_first_queue.py",
+          "kind": "python",
+          "marker": "test_current_review_backlog_prevents_new_model_worker"
+        },
+        {
+          "path": "tests/test_bsa446_review_first_queue.py",
+          "kind": "python",
+          "marker": "test_no_audit_in_old_synthetic_controller_is_back_compatible"
+        },
+        {
+          "path": "tests/test_bsa446_review_first_queue.py",
+          "kind": "python",
+          "marker": "test_raw_code_not_executed_even_if_adversarial"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Complete historical Windows and hosted exact-head CI and authenticated owner integration with true independent core reviewer. Do not bypass science or merge untrusted model output. Genuine external source-PDF scientific reviewer and authorized academic admission must complete A107 before 107/429 can be claimed; do not launch more proposer tasks while backlog is held."
+    },
+    {
+      "id": "BSA-20261211-447",
+      "class": "review-first-queue-has-no-source-proof-consumer-and-no-signature-driven-liveness",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261105-114",
+        "BSA-20261207-421",
+        "BSA-20261211-446"
+      ],
+      "differenceFromLinkedIncident": "BSA421 independently admitted one A106 science task with manually task-bound source code, but did not register reusable source-proof families or a signed-readback-first normal-state machine. BSA446 prepares a real review queue but by itself could pause all new proposals indefinitely without a review consumer. BSA447 adds deterministic original-PDF+trilingual science rule selection and an explicit bounded source-review/CI/authorization/sign-once/readback sequence, preventing further stalls from being misclassified as absent creative authors. Independent scientific approval and authorized signing remain separate actual gates.",
+      "handler": "app_generator/validation/bsa447_reviewed_source_rule_registry.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/bsa447_reviewed_source_rule_registry.py",
+        "triggerMarker": "BSA447_SOURCE_PROOF_OR_REVIEW_CAPABILITY_MISSING",
+        "remedyMarker": "BSA447_SOURCE_PROOF_READY_EXTERNAL_REVIEW_MISSING",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "source_rules.run_next_source_rule("
+          },
+          {
+            "path": "app_generator/validation/bsa447_reviewed_source_rule_registry.py",
+            "marker": "def run_next_source_rule("
+          },
+          {
+            "path": "app_generator/validation/bsa447_completion_first_decision.py",
+            "marker": "def choose_completion_action("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa447_a107_original_source_prompt.py",
+          "kind": "python",
+          "marker": "test_complete_trilingual_roles"
+        },
+        {
+          "path": "tests/test_bsa447_a107_original_source_prompt.py",
+          "kind": "python",
+          "marker": "test_physics_rotation_reversal_and_unequal_mass"
+        },
+        {
+          "path": "tests/test_bsa447_completion_first_decision.py",
+          "kind": "python",
+          "marker": "test_signed_progress_requires_explicit_independent_readback"
+        },
+        {
+          "path": "tests/test_bsa447_completion_first_decision.py",
+          "kind": "python",
+          "marker": "test_real_106_backlog_requires_independent_reviewer_not_new_model"
+        },
+        {
+          "path": "tests/test_bsa447_reviewed_source_rule_registry.py",
+          "kind": "python",
+          "marker": "test_self_signing_fake_verifier_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa447_reviewed_source_rule_registry.py",
+          "kind": "python",
+          "marker": "test_duplicate_rule_identifiers_fail_closed"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Finish Dell real-source 3-task read-only proof check, full historic regression, and latest exact-head protected GitHub CI. Controller-core must get genuine authorized independent reviewer or exact-SHA owner approval. Separate original-source reviewer and sign-once HMAC admission required for actual 107/429; never claim signed progress from BSA447 unadmitted proofs."
     }
   ]
 }
