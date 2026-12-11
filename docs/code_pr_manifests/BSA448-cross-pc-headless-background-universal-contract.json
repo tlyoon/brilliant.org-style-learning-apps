@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA448-cross-pc-headless-background-universal-contract",
+  "category": "user-requested-contract-amendment",
+  "ownerDirectiveDate": "2026-12-11",
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "sourceMasterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "sourceMasterSha256": "4236267ea2384271791250de63a6d0ea9ec5d791314e662185486b225cc623f5",
+  "codeScope": "reviewed-contract-configuration-and-regression-only",
+  "crossPc": true,
+  "requiresHeadlessBackground": true,
+  "allowAutomaticForegroundFallback": false,
+  "authorizationChanges": false,
+  "existingSchedulerActionModified": false,
+  "academicAcceptanceAdvanced": false,
+  "studentPublicationAuthorized": false,
+  "tests": [
+    "tests/test_bsa448_headless_cross_pc_contract.py"
+  ],
+  "hostLiveAcceptanceRequired": true,
+  "hostLiveAcceptanceClaimed": false,
+  "notes": "Policy rule is source-backed and portable; no assertion that any live Windows launch is already silent; explicit future reviewed launcher and real desktop tests required.",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "rootCause": "Previously the portable BOSLA development contract omitted a cross-PC no-console/no-focus process-launch rule, allowing disruptive terminal windows on an occupied owner desktop.",
+  "failureMode": "Running a normal BOSLA development command or nested Python/Conda/PowerShell subprocess can open a visible terminal and interrupt the active desktop; a launcher-only window setting or Task Scheduler Hidden property is not adequate.",
+  "negativeTests": [
+    "tests/test_bsa448_headless_cross_pc_contract.py"
+  ]
+}
