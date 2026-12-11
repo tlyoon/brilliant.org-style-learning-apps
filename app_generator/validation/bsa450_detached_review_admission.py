@@ -188,6 +188,8 @@ def verify_admission_packet(*, subject: dict, signed_authorities: dict,
             source_producer_id=source_producer_id)
         for role in ROLES
     }
+    if len({v["actorId"] for v in checked.values()}) != len(ROLES):
+        raise ReviewAdmissionHold("BSA450_AUTHORITY_ACTORS_NOT_SEPARATED")
     if len({v["publicKeyHex"] for v in checked.values()}) != len(ROLES):
         raise ReviewAdmissionHold("BSA450_AUTHORITY_KEYS_NOT_SEPARATED")
     return {
