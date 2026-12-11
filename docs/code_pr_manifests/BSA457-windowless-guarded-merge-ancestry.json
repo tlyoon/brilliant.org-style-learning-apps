@@ -27,5 +27,6 @@
   "noCodex": true,
   "noAcademicHmac": true,
   "noStudentPublication": true,
-  "actualUserOccupiedDesktopTestClaimed": false
+  "actualUserOccupiedDesktopTestClaimed": false,
+  "legacyTestIsolationCorrected": true
 }

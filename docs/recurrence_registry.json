@@ -21673,7 +21673,7 @@
         "BSA-20261211-456",
         "BSA-20261128-307"
       ],
-      "differenceFromLinkedIncident": "BSA449 suppressed console creation in ordinary BSA400 and portable-governor launches, but exact reviewed protected merge verification still invoked three standalone subprocess.run git merge-base calls without a Windows no-console startup flag, including the BSA443 crash reconciler. BSA457 wires the pre-existing reviewed BSA449 platform-specific no-console helper into these three production descendant boundaries and tests failure behavior, without changing scientific or merge authorizations. BSA307 addressed Python import/runtime entrypoint preflight on a scheduled host, not BSA449's residual Windows console-subprocess creation during protected main ancestry checks. Both are runtime-preflight failures and BSA457 explicitly closes a distinct launch boundary.",
+      "differenceFromLinkedIncident": "BSA449 suppressed console creation in ordinary BSA400 and portable-governor launches, but exact reviewed protected merge verification still invoked three standalone subprocess.run git merge-base calls without a Windows no-console startup flag, including the BSA443 crash reconciler. BSA457 wires the pre-existing reviewed BSA449 platform-specific no-console helper into these three production descendant boundaries and tests failure behavior, without changing scientific or merge authorizations. BSA307 addressed Python import/runtime entrypoint preflight on a scheduled host, not BSA449's residual Windows console-subprocess creation during protected main ancestry checks. Both are runtime-preflight failures and BSA457 explicitly closes a distinct launch boundary. Extended historical regression additionally reproduced two BSA443 tests accidentally reading real BSA444 live merge state: their s.main synthetic fixtures had mocked BSA443 but not the earlier BSA444 recover_pending gate. Fix by explicitly isolating the earlier BSA444 startup recovery in just these two tests. The original crash/merge-authorization production behavior remains separately tested.",
       "handler": "scripts/bosla_portable_main_integrator.py",
       "automaticRemedy": {
         "runtimePath": "scripts/bosla_portable_main_integrator.py",
@@ -21719,6 +21719,16 @@
           "path": "tests/test_bsa457_guarded_merge_ancestry_no_console.py",
           "kind": "python",
           "marker": "test_bsa449_no_console_wrapper_genuinely_supplies_windows_flags"
+        },
+        {
+          "path": "tests/test_bsa443_reviewed_integration_broker.py",
+          "kind": "python",
+          "marker": "test_existing_bsa400_path_invokes_reviewed_integrator_and_fails_safe"
+        },
+        {
+          "path": "tests/test_bsa443_reviewed_integration_broker.py",
+          "kind": "python",
+          "marker": "test_existing_controller_reconciles_unfinished_merge_before_science"
         }
       ],
       "lastValidatedDate": "2026-12-11",

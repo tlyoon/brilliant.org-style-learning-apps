@@ -13,3 +13,7 @@ Import the reviewed BSA449 no_console_subprocess_kwargs helper into both modules
 ## Tests and acceptance
 
 tests/test_bsa457_guarded_merge_ancestry_no_console.py has five adversarial tests: confirm_merged passes the tested no-console flags, failure ancestry cannot claim a merge, BSA443 predecessor merge-base passes the no-console flags, BSA443 crash-reconciler source has no unguarded remaining direct merge-base, and the real platform adapter supplies the Windows flags/STARTUPINFO. Historical BSA443/BSA396/BSA449 and full recurrence registry regression are required. Hosted exact-head PR CI, owner-exact or genuinely independent protected-script review, protected main integration, guarded runtime reload and a real user-occupied Windows zero-popup/zero-focus check are all separate release gates. No one may assert complete host enforcement based on mocked flag tests alone.
+
+## Additional historical test isolation correction
+
+The complete historical suite exposed two BSA443 synthetic controller tests that unexpectedly inspected live BSA444 merge-recovery state because the BSA444 startup hook was not mocked. Each test expected BSA443 to run but returned exit 3 based on a concurrent real external merge intent. The original failing tests were reproduced. Both now isolate BSA444 recovery as NO_OWNED_MERGE_INTENT, while preserving the independent live BSA444 recovery tests and real controller behavior. Both failing cases pass on Dell-115; the full suite is rerunning.
