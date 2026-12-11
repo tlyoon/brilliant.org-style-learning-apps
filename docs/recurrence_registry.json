@@ -21490,6 +21490,39 @@
       ],
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Repair source reviewer and HMAC admission by reusing genuine BSA421 owner-private sign-once/HMAC and BSA425 acyclic catalog; do not mandate unused three-Ed25519 bootstrap, nor use mock keys as academic approval. Permit BSA450 new validation-only PR through BSA445 only after full registry+ledger+manifest, dual exact-head green CI and non-draft review readiness. Add an owner-scoped and independently reviewed protected normal BSA400 admission consumer in a separate code change, validate real signed 107 then dispatch 108. Academic signed count remains 106 until authentic signer and independent readback."
+    },
+    {
+      "id": "BSA-20261211-453",
+      "class": "academic-receipts-named-hmac-but-authenticated-only-by-public-sha256",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261207-421",
+        "BSA-20261211-447",
+        "BSA-20261211-452"
+      ],
+      "differenceFromLinkedIncident": "BSA421 did physically create and reopen a science receipt for count 106, but the actual _v6_checkpoint and _read_signed methods compute public unkeyed SHA256 hashes; no keyed HMAC or independent verifier signature is present. BSA447 and BSA452 repeated the historical HMAC terminology, creating a false assurance and an impractical new three-key requirement instead of establishing a minimal external authenticated trust root. A private file plus checksum is not a trusted independent signer.",
+      "handler": "app_generator/runtime/v3_classification_answer_logic_full_science_academic_admission.py",
+      "regressions": [
+        {
+          "path": "tests/test_bsa451_live_original_source_review_bridge.py",
+          "kind": "python",
+          "marker": "test_original_a106_and_original_a107_readback_without_signing"
+        },
+        {
+          "path": "tests/test_bsa450_detached_review_admission.py",
+          "kind": "python",
+          "marker": "test_unsigned_json_boolean_is_not_an_attestation"
+        },
+        {
+          "path": "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py",
+          "kind": "python",
+          "marker": "test_legacy_checksum_can_be_recomputed_without_secret"
+        }
+      ],
+      "regressionNote": "Real scratch-only test reproduces public SHA256 forgery without editing any owner-private receipt",
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Do not use legacy unkeyed integritySha256 as evidence of cryptographic HMAC authentication. Preserve historical 106 as previously accepted checksum-readback accounting with explicit provenance caveat, do NOT forge or roll it back. Implement owner-provisioned true HMAC or independently authenticated detached signing boundary with separately protected key outside Git and code-author workspace; reviewer independent from proposer and external code approval per current policy. Bind immutable source/candidate/task/prior-count/code-head and one-time intent, recheck source and independent proof before sign, then verify true signature and full 429 roster. Never claim signed 107 or permanent closure until actual trust root, authorized review, sign-once readback and normal controller integration."
     }
   ]
 }

@@ -9,16 +9,20 @@
   "tests": [
     "tests/test_bsa450_detached_review_admission.py",
     "tests/test_bsa450_original_a107_source_recheck.py",
-    "tests/test_bsa451_live_original_source_review_bridge.py"
+    "tests/test_bsa451_live_original_source_review_bridge.py",
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py"
   ],
   "negativeTests": [
     "tests/test_bsa450_detached_review_admission.py",
     "tests/test_bsa450_original_a107_source_recheck.py",
-    "tests/test_bsa451_live_original_source_review_bridge.py"
+    "tests/test_bsa451_live_original_source_review_bridge.py",
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py"
   ],
   "securityScope": "New-only verification and real source recheck; no HMAC signing, no publication, no live BSA400 changes, no model replay",
-  "remainingBlocker": "Historical BSA421 academic HMAC signer proven but not adapted to genuinely independently authorized general A107 admission; new Ed25519 identity trio must NOT be treated as mandatory. BSA452 incident ACTIVE; no live signed 107.",
+  "remainingBlocker": "Legacy BSA421 _v6_checkpoint/_read_signed are unkeyed SHA256 checksums, not genuine HMAC; no externally protected signer or independently authenticated reviewer is provisioned. BSA452 and BSA453 ACTIVE; no 107 admission.",
   "registryIncidentId": "BSA-20261211-452",
-  "historicalSignerReuseRequired": true,
-  "newEd25519AuthorityMandatory": false
+  "historicalSignerReuseRequired": false,
+  "newEd25519AuthorityMandatory": false,
+  "legacyBsa421ShaIntegrityIsKeyedHmac": false,
+  "requiresAuthenticatedSignerBootstrap": true
 }
