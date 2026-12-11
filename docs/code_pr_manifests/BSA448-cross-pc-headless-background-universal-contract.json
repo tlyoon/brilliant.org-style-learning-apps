@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA448-cross-pc-headless-background-universal-contract",
+  "category": "user-requested-contract-amendment",
+  "ownerDirectiveDate": "2026-12-11",
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "sourceMasterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "sourceMasterSha256": "4236267ea2384271791250de63a6d0ea9ec5d791314e662185486b225cc623f5",
+  "codeScope": "policy-and-tests-only",
+  "crossPc": true,
+  "requiresHeadlessBackground": true,
+  "allowAutomaticForegroundFallback": false,
+  "authorizationChanges": false,
+  "existingSchedulerActionModified": false,
+  "academicAcceptanceAdvanced": false,
+  "studentPublicationAuthorized": false,
+  "tests": [
+    "tests/test_bsa448_headless_cross_pc_contract.py"
+  ],
+  "hostLiveAcceptanceRequired": true,
+  "hostLiveAcceptanceClaimed": false,
+  "notes": "Policy rule is source-backed and portable; no assertion that any live Windows launch is already silent; explicit future reviewed launcher and real desktop tests required."
+}
