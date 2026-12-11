@@ -268,6 +268,7 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
             author_configured=author["automaticNovelCodeAuthorAvailable"],
         )
         selected = None
+        queue = None
         if progress.get("architecturalBlocker"):
             try:
                 reviewed = governor.lookup_registered_repair(root, stall.INCIDENT)
@@ -306,36 +307,60 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                         raise ValueError("BSA413_UNSIGNED_QUEUE_NOT_PROVEN")
                     selected = queue["firstEligible"][0]
                     progress["signedTaskExclusionExecuted"] = True
-                    # BSA446: normal-scheduler authoritative review-first
-                    # audit. This does not import/execute quarantined source,
-                    # grant an independent reviewer, or sign academic work.
-                    # Only the actual owner checkout may inspect private
-                    # BSA415 journals; synthetic/temp test roots cannot
-                    # acquire the owner model's review backlog.
-                    review_state = STATE_DIR.parent / "BoslaBSA415"
-                    if root.resolve() == ROOT.resolve() and review_state.is_dir():
-                        from app_generator.validation import (
-                            bsa446_review_first_queue as review_first)
-                        active["reviewFirst"] = {
-                            "status": "BSA446_REVIEW_INVENTORY_PRECHECK_UNCONFIRMED",
-                            "newAcademicAdmissions": 0,
-                            "publicationAuthorized": False,
-                        }
-                        reviewed = review_first.inspect_review_backlog(
-                            queue=queue, state=review_state,
-                            source_pdf=SOURCE, candidate_path=CANDIDATE,
-                            main_head=git["localSha"])
-                        active["reviewFirst"] = reviewed
-                        if reviewed["reviewPending"] > 0:
-                            progress["primaryUnresolvedStage"] = (
-                                "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
-                            progress["historicalBSA413DiagnosisSuperseded"] = True
-                            progress["reviewBacklogCount"] = reviewed["reviewPending"]
 
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     blocked.append({"lane": "independentNextProofSelection",
                                     "errorClass": type(exc).__name__})
                     progress["signedTaskExclusionExecuted"] = False
+        # BSA446: this is an independent source/science-review lane, not
+        # a child of the legacy BSA413 missing-author classifier. Keep it
+        # running even if a future repair marks the creative author present.
+        # Only the real owner root may read private BSA415 journals.
+        review_state = STATE_DIR.parent / "BoslaBSA415"
+        if (root.resolve() == ROOT.resolve() and review_state.is_dir()
+                and "scienceEvidence" in active):
+            active["reviewFirst"] = {
+                "status": "BSA446_REVIEW_INVENTORY_PRECHECK_UNCONFIRMED",
+                "newAcademicAdmissions": 0,
+                "publicationAuthorized": False,
+            }
+            try:
+                if queue is None:
+                    independent = independently_reopen_latest_signed_stage(private)
+                    if (independent["verifiedCount"] != active["scientificAccepted"]
+                            or independent["sourceHead"] !=
+                                active["scienceEvidence"]["academicProofHead"]):
+                        raise ValueError("BSA446_SIGNED_REVIEW_FRONTIER_CHANGED")
+                    queue = select_original_serway_unsigned_tasks(
+                        source_pdf=SOURCE, candidate_path=CANDIDATE,
+                        verified_stage=independent["stage"],
+                        current_head=independent["sourceHead"])
+                from app_generator.validation import (
+                    bsa446_review_first_queue as review_first)
+                reviewed = review_first.inspect_review_backlog(
+                    queue=queue, state=review_state,
+                    source_pdf=SOURCE, candidate_path=CANDIDATE,
+                    main_head=git["localSha"])
+                if (reviewed["verifiedScientificAcceptedBefore"] !=
+                        active["scientificAccepted"]):
+                    raise ValueError("BSA446_SCANNED_FRONTIER_CHANGED")
+                active["reviewFirst"] = reviewed
+                if reviewed["reviewPending"] > 0:
+                    progress["primaryUnresolvedStage"] = (
+                        "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
+                    progress["historicalBSA413DiagnosisSuperseded"] = True
+                    progress["reviewBacklogCount"] = reviewed["reviewPending"]
+                    progress["nextAction"] = (
+                        "REVIEW_EXISTING_SOURCE_BOUND_PROOFS_NOT_NEW_BROWSER_SEND")
+                    blocked = [b for b in blocked if
+                               b.get("lane") != "nextScientificProofAuthor"]
+                    blocked.append({
+                        "lane": "independentScientificReviewAndAdmission",
+                        "errorClass": "BSA446_AUTHORIZED_REVIEW_CONSUMER_MISSING"})
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                blocked.append({
+                    "lane": "independentScienceReviewInventory",
+                    "errorClass": type(exc).__name__})
         active.update({
             "status": (progress["status"] if progress.get("architecturalBlocker") and
                        len(blocked) == 1 else
