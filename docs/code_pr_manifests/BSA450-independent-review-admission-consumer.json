@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA450",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "failureMode": "Controller repeats verified source proofs without an independently authenticated scientific review and task-scoped admission consumer",
+  "rootCause": "BSA447 proof producer and BSA400 audit have no detached, trust-separated source reviewer, protected-code authority and academic owner authorization verifier",
+  "tests": [
+    "tests/test_bsa450_detached_review_admission.py",
+    "tests/test_bsa450_original_a107_source_recheck.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa450_detached_review_admission.py",
+    "tests/test_bsa450_original_a107_source_recheck.py"
+  ],
+  "securityScope": "New-only verification and real source recheck; no HMAC signing, no publication, no live BSA400 changes, no model replay",
+  "remainingBlocker": "Authorized reviewer private key + provisioned public roster, exact protected CI/code approval, real owner-private sign-once readback and BSA400 integration are still absent"
+}
