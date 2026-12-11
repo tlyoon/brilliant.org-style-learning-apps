@@ -4,7 +4,7 @@
   "contractVersion": "9.0",
   "contractFile": "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md",
   "masterSourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
-  "masterSha256": "2b71855d5a8d606c7249c1852ee8352b89601e01338b3bcd9c34ecc516e3abe8",
+  "masterSha256": "4236267ea2384271791250de63a6d0ea9ec5d791314e662185486b225cc623f5",
   "developmentHostPolicy": "any-local-authorized-host",
   "authorizedHosts": [],
   "codexAllowed": false,
