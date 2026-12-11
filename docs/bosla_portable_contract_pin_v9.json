@@ -3,8 +3,8 @@
   "project": "tlyoon/brilliant.org-style-learning-apps",
   "contractVersion": "9.0",
   "fileSha256": {
-    "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md": "182e1f0ab0d79fe125ec18b33832542aaecc1a89a2be069a00d9261284d8e2e4",
-    "docs/bosla_portable_development_policy_v9.json": "328a2dc557d12073817b481f16131324266139662432e5dc3ce8d128a9bb6b4f"
+    "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md": "dd714ca648d71568969e490ff4f045690aead45a90aa1a1f3d38a35038cf6ba7",
+    "docs/bosla_portable_development_policy_v9.json": "2f86fd9bc681c838888f3d1f365ba8668ba666b9f69faa4e1bfd33070c40d64a"
   },
   "hostRestriction": "none",
   "codexAllowed": false,
