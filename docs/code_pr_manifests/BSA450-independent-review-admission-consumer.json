@@ -8,12 +8,14 @@
   "rootCause": "BSA447 proof producer and BSA400 audit have no detached, trust-separated source reviewer, protected-code authority and academic owner authorization verifier",
   "tests": [
     "tests/test_bsa450_detached_review_admission.py",
-    "tests/test_bsa450_original_a107_source_recheck.py"
+    "tests/test_bsa450_original_a107_source_recheck.py",
+    "tests/test_bsa451_live_original_source_review_bridge.py"
   ],
   "negativeTests": [
     "tests/test_bsa450_detached_review_admission.py",
-    "tests/test_bsa450_original_a107_source_recheck.py"
+    "tests/test_bsa450_original_a107_source_recheck.py",
+    "tests/test_bsa451_live_original_source_review_bridge.py"
   ],
   "securityScope": "New-only verification and real source recheck; no HMAC signing, no publication, no live BSA400 changes, no model replay",
-  "remainingBlocker": "Authorized reviewer private key + provisioned public roster, exact protected CI/code approval, real owner-private sign-once readback and BSA400 integration are still absent"
+  "remainingBlocker": "Live signed-A106/source binding added to candidate; separately authenticated real independent reviewer and owner signer still absent; no privileged HMAC admission or BSA400 live controller mutation permitted"
 }
