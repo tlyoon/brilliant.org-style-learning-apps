@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261211-456 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261211-457 | ACTIVE
+
+> BSA457 (11 Dec 2026): next technical code task starts in isolated branch based on BSA456 PR #299; fixes three remaining guarded merge ancestry git child windows using reviewed BSA449 no-console creationflags. Five targeted tests pass, not yet protected main or physical occupied desktop proof. Original source science remains 106/429 and independently unsigned A107.
 
 > BSA456 (11 Dec 2026): The universal master Section 25 was genuinely updated in Drive, new SHA 5fcf942631a34b466e7f00e0e8b0a9d5fc8702d9d40decc2bb75eba83b54d4fa independently read back; source code candidate creates separate owner-scoped exact-head and restricted new-helper GitHub dual-CI routes in the normal BSA444 controller, retaining genuine two-peer route and all scientific HMAC holds. Prior BSA455 #298 remains open/undelivered until fully reviewed integration. A completed technical PR is not a signed scientific task. 106/429.
 

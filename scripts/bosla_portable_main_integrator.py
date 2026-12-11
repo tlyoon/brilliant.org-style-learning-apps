@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 
 from scripts import bosla_portable_development_governor as g
+from app_generator.runtime.bsa449_headless_launch import no_console_subprocess_kwargs
 
 
 def get_pr(root: Path, number: int) -> dict:
@@ -114,7 +115,8 @@ def confirm_merged(root: Path, number: int, head_sha: str, old_main: str) -> dic
     # An exact merged feature HEAD must be reachable from the updated main.
     result = subprocess.run(["git", "merge-base", "--is-ancestor", head_sha, fetched],
                             cwd=root, capture_output=True, text=True, timeout=30,
-                            check=False)
+                            check=False,
+                            **no_console_subprocess_kwargs())
     if result.returncode != 0:
         raise g.GateStop("BSA396_MERGED_SOURCE_ANCESTRY_NOT_VERIFIED")
     return {"status": "BSA396_PROTECTED_MAIN_INTEGRATION_VERIFIED",

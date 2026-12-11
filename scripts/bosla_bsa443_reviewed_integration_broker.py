@@ -18,6 +18,7 @@ import subprocess
 
 from scripts import bosla_portable_development_governor as gov
 from scripts import bosla_portable_main_integrator as integrator
+from app_generator.runtime.bsa449_headless_launch import no_console_subprocess_kwargs
 
 POLICY = Path("docs/bosla_bsa443_reviewed_integration_authorization.json")
 PIN = Path("docs/bosla_bsa443_reviewed_integration_pin.json")
@@ -242,7 +243,8 @@ def recover_prior_merge(*, root: Path, state: Path) -> dict:
                 raise IntegrationHold("BSA443_MAIN_MOVED_DURING_RECONCILIATION")
             if subprocess.run(["git","merge-base","--is-ancestor",
                                intent["headSha"],remote],cwd=root,
-                              capture_output=True,timeout=30).returncode:
+                              capture_output=True,timeout=30,
+                              **no_console_subprocess_kwargs()).returncode:
                 raise IntegrationHold("BSA443_MERGE_SOURCE_NOT_IN_MAIN")
             _refresh(root,intent["mainBefore"],remote)
             return _checkpoint(state, {
@@ -289,7 +291,8 @@ def _next(root: Path, policy: dict) -> tuple[dict, dict]:
     main = gov.git_reconcile(root, fetch=False)["mainSha"]
     gov._call(["git", "fetch", "--no-tags", "origin", "main"], cwd=root, timeout=180)
     if subprocess.run(["git", "merge-base", "--is-ancestor", prs[0]["headSha"], main],
-                      cwd=root, capture_output=True, timeout=30).returncode:
+                      cwd=root, capture_output=True, timeout=30,
+                      **no_console_subprocess_kwargs()).returncode:
         raise IntegrationHold("BSA443_REVIEWED_PREDECESSOR_NOT_ON_MAIN")
     second = integrator.get_pr(root, 289)
     if second["headRefOid"] != prs[1]["headSha"]:

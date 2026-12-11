@@ -21661,6 +21661,68 @@
       ],
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Complete current exact-head protected technical code owner-approved integration after real dual CI, no-workflow/worker checks, guarded Dell readback and live controller normal entry. Keep independent original-PDF A107 academic reviewer separate; never claim 107/429 from code-only deployment."
+    },
+    {
+      "id": "BSA-20261211-457",
+      "class": "guarded-protected-main-git-ancestry-subprocess-can-show-terminal-on-owner-occupied-windows-desktop",
+      "status": "active",
+      "rootCauseFamily": "runtime-preflight",
+      "relatedIncidentIds": [
+        "BSA-20261211-449",
+        "BSA-20261211-455",
+        "BSA-20261211-456",
+        "BSA-20261128-307"
+      ],
+      "differenceFromLinkedIncident": "BSA449 suppressed console creation in ordinary BSA400 and portable-governor launches, but exact reviewed protected merge verification still invoked three standalone subprocess.run git merge-base calls without a Windows no-console startup flag, including the BSA443 crash reconciler. BSA457 wires the pre-existing reviewed BSA449 platform-specific no-console helper into these three production descendant boundaries and tests failure behavior, without changing scientific or merge authorizations. BSA307 addressed Python import/runtime entrypoint preflight on a scheduled host, not BSA449's residual Windows console-subprocess creation during protected main ancestry checks. Both are runtime-preflight failures and BSA457 explicitly closes a distinct launch boundary.",
+      "handler": "scripts/bosla_portable_main_integrator.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_main_integrator.py",
+        "triggerMarker": "result = subprocess.run([",
+        "remedyMarker": "**no_console_subprocess_kwargs()",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "integration.reconcile("
+          },
+          {
+            "path": "scripts/bosla_portable_main_integrator.py",
+            "marker": "def confirm_merged("
+          },
+          {
+            "path": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+            "marker": "**no_console_subprocess_kwargs()"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa457_guarded_merge_ancestry_no_console.py",
+          "kind": "python",
+          "marker": "test_confirm_merged_passes_explicit_nonconsole_creation_parameters"
+        },
+        {
+          "path": "tests/test_bsa457_guarded_merge_ancestry_no_console.py",
+          "kind": "python",
+          "marker": "test_failed_ancestry_does_not_claim_merge"
+        },
+        {
+          "path": "tests/test_bsa457_guarded_merge_ancestry_no_console.py",
+          "kind": "python",
+          "marker": "test_bsa443_prior_main_ancestry_is_windowless"
+        },
+        {
+          "path": "tests/test_bsa457_guarded_merge_ancestry_no_console.py",
+          "kind": "python",
+          "marker": "test_crash_reconciler_has_no_unprotected_git_launch"
+        },
+        {
+          "path": "tests/test_bsa457_guarded_merge_ancestry_no_console.py",
+          "kind": "python",
+          "marker": "test_bsa449_no_console_wrapper_genuinely_supplies_windows_flags"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Complete full BSA443/BSA396/BSA449 fault regressions and exact-head GitHub CI, protected owner-reviewed main merge, Dell host current-head refresh and physical occupied-desktop no-console/no-focus test. No new science signing or scheduler."
     }
   ]
 }
