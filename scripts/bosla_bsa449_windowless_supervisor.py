@@ -1,0 +1,136 @@
+"""BSA449: windowless, receipt-producing entrypoint for existing BSA400 task.
+
+Future approved Task Scheduler action (NOT applied by this module):
+    <same-conda-environment>/pythonw.exe -B -m scripts.bosla_bsa449_windowless_supervisor --once
+
+This is not a new scheduler; neither installing nor switching a task is
+authorized simply by importing this module. Controller still enforces its
+own academic/signed-evidence and singleflight authorization boundaries.
+"""
+from __future__ import annotations
+
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import traceback
+
+from app_generator.runtime.bsa449_headless_launch import HeadlessLaunchHold
+
+ROOT = Path(__file__).resolve().parents[1]
+STATE = (Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData/Local")))
+         / "Microvid" / "BoslaBSA449")
+CONTROLLER = ROOT / "scripts" / "bosla_bsa400_continuation_supervisor.py"
+LOG_NAME = "windowless-controller.log"
+RECEIPT_NAME = "last.json"
+MAX_LOG_BYTES = 2_000_000
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _atomic_json(path: Path, data: dict) -> None:
+    if path.is_symlink() or path.parent.is_symlink():
+        raise HeadlessLaunchHold("BSA449_UNSAFE_RECEIPT_PATH")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".bsa449-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as out:
+            json.dump(data, out, indent=2, sort_keys=True, ensure_ascii=True)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def _prepare_log(directory: Path) -> Path:
+    if directory.is_symlink():
+        raise HeadlessLaunchHold("BSA449_UNSAFE_LOG_DIRECTORY")
+    directory.mkdir(parents=True, exist_ok=True)
+    log = directory / LOG_NAME
+    previous = directory / "windowless-controller.previous.log"
+    if log.is_symlink() or previous.is_symlink():
+        raise HeadlessLaunchHold("BSA449_UNSAFE_LOG_PATH")
+    if log.exists() and log.stat().st_size > MAX_LOG_BYTES:
+        log.replace(previous)
+    return log
+
+
+def run_once(
+    argv: list[str] | None = None, *,
+    controller_main=None,
+    state: Path | None = None,
+    platform: str | None = None,
+    executable: str | None = None,
+) -> int:
+    """Require the GUI-subsystem pythonw and forward only reviewed --once."""
+    args = sys.argv[1:] if argv is None else argv
+    platform = os.name if platform is None else platform
+    executable = sys.executable if executable is None else executable
+    if (platform != "nt" or Path(executable).name.casefold() != "pythonw.exe"):
+        raise HeadlessLaunchHold("BSA449_PYTHONW_REQUIRED")
+    if args != ["--once"]:
+        raise HeadlessLaunchHold("BSA449_UNREVIEWED_ENTRY_ARGUMENTS")
+    if not CONTROLLER.is_file() or CONTROLLER.is_symlink():
+        raise HeadlessLaunchHold("BSA449_CONTROLLER_SOURCE_UNVERIFIED")
+
+    directory = STATE if state is None else state
+    log_path = _prepare_log(directory)
+    receipt_path = directory / RECEIPT_NAME
+    source_sha = sha256(CONTROLLER.read_bytes()).hexdigest()
+    record = {
+        "schemaVersion": 1,
+        "status": "BSA449_STARTED_NOT_YET_ACCEPTED",
+        "controllerSourceSha256": source_sha,
+        "entryModule": "scripts.bosla_bsa449_windowless_supervisor",
+        "controllerModule": "scripts.bosla_bsa400_continuation_supervisor",
+        "pid": os.getpid(),
+        "startedUtc": utc_now(),
+        "noNewScheduledTask": True,
+        "headlessRuntimeVerificationClaimed": False,
+        "academicAcceptanceAdvancedByLauncher": False,
+        "publicationAuthorizedByLauncher": False,
+        "logPath": str(log_path),
+    }
+    _atomic_json(receipt_path, record)
+    return_code = 70
+
+    with log_path.open("a", encoding="utf-8", buffering=1) as log:
+        with redirect_stdout(log), redirect_stderr(log):
+            print("BSA449 started", record["startedUtc"], flush=True)
+            try:
+                if controller_main is None:
+                    from scripts.bosla_bsa400_continuation_supervisor import main
+                    controller_main = main
+                returned = controller_main(["--once"])
+                if type(returned) is not int or not 0 <= returned <= 255:
+                    raise HeadlessLaunchHold("BSA449_UNTRUSTED_CONTROLLER_EXIT")
+                return_code = returned
+            except SystemExit as exc:
+                return_code = exc.code if type(exc.code) is int else 70
+                if not 0 <= return_code <= 255:
+                    return_code = 70
+            except BaseException:
+                traceback.print_exc(file=log)
+                return_code = 70
+            print("BSA449 finished", utc_now(), "exit=", return_code, flush=True)
+
+    record.update(
+        status=("BSA449_CONTROLLER_EXIT_ZERO" if return_code == 0 else
+                "BSA449_CONTROLLER_REVIEW_HOLD" if return_code == 3 else
+                "BSA449_CONTROLLER_FAILED_OR_HELD"),
+        finishedUtc=utc_now(), exitCode=return_code,
+    )
+    _atomic_json(receipt_path, record)
+    return return_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(run_once())
