@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA454",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "rootCause": "Historical BSA421 checksum-only academic receipts were misdescribed as independently authenticated HMAC; no reusable authenticated future-science verifier bound original 106, external science reviewer, owner signature, source and code evidence without per-task central-verifier edits",
+  "failureMode": "New 107+ academic tasks cannot be cryptographically authenticated or reused by a running controller without manual code-and-review dependency loops",
+  "tests": [
+    "tests/test_bsa454_authenticated_science_chain.py",
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa454_authenticated_science_chain.py",
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py"
+  ],
+  "signedScienceStill106": true,
+  "realIndependentReviewAvailable": false,
+  "ownerPrivateSignerProvisioned": false,
+  "scope": "Pure trust-separated verifier for detached real independent science reviewer and owner signature; no signing private key, no paid API, no model Send, no direct controller changes",
+  "historicalPredecessor": "BSA-20261211-453",
+  "remainingBlocker": "Must separately authenticate reviewer and owner signer, implement crash-safe external sign-once, exact CI + core code review/owner exact SHA, guarded normal-path integration and true 107 readback"
+}
