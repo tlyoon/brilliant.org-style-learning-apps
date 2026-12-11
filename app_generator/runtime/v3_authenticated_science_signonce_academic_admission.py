@@ -97,9 +97,16 @@ def _atomic_private_create(path: Path, document: dict) -> None:
             out.write(body)
             out.flush()
             os.fsync(out.fileno())
-        if path.exists() or path.is_symlink():
-            raise AcademicAuthenticationHold("BSA454_TARGET_APPEARED_AFTER_PREPARE")
-        os.replace(temp, path)
+        # Hard-linking on the same owner-private NTFS/local volume is an
+        # atomic CREATE-ONLY operation: unlike os.replace, it must never
+        # overwrite a receipt inserted by an uncooperative concurrent writer.
+        # Unsupported filesystems must fail closed, not fall back to replace.
+        try:
+            os.link(temp, path)
+        except FileExistsError as exc:
+            raise AcademicAuthenticationHold("BSA454_EXTERNAL_RECEIPT_RACE_NO_OVERWRITE") from exc
+        except OSError as exc:
+            raise AcademicAuthenticationHold("BSA454_ATOMIC_CREATE_ONLY_UNAVAILABLE") from exc
     finally:
         Path(temp).unlink(missing_ok=True)
 
