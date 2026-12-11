@@ -16,6 +16,7 @@ import re
 import socket
 import subprocess
 import sys
+from app_generator.runtime.bsa449_headless_launch import run_captured_without_console
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,8 +75,7 @@ def _sha(data: bytes) -> str:
 
 def _call(argv: list[str], *, cwd: Path, timeout: int = 90) -> str:
     try:
-        r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True,
-                           timeout=timeout, check=False, shell=False)
+        r = run_captured_without_console(argv, cwd=cwd, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise GateStop("BSA396_REQUIRED_GIT_OR_GH_COMMAND_UNAVAILABLE") from exc
     if r.returncode:
