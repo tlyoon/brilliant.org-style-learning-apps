@@ -171,6 +171,17 @@ class IndependentReviewAuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(ReviewAdmissionHold, "NOT_SEPARATED"):
             self._verify(signed=signed, public=public)
 
+    def test_same_actor_with_different_keys_cannot_fill_two_roles(self):
+        signed = copy.deepcopy(self.signed)
+        public = copy.deepcopy(self.public)
+        body = copy.deepcopy(signed["code"]["body"])
+        body["actorId"] = self.actors["science"]
+        public["code"][self.actors["science"]] = public[
+            "code"][self.actors["code"]]
+        signed["code"] = self._sign("code", body=body)
+        with self.assertRaisesRegex(ReviewAdmissionHold, "ACTORS_NOT_SEPARATED"):
+            self._verify(signed=signed, public=public)
+
     def test_signature_hex_malformed_blocks(self):
         signed = copy.deepcopy(self.signed)
         signed["science"]["signatureHex"] = "not a signature"
