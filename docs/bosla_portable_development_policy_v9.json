@@ -4,7 +4,7 @@
   "contractVersion": "9.0",
   "contractFile": "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md",
   "masterSourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
-  "masterSha256": "4236267ea2384271791250de63a6d0ea9ec5d791314e662185486b225cc623f5",
+  "masterSha256": "5fcf942631a34b466e7f00e0e8b0a9d5fc8702d9d40decc2bb75eba83b54d4fa",
   "developmentHostPolicy": "any-local-authorized-host",
   "authorizedHosts": [],
   "codexAllowed": false,
@@ -29,5 +29,10 @@
   "foregroundUiMutationRequiresScopedUserConsent": true,
   "backgroundChildProcessConsoleSuppressionRequired": true,
   "backgroundExecutionLogsAndExitReceiptsRequired": true,
-  "headlessHostAcceptanceRequiresRealDesktopTest": true
+  "headlessHostAcceptanceRequiresRealDesktopTest": true,
+  "ownerScopedExactHeadTechnicalCodeIntegrationAvailable": true,
+  "ownerDelegatedBoundedTechnicalCodeIntegrationAvailable": true,
+  "twoIndependentGithubCollaboratorsRequiredForEveryCorePR": false,
+  "academicIndependentReviewUnchanged": true,
+  "ownerReviewPolicyPath": "docs/bosla_bsa456_owner_review_quorum_policy.json"
 }

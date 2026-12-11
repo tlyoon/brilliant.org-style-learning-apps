@@ -21599,6 +21599,68 @@
       ],
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Finish Windows regression and fault injection, verify exact-head hosted CI, acquire legitimate protected core-code review or exact-SHA owner-scoped permission, merge into protected main and guarded-refresh the native live BSA400 controller; then independently demonstrate live PR blocked-state diagnosis and one-shot recovery. Does not authorize academic signing or publication."
+    },
+    {
+      "id": "BSA-20261211-456",
+      "class": "single-github-collaborator-hard-review-quorum-recreates-permanent-code-integration-stall",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-443",
+        "BSA-20261210-444",
+        "BSA-20261210-445",
+        "BSA-20261211-455"
+      ],
+      "differenceFromLinkedIncident": "The earlier BSA443 exact-owner exceptions were hardcoded for #288/#289 and BSA445 delegated only new validation code. BSA455 fixes canceled CI and unreported holds but a genuine 74-test-passed, dual-CI-successful controller repair still cannot merge because BSA444 selects two unavailable write-authorized peers as the exclusive core integration route. BSA456 adds source-pinned owner exact-head technical and narrowly standing new helper alternatives while retaining all independent academic signers and actual protected GitHub checks.",
+      "handler": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+        "triggerMarker": "BSA456_EXPLICIT_OWNER_EXACT_HEAD_AUTHORIZATION_REQUIRED",
+        "remedyMarker": "BSA456_OWNER_DELEGATED_BOUNDED_DUAL_CI",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "standing.reconcile("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "owner456.standing_safe_new_technical("
+          },
+          {
+            "path": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+            "marker": "def standing_safe_new_technical("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_actual_bsa444_dispatch_falls_back_to_safe_machine_ci"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_controller_requires_real_exact_owner_receipt_for_existing_core"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_project_owner_policy_change_requires_exact_and_blocks_old_peer"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_claim_false_owner_approval_and_science_change_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_master_pin_drift_blocks_before_standing_route"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Complete current exact-head protected technical code owner-approved integration after real dual CI, no-workflow/worker checks, guarded Dell readback and live controller normal entry. Keep independent original-PDF A107 academic reviewer separate; never claim 107/429 from code-only deployment."
     }
   ]
 }
