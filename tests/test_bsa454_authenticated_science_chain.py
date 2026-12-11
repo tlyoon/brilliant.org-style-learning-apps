@@ -66,8 +66,8 @@ class RealCryptographicFixtureTests(unittest.TestCase):
             subject=subject, reviewer_envelope=review,
             prior_digest=prior, prior_ids=accepted)
         return {
-            "subject": subject,
-            "scienceReview": review,
+            "subject": copy.deepcopy(subject),
+            "scienceReview": copy.deepcopy(review),
             "ownerSignatureHex": (owner or self.owner).sign(
                 canonical_bytes(payload)).hex(),
         }
@@ -201,7 +201,7 @@ class RealCryptographicFixtureTests(unittest.TestCase):
             self._verify([self._first()], historical_106_ids=self.legacy[:-1])
 
     def test_authority_keys_cannot_come_from_receipt(self):
-        with self.assertRaisesRegex(a.AcademicAuthenticationHold, "TRUST"):
+        with self.assertRaisesRegex(a.AcademicAuthenticationHold, "INDEPENDENT_REVIEW_INVALID"):
             self._verify([self._first()], trusted_science_keys={})
 
     def test_source_hash_drift_blocks(self):
