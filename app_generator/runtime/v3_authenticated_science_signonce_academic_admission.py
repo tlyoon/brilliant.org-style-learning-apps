@@ -125,11 +125,16 @@ def verify_external_a107_receipt(
     real_ci_approved_code_heads: tuple[str, ...],
 ) -> dict:
     """Independently rederive original source, 429 ids and signed 106 first."""
-    prior = _reopen_signed_a106(legacy_private)
-    subject = real_a107_review_subject(
-        source_pdf=source_pdf, candidate=frozen_candidate,
-        private=legacy_private,
-        reviewed_code_head=receipt.get("subject", {}).get("reviewedCodeHead", ""))
+    if not isinstance(receipt, dict) or not isinstance(receipt.get("subject"), dict):
+        raise AcademicAuthenticationHold("BSA454_MISSING_EXTERNAL_SIGNED_RECEIPT")
+    try:
+        prior = _reopen_signed_a106(legacy_private)
+        subject = real_a107_review_subject(
+            source_pdf=source_pdf, candidate=frozen_candidate,
+            private=legacy_private,
+            reviewed_code_head=receipt["subject"].get("reviewedCodeHead", ""))
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        raise AcademicAuthenticationHold("BSA454_ORIGINAL_PREDECESSOR_OR_SOURCE_UNVERIFIED") from exc
     if (subject != receipt.get("subject")
             or subject.get("canonicalTaskId") != A107_TASK_ID
             or prior.get("verifiedCount") != BASE_COUNT):
