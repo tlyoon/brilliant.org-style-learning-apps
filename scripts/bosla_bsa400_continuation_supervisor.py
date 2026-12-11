@@ -306,6 +306,32 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                         raise ValueError("BSA413_UNSIGNED_QUEUE_NOT_PROVEN")
                     selected = queue["firstEligible"][0]
                     progress["signedTaskExclusionExecuted"] = True
+                    # BSA446: normal-scheduler authoritative review-first
+                    # audit. This does not import/execute quarantined source,
+                    # grant an independent reviewer, or sign academic work.
+                    # Only the actual owner checkout may inspect private
+                    # BSA415 journals; synthetic/temp test roots cannot
+                    # acquire the owner model's review backlog.
+                    review_state = STATE_DIR.parent / "BoslaBSA415"
+                    if root.resolve() == ROOT.resolve() and review_state.is_dir():
+                        from app_generator.validation import (
+                            bsa446_review_first_queue as review_first)
+                        active["reviewFirst"] = {
+                            "status": "BSA446_REVIEW_INVENTORY_PRECHECK_UNCONFIRMED",
+                            "newAcademicAdmissions": 0,
+                            "publicationAuthorized": False,
+                        }
+                        reviewed = review_first.inspect_review_backlog(
+                            queue=queue, state=review_state,
+                            source_pdf=SOURCE, candidate_path=CANDIDATE,
+                            main_head=git["localSha"])
+                        active["reviewFirst"] = reviewed
+                        if reviewed["reviewPending"] > 0:
+                            progress["primaryUnresolvedStage"] = (
+                                "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
+                            progress["historicalBSA413DiagnosisSuperseded"] = True
+                            progress["reviewBacklogCount"] = reviewed["reviewPending"]
+
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     blocked.append({"lane": "independentNextProofSelection",
                                     "errorClass": type(exc).__name__})
@@ -333,6 +359,23 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
             "independentLanes": lanes, "isolatedBlockers": blocked,
             "academicEvidenceHeadIsNotCurrentMain": True,
         })
+        # A source-verifiable review backlog is the CURRENT structural
+        # blockage, superseding the stale BSA413 no-creative-worker label.
+        # Stop claiming a mere author process would finish science.
+        if "reviewFirst" in active:
+            review = active["reviewFirst"]
+            if review.get("status") != (
+                    "BSA446_REVIEW_BACKLOG_UNADMITTED"):
+                active["status"] = "BSA446_REVIEW_EVIDENCE_GATE_HELD"
+                active["nextTask"] = (
+                    "REPAIR_SOURCE_REVIEW_JOURNAL_NO_NEW_MODEL_SEND")
+            elif review.get("reviewPending", 0) > 0:
+                active["status"] = "BSA446_INDEPENDENT_SCIENCE_REVIEW_MISSING"
+                active["nextTask"] = (
+                    "REVIEW_EXISTING_ORIGINAL_PDF_QUARANTINE_BEFORE_AUTHOR")
+                active["autonomousDevelopmentRecovery"][
+                    "primaryUnresolvedStage"] = (
+                        "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
         _write(completed_file, active)
         _write(previous_file, active)
         return active
@@ -453,6 +496,30 @@ def _checkpoint_verified_native_author(
     return actual
 
 
+def _review_first_requires_external_completion(controller: dict) -> bool:
+    """Decide only whether NEW browser-proposer launches must be withheld.
+
+    Existing model processes, in-flight Sends, and reviewer admission are
+    outside this gate. Malformed evidence must never allow a new Send.
+    """
+    if not isinstance(controller, dict):
+        raise Hold("BSA446_REVIEW_CONTROLLER_RECORD_INVALID")
+    review = controller.get("reviewFirst")
+    if review is None:
+        return False  # Legacy/test runner with no audited source inventory.
+    if not isinstance(review, dict):
+        raise Hold("BSA446_REVIEW_QUEUE_RECORD_NOT_OBJECT")
+    if (review.get("newAcademicAdmissions") != 0
+            or review.get("publicationAuthorized") is not False):
+        raise Hold("BSA446_REVIEW_QUEUE_CANNOT_ADMIT_ACADEMIC_SCIENCE")
+    if review.get("status") != "BSA446_REVIEW_BACKLOG_UNADMITTED":
+        return True  # A failed/unfinished inventory is NOT clear-to-generate.
+    count = review.get("reviewPending")
+    if type(count) is not int or not 0 <= count <= 429:
+        raise Hold("BSA446_REVIEW_QUEUE_COUNT_NOT_VERIFIED")
+    return count > 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--once", action="store_true", required=True)
@@ -527,6 +594,27 @@ def main(argv: list[str] | None = None) -> int:
                     result["nextDeterministicExecution"]="EXISTING_SCHEDULE_ONLY"
                     print(json.dumps(result,sort_keys=True),flush=True)
                     return 0
+        # BSA446 completion-first policy: reviewed backlog or corrupt
+        # quarantine inventory blocks only NEW source-proposal launches.
+        # Already-running BSA415 processes and uncertain Sends are untouched.
+        # This is not an independent science review, code merge, or signing.
+        review = result.get("reviewFirst")
+        if _review_first_requires_external_completion(result):
+            result["reviewFirst"]["newCreativeWorkerLaunchDeferred"] = True
+            result["nextCreativeCodeWorkerStarted"] = False
+            result["newAcademicAdmissions"] = 0
+            result["publicationAuthorized"] = False
+            with _singleflight(STATE_DIR / "singleflight.lock"):
+                previous = _read(STATE_DIR / "last-completed.json")
+                if (previous.get("currentMainSha") != result.get("currentMainSha")
+                        or previous.get("completedUtc") != result.get("completedUtc")
+                        or previous.get("scientificAccepted") !=
+                           result.get("scientificAccepted")):
+                    raise Hold("BSA446_CONCURRENT_SIGNED_SCIENCE_CHECKPOINT_CHANGED")
+                _write(STATE_DIR / "last-completed.json", result)
+                _write(STATE_DIR / "last.json", result)
+            print(json.dumps(result, sort_keys=True), flush=True)
+            return 3
         # BSA431 scoped extension of the *existing* interactive Windows task.
         # BSA400.run_once remains read-only; this separately authorized
         # sidecar has its own live-master/Chrome/process/science checks.

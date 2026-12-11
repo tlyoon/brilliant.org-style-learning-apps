@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA446-review-first-structural-completion-gate",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261211-446",
+  "rootCause": "Existing scheduled controller repeatedly generated untrusted model proposals and deferred repairs without a source-grounded independent scientific review consumer; old BSA413 creative-worker-absent label persisted while a real worker was active.",
+  "failureMode": "106/429 stalls while review-pending backlog rises (91) and model sends are uncertain or rejected.",
+  "handler": "app_generator/validation/bsa446_review_first_queue.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa446_review_first_queue.py",
+    "tests/test_bsa431_persistent_existing_task_author_broker.py",
+    "tests/test_regression_contract.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa446_review_first_queue.py"
+  ],
+  "scientificAccepted": 106,
+  "noNewScheduledTasks": true,
+  "noPaidModelApiCalls": true,
+  "noCodex": true,
+  "noUnreviewedModelCodeExecution": true,
+  "noScientificHmacSign": true,
+  "noStudentPublication": true,
+  "noUserChromeMutation": true,
+  "requireIndependentGitHubReviewsForCore": true,
+  "cannotUseBSA445OwnerDelegatedRouteForExistingController": true,
+  "academicSuccessMustBeIndependent107": true
+}
