@@ -21398,7 +21398,7 @@
       "id": "BSA-20261211-449",
       "class": "console-subprocesses-and-interactive-python-launches-disturb-bosla-owner-desktop",
       "status": "active",
-      "rootCauseFamily": "developer-experience",
+      "rootCauseFamily": "genuinely-new-root-cause",
       "relatedIncidentIds": [
         "BSA-20261211-447",
         "BSA-20261210-445"
@@ -21457,7 +21457,8 @@
         }
       ],
       "lastValidatedDate": "2026-12-11",
-      "nextAction": "Test source on exact-head push and PR CI; require independent core-code review before merging. After separately scoped owner authorization, guardingly migrate only an idle existing BSA400 action to same interpreter-environment pythonw.exe -B -m scripts.bosla_bsa449_windowless_supervisor --once. Verify no visible console/focus changes and exact source/Drive access in a real occupied session, plus all descendant processes and one bounded failure. Do not claim any academic acceptance or publication."
+      "nextAction": "Test source on exact-head push and PR CI; require independent core-code review before merging. After separately scoped owner authorization, guardingly migrate only an idle existing BSA400 action to same interpreter-environment pythonw.exe -B -m scripts.bosla_bsa449_windowless_supervisor --once. Verify no visible console/focus changes and exact source/Drive access in a real occupied session, plus all descendant processes and one bounded failure. Do not claim any academic acceptance or publication.",
+      "noveltyExplanation": "Earlier BOSLA incidents covered scientific evidence, provider no-replay, desktop Chrome ownership, source verification and PR integration; none governed Win32 console-subsystem popup/focus interference across owner-occupied code development PCs and their nested subprocesses. This introduces a distinct non-disruptive launch/failure-receipt invariant, with explicit no-GUI and no-scheduler-permission boundaries."
     }
   ]
 }
