@@ -8,16 +8,18 @@
   "failureMode": "New 107+ academic tasks cannot be cryptographically authenticated or reused by a running controller without manual code-and-review dependency loops",
   "tests": [
     "tests/test_bsa454_authenticated_science_chain.py",
-    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py"
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py",
+    "tests/test_bsa454_authenticated_science_signonce.py"
   ],
   "negativeTests": [
     "tests/test_bsa454_authenticated_science_chain.py",
-    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py"
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py",
+    "tests/test_bsa454_authenticated_science_signonce.py"
   ],
   "signedScienceStill106": true,
   "realIndependentReviewAvailable": false,
   "ownerPrivateSignerProvisioned": false,
-  "scope": "Pure trust-separated verifier for detached real independent science reviewer and owner signature; no signing private key, no paid API, no model Send, no direct controller changes",
+  "scope": "Pure external reviewer/owner authenticated cumulative verifier plus crash-safe adopt-only receipt writer. No signing key generated or read; no active controller integration or true academic admission.",
   "historicalPredecessor": "BSA-20261211-453",
-  "remainingBlocker": "Must separately authenticate reviewer and owner signer, implement crash-safe external sign-once, exact CI + core code review/owner exact SHA, guarded normal-path integration and true 107 readback"
+  "remainingBlocker": "Original source/106/429 and real external reviewer and owner signatures required; core-code protected review and normal BSA400 deployment absent. No real 107 signature."
 }
