@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261211-449 | ACTIVE
+> BSA452 (11 Dec 2026, HISTORICAL INTEGRATION DEPENDENCY REUSE): Reopened authenticated live master v7.1 SHA 4236267e..., existing BSA421 signed A106 HMAC signer and BSA425 catalog. The newer BSA450 triple-Ed25519 identities were not a historical requirement; no approved independent A107 reviewer is thereby fabricated. BSA445 owner-delegated low-risk integration can consider this new validation-only PR ONLY after occurrence registry + ledger + exact-head dual CI and non-draft review readiness. This first registration remains ACTIVE, not resolved: original signed science 106/429, PR #296 not yet merged, protected BSA400 still lacks authorized independent reviewer/sign-once continuation. Real owner-private A106 was independently reopened under BSA451 with source PDF recheck; no academic write.
+
+> CURRENT RECOVERY CHECKPOINT: BSA-20261211-452 | ACTIVE
 
 > BSA449 (11 Dec 2026, GITHUB-ONLY QUIET-DESKTOP SOURCE CANDIDATE): User required non-disruptive headless BOSLA process execution across every authorized PC. Shared live Universal Contract Section 24 and pending BSA448 PR #294 specify the host-independent rule; this code candidate adds pythonw-only log/exit/PID-provenance BSA400 wrapper plus CREATE_NO_WINDOW child process wiring in BSA400 and portable governor. Adversarial tests, recovery registry and manifest prepared; exact-head CI, real independent core review, protected main integration and guarded true occupied-desktop no-popup/focus test are separate gates. Existing Dell BSA400 task action remains unchanged; do NOT use Desktop Commander interactive PowerShell/Python commands on owner's active screen. Academic science accepted remains 106/429, with a genuine independent A107 source reviewer and authorized HMAC signer still absent. See docs/BOSLA_BSA449_WINDOWLESS_RUNNER_20261211.md.
 

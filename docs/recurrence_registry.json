@@ -21459,6 +21459,37 @@
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Test source on exact-head push and PR CI; require independent core-code review before merging. After separately scoped owner authorization, guardingly migrate only an idle existing BSA400 action to same interpreter-environment pythonw.exe -B -m scripts.bosla_bsa449_windowless_supervisor --once. Verify no visible console/focus changes and exact source/Drive access in a real occupied session, plus all descendant processes and one bounded failure. Do not claim any academic acceptance or publication.",
       "noveltyExplanation": "Earlier BOSLA incidents covered scientific evidence, provider no-replay, desktop Chrome ownership, source verification and PR integration; none governed Win32 console-subsystem popup/focus interference across owner-occupied code development PCs and their nested subprocesses. This introduces a distinct non-disruptive launch/failure-receipt invariant, with explicit no-GUI and no-scheduler-permission boundaries."
+    },
+    {
+      "id": "BSA-20261211-452",
+      "class": "repeated-review-authority-bootstrap-and-code-integration-prerequisites-recreate-bosla-signed-science-stall",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261210-445",
+        "BSA-20261211-447"
+      ],
+      "differenceFromLinkedIncident": "BSA445 created an owner-delegated GitHub CI integration lane but still requires recurrence+ledger files and non-draft PR; BSA447 supplied source proof without signing. BSA450 then invented three distinct Ed25519 provisioning prerequisites although BSA270/BSA421 had genuinely admitted scientific tasks through original source review and existing private HMAC. New code cannot sign or merge until actual normal-path authorization exists.",
+      "handler": "app_generator/validation/bsa451_live_original_source_review_bridge.py",
+      "regressions": [
+        {
+          "path": "tests/test_bsa451_live_original_source_review_bridge.py",
+          "kind": "python",
+          "marker": "test_original_a106_and_original_a107_readback_without_signing"
+        },
+        {
+          "path": "tests/test_bsa450_detached_review_admission.py",
+          "kind": "python",
+          "marker": "test_self_reviewer_is_blocked_even_with_real_signature"
+        },
+        {
+          "path": "tests/test_bsa450_original_a107_source_recheck.py",
+          "kind": "python",
+          "marker": "test_pdf_byte_change_is_rejected"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Repair source reviewer and HMAC admission by reusing genuine BSA421 owner-private sign-once/HMAC and BSA425 acyclic catalog; do not mandate unused three-Ed25519 bootstrap, nor use mock keys as academic approval. Permit BSA450 new validation-only PR through BSA445 only after full registry+ledger+manifest, dual exact-head green CI and non-draft review readiness. Add an owner-scoped and independently reviewed protected normal BSA400 admission consumer in a separate code change, validate real signed 107 then dispatch 108. Academic signed count remains 106 until authentic signer and independent readback."
     }
   ]
 }

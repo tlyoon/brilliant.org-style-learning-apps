@@ -34,3 +34,7 @@ The cryptography package is required for signature verification; missing depende
 ## Required verification before a live integration claim
 
 Exact-head push and PR CI, actual original-source Dell recheck, BSA4 historical regressions, independently authenticated reviews, signed predecessor readback, crash/restart sign-once tests, authenticated post-sign verification, protected approval and quiet-Windows acceptance. Mock signatures are never academic acceptance.
+
+## Historical-authority correction, BSA452
+
+The independently authenticated original-source and academic admission requirement remains mandatory, but the THREE-ED25519-KEY proposal in BSA450 is only an optional higher-assurance review-evidence format. It was NOT used by the successful BSA270/BSA421 science-signing paths and must not become a newly invented prerequisite to all BOSLA review. Reuse BSA421 real original-PDF/HMAC verifier+signer and BSA425 acyclic extension catalog with separate genuine source review and exact-task authorized scientific admission. The BSA451 source recheck is code-path independence, NOT an authorized external reviewer. A draft or CI-green PR alone does not count 107. The BSA452 root-cause entry remains ACTIVE until reviewed code reaches protected main, the Dell normal controller consumes an independently authorized proof, signer writes a crash-safe single-task owner-private HMAC, and a second readback proves 107 then 108. Original authorities and student publication restrictions remain unchanged.

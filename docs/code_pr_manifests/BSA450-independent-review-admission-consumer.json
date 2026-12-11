@@ -17,5 +17,8 @@
     "tests/test_bsa451_live_original_source_review_bridge.py"
   ],
   "securityScope": "New-only verification and real source recheck; no HMAC signing, no publication, no live BSA400 changes, no model replay",
-  "remainingBlocker": "Live signed-A106/source binding added to candidate; separately authenticated real independent reviewer and owner signer still absent; no privileged HMAC admission or BSA400 live controller mutation permitted"
+  "remainingBlocker": "Historical BSA421 academic HMAC signer proven but not adapted to genuinely independently authorized general A107 admission; new Ed25519 identity trio must NOT be treated as mandatory. BSA452 incident ACTIVE; no live signed 107.",
+  "registryIncidentId": "BSA-20261211-452",
+  "historicalSignerReuseRequired": true,
+  "newEd25519AuthorityMandatory": false
 }
