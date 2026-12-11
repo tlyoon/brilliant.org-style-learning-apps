@@ -87,6 +87,32 @@ class ExternalScienceReceiptAdoptionTests(unittest.TestCase):
             m._read_owner_receipt(self.owner/m._RELPATH), self.mock_signed)
 
     @patch.object(m, "verify_external_a107_receipt")
+    def test_uncooperative_concurrent_receipt_cannot_be_overwritten(self, verify):
+        verify.return_value = self.mock_proof
+        original_link = m.os.link
+
+        def race_create(source, destination, *args, **kwargs):
+            Path(destination).write_text("forged-concurrent", encoding="utf8")
+            return original_link(source, destination, *args, **kwargs)
+
+        with patch.object(m.os, "link", side_effect=race_create):
+            with self.assertRaisesRegex(AcademicAuthenticationHold,
+                                        "RACE_NO_OVERWRITE"):
+                self._call()
+        self.assertEqual(
+            (self.owner/m._RELPATH).read_text(encoding="utf8"),
+            "forged-concurrent")
+
+    @patch.object(m, "verify_external_a107_receipt")
+    def test_hardlink_unsupported_fails_closed_not_replace(self, verify):
+        verify.return_value = self.mock_proof
+        with patch.object(m.os, "link", side_effect=OSError("unsupported")):
+            with self.assertRaisesRegex(AcademicAuthenticationHold,
+                                        "ATOMIC_CREATE_ONLY_UNAVAILABLE"):
+                self._call()
+        self.assertFalse((self.owner/m._RELPATH).exists())
+
+    @patch.object(m, "verify_external_a107_receipt")
     def test_missing_real_review_never_creates_target(self, verify):
         verify.side_effect = AcademicAuthenticationHold(
             "BSA454_INDEPENDENT_REVIEW_INVALID")
