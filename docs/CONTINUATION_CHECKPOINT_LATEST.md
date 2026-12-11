@@ -1,6 +1,9 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261211-453 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261211-454 | ACTIVE
+
+> BSA454 (11 Dec 2026, AUTHENTIC SCIENCE CHAIN ENGINEERING CANDIDATE): Proven legacy BSA421 SHA-only academic integrity is not HMAC; BSA454 source adds a pure Ed25519 independent-science-review + separately owner-authenticated 107+ continuity verifier, binds source/candidate, exact predecessor 106 IDs, full unique 429 canonical source queue and reviewed GitHub code head. 16 scratch-only ephemeral-key science/owner signature and adversarial tests PASS on Dell-115. This is a proposed source component, not actual external reviewer attestation, key provisioning, owner-private sign-once transaction, protected code review or normal-path deployment. PR stacked on #296. True academic frontier remains 106/429; BSA454 ACTIVE until source-bound real signed 107 and normal authorized 108 dispatch.
+
 
 > BSA453 (11 Dec 2026, SOURCE AUDIT CORRECTION): Authenticated Google Drive master and current original BSA421 code were reread. Actual BSA421 _v6_checkpoint uses _hash = SHA256 of public JSON body and _read_signed uses the same checksum: this does NOT cryptographically authenticate the purported signer. Prior accounts of genuine HMAC must be read as source-bound checksum+independent-derivation verification, not as evidence of a protected HMAC key. Preserve historical 106, do not claim authorized 107. New independent owner-provisioned authenticated signer and source reviewer are still missing, and the BSA452 issue remains open until safe normal-path admission.
 
