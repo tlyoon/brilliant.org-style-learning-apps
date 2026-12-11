@@ -21393,6 +21393,72 @@
       ],
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Finish Dell real-source 3-task read-only proof check, full historic regression, and latest exact-head protected GitHub CI. Controller-core must get genuine authorized independent reviewer or exact-SHA owner approval. Separate original-source reviewer and sign-once HMAC admission required for actual 107/429; never claim signed progress from BSA447 unadmitted proofs."
+    },
+    {
+      "id": "BSA-20261211-449",
+      "class": "console-subprocesses-and-interactive-python-launches-disturb-bosla-owner-desktop",
+      "status": "active",
+      "rootCauseFamily": "genuinely-new-root-cause",
+      "relatedIncidentIds": [
+        "BSA-20261211-447",
+        "BSA-20261210-445"
+      ],
+      "differenceFromLinkedIncident": "BSA447 corrected the academic stall diagnosis, but ordinary BSA400 and portable-governor subprocess calls still inherited console semantics; the live BSA400 Windows task action used python.exe and could show an unwanted terminal. BSA449 supplies an optional pythonw-only receipt-logging entrypoint and inserts CREATE_NO_WINDOW for deterministic BSA400 and governor children on Windows. The existing scheduled task is deliberately NOT switched by this code; verified per-host focus/visible-window tests and separately approved idle migration remain required.",
+      "handler": "app_generator/runtime/bsa449_headless_launch.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa449_headless_launch.py",
+        "triggerMarker": "BSA449_INTERACTIVE_DESKTOP_LAUNCH_HELD",
+        "remedyMarker": "BSA449_WINDOWS_CONSOLE_SUPPRESSION_UNAVAILABLE",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "run_captured_without_console("
+          },
+          {
+            "path": "scripts/bosla_portable_development_governor.py",
+            "marker": "run_captured_without_console(argv"
+          },
+          {
+            "path": "scripts/bosla_bsa449_windowless_supervisor.py",
+            "marker": "def run_once("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa449_headless_launch.py",
+          "kind": "python",
+          "marker": "test_bsa449_windows_flags_hide_descendant_console"
+        },
+        {
+          "path": "tests/test_bsa449_headless_launch.py",
+          "kind": "python",
+          "marker": "test_bsa449_missing_create_no_window_flag_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa449_headless_launch.py",
+          "kind": "python",
+          "marker": "test_bsa449_bounded_capture_forces_no_shell_and_no_console"
+        },
+        {
+          "path": "tests/test_bsa449_headless_launch.py",
+          "kind": "python",
+          "marker": "test_bsa449_entry_catches_exceptions_into_log_and_failure_receipt"
+        },
+        {
+          "path": "tests/test_bsa449_headless_launch.py",
+          "kind": "python",
+          "marker": "test_bsa449_entry_rejects_python_exe_and_unreviewed_arguments"
+        },
+        {
+          "path": "tests/test_bsa449_headless_launch.py",
+          "kind": "python",
+          "marker": "test_bsa449_existing_BSA400_and_governor_use_guarded_child_helper"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Test source on exact-head push and PR CI; require independent core-code review before merging. After separately scoped owner authorization, guardingly migrate only an idle existing BSA400 action to same interpreter-environment pythonw.exe -B -m scripts.bosla_bsa449_windowless_supervisor --once. Verify no visible console/focus changes and exact source/Drive access in a real occupied session, plus all descendant processes and one bounded failure. Do not claim any academic acceptance or publication.",
+      "noveltyExplanation": "Earlier BOSLA incidents covered scientific evidence, provider no-replay, desktop Chrome ownership, source verification and PR integration; none governed Win32 console-subsystem popup/focus interference across owner-occupied code development PCs and their nested subprocesses. This introduces a distinct non-disruptive launch/failure-receipt invariant, with explicit no-GUI and no-scheduler-permission boundaries."
     }
   ]
 }

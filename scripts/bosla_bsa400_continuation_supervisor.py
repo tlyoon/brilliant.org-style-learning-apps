@@ -22,6 +22,9 @@ import sys
 import tempfile
 
 from app_generator.runtime import v3_incremental_signed_science_progress as science
+from app_generator.runtime.bsa449_headless_launch import (
+    console_python_for_captured_child, run_captured_without_console,
+)
 from app_generator.runtime.v3_long_horizon_development import read_long_horizon_development
 from scripts import bosla_portable_development_governor as governor
 from app_generator.runtime import v3_autonomous_development_stall_recovery as stall
@@ -160,9 +163,9 @@ def _run_safe_check(root: Path, script: str) -> dict:
         "check_regression_contract.py", "validate_content.py",
     ):
         raise Hold("BSA400_UNREVIEWED_DETERMINISTIC_CHECK")
-    result = subprocess.run(
-        [sys.executable, str(path)], cwd=root, shell=False,
-        capture_output=True, text=True, timeout=180, check=False,
+    result = run_captured_without_console(
+        [console_python_for_captured_child(sys.executable), str(path)],
+        cwd=root, timeout=180,
     )
     return {"stage": script, "exitCode": result.returncode,
             "passed": result.returncode == 0}

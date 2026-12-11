@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA449-windowless-supervisor-guarded-child-process",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261211-449",
+  "failureMode": "Native BSA400 scheduled python.exe and nested BSA400/governor subprocesses can create visible Windows PowerShell/Anaconda/Python/git console windows on a user-occupied BOSLA development PC.",
+  "rootCause": "The old interactive Windows task action launches console python.exe and its children inherited default Win32 console-creation behavior; the portable controller has no shared guaranteed no-console creation policy.",
+  "handler": "app_generator/runtime/bsa449_headless_launch.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa449_headless_launch.py",
+    "tests/test_bsa447_completion_first_decision.py",
+    "tests/test_regression_contract.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa449_headless_launch.py"
+  ],
+  "sourceMasterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "sourceMasterSha256": "4236267ea2384271791250de63a6d0ea9ec5d791314e662185486b225cc623f5",
+  "sourceMasterSection": 24,
+  "parentPolicyPR": 294,
+  "allowedOnEveryAuthorizedPc": true,
+  "existingWindowsTaskActionChanged": false,
+  "newSchedulerCreated": false,
+  "realDesktopNoWindowVerified": false,
+  "hostDeploymentClaimed": false,
+  "independentScientificReviewCompleted": false,
+  "academicAcceptanceAdvanced": false,
+  "academicHighWaterBefore": 106,
+  "noUntrustedModelCodeExecution": true,
+  "noScientificHmacAdmission": true,
+  "noStudentPublication": true,
+  "noNewPaidProvider": true,
+  "noCodex": true,
+  "coreScriptReviewRequired": true,
+  "ownerExceptionForThisHeadAvailable": false,
+  "scope": "Windows guarded child process helpers and Pythonw-compatible optional BSA400 existing-task module; no changes to the live Windows scheduled task action or owner browser."
+}
