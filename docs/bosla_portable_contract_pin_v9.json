@@ -4,7 +4,7 @@
   "contractVersion": "9.0",
   "fileSha256": {
     "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md": "dd714ca648d71568969e490ff4f045690aead45a90aa1a1f3d38a35038cf6ba7",
-    "docs/bosla_portable_development_policy_v9.json": "2f86fd9bc681c838888f3d1f365ba8668ba666b9f69faa4e1bfd33070c40d64a"
+    "docs/bosla_portable_development_policy_v9.json": "d96ba04a579b331291be34fbcf3736453a1b0c8067b43e26bc2c7526bb5c9f79"
   },
   "hostRestriction": "none",
   "codexAllowed": false,
