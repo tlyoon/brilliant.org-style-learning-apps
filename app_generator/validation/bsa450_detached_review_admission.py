@@ -141,7 +141,7 @@ def verify_authority(*, signed: dict, role: str, subject: dict,
                 "owner": OWNER_ASSERTIONS}[role]
     if body["assertions"] != required:
         raise ReviewAdmissionHold("BSA450_INCOMPLETE_AUTHORITY_FINDINGS")
-    if not isinstance(trusted_public_keys, Mapping):
+    if not isinstance(trusted_public_keys, Mapping) or not trusted_public_keys:
         raise ReviewAdmissionHold("BSA450_NO_EXTERNAL_TRUST_ROSTER")
     keys = trusted_public_keys.get(role)
     if not isinstance(keys, Mapping) or actor not in keys:
