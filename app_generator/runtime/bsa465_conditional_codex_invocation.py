@@ -9,6 +9,7 @@ credential, an allowed new scheduler, or automatic permission to spend.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -266,6 +267,40 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
                 verifiedNoPopupLauncherStillRequired=True)
 
 
+@contextmanager
+def _quota_lock(folder: Path):
+    """Cross-process local quota lock; global task claims cover other PCs."""
+    folder.mkdir(parents=True, exist_ok=True)
+    file = folder / "launch-quota.lock"
+    if file.is_symlink():
+        raise ConditionalCodexHold("BSA465_UNSAFE_QUOTA_LOCK")
+    with file.open("a+b") as handle:
+        handle.seek(0, 2)
+        if handle.tell() == 0:
+            handle.write(b"0")
+            handle.flush()
+        handle.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise ConditionalCodexHold("BSA465_CONCURRENT_QUOTA_RESERVATION") from exc
+        try:
+            yield
+        finally:
+            handle.seek(0)
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
 def reserve(*, decision: dict, owner_state: Path, global_claim_sha256: str,
             global_claim_verified: bool, isolated_worktree_verified: bool,
             quiet_launcher_verified: bool, now: datetime) -> dict:
@@ -284,43 +319,43 @@ def reserve(*, decision: dict, owner_state: Path, global_claim_sha256: str,
             or not isinstance(now, datetime) or now.tzinfo is None
             or now.utcoffset() is None):
         raise ConditionalCodexHold("BSA465_CODEX_PRELAUNCH_EVIDENCE_INCOMPLETE")
-    claims = read_claims(owner_state)
-    if any(c["caseSha256"] == decision["caseSha256"] for c in claims):
-        raise ConditionalCodexHold("BSA465_CODEX_TASK_ALREADY_RESERVED")
-    today = now.astimezone(MYT).date().isoformat()
-    if sum(local_day(c["createdAtUtc"]) == today for c in claims) >= decision["dailyBudget"]:
-        raise ConditionalCodexHold("BSA465_LAUNCH_QUOTA_EXCEEDED_AT_SEND_BOUNDARY")
-    body = {
-        "schemaVersion": 1,
-        "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND",
-        "mainSha": decision["sourceMainSha"],
-        "caseSha256": decision["caseSha256"],
-        "issue": decision["issue"],
-        "globalClaimSha256": global_claim_sha256,
-        "createdAtUtc": now.astimezone(timezone.utc).isoformat(),
-        "academicAcceptanceAuthorized": False,
-        "studentPublicationAuthorized": False,
-    }
     folder = owner_state / CLAIM_DIR
     if folder.is_symlink():
         raise ConditionalCodexHold("BSA465_CLAIM_ROOT_IS_SYMLINK")
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / ("claim-" + sha(body) + ".json")
-    # The running BSA400's kernel lock is necessary for same-host quota
-    # atomicity; a separate authenticated GitHub global task claim is also
-    # mandatory across hosts. Never retry an uncertain launch.
-    try:
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    except FileExistsError as exc:
-        raise ConditionalCodexHold("BSA465_CODEX_CLAIM_ALREADY_EXISTS") from exc
-    try:
-        with os.fdopen(fd, "wb") as out:
-            out.write(canonical(body))
-            out.flush()
-            os.fsync(out.fileno())
-    except BaseException:
-        # Reservation may have reached storage; leave file for reconciliation.
-        raise
+    with _quota_lock(folder):
+        claims = read_claims(owner_state)
+        if any(c["caseSha256"] == decision["caseSha256"] for c in claims):
+            raise ConditionalCodexHold("BSA465_CODEX_TASK_ALREADY_RESERVED")
+        today = now.astimezone(MYT).date().isoformat()
+        if sum(local_day(c["createdAtUtc"]) == today for c in claims) >= decision["dailyBudget"]:
+            raise ConditionalCodexHold("BSA465_LAUNCH_QUOTA_EXCEEDED_AT_SEND_BOUNDARY")
+        body = {
+            "schemaVersion": 1,
+            "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND",
+            "mainSha": decision["sourceMainSha"],
+            "caseSha256": decision["caseSha256"],
+            "issue": decision["issue"],
+            "globalClaimSha256": global_claim_sha256,
+            "createdAtUtc": now.astimezone(timezone.utc).isoformat(),
+            "academicAcceptanceAuthorized": False,
+            "studentPublicationAuthorized": False,
+        }
+        path = folder / ("claim-" + sha(body) + ".json")
+        # The running BSA400's kernel lock is necessary for same-host quota
+        # atomicity; a separate authenticated GitHub global task claim is also
+        # mandatory across hosts. Never retry an uncertain launch.
+        try:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError as exc:
+            raise ConditionalCodexHold("BSA465_CODEX_CLAIM_ALREADY_EXISTS") from exc
+        try:
+            with os.fdopen(fd, "wb") as out:
+                out.write(canonical(body))
+                out.flush()
+                os.fsync(out.fileno())
+        except BaseException:
+            # Reservation may have reached storage; leave file for reconciliation.
+            raise
     return {"status": "BSA465_CODEX_PRE_SEND_RESERVED",
             "claimPath": str(path), "claimSha256": sha(body),
             "sendOutcome": "NOT_YET_OBSERVED", "mayReplay": False,
