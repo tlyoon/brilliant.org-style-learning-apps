@@ -110,7 +110,9 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
             or protected_main_sha != decision_receipt.get("sourceMainSha")
             or not decision.MAIN40.fullmatch(str(protected_main_sha))):
         raise CodexLaunchHold("BSA465_PROTECTED_OWNER_SCOPE_STILL_DENIES_CODEX")
-    if decision_receipt.get("dailyBudget") != scope["maxLaunchesPerMalaysiaDay"]:
+    if (decision_receipt.get("dailyBudget") != scope["maxLaunchesPerMalaysiaDay"]
+            or decision_receipt.get("perIssueBudget") !=
+                scope["maxAttemptsPerIssuePerMalaysiaDay"]):
         raise CodexLaunchHold("BSA465_BUDGET_CHANGED_AFTER_PLANNING")
     if (not isinstance(decision_receipt, dict)
             or decision_receipt.get("status") != decision.STATUS_READY
