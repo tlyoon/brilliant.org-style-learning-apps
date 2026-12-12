@@ -48,6 +48,7 @@ class BSA465WorkerTests(TestCase):
             "codexAuthorizationVerified": True,
             "sourceMainSha": MAIN, "caseSha256": "a"*64,
             "issue": "NEW_ENGINEERING_DEFECT", "dailyBudget": 2,
+            "perIssueBudget": 1,
         }
 
     def run_mock(self, launcher=None, **kwargs):
