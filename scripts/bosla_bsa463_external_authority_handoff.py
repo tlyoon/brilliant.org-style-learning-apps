@@ -13,6 +13,8 @@ from pathlib import Path
 import re
 import tempfile
 
+TRIGGER = "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED"
+
 _HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 _HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 
