@@ -42,7 +42,7 @@ class BSA465WorkerTests(TestCase):
             observed["args"] = args
             observed["params"] = params
             return SimpleNamespace(returncode=0)
-        result = runner.execute_once(
+        params = dict(
             decision_receipt=self.d, owner_state=self.owner,
             worktree=self.worktree, node=self.node, codex_js=self.cli,
             expected_node_sha256=sha256(self.node.read_bytes()).hexdigest(),
@@ -51,7 +51,9 @@ class BSA465WorkerTests(TestCase):
             global_claim_sha256="b"*64, global_claim_verified=True,
             quiet_host_attestation_sha256="c"*64,
             quiet_host_tested_on_this_head=True, now=NOW,
-            command_runner=launcher or fake_run, **kwargs)
+            command_runner=launcher or fake_run)
+        params.update(kwargs)
+        result = runner.execute_once(**params)
         return result, observed
 
     def test_one_exact_sandboxed_exec_then_no_replay(self):
