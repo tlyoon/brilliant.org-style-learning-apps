@@ -3,7 +3,7 @@
   "amendmentId": "BOSLA_THREE_LAYER_CONTINUATION_20261212_V1",
   "bootstrapModule": "app_generator/runtime/bsa468_recovery_graph.py",
   "contractPath": "docs/BOSLA_Three_Layer_Continuation_Contract_20261212.md",
-  "contractSha256": "d307db0ea605ea9dc5c292a14fbfb86f2d5a5498cb1a5284eadff4223840c18f",
+  "contractSha256": "54440a557f38ac8bc72ea45e3c0386094898b39edb8db3feb7b26c95110e1ffd",
   "existingReviewAndProtectedMainRulesPreserved": true,
   "handoffDriveIsNotAuthority": true,
   "handoffModule": "app_generator/runtime/bsa468_handoff_chain.py",

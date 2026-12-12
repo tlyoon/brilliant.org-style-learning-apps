@@ -38,6 +38,12 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
     if handoff_dir.is_symlink():
         raise HandoffHold("BSA468_HANDOFF_REDIRECTED_STATE_ROOT")
     handoff_dir.mkdir(parents=True, exist_ok=True)
+    # Preserve older contract epochs verbatim; never rewrite their receipts.
+    # A new pinned source policy starts a fresh, explicitly named lineage.
+    chain_dir = handoff_dir / ("policy-" + policy["policySha256"][:16])
+    if chain_dir.is_symlink():
+        raise HandoffHold("BSA468_HANDOFF_REDIRECTED_POLICY_EPOCH")
+    chain_dir.mkdir(parents=True, exist_ok=True)
     original_hash = None
     if original_receipt is not None:
         if original_receipt.is_symlink() or not original_receipt.is_file():
@@ -69,11 +75,11 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
         "academicSigningAuthorizedByHandoff": False,
     }
     parent = None
-    if list(handoff_dir.glob("*.handoff.json")):
-        parent = verify_chain(handoff_dir,
+    if list(chain_dir.glob("*.handoff.json")):
+        parent = verify_chain(chain_dir,
                               expected_policy_sha=policy["policySha256"],
                               expected_contract_sha=policy["contractSha256"])
-    new = append_receipt(handoff_dir, policy_sha=policy["policySha256"],
+    new = append_receipt(chain_dir, policy_sha=policy["policySha256"],
                          contract_sha=policy["contractSha256"],
                          evidence=evidence,
                          status=("HELD" if event == "TERMINAL_HOLD"

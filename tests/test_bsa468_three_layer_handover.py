@@ -268,7 +268,8 @@ class NativeHandoffWriterTests(unittest.TestCase):
                                     handoff_dir=Path(tmp), report=report,
                                     event="CYCLE_COMPLETED")
             self.assertEqual(r["status"], "BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY")
-            v = verify_chain(Path(tmp))
+            from scripts.bosla_bsa468_policy_admission import verify_source_policy
+            v = verify_chain(Path(tmp) / ("policy-" + verify_source_policy(Path(__file__).resolve().parents[1])["policySha256"][:16]))
             self.assertEqual(v["tip"]["evidence"]["academicCountReported"], 106)
             self.assertFalse(v["tip"]["evidence"]["protectedCodeReleaseAuthorizedByHandoff"])
             self.assertFalse(v["tip"]["grantsOwnerAuthority"])

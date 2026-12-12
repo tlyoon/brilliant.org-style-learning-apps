@@ -1,8 +1,8 @@
 # BOSLA Permanent Three-Layer Recovery and Cross-Session Continuation Contract
 
-Amendment ID: `BOSLA_THREE_LAYER_CONTINUATION_20261212_V1`  
-Repository: `tlyoon/brilliant.org-style-learning-apps`  
-Source: owner instruction of 12 December 2026; adapted from the verified MAW three-layer continuation contract and `START_HERE_MAW.md`.  
+Amendment ID: `BOSLA_THREE_LAYER_CONTINUATION_20261212_V1`
+Repository: `tlyoon/brilliant.org-style-learning-apps`
+Source: owner instruction of 12 December 2026; adapted from the verified MAW three-layer continuation contract and `START_HERE_MAW.md`.
 Applies to all authorized BOSLA development PCs, ChatGPT UI sessions, Codex engineering workers, protected source integrations and continuing controller invocations. This is an addition to, not a replacement for, the existing universal BOSLA development contract v7.1 and portable contract v9, including Section 25. **Source adoption is not runtime deployment.** This candidate becomes an enforced protected-main amendment only upon independent code acceptance, protected merge and genuine machine readback.
 
 ## 1. Three-layer architecture is mandatory
