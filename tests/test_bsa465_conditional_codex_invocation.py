@@ -54,7 +54,7 @@ class ConditionalCodexTests(TestCase):
             master_attestation=self.master, now=now, actual_worker=worker,
             open_prs=[] if open_prs is None else open_prs)
 
-    def set_case(self, *, known=False, issue="NEW_ENGINEERING_DEFECT"):
+    def set_case(self, *, known=False, issue="NEW_ENGINEERING_DEFECT", variant="first"):
         self.state.mkdir(exist_ok=True)
         dir_ = self.state / m.PROTECTED_CASE_DIR
         dir_.mkdir(exist_ok=True)
@@ -66,6 +66,7 @@ class ConditionalCodexTests(TestCase):
             "requiresNewSourceCodePR": True,
             "dependencyClass": "ENGINEERING_REPAIR_REQUIRED",
             "observedRootCause": issue,
+            "sourceBoundFailureRevision": variant,
             "historicalRegisteredRemedyIds": (
                 ["BSA-20261211-449"] if known else []),
         }
@@ -233,6 +234,24 @@ class ConditionalCodexTests(TestCase):
         self.assertEqual(self.run_decision()["status"], m.STATUS_QUOTA)
         self.assertEqual(self.run_decision(now=NOW+timedelta(days=1))["status"],
                          m.STATUS_READY)
+
+    def test_per_issue_attempt_cap_cannot_be_bypassed_by_new_case_hash(self):
+        self.set_case()
+        self.enable_synthetic_policy(day=3, issue=1)
+        old = self.run_decision()
+        m.reserve(decision=old, owner_state=self.owner,
+                  global_claim_sha256="e"*64, global_claim_verified=True,
+                  isolated_worktree_verified=True,
+                  quiet_launcher_verified=True, now=NOW)
+        self.set_case(variant="fresh-evidence")
+        self.assertEqual(self.run_decision()["status"], m.STATUS_QUOTA)
+        forged = {**old, "caseSha256":
+                  self.report["automaticStructuralRepair"]["caseSha256"]}
+        with self.assertRaisesRegex(m.ConditionalCodexHold, "PER_ISSUE_QUOTA"):
+            m.reserve(decision=forged, owner_state=self.owner,
+                      global_claim_sha256="f"*64, global_claim_verified=True,
+                      isolated_worktree_verified=True,
+                      quiet_launcher_verified=True, now=NOW)
 
     def test_modified_policy_or_unknown_prior_worker_claim_fails_closed(self):
         self.set_case()
