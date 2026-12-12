@@ -77,6 +77,9 @@ def _safe_prompt(status: dict) -> str:
 
 
 def execute_once(*, decision_receipt: dict, owner_state: Path,
+                 policy_root: Path, authenticated_project_policy: dict,
+                 authenticated_owner_scope: dict, live_master: dict,
+                 protected_main_sha: str,
                  worktree: Path, node: Path, codex_js: Path,
                  expected_node_sha256: str, expected_codex_sha256: str,
                  current_head_verified: bool, clean_isolated_worktree_verified: bool,
@@ -93,6 +96,22 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
     """
     if (os.name != "nt" and command_runner is None):
         raise CodexLaunchHold("BSA465_WINDOWS_HEADLESS_WORKER_REQUIRED")
+    # A forged/cached READY JSON is NEVER a standalone execution permit.
+    # At the possible-Send boundary, independently reopen protected
+    # repo policy and both separately authenticated project/owner scopes.
+    scope = decision.reviewed_policy(policy_root)
+    if (scope["enabled"] is not True
+            or scope["maxLaunchesPerMalaysiaDay"] == 0
+            or authenticated_project_policy.get("codexAllowed") is not True
+            or authenticated_owner_scope.get("codexAllowed") is not True
+            or live_master.get("contractVerificationMode") !=
+                "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW"
+            or live_master.get("remoteFreshnessVerifiedThisCycle") is not True
+            or protected_main_sha != decision_receipt.get("sourceMainSha")
+            or not decision.MAIN40.fullmatch(str(protected_main_sha))):
+        raise CodexLaunchHold("BSA465_PROTECTED_OWNER_SCOPE_STILL_DENIES_CODEX")
+    if decision_receipt.get("dailyBudget") != scope["maxLaunchesPerMalaysiaDay"]:
+        raise CodexLaunchHold("BSA465_BUDGET_CHANGED_AFTER_PLANNING")
     if (not isinstance(decision_receipt, dict)
             or decision_receipt.get("status") != decision.STATUS_READY
             or decision_receipt.get("codexAuthorizationVerified") is not True
