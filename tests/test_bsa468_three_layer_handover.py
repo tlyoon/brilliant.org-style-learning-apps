@@ -321,5 +321,14 @@ class CanonicalWindowsPolicyTests(unittest.TestCase):
                 self.assertNotIn(b"\r\n", (root/path).read_bytes())
 
 
+class MarkdownHardBreakLintTests(unittest.TestCase):
+    def test_valid_markdown_two_space_hard_break_does_not_weaken_other_lint(self):
+        from scripts.lint import intentional_markdown_hard_break
+        self.assertTrue(intentional_markdown_hard_break(Path("contract.md"), "Line  "))
+        self.assertFalse(intentional_markdown_hard_break(Path("contract.md"), "Line   "))
+        self.assertFalse(intentional_markdown_hard_break(Path("module.py"), "Line  "))
+        self.assertFalse(intentional_markdown_hard_break(Path("contract.md"), "Line \t "))
+        self.assertFalse(intentional_markdown_hard_break(Path("contract.md"), "Line\t"))
+
 if __name__ == "__main__":
     unittest.main()
