@@ -243,7 +243,9 @@ class OwnerApprovedTechnicalIntegrationTests(TestCase):
 
     def test_existing_bsa400_path_invokes_reviewed_integrator_and_fails_safe(self):
         original = dict(self.controller,isolatedBlockers=[{"lane":"science"}])
-        with patch.object(s,"run_once",return_value=original),\
+        with patch("scripts.bosla_bsa444_general_reviewed_integration.recover_pending",
+                   return_value={"status":"BSA444_NO_OWNED_MERGE_INTENT"}),\
+             patch.object(s,"run_once",return_value=original),\
              patch.object(a,"reconcile",return_value={
                  "status":"BSA443_REVIEWED_PR_MERGED_AND_GUARDED_DEPLOYED",
                  "mainAfter":NEXT,"newAcademicAdmissions":0,
@@ -331,7 +333,9 @@ class OwnerApprovedTechnicalIntegrationTests(TestCase):
                                    old_main="e"*40)
 
     def test_existing_controller_reconciles_unfinished_merge_before_science(self):
-        with patch.object(a,"recover_prior_merge",return_value={
+        with patch("scripts.bosla_bsa444_general_reviewed_integration.recover_pending",
+                   return_value={"status":"BSA444_NO_OWNED_MERGE_INTENT"}),\
+             patch.object(a,"recover_prior_merge",return_value={
                  "status":"BSA443_CRASH_RECOVERED_GUARDED_PROTECTED_MAIN",
                  "mainAfter":NEXT}),\
              patch.object(s,"run_once") as original,\
