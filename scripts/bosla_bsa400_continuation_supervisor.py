@@ -517,6 +517,28 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                 active["autonomousDevelopmentRecovery"][
                     "primaryUnresolvedStage"] = (
                         "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
+        # BSA460: registered structural recovery must execute at the normal
+        # BSA400 boundary. A future session's discovery of this case is not a
+        # replacement for having actually routed or tested the handler.
+        # Repeated identical external holds create ONE durable case, not
+        # another model send, fake reviewer, or imaginary code-development
+        # success. Other independent code/PR lanes remain eligible.
+        try:
+            from scripts import bosla_bsa460_automatic_registered_repair as repair460
+            active["automaticStructuralRepair"] = repair460.reconcile(
+                root=root, state_dir=state_dir, report=active)
+        except (OSError, ValueError, TypeError, KeyError) as repair_exc:
+            blocked.append({
+                "lane": "registeredStructuralRepair",
+                "errorClass": "BSA460_REGISTERED_ROUTER_INTEGRITY_HELD"})
+            active["isolatedBlockers"] = blocked
+            active["automaticStructuralRepair"] = {
+                "status": "BSA460_REGISTERED_ROUTER_INTEGRITY_HELD",
+                "errorCode": str(repair_exc)[:180],
+                "newAcademicAdmissions": 0,
+                "studentPublicationAuthorized": False,
+                "otherIndependentLanesMayContinue": True,
+            }
         _write(completed_file, active)
         _write(previous_file, active)
         return active

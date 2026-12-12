@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA460-autonomous-registered-repair-router",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261212-460",
+  "rootCause": "Existing BSA459 review consumer and source-rule checks were real code but absence of a durable normal-path one-time structural-recovery handoff allowed repeated identical user nudges and failure to reuse incidents in future contexts.",
+  "failureMode": "BSA400 repeated the same no-science-gain external reviewer blocker while no precise source-bound recovery context, generic code-fault class or duplicate suppression reached the normal continuation checkpoint.",
+  "handler": "scripts/bosla_bsa460_automatic_registered_repair.py",
+  "normalEntrypoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "tests": [
+    "tests/test_bsa460_automatic_registered_repair.py",
+    "tests/test_bsa459_external_science_review_consumer.py",
+    "tests/test_bsa446_review_first_queue.py",
+    "tests/test_bsa447_completion_first_decision.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_bsa448_headless_cross_pc_contract.py",
+    "tests/test_regression_contract.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa460_automatic_registered_repair.py"
+  ],
+  "sourceMasterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "sourceMasterSha256": "5fcf942631a34b466e7f00e0e8b0a9d5fc8702d9d40decc2bb75eba83b54d4fa",
+  "sourceMasterSections": [
+    21,
+    23,
+    24,
+    25
+  ],
+  "baseProtectedMain": "c6d0015427c5371a5fe8721d6d974db0e7ffb9a6",
+  "noNewScheduler": true,
+  "noCodex": true,
+  "noPaidProvider": true,
+  "noAcademicHmac": true,
+  "noStudentPublication": true,
+  "productionReviewerProvided": false,
+  "productionSignerProvided": false,
+  "existingMainControllerModified": true,
+  "requiresOwnerExactHeadTechnicalAuthorization": true,
+  "autoCreatedNewCodeWorker": false,
+  "stagedEngineeringCasesNotMergePermission": true
+}

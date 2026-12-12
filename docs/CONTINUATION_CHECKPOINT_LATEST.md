@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-459 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-460 | ACTIVE
+
+> BSA460 (12 Dec 2026): contract §21 recurring BSA446/BSA459 is now being implemented as a registered *normal BSA400* deterministic code-development recovery router, actual handler-scoped evaluation and unique exact source/main/task/proof SHA case handoff, preserving 106/429 and separate true reviewer/private signer. New generic engineering faults and historical exact registered recurrence are triaged without arbitrary code execution. Pending protected dual GitHub CI and Dell deployed two-cycle readback.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-459 | ACTIVE
 
 > BSA459 (12 Dec 2026): repeated BSA446 external reviewer consumer deadlock is addressed by a real read-only BSA400 consumer of genuinely independent detached exact-source review; owner protected SHA-pinned public-key roster presently has ZERO identities and ownerProvisioned=false. The consumer auto-discriminates missing trusted actor vs absent signed review vs authentic review awaiting a separate signer. No new private signature, no code-author impersonation and no source publication. A107 remains genuinely unadmitted, 106/429.
 
