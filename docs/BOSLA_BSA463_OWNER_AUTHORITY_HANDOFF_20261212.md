@@ -14,6 +14,10 @@ A replay checks the existing digest and reports sameAuthorityDependencyNotReplay
 
 The handoff states the real required sequence: a non-author independently opens source/candidate and owns a distinct external private Ed25519 key; the owner approves only the public key in an exact-head protected trust-roster PR with pin; independent reviewer provides a genuine detached source-bound trilingual review; BSA459 authenticates that receipt; a distinct owner-private sign-once and independent canonical 429-task readback must precede 107. No external email or delivery is claimed.
 
+## Second stage: authenticated review to distinct private signer
+
+Once BSA459 has independently verified an external detached review signature against the owner-approved public reviewer roster, BSA461 calls BSA463 prepare_signer to create a SECOND content-addressed, no-repeat private signer action. It binds exact A107 task/source/proof/code head, reviewer actor and authenticated review receipt digest. Forged PASS flags, missing authenticated review SHA, source-producer acting as reviewer, stale trust scope, a changed academic count or modified signer handoff are rejected. Only owner-private sign-once after real authenticated approval can change scientific acceptance. Repeated 15-minute checks re-use the identical signer request. This stage does not touch a signing secret or issue a signature.
+
 ## Limits and acceptance
 
 This automates dependency detection, no-repeat request preparation and cross-session continuation, not external scientific judgment or trust authorization. Until a genuine reviewer and signer are supplied, report the precise external hold and retain academic 106/429; independent authorized development lanes may proceed. No key generation, self-review, protected merge bypass, visible console, paid call, new schedule, student publication or HMAC fabrication.
