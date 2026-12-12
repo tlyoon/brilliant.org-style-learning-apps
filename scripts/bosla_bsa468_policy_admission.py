@@ -9,6 +9,7 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = Path("docs/bosla_three_layer_continuation_policy_v1.json")
@@ -74,6 +75,10 @@ def verify_source_policy(root: Path = ROOT) -> dict:
     contract_bytes = (root / CONTRACT).read_bytes()
     if p.get("contractSha256") != sha256(contract_bytes).hexdigest():
         raise ContractHold("BSA468_CONTRACT_BYTES_CHANGED")
+    # Direct script invocation sets sys.path[0] to scripts/, not repository root.
+    # Admit only this source tree; a live L2 supervisor is never required.
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
     from app_generator.runtime.bsa468_recovery_graph import STAGES
     from app_generator.runtime.bsa468_handoff_chain import SCHEMA
     if list(STAGES) != p.get("l1FiniteSourceStages") or SCHEMA != p["handoffSchema"]:

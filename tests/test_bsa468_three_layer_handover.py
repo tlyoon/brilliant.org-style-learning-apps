@@ -3,6 +3,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
+import subprocess
+import sys
 import unittest
 
 from app_generator.runtime.bsa468_handoff_chain import (
@@ -248,6 +250,20 @@ class PolicyAdmissionTests(unittest.TestCase):
         for requirement in requirements:
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement.lower(), prompt.lower())
+
+    def test_standalone_source_admission_from_unrelated_workdir(self):
+        # Regression: directly launched source gate must resolve app_generator.
+        script = Path(__file__).resolve().parents[1] / "scripts/bosla_bsa468_policy_admission.py"
+        with TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, str(script)], cwd=directory,
+                env={k: v for k, v in __import__("os").environ.items() if k != "PYTHONPATH"},
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                timeout=10, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                check=False, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["status"],
+                         "BSA468_INDEPENDENT_SOURCE_POLICY_VERIFIED")
 
     def test_contract_digest_and_required_source_enforced(self):
         with TemporaryDirectory() as d:
