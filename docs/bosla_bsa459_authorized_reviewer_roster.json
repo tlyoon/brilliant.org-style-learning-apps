@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "ownerProvisioned": false,
+  "sourceProducerId": "bsa415-noncodex-browser",
+  "sourceSha256": "cdbea066436ace273b94aedc2eb1b22f94d0fd5b0b3f810d6bfc27469a5e7b50",
+  "candidateSha256": "454715ec1a3e23ce19099d4f1ed56babb1de3c8561473b9072c6e01ffbae9c38",
+  "reviewedCodeHead": null,
+  "scienceReviewerPublicKeys": {},
+  "separatePrivateSignerRequired": true
+}

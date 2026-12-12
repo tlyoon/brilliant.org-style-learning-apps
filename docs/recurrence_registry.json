@@ -21733,6 +21733,80 @@
       ],
       "lastValidatedDate": "2026-12-11",
       "nextAction": "Complete full BSA443/BSA396/BSA449 fault regressions and exact-head GitHub CI, protected owner-reviewed main merge, Dell host current-head refresh and physical occupied-desktop no-console/no-focus test. No new science signing or scheduler."
+    },
+    {
+      "id": "BSA-20261212-459",
+      "class": "repeated-bsa446-science-review-consumer-absent-after-source-proof-and-protected-code-repair",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261211-446",
+        "BSA-20261211-447",
+        "BSA-20261211-452",
+        "BSA-20261211-453",
+        "BSA-20261207-421"
+      ],
+      "differenceFromLinkedIncident": "BSA446 verifies and quarantines real model-source backlog but never consumes independently authenticated reviewer evidence. BSA447 proves A107 original-PDF semantics but still labels the source-ready queue BSA446_AUTHORIZED_REVIEW_CONSUMER_MISSING at every 15-minute run. BSA452 overconstrained routine science progress behind unused three-Ed25519 bootstraps; BSA453 established the historical 106 integritySha256 was an unkeyed public checksum, not independent HMAC authentication. BSA459 adds a real normal-path detached science-review consumer with SHA-pinned protected owner reviewer roster, exact source/candidate/task/proof/predecessor binding, separate reviewer identity, cryptographic review authentication, current protected Git ancestry, repeat original-source readback, deterministic unprovisioned/absent/authentic states, and zero self-signing or academic count gain. It reuses existing BSA450/BSA451 reviewed validators; does NOT invent reviewer keys, manufacture private signatures, create new scheduler/model sends or count unsigned 107.",
+      "handler": "app_generator/validation/bsa459_external_science_review_consumer.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/bsa459_external_science_review_consumer.py",
+        "triggerMarker": "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED",
+        "remedyMarker": "BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "consumer.inspect_review_consumer("
+          },
+          {
+            "path": "app_generator/validation/bsa459_external_science_review_consumer.py",
+            "marker": "def inspect_review_consumer("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_real_unprovisioned_route_is_precise_not_a_missing_consumer"
+        },
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_genuine_fixture_review_is_consumed_but_not_academically_signed"
+        },
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_forged_or_stale_signature_rejected_not_accepted"
+        },
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_model_self_review_cannot_use_pinned_key"
+        },
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_changed_original_source_between_two_reads_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_code_ancestry_failure_quarantines_signature"
+        },
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_tampered_key_file_with_old_pin_is_not_owner_approved"
+        },
+        {
+          "path": "tests/test_bsa459_external_science_review_consumer.py",
+          "kind": "python",
+          "marker": "test_bsa446_loop_has_concrete_review_consumer_entry"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Complete independent Windows adversarial/historical regressions, exact-head dual hosted CI, scoped owner-exact protected GitHub integration and actual second Dell controller cycle proving BSA446 missing-consumer label is replaced. Reviewer roster remains honestly ownerProvisioned=false and no science key is invented: distinct genuine original-PDF science reviewer must be separately authenticated/provisioned by protected reviewed owner authority, then external signed A107 review is auto-consumed; owner-private sign-once and independent 107 roster readback still required before 107/429."
     }
   ]
 }
