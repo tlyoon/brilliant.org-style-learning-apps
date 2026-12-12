@@ -21999,6 +21999,80 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run full historical Windows tests and exact push/pull-request CI, protected owner-scoped integration, live normal BSA400 first and repeated packet creation verification. Authenticate and independently provision REAL non-author reviewer public key with protected owner exact-head trust roster; user-occupied Chrome remains no-focus/no-autolaunch. Actual independent review and separate owner-private sign-once are mandatory before accepting 107."
+    },
+    {
+      "id": "BSA-20261212-462",
+      "class": "owner-exact-permission-schema-mismatch-swallowed-then-repeated-false-peer-quorum-blocker",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-460",
+        "BSA-20261212-461",
+        "BSA-20261211-456",
+        "BSA-20261113-157",
+        "BSA-20261119-215"
+      ],
+      "differenceFromLinkedIncident": "After BSA456 owner-exact protected technical route had been proven for PR300/301/302, BSA461 PR303 triggered the old two-collaborator deadlock again despite exact-head two GitHub CI greens. Root cause: owner receipt placed CURRENT user instruction in the historical BSA456 DIRECTIVE slot, while BSA444 silently catches all owner exact AuthorizationHold and misleadingly reports only no GitHub peer approval plus unsafe standing paths. BSA462 retains owner exact strict historic activation and current PR/head/files, emits explicit historical directive provenance subclass, captures and foregrounds owner-exact rejected-receipt reason in actual normal BSA444 error; absent owner receipt remains distinct/no artificial permission. Tests reproduce rejected and valid PR303 records, immutable scope and science denial. This makes previously recurrent permission failures diagnosable by normal controller and persisted context without another manual guessing or undermining protected security.",
+      "handler": "scripts/bosla_bsa444_general_reviewed_integration.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa444_general_reviewed_integration.py",
+        "triggerMarker": "BSA462_EXACT_OWNER_GATE:",
+        "remedyMarker": "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "owner_exact_hold=_owner_exact_release_diagnostic("
+          },
+          {
+            "path": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+            "marker": "BSA462_LEGACY_OWNER_ACTIVATION_DIRECTIVE_FIELD_MISMATCH"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_real_pr303_rejected_current_instruction_in_legacy_field"
+        },
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_historical_owner_activation_and_distinct_latest_instruction_pass"
+        },
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_missing_owner_receipt_is_never_synthesized"
+        },
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_exact_head_or_file_list_drift_still_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_missing_record_is_distinct_from_mismatched_record"
+        },
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_malicious_or_oversized_error_does_not_leak_into_audit"
+        },
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_real_normal_path_records_owner_reason_not_peer_only"
+        },
+        {
+          "path": "tests/test_bsa462_owner_exact_directive_provenance.py",
+          "kind": "python",
+          "marker": "test_no_review_or_signer_bypass_in_diagnostic_helper"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Exact-head dual GitHub CI, guarded owner-exact protected main, Dell 4-stage Windows regression, normal BSA400 rejected owner directive fault simulation and existing authorized task verification. BSA462 does not itself create or approve external reviewer/public key/academic signature or unreviewed code. Continue BSA461 private A107 reviewer request and provision separate real independent reviewer."
     }
   ]
 }
