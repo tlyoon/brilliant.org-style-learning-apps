@@ -22078,6 +22078,79 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-hosted push and PR CI plus historical Windows adversarial regressions; protected reviewed integration; clean Dell main and live first/second normal BSA400 BSA463 receipt. A real non-author independent academic reviewer must be owner-trust-provisioned, must submit authentic source-bound detached review, and a separate owner-private signer must act before A107. Distinct signer action is prepared ONLY after BSA459 authenticated external review; never substitute source-producer, reviewer or model for owner-private signer."
+    },
+    {
+      "id": "BSA-20261212-464",
+      "class": "mandatory-human-reviewer-enrollment-shadowed-preexisting-owner-authorized-automated-gemini-academic-review",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261212-459",
+        "BSA-20261212-461",
+        "BSA-20261212-463",
+        "BSA-20261113-157"
+      ],
+      "differenceFromLinkedIncident": "October 25 binding Decision 0024 already prohibits mandatory human academic signoff. November 13 Decisions 0038/0039 require two genuinely distinct Gemini AI reviewer contexts with authenticated provider evidence, source-grounded checks and no ChatGPT reviewer. BSA459–BSA463 added a secure optional Ed25519 external science-review path but accidentally made human-style public-key enrollment its ONLY normal BSA400 continuation action. BSA464 reopens the binding historical policy and the narrow protected paid model charter, validates exact Serway Section 9.1 A107 task/source/candidate/proof/code head, and routes an unprovisioned external reviewer to an automatic two-Gemini source-review capability search rather than human enrollment. It DOES NOT call Gemini, assert synthetic model PASS, permit original A107 paid Gemini API, touch occupied Chrome, forge reviewer identities or sign an academic frontier. The separate authenticated genuine evidence and protected private academic signing gates remain unchanged. Only a real authorized isolated Gemini source reader and independently verified outputs can advance academic evidence; generated-text-only V3 Gemini API is not itself original-PDF scientific verification.",
+      "handler": "app_generator/validation/bsa464_autonomous_science_review_route.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/bsa464_autonomous_science_review_route.py",
+        "triggerMarker": "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED",
+        "remedyMarker": "BSA464_AUTOMATED_GEMINI_SOURCE_REVIEW_TRANSPORT_NOT_PROVEN",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa461_independent_review_and_author_bridge.py",
+            "marker": "auto_review.select("
+          },
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "BSA464_AUTOMATED_SCIENCE_REVIEW_TRANSPORT_HELD"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa464_autonomous_science_review_route.py",
+          "kind": "python",
+          "marker": "test_historical_no_manual_review_route_reachable"
+        },
+        {
+          "path": "tests/test_bsa464_autonomous_science_review_route.py",
+          "kind": "python",
+          "marker": "test_no_fake_gemini_qa_or_paid_original_review_or_signing"
+        },
+        {
+          "path": "tests/test_bsa464_autonomous_science_review_route.py",
+          "kind": "python",
+          "marker": "test_forged_source_and_task_rejected"
+        },
+        {
+          "path": "tests/test_bsa464_autonomous_science_review_route.py",
+          "kind": "python",
+          "marker": "test_untrusted_git_head_and_no_reviewer_provenance"
+        },
+        {
+          "path": "tests/test_bsa464_autonomous_science_review_route.py",
+          "kind": "python",
+          "marker": "test_missing_or_changed_no_human_decision_is_held"
+        },
+        {
+          "path": "tests/test_bsa464_autonomous_science_review_route.py",
+          "kind": "python",
+          "marker": "test_legacy_paid_charter_cannot_authorize_section91_or_dell"
+        },
+        {
+          "path": "tests/test_bsa464_autonomous_science_review_route.py",
+          "kind": "python",
+          "marker": "test_not_an_invitation_to_send_or_generate_keys"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_source_bound_review_request_created_once_then_reused"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Complete exact-head Windows regression, both hosted push and pull_request CI, independent technical review and owner-exact authorization for trust-boundary change, then protected main merge and host live BSA400 run. Obtain genuinely approved dedicated isolated no-focus Gemini original-PDF review transport; never use Section 9.1 paid API under Yoga6-only Section 9.3–9.6 charter or pretend AI-only agreements grant academic HMAC. The autonomous scientific pipeline is not complete merely because this routing selector is green."
     }
   ]
 }
