@@ -38,17 +38,35 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
     if handoff_dir.is_symlink():
         raise HandoffHold("BSA468_HANDOFF_REDIRECTED_STATE_ROOT")
     handoff_dir.mkdir(parents=True, exist_ok=True)
-    # Preserve older contract epochs verbatim; never rewrite their receipts.
-    # A new pinned source policy starts a fresh, explicitly named lineage.
-    chain_dir = handoff_dir / ("policy-" + policy["policySha256"][:16])
-    if chain_dir.is_symlink():
-        raise HandoffHold("BSA468_HANDOFF_REDIRECTED_POLICY_EPOCH")
-    chain_dir.mkdir(parents=True, exist_ok=True)
+    # Independent MAW lesson: simulated test evidence can NEVER be the
+    # predecessor of an original native machine execution. Preserve older
+    # epochs verbatim, and keep fixture and native causal chains distinct.
     original_hash = None
+    lineage = "fixture"
     if original_receipt is not None:
         if original_receipt.is_symlink() or not original_receipt.is_file():
             raise HandoffHold("BSA468_ORIGINAL_NATIVE_RECEIPT_MISSING")
-        original_hash = sha256(original_receipt.read_bytes()).hexdigest()
+        if event == "CYCLE_COMPLETED" and original_receipt.name != "last-completed.json":
+            raise HandoffHold("BSA468_WRONG_ORIGINAL_NATIVE_CYCLE_RECEIPT")
+        raw = original_receipt.read_bytes()
+        if not 0 < len(raw) <= 4_000_000:
+            raise HandoffHold("BSA468_ORIGINAL_RECEIPT_UNBOUNDED")
+        try:
+            original = json.loads(raw)
+        except (ValueError, TypeError) as exc:
+            raise HandoffHold("BSA468_ORIGINAL_RECEIPT_JSON_INVALID") from exc
+        if not isinstance(original, dict) or any(
+            original.get(key) != report.get(key)
+            for key in ("currentMainSha", "status", "scientificAccepted",
+                        "completedUtc", "newAcademicAdmissions", "publicationAuthorized")
+        ):
+            raise HandoffHold("BSA468_REPORTED_CYCLE_NOT_ORIGINAL_RECEIPT")
+        original_hash = sha256(raw).hexdigest()
+        lineage = "native"
+    chain_dir = handoff_dir / (lineage + "-policy-" + policy["policySha256"][:16])
+    if chain_dir.is_symlink():
+        raise HandoffHold("BSA468_HANDOFF_REDIRECTED_POLICY_EPOCH")
+    chain_dir.mkdir(parents=True, exist_ok=True)
     count = report.get("scientificAccepted")
     if type(count) is not int or not 0 <= count <= 429:
         raise HandoffHold("BSA468_SCIENTIFIC_COUNT_NOT_NUMERIC_EVIDENCE")
@@ -84,7 +102,8 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
                          evidence=evidence,
                          status=("HELD" if event == "TERMINAL_HOLD"
                                  else "COMPLETED"), parent=parent)
-    return {"status": "BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY",
+    return {"status": ("BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY"
+                       if lineage == "native" else "BSA468_FIXTURE_HANDOFF_NO_AUTHORITY"),
             "checkpointSha256": new["headSha256"],
             "sequence": new["sequence"],
             "nativeEvent": event, "newAcademicAdmissions": 0,
