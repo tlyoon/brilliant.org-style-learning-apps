@@ -10,3 +10,9 @@ scripts/bosla_portable_development_governor.py text eol=lf
 scripts/bosla_portable_main_integrator.py text eol=lf
 scripts/bosla_portable_review_gate.py text eol=lf
 tests/test_bsa396_portable_five_gates.py text eol=lf
+docs/bosla_bsa444_reviewed_integration_authorization.json text eol=lf
+docs/bosla_bsa444_reviewed_integration_pin.json text eol=lf
+docs/bosla_bsa456_owner_review_quorum_policy.json text eol=lf
+docs/bosla_bsa456_owner_review_quorum_pin.json text eol=lf
+docs/BOSLA_Three_Layer_Continuation_Contract_20261212.md text eol=lf whitespace=-blank-at-eol
+docs/bosla_three_layer_continuation_policy_v1.json text eol=lf
