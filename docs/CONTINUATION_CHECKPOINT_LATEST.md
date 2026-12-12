@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-466 | ACTIVE
+
+> BSA466 (12 Dec 2026): Actual one-shot Dell-115 Codex engineering investigation found BSA444 recognizes BSA456 genuinely verified owner-exact code authorization but downstream integrator premerge and merge recheck reject REVIEW_REQUIRED as if owner-exact route did not exist. Independent source verification reproduced this. Candidate change passes fixed BSA400 private owner state through both checks, reopens exact immutable BSA456 owner receipt and fresh PR metadata at each stage, refuses missing/forged/stale/external state and CHANGES_REQUESTED, preserves latest exact dual CI and protection. Added adversarial regression, code PR manifest, recurrence and ledger. Candidate NOT merged/deployed; PRs #307/#308 are CI-green but separate unapproved security-sensitive releases; 106/429. The Codex run exit 0 with no visible-console or focus change, production unchanged, and wrote no code. This subsequent source repair is model-assisted technical code only, no independent academic science receipt.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
 
 > BSA463 (12 Dec 2026): isolated PR #305 candidate adds an immutable source/task/head-bound independent reviewer owner-activation handoff to the already deployed BSA461 normal BSA400 recovery. BSA459 external review verification and BSA460 deduplicated case remain authoritative. New private handoff does not invent identity, sign science, deliver externally, or increase 106/429. Exact-hosted dual CI, protected code review/merge, and Dell two-cycle runtime verification are pending. Real non-author reviewer public key requires owner protected pin; separate private signer is still required.
 
