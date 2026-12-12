@@ -133,6 +133,16 @@ class OwnerExactPremergeTests(TestCase):
                                             "BSA466_GENUINE_OWNER_EXACT"):
                     self.review()
 
+    def test_owner_exact_blank_review_still_reopens_at_each_boundary(self):
+        self.pr["reviewDecision"] = ""
+        receipt = self.receipt()
+        first = self.review()
+        self.assertTrue(first["ownerExactCodeAuthorizationReverified"])
+        receipt.unlink()
+        with self.assertRaisesRegex(governor.GateStop,
+                                    "BSA466_GENUINE_OWNER_EXACT"):
+            self.review()
+
     def test_untrusted_state_directory_cannot_self_mint_owner_authorization(self):
         self.receipt()
         with patch.object(m, "OWNER_EXACT_STATE",
