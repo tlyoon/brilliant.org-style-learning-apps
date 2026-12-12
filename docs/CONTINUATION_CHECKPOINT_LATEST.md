@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-464 | ACTIVE
+
+> BSA464 (12 Dec 2026): user reasserted historical Decision 0024 no HUMAN academic reviewer and Decisions 0038/0039 two autonomous genuine Gemini contexts. Existing BSA459–BSA463 made the optional human-style Ed25519 reviewer the only A107 next step, losing older autonomous academic authorization. Draft PR #307 adds source/policy/paid-scope-pinned fail-closed Gemini review selector to normal BSA461 and BSA400, adds regression registry/ledger/tests and prevents the controller instructing manual reviewer enrollment. It CANNOT launch an unauthorized Gemini original-PDF source reviewer or academic signer or claim 107; restricted paid API charter excludes original 9.1, and true separate authenticated science+signing remain future gates. Exact-head dual CI, protected technical review, merge and Dell live controller readback are PENDING; highwater remains 106/429.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
 
 > BSA463 (12 Dec 2026): isolated PR #305 candidate adds an immutable source/task/head-bound independent reviewer owner-activation handoff to the already deployed BSA461 normal BSA400 recovery. BSA459 external review verification and BSA460 deduplicated case remain authoritative. New private handoff does not invent identity, sign science, deliver externally, or increase 106/429. Exact-hosted dual CI, protected code review/merge, and Dell two-cycle runtime verification are pending. Real non-author reviewer public key requires owner protected pin; separate private signer is still required.
 
