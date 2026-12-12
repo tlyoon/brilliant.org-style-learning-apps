@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA467-convergent-registry-support",
+  "fixesBlocker": false,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "Repeated PR #307/#308/#309 source changes collide in recurrence registry even after dual CI succeeds, preventing deterministic unattended sequential integration.",
+  "rootCause": "Three independent recovery branches add records to one append-only JSON file from the same base. Ordinary Git textual merge conflicts despite nonconflicting unique incident identities.",
+  "solution": "Source-only fail-closed three-way JSON incident union with stable full-input/result hashes and negative tests. It is an isolated support helper only and does not yet resolve narrative ledger/checkpoint conflicts or mutate protected merge policy.",
+  "tests": [
+    "tests/test_bsa467_convergent_registry.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa467_convergent_registry.py"
+  ],
+  "newSchedulerAuthorized": false,
+  "newModelCallsAuthorized": false,
+  "protectedMainMergeAuthorized": false,
+  "academicSigningAuthorized": false,
+  "studentPublicationAuthorized": false,
+  "sourceMainHead": "d2cee3d09d4f238060b52657ac10262c7f6ef3a3"
+}
