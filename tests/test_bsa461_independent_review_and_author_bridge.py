@@ -186,8 +186,25 @@ class AuthoritativeReviewRequestTests(unittest.TestCase):
     def test_genuine_review_status_only_routes_to_distinct_owner_signer(self):
         self.controller["scientificReviewConsumer"]["status"] = (
             "BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE")
-        self.roster["ownerProvisioned"] = True
+        self.roster.update({
+            "ownerProvisioned": True,
+            "sourceProducerId": bridge.consumer.PRODUCER,
+            "sourceSha256": bridge.original.SOURCE_SHA,
+            "candidateSha256": bridge.original.CANDIDATE_SHA,
+            "separatePrivateSignerRequired": True,
+            "reviewedCodeHead": MAIN,
+            "scienceReviewerPublicKeys": {"external-reviewer": "3" * 64},
+        })
+        self.controller["scientificReviewConsumer"].update({
+            "externalScienceReviewAuthenticated": True,
+            "verifiedExternalActorId": "external-reviewer",
+            "verifiedScientificAcceptedBefore": 106,
+            "authenticatedReviewEvidenceSha256": "4" * 64,
+        })
         out = self.evaluate()
+        self.assertEqual(out["automaticAuthorityRecovery"]["status"],
+                         "BSA463_AUTHENTIC_REVIEW_PRIVATE_SIGNER_ACTION_PREPARED")
+        self.assertFalse(out["automaticAuthorityRecovery"]["signerAutoUsedOrCreated"])
         self.assertEqual(out["status"],
                          "BSA461_AUTHENTIC_REVIEW_READY_FOR_DISTINCT_PRIVATE_SIGNER")
         self.assertEqual(out["newAcademicAdmissions"], 0)
