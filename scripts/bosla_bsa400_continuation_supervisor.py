@@ -523,22 +523,35 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
         # Repeated identical external holds create ONE durable case, not
         # another model send, fake reviewer, or imaginary code-development
         # success. Other independent code/PR lanes remain eligible.
-        try:
-            from scripts import bosla_bsa460_automatic_registered_repair as repair460
-            active["automaticStructuralRepair"] = repair460.reconcile(
-                root=root, state_dir=state_dir, report=active)
-        except (OSError, ValueError, TypeError, KeyError) as repair_exc:
-            blocked.append({
-                "lane": "registeredStructuralRepair",
-                "errorClass": "BSA460_REGISTERED_ROUTER_INTEGRITY_HELD"})
-            active["isolatedBlockers"] = blocked
+        if "scienceEvidence" not in active:
+            # A failed original signed-frontier lane is already isolated.
+            # Do not count it as an additional router failure, fabricate a
+            # source-bound case, or interrupt independent PR/code audits.
             active["automaticStructuralRepair"] = {
-                "status": "BSA460_REGISTERED_ROUTER_INTEGRITY_HELD",
-                "errorCode": str(repair_exc)[:180],
+                "status": "BSA460_SIGNED_ACADEMIC_PREDECESSOR_NOT_VERIFIED",
+                "newRecoveryCaseCreated": False,
+                "normalRegisteredHandlerExecuted": False,
                 "newAcademicAdmissions": 0,
                 "studentPublicationAuthorized": False,
                 "otherIndependentLanesMayContinue": True,
             }
+        else:
+            try:
+                from scripts import bosla_bsa460_automatic_registered_repair as repair460
+                active["automaticStructuralRepair"] = repair460.reconcile(
+                    root=root, state_dir=state_dir, report=active)
+            except (OSError, ValueError, TypeError, KeyError) as repair_exc:
+                blocked.append({
+                    "lane": "registeredStructuralRepair",
+                    "errorClass": "BSA460_REGISTERED_ROUTER_INTEGRITY_HELD"})
+                active["isolatedBlockers"] = blocked
+                active["automaticStructuralRepair"] = {
+                    "status": "BSA460_REGISTERED_ROUTER_INTEGRITY_HELD",
+                    "errorCode": str(repair_exc)[:180],
+                    "newAcademicAdmissions": 0,
+                    "studentPublicationAuthorized": False,
+                    "otherIndependentLanesMayContinue": True,
+                }
         _write(completed_file, active)
         _write(previous_file, active)
         return active
