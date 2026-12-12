@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA463-independent-reviewer-activation-handoff",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261212-463",
+  "rootCause": "Repeated BSA459 genuine external reviewer absent despite BSA460 durable recovery and BSA461 exact-source request; no source-bound, reviewer+owner-signer onboarding handoff was discoverable in normal context recovery.",
+  "failureMode": "Existing 15-minute BSA400 reports the identical external trust hold while later contexts relaunch ineffective code repair instead of using one exact owner activation action.",
+  "handler": "scripts/bosla_bsa463_external_authority_handoff.py",
+  "normalEntrypoint": "scripts/bosla_bsa461_independent_review_and_author_bridge.py",
+  "tests": [
+    "tests/test_bsa463_external_authority_handoff.py",
+    "tests/test_bsa461_independent_review_and_author_bridge.py",
+    "tests/test_regression_contract.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa463_external_authority_handoff.py"
+  ],
+  "sourceMasterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "sourceMasterSha256": "5fcf942631a34b466e7f00e0e8b0a9d5fc8702d9d40decc2bb75eba83b54d4fa",
+  "sourceMasterSections": [
+    21,
+    23,
+    24,
+    25
+  ],
+  "baseProtectedMain": "b677ff84473e631b95a0e0c4bda80b3fefff5418",
+  "noNewScheduler": true,
+  "noCodex": true,
+  "noPaidProvider": true,
+  "noAcademicHmac": true,
+  "noStudentPublication": true,
+  "originalSourcePassageTransferredToGithub": false,
+  "productionReviewerProvided": false,
+  "productionSignerProvided": false,
+  "existingMainControllerModified": false,
+  "registeredNormalBSA461Wiring": true,
+  "requiresOwnerExactHeadTechnicalAuthorization": true,
+  "reviewerBoundedToSignedPredecessor": 106
+}
