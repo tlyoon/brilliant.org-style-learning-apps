@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -81,7 +82,52 @@ def exact_hosted_ci(root: Path, branch: str, sha: str) -> dict:
             "workflow": "validate.yml"}
 
 
-def premerge_review(root: Path, number: int, expected_sha: str) -> dict:
+# Never accept a caller-supplied 'approved=True' for sensitive changes.
+# The separately authenticated existing owner-exact code receipt is stored
+# only in the verified BSA400 owner state, not in an arbitrary worktree.
+OWNER_EXACT_STATE = (Path(os.environ.get(
+    "LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
+    / "Microvid" / "BoslaBSA400")
+
+
+def _reverify_genuine_owner_exact(
+        root: Path, number: int, head: str, main: str,
+        pr: dict, owner_state: Path) -> dict:
+    from scripts import bosla_bsa456_owner_delegated_core_review as owner456
+
+    if (not isinstance(owner_state, Path) or owner_state.is_symlink()
+            or not owner_state.is_dir()
+            or owner_state.resolve() != OWNER_EXACT_STATE.resolve()):
+        raise g.GateStop("BSA466_OWNER_EXACT_STATE_NOT_AUTHENTICATED")
+    fresh = g._gh_json(root, [
+        "pr", "view", str(number), "--repo", g.REPO, "--json",
+        "number,state,isDraft,headRefOid,headRefName,baseRefOid,"
+        "baseRefName,mergeStateStatus,reviewDecision,author,createdAt"])
+    fields = ("number", "state", "isDraft", "headRefOid", "headRefName",
+              "baseRefOid", "baseRefName", "mergeStateStatus",
+              "reviewDecision")
+    if (not isinstance(fresh, dict)
+            or any(fresh.get(k) != pr.get(k) for k in fields)
+            or fresh.get("headRefOid") != head
+            or fresh.get("baseRefOid") != main):
+        raise g.GateStop("BSA466_OWNER_EXACT_CURRENT_PR_IDENTITY_CHANGED")
+    try:
+        proof = owner456.owner_exact(
+            root=root, state=owner_state, pr=fresh, main_sha=main)
+    except (owner456.AuthorizationHold, OSError, ValueError, TypeError) as exc:
+        raise g.GateStop(
+            "BSA466_GENUINE_OWNER_EXACT_HEAD_AUTHORIZATION_MISSING") from exc
+    if (proof.get("authorizationMode") !=
+            "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI"
+            or proof.get("ownerLogin") != "tlyoon"
+            or proof.get("humanReviewClaimed") is not False
+            or not isinstance(proof.get("ownerReceiptPath"), str)):
+        raise g.GateStop("BSA466_INVALID_OWNER_EXACT_ROUTE")
+    return proof
+
+
+def premerge_review(root: Path, number: int, expected_sha: str, *,
+                    owner_exact_state: Path | None = None) -> dict:
     if not g.SHA40.fullmatch(expected_sha):
         raise g.GateStop("BSA396_EXPECTED_PR_SHA_REQUIRED")
     g.validate_project_policy(root)
@@ -94,11 +140,19 @@ def premerge_review(root: Path, number: int, expected_sha: str) -> dict:
             or pr.get("baseRefOid") != git["mainSha"]
             or pr.get("mergeStateStatus") != "CLEAN"):
         raise g.GateStop("BSA396_PR_NOT_REVIEWED_READY_AT_EXACT_MAIN_BASE")
-    if pr.get("reviewDecision") in ("CHANGES_REQUESTED", "REVIEW_REQUIRED"):
+    if pr.get("reviewDecision") == "CHANGES_REQUESTED":
         raise g.GateStop("BSA396_REQUIRED_PR_APPROVAL_MISSING")
+    owner_exact = None
+    if pr.get("reviewDecision") == "REVIEW_REQUIRED":
+        if owner_exact_state is None:
+            raise g.GateStop("BSA396_REQUIRED_PR_APPROVAL_MISSING")
+        owner_exact = _reverify_genuine_owner_exact(
+            root, number, expected_sha, git["mainSha"], pr,
+            owner_exact_state)
     ci = exact_hosted_ci(root, pr["headRefName"], expected_sha)
     return {"status": "BSA396_GUARDED_MAIN_MERGE_ELIGIBLE", "pr": number,
-            "headSha": expected_sha, "mainBefore": git["mainSha"], "ci": ci}
+            "headSha": expected_sha, "mainBefore": git["mainSha"], "ci": ci,
+            "ownerExactCodeAuthorizationReverified": owner_exact is not None}
 
 
 def confirm_merged(root: Path, number: int, head_sha: str, old_main: str) -> dict:
@@ -126,8 +180,10 @@ def confirm_merged(root: Path, number: int, head_sha: str, old_main: str) -> dic
 
 
 def merge_verified_pr(root: Path, number: int, expected_sha: str, *,
-                      execute: bool = False) -> dict:
-    proof = premerge_review(root, number, expected_sha)
+                      execute: bool = False,
+                      owner_exact_state: Path | None = None) -> dict:
+    proof = premerge_review(
+        root, number, expected_sha, owner_exact_state=owner_exact_state)
     if not execute:
         return {**proof, "merged": False,
                 "nextAction": "REVIEW_AND_EXECUTE_AUTHORIZED_MERGE"}
