@@ -25,6 +25,20 @@ class BSA465WorkerTests(TestCase):
         self.worktree = self.owner / "BoslaBSA465/worktrees/isolated-1"
         self.worktree.mkdir(parents=True)
         (self.worktree / ".git").write_text("gitdir: /trusted/isolation\n")
+        self.policy_root = self.root / "reviewed-main"
+        self.policy_root.mkdir()
+        source = Path(__file__).resolve().parents[1] / gate.POLICY_PATH
+        target = self.policy_root / gate.POLICY_PATH
+        target.parent.mkdir(parents=True)
+        policy = __import__("json").loads(source.read_text(encoding="utf8"))
+        policy.update(enabled=True, maxLaunchesPerMalaysiaDay=2,
+                      maxAttemptsPerIssuePerMalaysiaDay=1)
+        target.write_text(__import__("json").dumps(policy), encoding="utf8")
+        self.project_policy = {"codexAllowed": True}
+        self.owner_scope = {"codexAllowed": True}
+        self.master = {"contractVerificationMode":
+            "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW",
+            "remoteFreshnessVerifiedThisCycle": True}
         self.node = self.root / "node.exe"
         self.cli = self.root / "codex.js"
         self.node.write_bytes(b"fake-bound-node-for-tests")
@@ -44,6 +58,10 @@ class BSA465WorkerTests(TestCase):
             return SimpleNamespace(returncode=0)
         params = dict(
             decision_receipt=self.d, owner_state=self.owner,
+            policy_root=self.policy_root,
+            authenticated_project_policy=self.project_policy,
+            authenticated_owner_scope=self.owner_scope,
+            live_master=self.master, protected_main_sha=MAIN,
             worktree=self.worktree, node=self.node, codex_js=self.cli,
             expected_node_sha256=sha256(self.node.read_bytes()).hexdigest(),
             expected_codex_sha256=sha256(self.cli.read_bytes()).hexdigest(),
@@ -75,6 +93,12 @@ class BSA465WorkerTests(TestCase):
         with self.assertRaisesRegex(gate.ConditionalCodexHold, "ALREADY_RESERVED"):
             self.run_mock()
 
+    def test_existing_bosla_owner_codex_denial_rechecked_before_send(self):
+        self.owner_scope["codexAllowed"] = False
+        with self.assertRaisesRegex(runner.CodexLaunchHold, "STILL_DENIES"):
+            self.run_mock()
+        self.assertFalse((self.owner / gate.CLAIM_DIR).exists())
+
     def test_false_headless_proof_never_creates_claim(self):
         with self.assertRaisesRegex(runner.CodexLaunchHold, "WORKTREE_OR_HOST"):
             self.run_mock(quiet_host_tested_on_this_head=False)
@@ -85,6 +109,10 @@ class BSA465WorkerTests(TestCase):
         with self.assertRaisesRegex(runner.CodexLaunchHold, "RUNTIME_BINARY"):
             runner.execute_once(
                 decision_receipt=self.d, owner_state=self.owner,
+                policy_root=self.policy_root,
+                authenticated_project_policy=self.project_policy,
+                authenticated_owner_scope=self.owner_scope,
+                live_master=self.master, protected_main_sha=MAIN,
                 worktree=self.worktree, node=self.node, codex_js=self.cli,
                 expected_node_sha256=sha256(self.node.read_bytes()).hexdigest(),
                 expected_codex_sha256="a"*64,
