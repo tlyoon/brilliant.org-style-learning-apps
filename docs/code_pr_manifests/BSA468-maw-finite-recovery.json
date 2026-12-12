@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA468-maw-finite-recovery",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261212-468",
+  "failureMode": "The BOSLA BSA400 controller cannot implement and protect integration fixes when controller/self-integration prerequisite is held, producing repeated identical 15-minute reports.",
+  "rootCause": "Controller self-dependency: preinstallation source QA and release readback were not independent of the future live scheduler; academic external dependency was treated as a general engineering stall.",
+  "tests": [
+    "tests/test_bsa468_recovery_graph.py",
+    "tests/test_bsa468_recovery_probe.py",
+    "tests/test_bsa400_dell_no_codex_continuation.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa468_recovery_graph.py",
+    "tests/test_bsa468_recovery_probe.py"
+  ],
+  "reviewedMAWPattern": "Independent finite preinstallation bootstrap before 900-second local-first supervision and separately authorized conditional Codex; source HP selenium_pipeline/development_hp_bootstrap_continuation_v1.py.",
+  "normalEntryPoint": "scripts/bosla_bsa468_recovery_probe.py",
+  "sourceMasterSha256": "5fcf942631a34b466e7f00e0e8b0a9d5fc8702d9d40decc2bb75eba83b54d4fa",
+  "protectedMainBase": "d2cee3d09d4f238060b52657ac10262c7f6ef3a3",
+  "newSchedulerAuthorized": false,
+  "codexAuthorized": false,
+  "publicCoursePublicationAuthorized": false,
+  "newAcademicAdmissions": 0,
+  "automaticMerge": false
+}

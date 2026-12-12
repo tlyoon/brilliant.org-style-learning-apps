@@ -22078,6 +22078,62 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-hosted push and PR CI plus historical Windows adversarial regressions; protected reviewed integration; clean Dell main and live first/second normal BSA400 BSA463 receipt. A real non-author independent academic reviewer must be owner-trust-provisioned, must submit authentic source-bound detached review, and a separate owner-private signer must act before A107. Distinct signer action is prepared ONLY after BSA459 authenticated external review; never substitute source-producer, reviewer or model for owner-private signer."
+    },
+    {
+      "id": "BSA-20261212-468",
+      "class": "controller-self-dependent-preinstall-recovery-circularity",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-460",
+        "BSA-20261212-463"
+      ],
+      "differenceFromLinkedIncident": "Earlier runtime recovery routers depend on BSA400 already deployed. MAW's independent finite bootstrap allows source QA and protected release preflight without requiring that future supervisor to be working; repeated unchanged holds trigger redesign, not repeated Codex calls.",
+      "handler": "scripts/bosla_bsa468_recovery_probe.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa468_recovery_probe.py",
+        "triggerMarker": "BSA468_FINITE_PREINSTALL_HELD",
+        "remedyMarker": "BSA468_AUTHENTIC_PROTECTED_RELEASE_READBACK_REQUIRED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa468_recovery_probe.py",
+            "marker": "def one_pass("
+          },
+          {
+            "path": "app_generator/runtime/bsa468_recovery_graph.py",
+            "marker": "def finite_bootstrap("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa468_recovery_graph.py",
+          "kind": "python",
+          "marker": "test_bootstrap_runs_before_uninstalled_controller"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_graph.py",
+          "kind": "python",
+          "marker": "test_dependency_graph_rejects_actual_cycle"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_graph.py",
+          "kind": "python",
+          "marker": "test_repeated_no_progress_escalates_architecture_not_codex"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_probe.py",
+          "kind": "python",
+          "marker": "test_duplicate_tick_reuses_content_addressed_receipt"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_probe.py",
+          "kind": "python",
+          "marker": "test_no_approval_can_be_made_by_worker_request"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Run exact-head Windows offline QA and dual GitHub CI, integrate only under genuine protected technical code authorization, then prove finite bootstrap succeeds independently of BSA400 and that the existing 15-minute scheduled controller consumes a verified integration. No self-created owner release, new scheduler, paid provider, academic signature or student publication."
     }
   ]
 }

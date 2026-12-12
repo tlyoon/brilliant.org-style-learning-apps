@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-468 | ACTIVE
+
+> BSA468 (12 Dec 2026): independent finite preinstallation BOSLA recovery source/tests copied from MAW architecture. Source branch PR #311: Dell 30/30 isolated tests PASS and real one-shot local QA yielded exact PR_REVIEW external authorization hold, with two-repeat architectural escalation. This is NOT a protected-main deployment, normal BSA400 activation or academic 107 proof. Master §25 technical trust gate and protected CI still required.
 
 > BSA463 (12 Dec 2026): isolated PR #305 candidate adds an immutable source/task/head-bound independent reviewer owner-activation handoff to the already deployed BSA461 normal BSA400 recovery. BSA459 external review verification and BSA460 deduplicated case remain authoritative. New private handoff does not invent identity, sign science, deliver externally, or increase 106/429. Exact-hosted dual CI, protected code review/merge, and Dell two-cycle runtime verification are pending. Real non-author reviewer public key requires owner protected pin; separate private signer is still required.
 
