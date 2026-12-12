@@ -152,6 +152,41 @@ class RegisteredStructuralRepairTests(unittest.TestCase):
         self.assertEqual(result["newAcademicAdmissions"], 0)
         self.assertTrue(result["architecturalEscalationRequired"])
 
+    def test_real_bsa459_integrity_exception_makes_one_code_repair_case(self):
+        # The real BSA459 exception packet has no signed count or reviewer
+        # identity. It must create a bounded engineering case, not recurse
+        # into another generic untrusted-reviewer hold or sign 107.
+        self.live["scientificReviewConsumer"] = {
+            "status": "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD",
+            "failureCode": "BSA459_UNREVIEWED_OR_MODIFIED_TRUST_ROOT",
+            "newAcademicAdmissions": 0,
+            "academicAcceptedByConsumer": False,
+            "studentPublicationAuthorized": False,
+        }
+        first = self.run_case()
+        self.assertTrue(first["engineeringTaskPrepared"])
+        self.assertFalse(first["normalRegisteredHandlerExecuted"])
+        self.assertEqual(first["dependencyClass"], "ENGINEERING_TRIAGE_REQUIRED")
+        case = json.loads(Path(first["casePath"]).read_text())
+        self.assertEqual(case["reviewConsumerFailureCode"],
+                         "BSA459_UNREVIEWED_OR_MODIFIED_TRUST_ROOT")
+        self.assertEqual(case["newAcademicAdmissions"], 0)
+        second = self.run_case()
+        self.assertFalse(second["newRecoveryCaseCreated"])
+
+    def test_failed_reviewer_consumer_claiming_authentic_pass_is_rejected(self):
+        self.live["scientificReviewConsumer"] = {
+            "status": "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD",
+            "failureCode": "BSA459_MALFORMED_TRUST",
+            "newAcademicAdmissions": 0,
+            "academicAcceptedByConsumer": False,
+            "studentPublicationAuthorized": False,
+            "externalScienceReviewAuthenticated": True,
+        }
+        with self.assertRaisesRegex(repair.RecoveryHold,
+                                    "UNTRUSTED_FAILED_CONSUMER"):
+            self.run_case()
+
     def test_corrupt_academic_frontier_never_rewrites_high_water(self):
         for bad in (105, 107, True, "106"):
             with self.subTest(bad=bad):

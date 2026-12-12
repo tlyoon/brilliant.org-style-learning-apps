@@ -148,6 +148,22 @@ def _scope(report: dict) -> tuple[dict, dict, dict | None]:
         raise RecoveryHold("BSA460_UNTRUSTED_SOURCE_COMPLETION_STAGE")
     if consumer is None:
         return review, completion, None
+    # BSA459's REAL exception handler is deliberately narrower than its
+    # successful review receipt; it cannot claim the unverified predecessor
+    # count, reviewer identity or raw-code execution. This exact failure must
+    # enter engineering fault recovery rather than recursively fail BSA460.
+    if (isinstance(consumer, dict)
+            and consumer.get("status") ==
+                "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD"):
+        failure = consumer.get("failureCode")
+        if (consumer.get("newAcademicAdmissions") != 0
+                or consumer.get("academicAcceptedByConsumer") is not False
+                or consumer.get("studentPublicationAuthorized") is not False
+                or not isinstance(failure, str)
+                or not 1 <= len(failure) <= 180
+                or consumer.get("externalScienceReviewAuthenticated") is True):
+            raise RecoveryHold("BSA460_UNTRUSTED_FAILED_CONSUMER_RECEIPT")
+        return review, completion, consumer
     if (not isinstance(consumer, dict)
             or consumer.get("newAcademicAdmissions") != 0
             or consumer.get("academicAcceptedByConsumer") is not False
@@ -187,6 +203,8 @@ def _triage(report: dict, review: dict, completion: dict,
                 "CONTINUE_OTHER_AUTHORIZED_LANES", False)
     if consumer is not None and consumer.get("status") in _REVIEW_STATUS:
         cause, dependency, action = _REVIEW_STATUS[consumer["status"]]
+        if consumer["status"] == "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD":
+            return cause, dependency, action, False
         authentic = cause == "AUTHENTIC_REVIEW_VERIFIED_ADMISSION_SIGNER_NOT_RUN"
         if (consumer.get("externalScienceReviewAuthenticated") is not authentic
                 or (authentic and (not isinstance(
@@ -194,7 +212,8 @@ def _triage(report: dict, review: dict, completion: dict,
                         or not HEX64.fullmatch(str(
                             consumer.get("authenticatedReviewEvidenceSha256", "")))))):
             raise RecoveryHold("BSA460_CONSUMER_REVIEW_AUTHENTICITY_CONTRADICTED")
-        return cause, dependency, action, True
+        return (cause, dependency, action,
+                consumer["status"] != "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD")
     if consumer is not None:
         raise RecoveryHold("BSA460_UNKNOWN_CONSUMER_CANNOT_BE_AUTO_APPROVED")
     if (completion.get("status") ==
@@ -291,6 +310,10 @@ def reconcile(*, root: Path, state_dir: Path, report: dict) -> dict:
         "reviewPending": review.get("reviewPending", 0),
         "otherLaneBlockers": (report.get("isolatedBlockers", [])
                               if not review else []),
+        "reviewConsumerFailureCode": (consumer.get("failureCode") if consumer
+                                       and consumer.get("status") ==
+                                       "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD"
+                                       else None),
         "externalAcademicSignerAuthorizedByThisMechanism": False,
         "externalReviewerProvisionedByThisMechanism": False,
         "independentAcademicApprovalByThisMechanism": False,
