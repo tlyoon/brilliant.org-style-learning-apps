@@ -22078,6 +22078,85 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-hosted push and PR CI plus historical Windows adversarial regressions; protected reviewed integration; clean Dell main and live first/second normal BSA400 BSA463 receipt. A real non-author independent academic reviewer must be owner-trust-provisioned, must submit authentic source-bound detached review, and a separate owner-private signer must act before A107. Distinct signer action is prepared ONLY after BSA459 authenticated external review; never substitute source-producer, reviewer or model for owner-private signer."
+    },
+    {
+      "id": "BSA-20261212-465",
+      "class": "no-conditional-codex-invocation-in-long-horizon-source-bound-development-controller",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-460",
+        "BSA-20261212-461",
+        "BSA-20261211-449",
+        "BSA-20261211-456",
+        "BSA-20261206-413"
+      ],
+      "differenceFromLinkedIncident": "The actual BOSLA BSA400 15-minute long-horizon controller has no reusable finite conditional Codex decision. MAW separately developed local-first continuous supervision: allow the current worker to continue, prefer existing deterministic historical repair and post-worker exact-head CI/integration, reconcile ambiguous previous requests, select only genuinely new technical engineering issues for one bounded Codex creative author, account in Malaysia time and preserve failed attempts; never mistake ticks, queued CI or scientific reviewer dependencies for new creative work. This BSA465 defect is missing BOSLA decision/dispatch architecture, not a request to copy the distinct MAW HP 20/day Codex quota or bypass BOSLA's explicit protected codexAllowed=false. BSA465 adds source/main/106-429-aware BSA460 verified case input, 15-minute BSA400 normal read-only decision, host-quiet isolated one-shot Codex worker callable, kernel-locked O_EXCL pre-Send claims, authenticated global GitHub claim gate, MYT quota computation, unfinished-claim no-replay, and independently tested negative controls. The current owner/master/portable BSA400 code remains Codex-disabled until separate reviewed project-specific permission and real host no-focus acceptance; no actual Codex launch or science signature by this integration.",
+      "handler": "app_generator/runtime/bsa465_conditional_codex_invocation.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa465_conditional_codex_invocation.py",
+        "triggerMarker": "BSA460_NORMAL_REGISTERED_RECOVERY_RECONCILED",
+        "remedyMarker": "BSA465_CONDITIONAL_CODEX_ELIGIBLE_AFTER_GLOBAL_CLAIM",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "conditional_codex.inspect("
+          },
+          {
+            "path": "scripts/bosla_bsa465_conditional_codex_worker.py",
+            "marker": "def execute_once("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa465_conditional_codex_invocation.py",
+          "kind": "python",
+          "marker": "test_96_fifteen_minute_idle_ticks_cost_no_codex"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_invocation.py",
+          "kind": "python",
+          "marker": "test_existing_known_handler_preempts_codex_even_if_authorized"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_invocation.py",
+          "kind": "python",
+          "marker": "test_scoped_pr_integration_preempts_new_code_task"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_invocation.py",
+          "kind": "python",
+          "marker": "test_duplicate_or_uncertain_prelaunch_reservation_never_replays"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_invocation.py",
+          "kind": "python",
+          "marker": "test_malaysia_midnight_count_not_utc_day"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_invocation.py",
+          "kind": "python",
+          "marker": "test_quota_applies_to_different_issue_without_reusing_old_claim"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_worker.py",
+          "kind": "python",
+          "marker": "test_one_exact_sandboxed_exec_then_no_replay"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_worker.py",
+          "kind": "python",
+          "marker": "test_unknown_after_preclaim_keeps_claim_for_reconciliation"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_worker.py",
+          "kind": "python",
+          "marker": "test_false_headless_proof_never_creates_claim"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Complete independent Windows tests, fault-injection, latest exact-head push and pull_request hosted CI, independently authorized protected owner-exact review/merge, real Dell BSA400 15-min read-only decision readback and headless nofocus acceptance. This source candidate does not activate Codex under protected codexAllowed=false. Reauthorize native BOSLA owner master, portable policy and existing task role with finite BOSLA-specific quota BEFORE ever invoking Codex; do not create scheduler or inherit MAW's HP 20/day authority. 106/429 accepted unchanged."
     }
   ]
 }
