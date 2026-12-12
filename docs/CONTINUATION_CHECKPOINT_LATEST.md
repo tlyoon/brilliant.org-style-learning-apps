@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-465 | ACTIVE
+
+> BSA465 (12 Dec 2026): user requested permanent conditional Codex invocation in BOSLA 15-minute long-horizon mechanism. Port MAW LOCAL-FIRST selection, not MAW HP-host/20-day allowance. Isolated candidate adds pure actual BSA400 selector, owner-BSA460 original case validation, ongoing-worker/known remedy/pending CI/unknown-claim precedence, 96-cycle zero-waste regression, Malaysian daily quota, atomic pre-Send reservation and separately callable isolated windowless sandboxed Codex CLI worker with binary pins. Existing project and BSA400 authorization remain codexAllowed=false; no live Codex Send, new scheduler or independent academic signature is authorized. Exact-head CI, protected main merge, Dell zero-focus verified runtime and separate owner master/scope activation are pending. No science gain: 106/429.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
 
 > BSA463 (12 Dec 2026): isolated PR #305 candidate adds an immutable source/task/head-bound independent reviewer owner-activation handoff to the already deployed BSA461 normal BSA400 recovery. BSA459 external review verification and BSA460 deduplicated case remain authoritative. New private handoff does not invent identity, sign science, deliver externally, or increase 106/429. Exact-hosted dual CI, protected code review/merge, and Dell two-cycle runtime verification are pending. Real non-author reviewer public key requires owner protected pin; separate private signer is still required.
 

@@ -255,6 +255,7 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
             except (OSError, subprocess.TimeoutExpired, Hold) as exc:
                 blocked.append({"lane": script, "errorClass": type(exc).__name__})
             _write(previous_file, active)
+        prs = None  # Failure to audit ALL PRs cannot authorize a new Codex task.
         try:
             prs = governor.audit_open_prs(root)
             active["openPRCount"] = len(prs)
@@ -583,6 +584,28 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                     "lane": "independentReviewerProvisioning",
                     "errorClass": "BSA461_SOURCE_BOUND_REVIEW_PROVISIONING_HELD"})
                 active["isolatedBlockers"] = blocked
+        # BSA465: every ordinary 15-minute cycle decides whether Codex is
+        # necessary. The existing BSA400/portable master still forbids any
+        # Codex launch, so this stage ONLY reads authenticated work evidence
+        # and records a no-send decision. Do not interpret an unreviewed
+        # worker or an old Codex quota as new execution authority.
+        try:
+            from app_generator.runtime import (
+                bsa465_conditional_codex_invocation as conditional_codex)
+            active["conditionalCodexInvocation"] = conditional_codex.inspect(
+                root=root, owner_state=state_dir.parent, state_dir=state_dir,
+                report=active, previous=previous,
+                project_policy=project, owner_authorization=author,
+                master_attestation=authenticated, now=now,
+                open_prs=prs)
+        except (OSError, ValueError, TypeError, KeyError) as codex_exc:
+            active["conditionalCodexInvocation"] = {
+                "status": "BSA465_CONDITIONAL_CODEX_POLICY_OR_EVIDENCE_HELD",
+                "errorClass": type(codex_exc).__name__,
+                "codexLaunchPerformed": False,
+                "newCodexCalls": 0, "newAcademicAdmissions": 0,
+                "studentPublicationAuthorized": False,
+            }
         _write(completed_file, active)
         _write(previous_file, active)
         return active
