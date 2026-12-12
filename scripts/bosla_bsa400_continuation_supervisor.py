@@ -255,6 +255,7 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
             except (OSError, subprocess.TimeoutExpired, Hold) as exc:
                 blocked.append({"lane": script, "errorClass": type(exc).__name__})
             _write(previous_file, active)
+        prs = None  # Failure to audit ALL PRs cannot authorize a new Codex task.
         try:
             prs = governor.audit_open_prs(root)
             active["openPRCount"] = len(prs)
@@ -595,7 +596,8 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                 root=root, owner_state=state_dir.parent, state_dir=state_dir,
                 report=active, previous=previous,
                 project_policy=project, owner_authorization=author,
-                master_attestation=authenticated, now=now)
+                master_attestation=authenticated, now=now,
+                open_prs=prs)
         except (OSError, ValueError, TypeError, KeyError) as codex_exc:
             active["conditionalCodexInvocation"] = {
                 "status": "BSA465_CONDITIONAL_CODEX_POLICY_OR_EVIDENCE_HELD",
