@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261211-457 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-459 | ACTIVE
+
+> BSA459 (12 Dec 2026): repeated BSA446 external reviewer consumer deadlock is addressed by a real read-only BSA400 consumer of genuinely independent detached exact-source review; owner protected SHA-pinned public-key roster presently has ZERO identities and ownerProvisioned=false. The consumer auto-discriminates missing trusted actor vs absent signed review vs authentic review awaiting a separate signer. No new private signature, no code-author impersonation and no source publication. A107 remains genuinely unadmitted, 106/429.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261211-457 | ACTIVE
 
 > BSA457 (11 Dec 2026): next technical code task starts in isolated branch based on BSA456 PR #299; fixes three remaining guarded merge ancestry git child windows using reviewed BSA449 no-console creationflags. Five targeted tests pass, not yet protected main or physical occupied desktop proof. Original source science remains 106/429 and independently unsigned A107.
 

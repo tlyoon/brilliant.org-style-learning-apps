@@ -415,9 +415,45 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                         "REVIEW_EXISTING_SOURCE_BOUND_PROOFS_NOT_NEW_BROWSER_SEND")
                     blocked = [b for b in blocked if
                                b.get("lane") != "nextScientificProofAuthor"]
+                    # BSA459: real, recurring review-consumer recovery.
+                    # Verify the Git-reviewed science trust roster and consume
+                    # only an authentic detached external reviewer signature.
+                    # Missing identity/evidence becomes a precise isolated
+                    # hold. Nothing in this branch signs or admits science.
+                    try:
+                        from app_generator.validation import (
+                            bsa459_external_science_review_consumer as consumer)
+                        result = consumer.inspect_review_consumer(
+                            root=root,
+                            inbox=state_dir.parent / "BoslaBSA459",
+                            source_pdf=SOURCE, candidate=CANDIDATE,
+                            private=private,
+                            current_main_sha=git["localSha"],
+                            review_first=reviewed,
+                            completion_first=active.get("completionFirst", {}))
+                        active["scientificReviewConsumer"] = result
+                        failure = {
+                            "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED":
+                                "BSA459_GENUINE_INDEPENDENT_REVIEWER_NOT_PROVISIONED",
+                            "BSA459_AUTHENTIC_REVIEWER_EVIDENCE_NOT_RECEIVED":
+                                "BSA459_EXTERNAL_SIGNED_REVIEW_EVIDENCE_MISSING",
+                            "BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE":
+                                "BSA459_SEPARATE_AUTHENTIC_ACADEMIC_SIGNER_REQUIRED",
+                            "BSA459_UNREGISTERED_SOURCE_REVIEW_FAMILY":
+                                "BSA459_REVIEWED_SOURCE_PROOF_FAMILY_MISSING",
+                        }.get(result["status"], "BSA459_UNRECOGNIZED_REVIEW_CONSUMER_RESULT")
+                    except (OSError, ValueError, TypeError, KeyError) as review_exc:
+                        failure = "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD"
+                        active["scientificReviewConsumer"] = {
+                            "status": failure,
+                            "failureCode": str(review_exc)[:160],
+                            "newAcademicAdmissions": 0,
+                            "studentPublicationAuthorized": False,
+                            "academicAcceptedByConsumer": False,
+                        }
                     blocked.append({
                         "lane": "independentScientificReviewAndAdmission",
-                        "errorClass": "BSA446_AUTHORIZED_REVIEW_CONSUMER_MISSING"})
+                        "errorClass": failure})
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 blocked.append({
                     "lane": "independentScienceReviewInventory",
@@ -459,10 +495,20 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                 proof_stage = active.get("completionFirst", {})
                 if proof_stage.get("status") == (
                         "BSA447_REVIEW_REQUIRED_SOURCE_PROOF_IS_REAL"):
-                    active["status"] = (
-                        "BSA447_SOURCE_PROOF_READY_EXTERNAL_REVIEW_MISSING")
-                    active["nextTask"] = (
-                        "OBTAIN_INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_AUTHORIZED_ADMISSION")
+                    consumed = active.get("scientificReviewConsumer", {})
+                    status = consumed.get("status")
+                    if status == (
+                            "BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE"):
+                        active["status"] = "BSA459_AUTHENTIC_REVIEW_WAITING_FOR_PRIVATE_SIGNER"
+                    elif status == "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED":
+                        active["status"] = "BSA459_REVIEW_CONSUMER_READY_REVIEWER_UNPROVISIONED"
+                    elif status == "BSA459_AUTHENTIC_REVIEWER_EVIDENCE_NOT_RECEIVED":
+                        active["status"] = "BSA459_REVIEW_CONSUMER_AWAITING_EXTERNAL_RECEIPT"
+                    else:
+                        active["status"] = "BSA459_REVIEW_CONSUMER_SOURCE_OR_TRUST_HELD"
+                    active["nextTask"] = consumed.get(
+                        "nextAction",
+                        "REPAIR_OR_PROVISION_TRUSTED_INDEPENDENT_SOURCE_REVIEW")
                 else:
                     active["status"] = (
                         "BSA447_SOURCE_PROOF_OR_REVIEW_CAPABILITY_MISSING")
