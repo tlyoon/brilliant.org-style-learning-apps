@@ -126,5 +126,87 @@ class BSA463Tests(unittest.TestCase):
         self.assertNotIn("owner_sign_once(", bridge)
 
 
+    def signer(self, **overrides):
+        args = dict(state_dir=self.state, source_sha=self.subject["sourceSha256"],
+            candidate_sha=self.subject["candidateSha256"],
+            task_id=self.subject["canonicalTaskId"],
+            proof_sha=self.subject["sourceProofEvidenceSha256"],
+            current_main_sha=self.subject["reviewedCodeHead"],
+            producer_id="bsa415-noncodex-browser",
+            consumer_result=dict(
+                status="BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE",
+                externalScienceReviewAuthenticated=True,
+                verifiedScientificAcceptedBefore=106,
+                canonicalTaskId=self.subject["canonicalTaskId"],
+                verifiedExternalActorId="independent-actor",
+                authenticatedReviewEvidenceSha256="8"*64,
+                newAcademicAdmissions=0, studentPublicationAuthorized=False),
+            trust_roster=dict(ownerProvisioned=True,
+                separatePrivateSignerRequired=True,
+                sourceProducerId="bsa415-noncodex-browser",
+                sourceSha256=self.subject["sourceSha256"],
+                candidateSha256=self.subject["candidateSha256"],
+                reviewedCodeHead=self.subject["reviewedCodeHead"],
+                scienceReviewerPublicKeys={"independent-actor": "9"*64}))
+        args.update(overrides)
+        return stage.prepare_signer(**args)
+
+    def test_authenticated_review_signer_handoff_exact_once(self):
+        first = self.signer()
+        path = Path(first["signerHandoffPath"])
+        original_time = path.stat().st_mtime_ns
+        second = self.signer()
+        self.assertTrue(first["newSignerHandoffCreated"])
+        self.assertFalse(second["newSignerHandoffCreated"])
+        self.assertTrue(second["sameSignerDependencyNotReplayed"])
+        self.assertEqual(path.stat().st_mtime_ns, original_time)
+        obj = json.loads(path.read_text())
+        self.assertEqual(obj["signedBefore"], 106)
+        self.assertFalse(obj["ownerSignatureCreated"])
+        self.assertFalse(obj["privateKeyIncluded"])
+        self.assertFalse(obj["studentPublicationAuthorized"])
+
+    def test_forged_authenticated_review_flag_does_not_route_signer(self):
+        base = dict(status="BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE",
+            externalScienceReviewAuthenticated=False,
+            verifiedScientificAcceptedBefore=106,
+            canonicalTaskId=self.subject["canonicalTaskId"],
+            verifiedExternalActorId="independent-actor",
+            authenticatedReviewEvidenceSha256="8"*64,
+            newAcademicAdmissions=0, studentPublicationAuthorized=False)
+        with self.assertRaisesRegex(stage.AuthorityHandoffHold, "NOT_AUTHENTICATED"):
+            self.signer(consumer_result=base)
+        self.assertFalse(self.state.exists())
+
+    def test_signer_authority_cannot_come_from_source_producer(self):
+        with self.assertRaisesRegex(stage.AuthorityHandoffHold, "UNTRUSTED"):
+            self.signer(trust_roster=dict(ownerProvisioned=True,
+                separatePrivateSignerRequired=True,
+                sourceProducerId="bsa415-noncodex-browser",
+                sourceSha256=self.subject["sourceSha256"],
+                candidateSha256=self.subject["candidateSha256"],
+                reviewedCodeHead=self.subject["reviewedCodeHead"],
+                scienceReviewerPublicKeys={"bsa415-noncodex-browser": "9"*64}))
+        self.assertFalse(self.state.exists())
+
+    def test_signer_handoff_tamper_is_a_hold(self):
+        p = Path(self.signer()["signerHandoffPath"])
+        p.write_text('{"privateKeyIncluded":true}')
+        with self.assertRaisesRegex(stage.AuthorityHandoffHold, "TAMPERED_SIGNER"):
+            self.signer()
+
+    def test_signer_review_evidence_change_produces_distinct_request(self):
+        earlier = self.signer()
+        base = dict(status="BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE",
+            externalScienceReviewAuthenticated=True, verifiedScientificAcceptedBefore=106,
+            canonicalTaskId=self.subject["canonicalTaskId"],
+            verifiedExternalActorId="independent-actor",
+            authenticatedReviewEvidenceSha256="a"*64,
+            newAcademicAdmissions=0, studentPublicationAuthorized=False)
+        later = self.signer(consumer_result=base)
+        self.assertNotEqual(earlier["signerHandoffSha256"], later["signerHandoffSha256"])
+        self.assertTrue(later["newSignerHandoffCreated"])
+
+
 if __name__ == "__main__":
     unittest.main()
