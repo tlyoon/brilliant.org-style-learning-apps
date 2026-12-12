@@ -21910,6 +21910,95 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Exact-head independent Windows and hosted push/pull_request full CI then guarded owner-exact protected main integration, Dell clean-head refresh and actual two-cycle readback proving BSA460 case created once, repeated no-gain creates no new case, earlier BSA459 consumer still operates. Independently authenticated external science review and distinct owner-private sign-once still required for A107; do not claim 107 or future automatic scientific signature without authentic actor."
+    },
+    {
+      "id": "BSA-20261212-461",
+      "class": "bsa459-bsa460-authenticated-reviewer-absent-and-bsa413-creative-code-author-not-active-due-to-missing-review-preparation-and-worker-capability-routing",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261212-459",
+        "BSA-20261211-446",
+        "BSA-20261211-447",
+        "BSA-20261206-413",
+        "BSA-20261212-460"
+      ],
+      "differenceFromLinkedIncident": "BSA459 merged a real detached science-review CONSUMER and BSA460 creates exactly-once external blocker cases, but neither prepared the independently original-PDF and signed A106-bound task-specific science reviewer request, nor surfaced why the existing BSA431/BSA415 live model code author cannot safely start on an occupied PC. BSA461 registers a concrete source-reopened private exact-A107 owner reviewer work packet, unique cryptographic no-duplicate identity, immutable original-source/hash/current-main/role/signer separation, no source-passage upload, guard against stale/unauthenticated BSA431 sessions; BSA400 normal lane prepares it on first eligible scheduled run, reuses it later, and automatically advances to signed-review waiting or distinct private signer when real evidence arrives. This does NOT create an external identity, forge an academic endorsement, launch a visible Chrome UI, assert creative progress or increment 106/429; these are explicit genuine external trust/capability boundaries not code faults. This goes beyond BSA459's missing code-consumer and BSA460's diagnostic-only hold by doing safe preparatory work.",
+      "handler": "scripts/bosla_bsa461_independent_review_and_author_bridge.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa461_independent_review_and_author_bridge.py",
+        "triggerMarker": "BSA461_SOURCE_BOUND_REVIEW_PROVISIONING_HELD",
+        "remedyMarker": "BSA461_EXACT_SOURCE_EXTERNAL_REVIEW_REQUEST_READY",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "provision.reconcile("
+          },
+          {
+            "path": "scripts/bosla_bsa461_independent_review_and_author_bridge.py",
+            "marker": "def reconcile("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_source_bound_review_request_created_once_then_reused"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_private_packet_does_not_claim_reviewer_or_contain_source_text"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_tampered_stored_review_request_fails_closed"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_original_source_or_candidate_hash_changed_is_held"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_falsified_107_or_counter_is_not_bootstrapped"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_model_self_review_flag_does_not_substitute_for_bsa459"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_reviewer_roster_and_consumer_status_must_agree"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_code_worker_old_pid_and_expired_main_do_not_count"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_matching_worker_process_is_still_not_proof_of_safe_browser"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_registered_repair_460_and_reviewer_459_remain_normal_path"
+        },
+        {
+          "path": "tests/test_bsa461_independent_review_and_author_bridge.py",
+          "kind": "python",
+          "marker": "test_production_has_no_fake_subject_provider_override"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Run full historical Windows tests and exact push/pull-request CI, protected owner-scoped integration, live normal BSA400 first and repeated packet creation verification. Authenticate and independently provision REAL non-author reviewer public key with protected owner exact-head trust roster; user-occupied Chrome remains no-focus/no-autolaunch. Actual independent review and separate owner-private sign-once are mandatory before accepting 107."
     }
   ]
 }
