@@ -300,6 +300,50 @@ class NativeHandoffWriterTests(unittest.TestCase):
                                     handoff_dir=Path(tmp), report=forged,
                                     event="CYCLE_COMPLETED")
 
+    def test_live_handoff_never_uses_unbound_fixture_report(self):
+        from scripts.bosla_bsa468_handoff_writer import record_native_event, DEFAULT_HANDOFFS
+        report = {"currentMainSha": MAIN_SHA, "scientificAccepted": 106,
+                  "newAcademicAdmissions": 0, "publicationAuthorized": False,
+                  "status": "BSA459_TEST", "completedUtc": "2026-12-12T12:00:00+00:00"}
+        # Must be rejected before creating/modifying any owner handoff file.
+        with self.assertRaisesRegex(HandoffHold, "PRODUCTION_REQUIRES_ORIGINAL"):
+            record_native_event(root=Path(__file__).resolve().parents[1],
+                                handoff_dir=DEFAULT_HANDOFFS, report=report,
+                                event="CYCLE_COMPLETED")
+
+    def test_original_receipt_must_match_report_before_writing_handoff(self):
+        from scripts.bosla_bsa468_handoff_writer import record_native_event
+        report = {"currentMainSha": MAIN_SHA, "scientificAccepted": 106,
+                  "newAcademicAdmissions": 0, "publicationAuthorized": False,
+                  "status": "BSA459_TEST", "completedUtc": "2026-12-12T12:00:00+00:00"}
+        with TemporaryDirectory() as temp:
+            base = Path(temp)
+            original = base / "last-completed.json"
+            original.write_text(json.dumps(report), encoding="utf8")
+            forged = {**report, "currentMainSha": "b" * 40}
+            handoff_dir = base / "handoffs"
+            with self.assertRaisesRegex(HandoffHold, "ORIGINAL_NATIVE_REPORT_MISMATCH"):
+                record_native_event(root=Path(__file__).resolve().parents[1],
+                                    handoff_dir=handoff_dir, report=forged,
+                                    original_receipt=original, event="CYCLE_COMPLETED")
+            self.assertFalse(handoff_dir.exists())
+            good = record_native_event(root=Path(__file__).resolve().parents[1],
+                                       handoff_dir=handoff_dir, report=report,
+                                       original_receipt=original, event="CYCLE_COMPLETED")
+            self.assertEqual(good["status"], "BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY")
+
+    def test_missing_cycle_timestamp_never_writes_even_to_test_handoff(self):
+        from scripts.bosla_bsa468_handoff_writer import record_native_event
+        with TemporaryDirectory() as temp:
+            folder = Path(temp) / "handoffs"
+            bad = {"currentMainSha": MAIN_SHA, "scientificAccepted": 106,
+                   "newAcademicAdmissions": 0, "publicationAuthorized": False,
+                   "status": "UNKNOWN"}
+            with self.assertRaisesRegex(HandoffHold, "TIMESTAMP_UNVERIFIED"):
+                record_native_event(root=Path(__file__).resolve().parents[1],
+                                    handoff_dir=folder, report=bad, event="CYCLE_COMPLETED")
+            self.assertFalse(list(folder.glob("*.handoff.json")))
+
     def test_normal_code_entrypoints_are_wired_to_policy_and_handoff(self):
         root=Path(__file__).resolve().parents[1]
         source=(root/"scripts/bosla_bsa400_continuation_supervisor.py").read_text(encoding="utf8")
