@@ -213,8 +213,20 @@ def reconcile(*, root: Path, state_dir: Path, owner_state: Path,
         "ownerSignerAutoCreated": False,
     }
     if status == _SIGNER:
+        # BSA463: only the BSA459-authenticated external signed review is
+        # eligible for a signer handoff. This produces NO private signature.
+        signer_action = authority.prepare_signer(
+            state_dir=owner_state / "BoslaBSA463", consumer_result=live,
+            trust_roster=roster,
+            source_sha=original.SOURCE_SHA,
+            candidate_sha=original.CANDIDATE_SHA,
+            task_id=original.TASK_ID,
+            proof_sha=original.EXPECTED_SOURCE_PROOF,
+            current_main_sha=current_main_sha,
+            producer_id=consumer.PRODUCER)
         return {**result,
                 "status": "BSA461_AUTHENTIC_REVIEW_READY_FOR_DISTINCT_PRIVATE_SIGNER",
+                "automaticAuthorityRecovery": signer_action,
                 "nextAction": "SEPARATE_OWNER_PRIVATE_SIGN_ONCE_AND_INDEPENDENT_READBACK"}
     # An external reviewer already exists: BSA459 is the authentic signed
     # receipt consumer. Do not regenerate packet or bypass missing evidence.
