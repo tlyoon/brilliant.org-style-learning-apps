@@ -571,6 +571,16 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                     owner_state=state_dir.parent,
                     controller=active, source_pdf=SOURCE, candidate=CANDIDATE,
                     private=private, current_main_sha=git["localSha"])
+                # BSA464: history accepted autonomous two-Gemini academic
+                # review. An empty external Ed25519 roster is not a demand
+                # for HUMAN reviewer enrollment. The read-only selector
+                # still blocks model Sends, fake AI PASS and private signing.
+                automatic = active["independentReviewerProvisioning"].get(
+                    "automaticScienceReview", {})
+                if (automatic.get("status") ==
+                        "BSA464_AUTOMATED_GEMINI_SOURCE_REVIEW_TRANSPORT_NOT_PROVEN"):
+                    active["status"] = "BSA464_AUTOMATED_SCIENCE_REVIEW_TRANSPORT_HELD"
+                    active["nextTask"] = automatic["nextAuthorizedAction"]
             except (OSError, ValueError, TypeError, KeyError) as provision_exc:
                 active["independentReviewerProvisioning"] = {
                     "status": "BSA461_SOURCE_BOUND_REVIEW_PROVISIONING_HELD",

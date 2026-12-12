@@ -23,6 +23,7 @@ import tempfile
 from app_generator.validation import bsa451_live_original_source_review_bridge as original
 from app_generator.validation import bsa459_external_science_review_consumer as consumer
 from scripts import bosla_bsa463_external_authority_handoff as authority
+from app_generator.validation import bsa464_autonomous_science_review_route as auto_review
 
 SHA40 = re.compile(r"[0-9a-f]{40}\Z")
 SHA64 = re.compile(r"[0-9a-f]{64}\Z")
@@ -286,12 +287,25 @@ def reconcile(*, root: Path, state_dir: Path, owner_state: Path,
         request_path=target, request_sha256=digest,
         subject=subject, source_producer_id=consumer.PRODUCER,
         reviewer_provisioned=roster["ownerProvisioned"])
+    # BSA464: Decisions 0024/0038/0039 explicitly prohibit treating a
+    # mandatory HUMAN science reviewer as the sole continuation path.
+    # This selector checks the original signed A107 and old paid-call scope
+    # without launching any browser, reviewer, signer or new model Send.
+    # BSA463 is preserved as an OPTIONAL external Ed25519 handoff, not the
+    # automatically chosen next scientific task for an unprovisioned roster.
+    automated = auto_review.select(
+        root=root, subject=subject, reviewer_roster=roster,
+        protected_main=current_main_sha)
     return {**result,
             "status": "BSA461_EXACT_SOURCE_EXTERNAL_REVIEW_REQUEST_READY",
             "privateRequestPath": str(target),
             "privateRequestSha256": digest,
             "automaticAuthorityRecovery": handoff,
+            "automaticScienceReview": automated,
+            "manualAcademicReviewerRequired": False,
+            "externalKeyRouteOptional": True,
             "newRequestCreated": created,
             "sameRequestNotReplayed": not created,
-            "nextAction": "PROVISION_SEPARATE_REAL_REVIEWER_WITH_OWNER_TRUST_PIN",
-            "externalReviewerStillRequired": True}
+            "nextAction": automated["nextAuthorizedAction"],
+            "externalReviewerStillRequired": True,
+            "externalIndependentReviewEvidenceStillRequired": True}
