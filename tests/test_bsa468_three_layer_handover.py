@@ -267,13 +267,53 @@ class NativeHandoffWriterTests(unittest.TestCase):
             r = record_native_event(root=Path(__file__).resolve().parents[1],
                                     handoff_dir=Path(tmp), report=report,
                                     event="CYCLE_COMPLETED")
-            self.assertEqual(r["status"], "BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY")
+            self.assertEqual(r["status"], "BSA468_FIXTURE_HANDOFF_NO_AUTHORITY")
             from scripts.bosla_bsa468_policy_admission import verify_source_policy
-            v = verify_chain(Path(tmp) / ("policy-" + verify_source_policy(Path(__file__).resolve().parents[1])["policySha256"][:16]))
+            v = verify_chain(Path(tmp) / ("fixture-policy-" + verify_source_policy(Path(__file__).resolve().parents[1])["policySha256"][:16]))
             self.assertEqual(v["tip"]["evidence"]["academicCountReported"], 106)
             self.assertFalse(v["tip"]["evidence"]["protectedCodeReleaseAuthorizedByHandoff"])
             self.assertFalse(v["tip"]["grantsOwnerAuthority"])
 
+    def test_fixture_never_becomes_parent_of_native_execution(self):
+        from scripts.bosla_bsa468_handoff_writer import record_native_event
+        root = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as tmp:
+            where = Path(tmp)
+            report = {"currentMainSha": MAIN_SHA, "status": "OBSERVED",
+                      "scientificAccepted": 106, "newAcademicAdmissions": 0,
+                      "publicationAuthorized": False,
+                      "completedUtc": "2026-12-12T12:00:00+00:00"}
+            fake = record_native_event(root=root, handoff_dir=where,
+                                       report=report, event="CYCLE_COMPLETED")
+            original = where / "last-completed.json"
+            original.write_text(json.dumps(report), encoding="utf8")
+            real = record_native_event(root=root, handoff_dir=where,
+                                       report=report, event="CYCLE_COMPLETED",
+                                       original_receipt=original)
+            sha = verify_source_policy(root)["policySha256"][:16]
+            fixture = verify_chain(where / ("fixture-policy-" + sha))
+            native = verify_chain(where / ("native-policy-" + sha))
+            self.assertEqual(fake["sequence"], 0)
+            self.assertEqual(real["sequence"], 0)
+            self.assertNotEqual(fixture["headSha256"], native["headSha256"])
+            self.assertIsNone(native["tip"]["parentSha256"])
+            self.assertFalse(native["tip"]["grantsOwnerAuthority"])
+
+    def test_forged_native_report_does_not_match_original_receipt(self):
+        from scripts.bosla_bsa468_handoff_writer import record_native_event
+        with TemporaryDirectory() as tmp:
+            root = Path(__file__).resolve().parents[1]
+            genuine = {"currentMainSha": MAIN_SHA, "status": "OBSERVED",
+                       "scientificAccepted": 106, "newAcademicAdmissions": 0,
+                       "publicationAuthorized": False,
+                       "completedUtc": "2026-12-12T12:00:00+00:00"}
+            original = Path(tmp) / "last-completed.json"
+            original.write_text(json.dumps(genuine), encoding="utf8")
+            forged = dict(genuine, currentMainSha="f" * 40)
+            with self.assertRaisesRegex(HandoffHold, "REPORTED_CYCLE_NOT_ORIGINAL_RECEIPT"):
+                record_native_event(root=root, handoff_dir=Path(tmp),
+                                    report=forged, event="CYCLE_COMPLETED",
+                                    original_receipt=original)
     def test_native_writer_rejects_fake_science_admission(self):
         from scripts.bosla_bsa468_handoff_writer import record_native_event
         with TemporaryDirectory() as tmp:
