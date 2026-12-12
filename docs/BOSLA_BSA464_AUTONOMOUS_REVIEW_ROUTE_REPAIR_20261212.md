@@ -22,3 +22,5 @@ Tests falsify wrong task, source PDF SHA, candidate SHA, source proof, original 
 2. Explicit owner exact-PR/head security-boundary technical approval, independent protected merge, Dell-115 guarded clean-main refresh and actual windowless BSA400 second-cycle replay.
 3. Implement/validate genuinely isolated original-PDF Gemini two-context AI review worker on a permitted host with no desktop focus or unauthorized paid API. Model outputs remain attributed AI opinions; independent calculations, source-page and translation tests required.
 4. Only after authentically verified scientific evidence can a separately reviewed secure non-human signer automate an actual signed academic admission with independent 429-task roster readback. No human routine academic reviewer is a requirement; authentication and secure signing remain requirements. Until then 106/429.
+
+The reviewed code must pass both workflow event families: `push` on the `fix/**` branch and `pull_request` on the exact same head commit. A green pull-request-only run is insufficient for the BOSLA universal integration contract.
