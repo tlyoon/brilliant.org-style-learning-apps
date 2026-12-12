@@ -35,6 +35,7 @@ class ConditionalCodexTests(TestCase):
             "currentMainSha": HEAD,
             "scientificAccepted": 106, "newAcademicAdmissions": 0,
             "publicationAuthorized": False,
+            "independentCodeWorkerIdleConfirmed": True,
             "automaticStructuralRepair": {
                 "engineeringTaskPrepared": False,
             },
@@ -45,12 +46,13 @@ class ConditionalCodexTests(TestCase):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(original.read_bytes())
 
-    def run_decision(self, now=NOW, worker=None):
+    def run_decision(self, now=NOW, worker=None, open_prs=None):
         return m.inspect(
             root=self.root, owner_state=self.owner, state_dir=self.state,
             report=self.report, previous=self.previous,
             project_policy=self.project, owner_authorization=self.owner_scope,
-            master_attestation=self.master, now=now, actual_worker=worker)
+            master_attestation=self.master, now=now, actual_worker=worker,
+            open_prs=[] if open_prs is None else open_prs)
 
     def set_case(self, *, known=False, issue="NEW_ENGINEERING_DEFECT"):
         self.state.mkdir(exist_ok=True)
@@ -117,6 +119,19 @@ class ConditionalCodexTests(TestCase):
             "taskBoundPendingIntegration": True}
         self.enable_synthetic_policy()
         self.assertEqual(self.run_decision()["status"], m.STATUS_INTEGRATION)
+
+    def test_actual_pr_inventory_matching_case_preempts_codex(self):
+        self.set_case()
+        self.enable_synthetic_policy()
+        pending = [{
+            "number": 2002,
+            "title": "Fix " + self.report["automaticStructuralRepair"]["caseSha256"],
+        }]
+        d = self.run_decision(open_prs=pending)
+        self.assertEqual(d["status"], m.STATUS_INTEGRATION)
+        self.assertEqual(d["pendingPR"], 2002)
+        self.report["independentCodeWorkerIdleConfirmed"] = False
+        self.assertEqual(self.run_decision()["status"], m.STATUS_UNCERTAIN)
 
     def test_verified_active_worker_is_not_launched_twice(self):
         self.set_case()
