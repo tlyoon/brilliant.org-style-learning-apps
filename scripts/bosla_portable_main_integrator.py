@@ -143,12 +143,15 @@ def premerge_review(root: Path, number: int, expected_sha: str, *,
     if pr.get("reviewDecision") == "CHANGES_REQUESTED":
         raise g.GateStop("BSA396_REQUIRED_PR_APPROVAL_MISSING")
     owner_exact = None
-    if pr.get("reviewDecision") == "REVIEW_REQUIRED":
-        if owner_exact_state is None:
-            raise g.GateStop("BSA396_REQUIRED_PR_APPROVAL_MISSING")
+    # A BSA456 owner route MUST be verified at BOTH boundaries even when
+    # GitHub's reviewDecision is blank. A past owner check cannot silently
+    # become stale between the first premerge and the actual merge Send.
+    if owner_exact_state is not None:
         owner_exact = _reverify_genuine_owner_exact(
             root, number, expected_sha, git["mainSha"], pr,
             owner_exact_state)
+    elif pr.get("reviewDecision") == "REVIEW_REQUIRED":
+        raise g.GateStop("BSA396_REQUIRED_PR_APPROVAL_MISSING")
     ci = exact_hosted_ci(root, pr["headRefName"], expected_sha)
     return {"status": "BSA396_GUARDED_MAIN_MERGE_ELIGIBLE", "pr": number,
             "headSha": expected_sha, "mainBefore": git["mainSha"], "ci": ci,
