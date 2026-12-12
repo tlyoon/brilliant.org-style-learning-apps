@@ -22088,7 +22088,7 @@
         "BSA-20261212-460",
         "BSA-20261212-463"
       ],
-      "differenceFromLinkedIncident": "Earlier runtime recovery routers depend on BSA400 already deployed. MAW's independent finite bootstrap allows source QA and protected release preflight without requiring that future supervisor to be working; repeated unchanged holds trigger redesign, not repeated Codex calls. In the BSA469 integration, standalone L1 admission initially failed from a non-repository working directory because scripts/ alone was on the Python module path, and hosted CI lint rejected intentional two-space Markdown line breaks in the SHA-pinned contract. The reviewed repair uses a direct-script source import, a hostile no-PYTHONPATH test, and a narrowly limited Markdown-only hard-break lint rule preserving the existing policy hash and immutable handoff ancestry.",
+      "differenceFromLinkedIncident": "Earlier runtime recovery routers depend on BSA400 already deployed. MAW's independent finite bootstrap allows source QA and protected release preflight without requiring that future supervisor to be working; repeated unchanged holds trigger redesign, not repeated Codex calls. In the BSA469 integration, standalone L1 admission initially failed from a non-repository working directory because scripts/ alone was on the Python module path, and hosted CI lint rejected intentional two-space Markdown line breaks in the SHA-pinned contract. The reviewed repair uses a direct-script source import, a hostile no-PYTHONPATH test, and a narrowly limited Markdown-only hard-break lint rule preserving the existing policy hash and immutable handoff ancestry. An expanded Windows authorization suite reproduced a BSA443 owner-policy SHA mismatch caused solely by Git CRLF checkout (tracked LF was already correct); BSA469 enforces LF for the existing pinned owner policy and pin without altering their Git blobs. Hosted source regression also exposed earlier BSA448 cross-PC headless wording tests requiring the BSA448 rule on AGENTS.md line 1, so the existing rule is restored first, the new BSA468 instructions remain next, and both priorities are actively regression-tested.",
       "handler": "scripts/bosla_bsa468_recovery_probe.py",
       "automaticRemedy": {
         "runtimePath": "scripts/bosla_bsa468_recovery_probe.py",
@@ -22135,7 +22135,9 @@
         { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_valid_markdown_two_space_hard_break_does_not_weaken_other_lint" },
         { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_controller_reads_universal_contract_every_cycle" },
         { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_normal_code_entrypoints_are_wired_to_policy_and_handoff" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_immutable_append_and_reopen_after_ui_loss" }
+        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_immutable_append_and_reopen_after_ui_loss" },
+        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_bsa448_legacy_headless_header_stays_first" },
+        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_bsa443_policy_digest_matches_git_blob_on_windows" }
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-head Windows offline QA and dual GitHub CI, integrate only under genuine protected technical code authorization, then prove finite bootstrap succeeds independently of BSA400 and that the existing 15-minute scheduled controller consumes a verified integration. No self-created owner release, new scheduler, paid provider, academic signature or student publication."

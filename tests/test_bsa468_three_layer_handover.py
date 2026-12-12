@@ -1,5 +1,6 @@
 """BSA468 adversarial MAW-to-BOSLA transfer tests; offline and provider-free."""
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -312,7 +313,9 @@ class CanonicalWindowsPolicyTests(unittest.TestCase):
     def test_sha_pinned_governance_json_keeps_lf_on_windows(self):
         root = Path(__file__).resolve().parents[1]
         attributes = (root/".gitattributes").read_text(encoding="utf8")
-        for path in ("docs/bosla_bsa444_reviewed_integration_authorization.json",
+        for path in ("docs/bosla_bsa443_reviewed_integration_authorization.json",
+                     "docs/bosla_bsa443_reviewed_integration_pin.json",
+                     "docs/bosla_bsa444_reviewed_integration_authorization.json",
                      "docs/bosla_bsa444_reviewed_integration_pin.json",
                      "docs/bosla_bsa456_owner_review_quorum_policy.json",
                      "docs/bosla_bsa456_owner_review_quorum_pin.json"):
@@ -320,6 +323,15 @@ class CanonicalWindowsPolicyTests(unittest.TestCase):
                 self.assertIn(path + " text eol=lf", attributes)
                 self.assertNotIn(b"\r\n", (root/path).read_bytes())
 
+
+class AgentHeaderBackwardCompatibilityTests(unittest.TestCase):
+    def test_bsa448_legacy_headless_header_stays_first(self):
+        lines = (Path(__file__).resolve().parents[1] / "AGENTS.md").read_text(encoding="utf8").splitlines()
+        self.assertIn("BSA448", lines[0])
+        self.assertIn("EVERY authorized BOSLA development PC", lines[0])
+        self.assertIn("zero popups/focus changes", lines[0])
+        self.assertIn("no visible console", lines[0])
+        self.assertTrue(any("BSA468" in line and "START_HERE_BOSLA.md" in line for line in lines[:3]))
 
 class MarkdownHardBreakLintTests(unittest.TestCase):
     def test_valid_markdown_two_space_hard_break_does_not_weaken_other_lint(self):
@@ -329,6 +341,15 @@ class MarkdownHardBreakLintTests(unittest.TestCase):
         self.assertFalse(intentional_markdown_hard_break(Path("module.py"), "Line  "))
         self.assertFalse(intentional_markdown_hard_break(Path("contract.md"), "Line \t "))
         self.assertFalse(intentional_markdown_hard_break(Path("contract.md"), "Line\t"))
+
+    def test_bsa443_policy_digest_matches_git_blob_on_windows(self):
+        root = Path(__file__).resolve().parents[1]
+        policy = (root / "docs/bosla_bsa443_reviewed_integration_authorization.json").read_bytes()
+        pin = json.loads((root / "docs/bosla_bsa443_reviewed_integration_pin.json").read_bytes())
+        self.assertEqual(sha256(policy).hexdigest(), pin["sha256"])
+        self.assertNotIn(b"\r\n", policy)
+        # Fault injection: a Windows CRLF rewrite invalidates the real pin.
+        self.assertNotEqual(sha256(policy.replace(b"\n", b"\r\n")).hexdigest(), pin["sha256"])
 
 if __name__ == "__main__":
     unittest.main()
