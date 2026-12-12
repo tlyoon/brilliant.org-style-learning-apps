@@ -22012,7 +22012,7 @@
         "BSA-20261211-446",
         "BSA-20261211-453"
       ],
-      "differenceFromLinkedIncident": "BSA459 verified external Ed25519 science review; BSA460 deduplicated structural recovery cases; BSA461 created the source-bound private A107 review request. On future sessions the real independent reviewer was still absent, but no immutable separate actionable owner enrollment request specified the protected trust roster/pin, exact task/head/public-key pathway and later distinct sign-once. BSA463 adds an exact-source-and-request-verified owner-private SHA-addressed authority handoff to the already-registered normal BSA461 handler. Identical 15-minute runs reuse it, tampering and fake science/review are rejected. Genuine external non-author reviewer, protected owner-approved public key and separate owner-private signer remain external trust prerequisites; this code does not fabricate or deliver them, and does not admit 107.",
+      "differenceFromLinkedIncident": "BSA459 verified external Ed25519 science review; BSA460 deduplicated structural recovery cases; BSA461 created the source-bound private A107 review request. On future sessions the real independent reviewer was still absent, but no immutable separate actionable owner enrollment request specified the protected trust roster/pin, exact task/head/public-key pathway and later distinct sign-once. BSA463 adds an exact-source-and-request-verified owner-private SHA-addressed authority handoff to the already-registered normal BSA461 handler. Identical 15-minute runs reuse it, tampering and fake science/review are rejected. Genuine external non-author reviewer, protected owner-approved public key and separate owner-private signer remain external trust prerequisites; this code does not fabricate or deliver them, and does not admit 107. After an authentically signed external review, a second source/task/head/actor/review-SHA-bound immutable signer handoff is created once in ordinary BSA461; this is NOT a private signature or academic HMAC.",
       "handler": "scripts/bosla_bsa463_external_authority_handoff.py",
       "automaticRemedy": {
         "runtimePath": "scripts/bosla_bsa463_external_authority_handoff.py",
@@ -22059,10 +22059,25 @@
           "path": "tests/test_bsa463_external_authority_handoff.py",
           "kind": "python",
           "marker": "test_registered_normal_path_wiring"
+        },
+        {
+          "path": "tests/test_bsa463_external_authority_handoff.py",
+          "kind": "python",
+          "marker": "test_authenticated_review_signer_handoff_exact_once"
+        },
+        {
+          "path": "tests/test_bsa463_external_authority_handoff.py",
+          "kind": "python",
+          "marker": "test_forged_authenticated_review_flag_does_not_route_signer"
+        },
+        {
+          "path": "tests/test_bsa463_external_authority_handoff.py",
+          "kind": "python",
+          "marker": "test_signer_handoff_tamper_is_a_hold"
         }
       ],
       "lastValidatedDate": "2026-12-12",
-      "nextAction": "Run exact-hosted push and PR CI plus historical Windows adversarial regressions; protected reviewed integration; clean Dell main and live first/second normal BSA400 BSA463 receipt. A real non-author independent academic reviewer must be owner-trust-provisioned, must submit authentic source-bound detached review, and a separate owner-private signer must act before A107."
+      "nextAction": "Run exact-hosted push and PR CI plus historical Windows adversarial regressions; protected reviewed integration; clean Dell main and live first/second normal BSA400 BSA463 receipt. A real non-author independent academic reviewer must be owner-trust-provisioned, must submit authentic source-bound detached review, and a separate owner-private signer must act before A107. Distinct signer action is prepared ONLY after BSA459 authenticated external review; never substitute source-producer, reviewer or model for owner-private signer."
     }
   ]
 }
