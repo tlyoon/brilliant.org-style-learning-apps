@@ -1,0 +1,194 @@
+"""BSA465: bounded windowless Codex CLI executor, NOT an authorization grant.
+
+The old BSA400 task and BOSLA portable policy still explicitly deny Codex.
+An eligible selector result must first survive a *new* protected owner/master
+authorization and real host/windowless/GitHub-global-claim checks. No local
+implementation can silently convert the old no-Codex lease into permission.
+
+This runner is never imported as a shortcut around the existing Windows
+task's guarded role. Invocation is explicit and single-use; source, PR,
+scientific review, HMAC signing and publication remain separately gated.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+from typing import Callable, Any
+
+from app_generator.runtime import bsa465_conditional_codex_invocation as decision
+
+_ALLOWED_BINARY_NAMES = {"node.exe", "node"}
+_MAX_SECONDS = 1200
+_FORBIDDEN_ENV = (
+    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY",
+    "GOOGLE_API_KEY", "AZURE_OPENAI_API_KEY", "GH_TOKEN", "GITHUB_TOKEN",
+)
+
+
+class CodexLaunchHold(ValueError):
+    """The exact bounded silent worker cannot be authenticated."""
+
+
+def _sha_file(file: Path) -> str:
+    if file.is_symlink() or not file.is_file():
+        raise CodexLaunchHold("BSA465_UNSAFE_NODE_OR_CODEX_EXECUTABLE")
+    return sha256(file.read_bytes()).hexdigest()
+
+
+def _worktree_ok(worktree: Path, owner_state: Path, head: str) -> bool:
+    root = owner_state / "BoslaBSA465" / "worktrees"
+    if (root.is_symlink() or worktree.is_symlink() or not worktree.is_dir()
+            or not worktree.resolve().is_relative_to(root.resolve())
+            or worktree.resolve() == root.resolve()
+            or not (worktree / ".git").exists()):
+        return False
+    # Require external, independent exact-head/clean-worktree verification.
+    # The subprocess below must NEVER execute in the production main checkout.
+    return bool(head and decision.MAIN40.fullmatch(head))
+
+
+def _safe_prompt(status: dict) -> str:
+    case = status["caseSha256"]
+    issue = status["issue"]
+    if (not decision.SHA64.fullmatch(str(case))
+            or not isinstance(issue, str)
+            or not 1 <= len(issue) <= 128
+            or any(ch in issue for ch in "\r\n\t{}<>\"'\\")
+            or any(ord(ch) < 32 or ord(ch) > 126 for ch in issue)):
+        raise CodexLaunchHold("BSA465_UNTRUSTED_CODEX_TASK_PROMPT_ID")
+    return (
+        "BOSLA bounded source-code repair; no user interface and no paid API fallback.\n"
+        "Investigate exact private sanitized failure receipt only inside your "
+        "isolated clean worktree. No original textbook PDFs, personal credentials, "
+        "scientific PASS or private signer bytes are supplied or permitted.\n"
+        f"Current original protected-main base: {status['sourceMainSha']}\n"
+        f"Prevalidated engineering-case SHA256: {case}\n"
+        f"Code failure family: {issue}\n"
+        "Use registered historical repair before any new code; if still genuinely "
+        "new, change only independently reviewed allowed Python validation/test "
+        "files; write adversarial regressions, preserve recovery registry and "
+        "document proposed integration. Do NOT merge, publish, sign academic "
+        "evidence, alter protected permissions or start a new scheduler.\n"
+    )
+
+
+def execute_once(*, decision_receipt: dict, owner_state: Path,
+                 worktree: Path, node: Path, codex_js: Path,
+                 expected_node_sha256: str, expected_codex_sha256: str,
+                 current_head_verified: bool, clean_isolated_worktree_verified: bool,
+                 global_claim_sha256: str, global_claim_verified: bool,
+                 quiet_host_attestation_sha256: str,
+                 quiet_host_tested_on_this_head: bool,
+                 now: datetime, timeout_seconds: int = 1000,
+                 command_runner: Callable[..., Any] | None = None) -> dict:
+    """Reserve first, make at most one windowless CLI call, save immutable result.
+
+    This requires a separately certified isolated worktree and authenticated
+    cross-PC GitHub task claim. No path in the old BSA400 actually calls this
+    function while both project/owner codexAllowed fields remain false.
+    """
+    if (os.name != "nt" and command_runner is None):
+        raise CodexLaunchHold("BSA465_WINDOWS_HEADLESS_WORKER_REQUIRED")
+    if (not isinstance(decision_receipt, dict)
+            or decision_receipt.get("status") != decision.STATUS_READY
+            or decision_receipt.get("codexAuthorizationVerified") is not True
+            or current_head_verified is not True
+            or clean_isolated_worktree_verified is not True
+            or quiet_host_tested_on_this_head is not True
+            or not decision.SHA64.fullmatch(str(quiet_host_attestation_sha256))
+            or not decision.MAIN40.fullmatch(str(
+                decision_receipt.get("sourceMainSha", "")))
+            or not _worktree_ok(worktree, owner_state,
+                                decision_receipt["sourceMainSha"])
+            or not isinstance(timeout_seconds, int)
+            or not 1 <= timeout_seconds <= _MAX_SECONDS):
+        raise CodexLaunchHold("BSA465_CODEX_WORKTREE_OR_HOST_HEADLESS_NOT_VERIFIED")
+    for file, expected in ((node, expected_node_sha256),
+                           (codex_js, expected_codex_sha256)):
+        if (not decision.SHA64.fullmatch(str(expected))
+                or _sha_file(file) != expected):
+            raise CodexLaunchHold("BSA465_CODEX_RUNTIME_BINARY_SHA_CHANGED")
+    if node.name.lower() not in _ALLOWED_BINARY_NAMES or codex_js.name != "codex.js":
+        raise CodexLaunchHold("BSA465_INVALID_CODEX_COMMAND_BINARY_NAMES")
+    prompt = _safe_prompt(decision_receipt)
+    # In actual deployment the caller RECHECKS protected main, fresh master
+    # authorization, active-worker liveness and the global GitHub claim
+    # immediately before calling here. This function is not independently
+    # entitled to attest a remote GitHub lease.
+    reserved = decision.reserve(
+        decision=decision_receipt, owner_state=owner_state,
+        global_claim_sha256=global_claim_sha256,
+        global_claim_verified=global_claim_verified,
+        isolated_worktree_verified=clean_isolated_worktree_verified,
+        quiet_launcher_verified=quiet_host_tested_on_this_head, now=now)
+    root = owner_state / "BoslaBSA465" / "runs"
+    root.mkdir(parents=True, exist_ok=True)
+    stem = reserved["claimSha256"]
+    log = root / ("codex-" + stem + ".log")
+    summary = root / ("codex-" + stem + "-summary.txt")
+    outcome = root / ("outcome-" + stem + ".json")
+    # O_EXCL result intent prevents another process interpreting an
+    # incomplete run as an unsubmitted Codex request after a crash.
+    try:
+        fd = os.open(outcome, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError as exc:
+        raise CodexLaunchHold("BSA465_CODEX_OUTCOME_ALREADY_RESERVED") from exc
+    with os.fdopen(fd, "wb") as out:
+        body = {"status": "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN",
+                "claimSha256": stem, "exitCode": None,
+                "newAcademicAdmissions": 0, "studentPublicationAuthorized": False}
+        out.write(decision.canonical(body))
+        out.flush()
+        os.fsync(out.fileno())
+    args = [str(node), str(codex_js), "exec", "-C", str(worktree),
+            "-s", "workspace-write", "--color", "never",
+            "-o", str(summary), "-"]
+    env = os.environ.copy()
+    for key in _FORBIDDEN_ENV:
+        env.pop(key, None)
+    env.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    run = command_runner or subprocess.run
+    # command_runner exists for OFFLINE tests only; on Windows, every actual
+    # command must suppress visible console and not interact with user Chrome.
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    info = None
+    if os.name == "nt":
+        info = subprocess.STARTUPINFO()
+        info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        info.wShowWindow = subprocess.SW_HIDE
+    error = None
+    with log.open("x", encoding="utf8") as writer:
+        try:
+            result = run(
+                args, cwd=str(worktree), input=prompt, stdout=writer,
+                stderr=subprocess.STDOUT, text=True, encoding="utf8",
+                errors="replace", timeout=timeout_seconds, env=env,
+                check=False, creationflags=flags, startupinfo=info)
+            exit_code = result.returncode
+        except subprocess.TimeoutExpired:
+            exit_code = 124
+            error = "TIMEOUT_UNCERTAIN"
+        except OSError:
+            exit_code = None
+            error = "STARTUP_ERROR_UNKNOWN_SEND"
+    # Write-once final evidence, do not rewrite the original MAY_BE_UNKNOWN
+    # reservation (which must survive uncertain process death).
+    finished = {
+        "status": ("BSA465_CODEX_PROCESS_COMPLETED" if exit_code == 0
+                   else "BSA465_CODEX_PROCESS_FAILED_OR_UNCERTAIN"),
+        "claimSha256": stem, "exitCode": exit_code,
+        "errorClass": error, "finishedAtUtc": datetime.now(timezone.utc).isoformat(),
+        "codeValidated": False, "codeIntegrated": False,
+        "newAcademicAdmissions": 0, "studentPublicationAuthorized": False,
+    }
+    result_path = root / ("completed-" + stem + ".json")
+    with result_path.open("x", encoding="utf8") as out:
+        json.dump(finished, out, sort_keys=True, ensure_ascii=True)
+        out.write("\n")
+        out.flush()
+        os.fsync(out.fileno())
+    return {**finished, "resultPath": str(result_path), "mayReplay": False}
