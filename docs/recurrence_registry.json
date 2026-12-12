@@ -21525,6 +21525,54 @@
       "nextAction": "Do not use legacy unkeyed integritySha256 as evidence of cryptographic HMAC authentication. Preserve historical 106 as previously accepted checksum-readback accounting with explicit provenance caveat, do NOT forge or roll it back. Implement owner-provisioned true HMAC or independently authenticated detached signing boundary with separately protected key outside Git and code-author workspace; reviewer independent from proposer and external code approval per current policy. Bind immutable source/candidate/task/prior-count/code-head and one-time intent, recheck source and independent proof before sign, then verify true signature and full 429 roster. Never claim signed 107 or permanent closure until actual trust root, authorized review, sign-once readback and normal controller integration."
     },
     {
+      "id": "BSA-20261211-454",
+      "class": "each-new-academic-task-needs-its-own-review-verifier-module-and-checksummed-legacy-science-looks-like-cryptographic-signature",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261207-421",
+        "BSA-20261211-447",
+        "BSA-20261211-453"
+      ],
+      "differenceFromLinkedIncident": "BSA421 succeeded as a task-specific source-derived checksum, not a protected HMAC. BSA425 solved a positional legacy verifier catalog loop but its stage remains per-task. BSA450 mandated three new independent Ed25519 authorities although two authentic roles suffice for scientific review and owner signing, with separately enforced code review. BSA454 builds a reusable source/task/count/CI-bound verifier of real external reviewer plus owner cryptographic signatures and a historical-106 checksum ancestry commitment, without any self-signing.",
+      "handler": "app_generator/runtime/v3_authenticated_science_chain_academic_admission.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/v3_authenticated_science_chain_academic_admission.py",
+        "triggerMarker": "BSA454_NO_EXTERNAL_SIGNATURE_HISTORICAL_106_ONLY",
+        "remedyMarker": "BSA454_CRYPTOGRAPHICALLY_AUTHENTICATED_ACADEMIC_FRONTIER",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/v3_authenticated_science_chain_academic_admission.py",
+            "marker": "def verify_science_chain("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa454_authenticated_science_chain.py",
+          "kind": "python",
+          "marker": "test_107_requires_real_owner_and_science_signatures"
+        },
+        {
+          "path": "tests/test_bsa454_authenticated_science_chain.py",
+          "kind": "python",
+          "marker": "test_108_continues_without_another_verifier_module"
+        },
+        {
+          "path": "tests/test_bsa454_authenticated_science_chain.py",
+          "kind": "python",
+          "marker": "test_review_producer_cannot_self_attest_even_with_valid_key"
+        },
+        {
+          "path": "tests/test_bsa454_authenticated_science_chain.py",
+          "kind": "python",
+          "marker": "test_historical_106_is_not_newly_authenticated_without_owner_signature"
+        }
+      ],
+      "lastValidatedDate": "2026-12-11",
+      "nextAction": "Complete exact-head protected core independent review/owner commit exception and integration. Provision two genuinely distinct independent source-reviewed and owner-academic signing identities external to source worker; bind immutable source, candidate, passage, task ID, verified 429 roster and code CI; implement separate authenticated atomic sign-once writer with crash/restart, BSA425 normal verifier catalog and BSA400 next-task dispatch; only then count source-reverified signed 107/429, 108 and 109. Remain ACTIVE until real deployment. Never claim synthetic test signatures are academic approval."
+    },
+    {
       "id": "BSA-20261211-455",
       "class": "blocked-pr-ci-cancelled-silent-skip-and-no-crash-safe-retry",
       "status": "active",

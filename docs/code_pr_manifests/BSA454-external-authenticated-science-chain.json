@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA454",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "rootCause": "Historical BSA421 checksum-only academic receipts were misdescribed as independently authenticated HMAC; no reusable authenticated future-science verifier bound original 106, external science reviewer, owner signature, source and code evidence without per-task central-verifier edits",
+  "failureMode": "New 107+ academic tasks cannot be cryptographically authenticated or reused by a running controller without manual code-and-review dependency loops",
+  "tests": [
+    "tests/test_bsa454_authenticated_science_chain.py",
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py",
+    "tests/test_bsa454_authenticated_science_signonce.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa454_authenticated_science_chain.py",
+    "tests/test_bsa453_unkeyed_receipt_authenticity_gap.py",
+    "tests/test_bsa454_authenticated_science_signonce.py"
+  ],
+  "signedScienceStill106": true,
+  "realIndependentReviewAvailable": false,
+  "ownerPrivateSignerProvisioned": false,
+  "scope": "Pure external reviewer/owner authenticated cumulative verifier plus crash-safe adopt-only receipt writer. No signing key generated or read; no active controller integration or true academic admission.",
+  "historicalPredecessor": "BSA-20261211-453",
+  "remainingBlocker": "Original source/106/429 and real external reviewer and owner signatures required; core-code protected review and normal BSA400 deployment absent. No real 107 signature."
+}
