@@ -22078,6 +22078,89 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-hosted push and PR CI plus historical Windows adversarial regressions; protected reviewed integration; clean Dell main and live first/second normal BSA400 BSA463 receipt. A real non-author independent academic reviewer must be owner-trust-provisioned, must submit authentic source-bound detached review, and a separate owner-private signer must act before A107. Distinct signer action is prepared ONLY after BSA459 authenticated external review; never substitute source-producer, reviewer or model for owner-private signer."
+    },
+    {
+      "id": "BSA-20261212-466",
+      "class": "genuine-owner-exact-code-approval-rejected-by-second-premerge-blanket-review-required-check",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261211-456",
+        "BSA-20261211-455",
+        "BSA-20261210-444",
+        "BSA-20261212-463"
+      ],
+      "differenceFromLinkedIncident": "The actual one-shot Dell-115 Codex engineering investigation of CI-green PRs #307/#308 revealed that BSA444's owner456.owner_exact source/policy/PR/head/path receipt route may validate correctly, but the downstream existing integrator.premerge_review always rejects GitHub REVIEW_REQUIRED and merge_verified_pr blindly repeats the rejection. This is a production software inconsistency in approved code integration, separate from a genuine absence of authorization on the two current sensitive PRs. BSA466 reopens the canonical private owner BSA400 release receipt with BSA456 at the premerge and actual merge boundaries ONLY after remote exact PR identity/head/base/author stayed unchanged, with unchanged GitHub branch-protection and dual CI; CHANGES_REQUESTED always denied, no arbitrary owner-state location, no fake GitHub reviews. Source implementation and tests do not authorize current PR #307 or #308 absent their genuine owner-exact records, and do not publish/sign scientific evidence.",
+      "handler": "scripts/bosla_portable_main_integrator.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_portable_main_integrator.py",
+        "triggerMarker": "BSA396_REQUIRED_PR_APPROVAL_MISSING",
+        "remedyMarker": "BSA466_GENUINE_OWNER_EXACT_HEAD_AUTHORIZATION_MISSING",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "owner_exact_state=state if exact_owner else None"
+          },
+          {
+            "path": "scripts/bosla_portable_main_integrator.py",
+            "marker": "def _reverify_genuine_owner_exact("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_reproduces_original_review_required_owner_route_deadlock"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_missing_owner_receipt_blocks_even_with_ready_pr_and_ci"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_valid_original_owner_exact_receipt_is_rechecked_and_ci_is_separate"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_wrong_owner_receipt_semantics_all_fail_closed"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_untrusted_state_directory_cannot_self_mint_owner_authorization"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_review_changed_between_pr_reads_blocks_before_owner_authorization"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_requested_changes_cannot_be_overruled_by_owner_exact"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_stale_main_blocks_even_with_valid_owner_receipt"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_exact_dual_ci_failure_blocks_valid_owner_receipt"
+        },
+        {
+          "path": "tests/test_bsa466_owner_exact_integrator_alignment.py",
+          "kind": "python",
+          "marker": "test_bsa444_wires_both_premerge_and_send_boundary"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Independently execute BSA466 and historical owner BSA456/BSA444/GitHub integration regressions, obtain exact-head push/pull_request CI, preserve all private owner receipt and GitHub protected gates, seek real owner-exact authorization or legitimate code collaborator review for sensitive source integration, merge only via approved path, guarded Dell main refresh and real 15-minute controller replay. Rebase overlapping PR #307 and #308 sequentially after separately authorized merges. Never invent owner exact receipts, fake independent physics review or advance 106/429."
     }
   ]
 }
