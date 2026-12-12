@@ -22083,7 +22083,7 @@
       "id": "BSA-20261212-468",
       "class": "controller-self-dependent-preinstall-recovery-circularity",
       "status": "active",
-      "rootCauseFamily": "finite-independent-bootstrap-required",
+      "rootCauseFamily": "recurrence-governance",
       "relatedIncidentIds": [
         "BSA-20261212-460",
         "BSA-20261212-463"
