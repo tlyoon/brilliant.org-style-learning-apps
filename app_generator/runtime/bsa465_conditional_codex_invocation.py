@@ -174,7 +174,8 @@ def read_claims(owner_state: Path) -> list[dict]:
 def inspect(*, root: Path, owner_state: Path, state_dir: Path,
             report: dict, previous: dict, project_policy: dict,
             owner_authorization: dict, master_attestation: dict,
-            now: datetime, actual_worker: dict | None = None) -> dict:
+            now: datetime, actual_worker: dict | None = None,
+            open_prs: list[dict] | None = None) -> dict:
     """One source-safe decision every BSA400 cycle; zero external calls."""
     if (not isinstance(now, datetime) or now.tzinfo is None
             or now.utcoffset() is None
@@ -225,6 +226,25 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
         case = _verified_case(state_dir, repair, main, report["scientificAccepted"])
     except ConditionalCodexHold as exc:
         return done(STATUS_UNVERIFIED, "RECONCILE_ORIGINAL_REPAIR_CASE", reason=str(exc))
+    # Only PRs fetched from the real paginated read may suppress launching
+    # another coding agent for a task that is already under integration.
+    # Missing/failed PR inventory is a HOLD, never proof that there is no PR.
+    if open_prs is not None and (
+            not isinstance(open_prs, list) or len(open_prs) > 1000 or
+            any(not isinstance(p, dict) for p in open_prs)):
+        return done(STATUS_UNVERIFIED, "RECONCILE_PAGINATED_PR_INVENTORY")
+    if open_prs is not None:
+        case_key = repair["caseSha256"]
+        registered = case.get("registeredIncidentId")
+        for p in open_prs:
+            title = p.get("title")
+            if (isinstance(title, str) and
+                    (case_key in title or
+                     (isinstance(registered, str) and
+                      len(registered) >= 12 and registered in title))):
+                return done(STATUS_INTEGRATION,
+                            "REVIEW_EXISTING_EXACT_TASK_PR_AND_CI",
+                            caseSha256=case_key, pendingPR=p.get("number"))
     if case["historicalRegisteredRemedyIds"]:
         return done(STATUS_KNOWN, "REUSE_REGISTERED_REPAIR_WITH_REGRESSION_FIRST",
                     caseSha256=repair["caseSha256"])
@@ -247,6 +267,11 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
     if not enabled:
         return done(STATUS_DISABLED, "CONTINUE_NON_CODEX_ENGINEERING_AND_HOLD_CODEX",
                     caseSha256=repair["caseSha256"], codexAuthorizationVerified=False)
+    if (open_prs is None or
+            report.get("independentCodeWorkerIdleConfirmed") is not True):
+        return done(STATUS_UNCERTAIN,
+                    "RECONCILE_OPEN_PRS_AND_LIVE_WORKER_BEFORE_CODEX",
+                    caseSha256=repair["caseSha256"])
     today = now.astimezone(MYT).date().isoformat()
     used = sum(local_day(c["createdAtUtc"]) == today for c in claims)
     issue = case["observedRootCause"]
