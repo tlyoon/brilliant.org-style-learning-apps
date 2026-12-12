@@ -286,6 +286,7 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
                 codexAuthorizationVerified=True,
                 caseSha256=repair["caseSha256"], issue=issue,
                 dailyBudget=policy["maxLaunchesPerMalaysiaDay"],
+                perIssueBudget=policy["maxAttemptsPerIssuePerMalaysiaDay"],
                 usedToday=used, issueAttemptsToday=per_issue,
                 globalTaskClaimStillRequired=True,
                 isolatedCleanWorktreeStillRequired=True,
@@ -354,6 +355,13 @@ def reserve(*, decision: dict, owner_state: Path, global_claim_sha256: str,
         today = now.astimezone(MYT).date().isoformat()
         if sum(local_day(c["createdAtUtc"]) == today for c in claims) >= decision["dailyBudget"]:
             raise ConditionalCodexHold("BSA465_LAUNCH_QUOTA_EXCEEDED_AT_SEND_BOUNDARY")
+        issue_limit = decision.get("perIssueBudget")
+        if type(issue_limit) is not int or not 1 <= issue_limit <= 20:
+            raise ConditionalCodexHold("BSA465_INVALID_PER_ISSUE_SEND_LIMIT")
+        if (sum(local_day(c["createdAtUtc"]) == today
+                and c["issue"] == decision["issue"] for c in claims)
+                >= issue_limit):
+            raise ConditionalCodexHold("BSA465_PER_ISSUE_QUOTA_EXCEEDED_AT_SEND_BOUNDARY")
         body = {
             "schemaVersion": 1,
             "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND",
