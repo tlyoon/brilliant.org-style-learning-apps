@@ -22,6 +22,7 @@ import tempfile
 
 from app_generator.validation import bsa451_live_original_source_review_bridge as original
 from app_generator.validation import bsa459_external_science_review_consumer as consumer
+from scripts import bosla_bsa463_external_authority_handoff as authority
 
 SHA40 = re.compile(r"[0-9a-f]{40}\Z")
 SHA64 = re.compile(r"[0-9a-f]{64}\Z")
@@ -212,8 +213,20 @@ def reconcile(*, root: Path, state_dir: Path, owner_state: Path,
         "ownerSignerAutoCreated": False,
     }
     if status == _SIGNER:
+        # BSA463: only the BSA459-authenticated external signed review is
+        # eligible for a signer handoff. This produces NO private signature.
+        signer_action = authority.prepare_signer(
+            state_dir=owner_state / "BoslaBSA463", consumer_result=live,
+            trust_roster=roster,
+            source_sha=original.SOURCE_SHA,
+            candidate_sha=original.CANDIDATE_SHA,
+            task_id=original.TASK_ID,
+            proof_sha=original.EXPECTED_SOURCE_PROOF,
+            current_main_sha=current_main_sha,
+            producer_id=consumer.PRODUCER)
         return {**result,
                 "status": "BSA461_AUTHENTIC_REVIEW_READY_FOR_DISTINCT_PRIVATE_SIGNER",
+                "automaticAuthorityRecovery": signer_action,
                 "nextAction": "SEPARATE_OWNER_PRIVATE_SIGN_ONCE_AND_INDEPENDENT_READBACK"}
     # An external reviewer already exists: BSA459 is the authentic signed
     # receipt consumer. Do not regenerate packet or bypass missing evidence.
@@ -265,10 +278,19 @@ def reconcile(*, root: Path, state_dir: Path, owner_state: Path,
         raise ProvisionHold("BSA461_ORIGINAL_SOURCE_SUBJECT_NOT_VERIFIED")
     packet = _make_packet(subject)
     target, created, digest = _write_once(state_dir, packet)
+    # BSA463: the missing genuine authority is a stable external dependency.
+    # Prepare a new private owner-action receipt only when the underlying
+    # source-bound request changes; never treat it as review or a signature.
+    handoff = authority.prepare(
+        state_dir=owner_state / "BoslaBSA463",
+        request_path=target, request_sha256=digest,
+        subject=subject, source_producer_id=consumer.PRODUCER,
+        reviewer_provisioned=roster["ownerProvisioned"])
     return {**result,
             "status": "BSA461_EXACT_SOURCE_EXTERNAL_REVIEW_REQUEST_READY",
             "privateRequestPath": str(target),
             "privateRequestSha256": digest,
+            "automaticAuthorityRecovery": handoff,
             "newRequestCreated": created,
             "sameRequestNotReplayed": not created,
             "nextAction": "PROVISION_SEPARATE_REAL_REVIEWER_WITH_OWNER_TRUST_PIN",
