@@ -442,7 +442,9 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                         reviewers=[]
                         authorization_mode="OWNER_DELEGATED_DUAL_CI"
                     head=row["headRefOid"]
-                    proof=integrator.premerge_review(root,row["number"],head)
+                    proof=integrator.premerge_review(
+                        root,row["number"],head,
+                        owner_exact_state=state if exact_owner else None)
                     if (proof.get("mainBefore")!=git["mainSha"]
                             or (proof.get("ci") or {}).get("status")
                                != "BSA396_EXACT_TWO_CI_GREEN"):
@@ -456,8 +458,9 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                     legacy._worker_inventory()
                     _record_intent(state,row["number"],head,git["mainSha"],
                                    mode=authorization_mode)
-                    merged=integrator.merge_verified_pr(root,row["number"],
-                                                        head,execute=True)
+                    merged=integrator.merge_verified_pr(
+                        root,row["number"],head,execute=True,
+                        owner_exact_state=state if exact_owner else None)
                     legacy._refresh(root,merged["mainBefore"],merged["mainAfter"])
                     return _checkpoint(state,dict(
                         status="BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED",
