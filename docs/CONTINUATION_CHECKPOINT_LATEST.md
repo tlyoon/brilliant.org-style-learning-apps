@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-461 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-463 | ACTIVE
+
+> BSA463 (12 Dec 2026): isolated PR #305 candidate adds an immutable source/task/head-bound independent reviewer owner-activation handoff to the already deployed BSA461 normal BSA400 recovery. BSA459 external review verification and BSA460 deduplicated case remain authoritative. New private handoff does not invent identity, sign science, deliver externally, or increase 106/429. Exact-hosted dual CI, protected code review/merge, and Dell two-cycle runtime verification are pending. Real non-author reviewer public key requires owner protected pin; separate private signer is still required.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-461 | ACTIVE
 
 > BSA461 (12 Dec 2026): implement secure review-request preparation and genuine creative-author capability discrimination IN BSA400 normal controller. BSA459 consumer/BSA460 immutable review case are already deployed, but external reviewer is owner-unprovisioned; BSA431 interactive Chrome author from 11 Dec is stale vs merged protected main. New normal-path private A107 source/signed-106-bound review request must be created once and reused, with no source publication, browser focus, synthetic reviewer or HMAC. Candidate PR still requires exact dual CI and guarded deployment; academic high-water remains 106/429.
 
