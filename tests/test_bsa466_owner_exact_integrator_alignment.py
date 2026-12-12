@@ -212,7 +212,8 @@ class OwnerExactPremergeTests(TestCase):
 
     def test_bsa444_wires_both_premerge_and_send_boundary(self):
         text = Path(live.__file__).read_text(encoding="utf8")
-        self.assertIn("owner_exact_state=state if exact_owner else None", text)
+        self.assertIn("if exact_owner:", text)
+        self.assertIn("owner_exact_state=state", text)
         self.assertIn("proof=integrator.premerge_review(", text)
         self.assertIn("merged=integrator.merge_verified_pr(", text)
 
