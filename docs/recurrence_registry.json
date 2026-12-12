@@ -21807,6 +21807,109 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Complete independent Windows adversarial/historical regressions, exact-head dual hosted CI, scoped owner-exact protected GitHub integration and actual second Dell controller cycle proving BSA446 missing-consumer label is replaced. Reviewer roster remains honestly ownerProvisioned=false and no science key is invented: distinct genuine original-PDF science reviewer must be separately authenticated/provisioned by protected reviewed owner authority, then external signed A107 review is auto-consumed; owner-private sign-once and independent 107 roster readback still required before 107/429."
+    },
+    {
+      "id": "BSA-20261212-460",
+      "class": "recurrent-review-consumer-and-generic-development-blockers-lack-durable-autonomous-repair-case-and-anti-nudge-continuation",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261211-446",
+        "BSA-20261211-447",
+        "BSA-20261211-452",
+        "BSA-20261211-453",
+        "BSA-20261212-459",
+        "BSA-20261206-413",
+        "BSA-20261211-456",
+        "BSA-20261113-157",
+        "BSA-20261119-215"
+      ],
+      "differenceFromLinkedIncident": "BSA459 genuinely merged and ran a standalone external-science-review consumer but repeated unprovisioned authentic reviewer or future non-review code faults were only transient BSA400 statuses, not durable source-specific exactly-once cross-session engineering recovery work identities. BSA413 still increments no-gain while no new source review authority exists. BSA460 adds normal-path historical-registry lookup + already-executed handler verification, strict academic-frontier and science/source/head/task/proof matching, finite independent external dependency classification, anti-Zeno architectural escalation, immutable one-per-cause SHA-addressed recovery context generated inside normal BSA400 before checkpoint, replay/tamper suppression and generic fault routing with no arbitrary import or synthetic reviewer/HMAC, no new paid providers, scheduler or student publication. BSA157 locked the original automatic-recovery normal-pipeline owner contract and BSA215 corrected stale cross-session top-of-checkpoint state; neither established BSA460 one-time source-head/proof/task-scoped immutable external-dependency handoff and active BSA459 registered handler verification. BSA460 uses these concrete predecessors instead of another transient status patch. The real BSA459 caught-exception record intentionally omits signed frontier/reviewer fields; BSA460 explicitly classifies that narrower failure into a deterministic engineering repair case and rejects a false authentic-science claim, preventing recursive recovery-consumer holds. Extended full Dell historical tests reproduced a BSA400 science-predecessor-unverified fault where the newly installed recovery router added a duplicate isolatedBlocker, incorrectly counting one failed source lane as two failures. Normal controller now records a non-mutating BSA460_SIGNED_ACADEMIC_PREDECESSOR_NOT_VERIFIED status without appending a second blocker or generating a source-grounded recovery case without verified predecessor. Unrelated lanes remain eligible.",
+      "handler": "scripts/bosla_bsa460_automatic_registered_repair.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa460_automatic_registered_repair.py",
+        "triggerMarker": "BSA460_REGISTERED_ROUTER_INTEGRITY_HELD",
+        "remedyMarker": "BSA460_NORMAL_REGISTERED_RECOVERY_RECONCILED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "repair460.reconcile("
+          },
+          {
+            "path": "scripts/bosla_bsa460_automatic_registered_repair.py",
+            "marker": "def reconcile("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_normal_unprovisioned_case_is_created_once_then_no_replay"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_real_external_receipt_missing_creates_distinct_case"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_authenticated_review_transitions_only_to_separate_signer"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_missing_review_consumer_is_an_engineering_repair_not_auto_review"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_generic_blocker_reuses_historical_handler_identity_without_execution"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_tampered_persistent_case_blocks_instead_of_erasing_evidence"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_corrupt_academic_frontier_never_rewrites_high_water"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_live_normal_controller_has_actual_routing_call"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_untrusted_other_lane_error_does_not_generate_fake_repair"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_claimed_review_without_signed_evidence_sha_cannot_route_signer"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_real_bsa459_integrity_exception_makes_one_code_repair_case"
+        },
+        {
+          "path": "tests/test_bsa460_automatic_registered_repair.py",
+          "kind": "python",
+          "marker": "test_failed_reviewer_consumer_claiming_authentic_pass_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa400_dell_no_codex_continuation.py",
+          "kind": "python",
+          "marker": "test_failed_sci_lane_quarantined_while_other_real_lanes_dispatch"
+        }
+      ],
+      "lastValidatedDate": "2026-12-12",
+      "nextAction": "Exact-head independent Windows and hosted push/pull_request full CI then guarded owner-exact protected main integration, Dell clean-head refresh and actual two-cycle readback proving BSA460 case created once, repeated no-gain creates no new case, earlier BSA459 consumer still operates. Independently authenticated external science review and distinct owner-private sign-once still required for A107; do not claim 107 or future automatic scientific signature without authentic actor."
     }
   ]
 }
