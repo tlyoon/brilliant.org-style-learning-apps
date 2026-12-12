@@ -307,5 +307,5 @@ def reconcile(*, root: Path, state_dir: Path, owner_state: Path,
             "newRequestCreated": created,
             "sameRequestNotReplayed": not created,
             "nextAction": automated["nextAuthorizedAction"],
-            "externalReviewerStillRequired": False,
+            "externalReviewerStillRequired": True,
             "externalIndependentReviewEvidenceStillRequired": True}
