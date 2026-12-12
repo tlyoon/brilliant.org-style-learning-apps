@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-461 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-462 | ACTIVE
+
+> BSA462 (12 Dec 2026): PR303 release exact-owner activation directive provenance mismatch finally isolated. Permanent code repair makes BSA456 historical activation mismatch explicit and retains a genuine rejected owner-exact error in BSA444's normal technical PR audit, instead of generic missing peers. No authorization bypass or credential creation. Parent BSA461 PR303 fully merged to b677ff84473e631b95a0e0c4bda80b3fefff5418, original-source A107 private request safe and SHA verified, live normal controller BSA461 confirmation still separately gated. New BSA462 branch needs exact hosted dual CI, Dell regression and protected merge.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-461 | ACTIVE
 
 > BSA461 (12 Dec 2026): implement secure review-request preparation and genuine creative-author capability discrimination IN BSA400 normal controller. BSA459 consumer/BSA460 immutable review case are already deployed, but external reviewer is owner-unprovisioned; BSA431 interactive Chrome author from 11 Dec is stale vs merged protected main. New normal-path private A107 source/signed-106-bound review request must be created once and reused, with no source publication, browser focus, synthetic reviewer or HMAC. Candidate PR still requires exact dual CI and guarded deployment; academic high-water remains 106/429.
 

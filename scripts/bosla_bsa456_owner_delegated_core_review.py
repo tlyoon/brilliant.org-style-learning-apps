@@ -199,6 +199,15 @@ def owner_exact(
         "ownerDirective": DIRECTIVE, "technicalOnly": True,
         "academicReviewSigned": False, "publicationAuthorized": False,
     }
+    # BSA462: observed PR303 failure was an exact owner release record
+    # carrying the CURRENT task instruction in the legacy BSA456 activation
+    # field. This is NOT automatically curable by inventing owner authority.
+    # Preserve the old fail-closed generic match for unrelated forged fields,
+    # but report this exact recurrence as actionable distinct provenance.
+    if isinstance(claim, dict) and claim.get("ownerDirective") != DIRECTIVE:
+        raise AuthorizationHold(
+            "BSA456_OWNER_EXACT_SCOPE_OR_DIRECTIVE_MISMATCH:"
+            "BSA462_LEGACY_OWNER_ACTIVATION_DIRECTIVE_FIELD_MISMATCH")
     if not isinstance(claim, dict) or any(claim.get(k) != v
                                            for k, v in expected.items()):
         raise AuthorizationHold("BSA456_OWNER_EXACT_SCOPE_OR_DIRECTIVE_MISMATCH")

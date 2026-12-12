@@ -269,6 +269,22 @@ def _checkpoint(state:Path, body:dict) -> dict:
     return result
 
 
+def _owner_exact_release_diagnostic(error: owner456.AuthorizationHold) -> str:
+    """BSA462: retain the actual exact-owner failure in normal PR decisions.
+
+    A missing exact-owner record is ordinary absent authority, not a bug.
+    Any OTHER owner-exact failure must not be misreported as merely lacking
+    two GitHub collaborators: it is a specific immutable owner-scope hold.
+    This helper cannot authorize code, issue a receipt or alter CI policy.
+    """
+    code = str(error)
+    if code == "BSA456_EXPLICIT_OWNER_EXACT_HEAD_AUTHORIZATION_REQUIRED":
+        return ""
+    if len(code) > 145 or not code.startswith("BSA456_"):
+        return "BSA462_OWNER_EXACT_AUTHORIZATION_DIAGNOSTIC_UNTRUSTED"
+    return "BSA462_EXACT_OWNER_GATE:" + code
+
+
 def _intent_file(state:Path,number:int) -> Path:
     return state/f"bsa444-reviewed-merge-intent-{number}.json"
 
@@ -410,11 +426,15 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                     # artifacts must exist outside the PR and match exact
                     # owner identity, head, main and complete changed path set.
                     exact_owner=None
+                    owner_exact_hold=""
                     try:
                         exact_owner=owner456.owner_exact(
                             root=root,state=state,pr=row,main_sha=git["mainSha"])
-                    except owner456.AuthorizationHold:
-                        pass  # No owner decision: retain normal BSA444 gates.
+                    except owner456.AuthorizationHold as owner_exc:
+                        # A real rejected exact-SHA owner authorization must
+                        # remain actionable in the existing controller log,
+                        # not silently turn into another peer-quorum loop.
+                        owner_exact_hold=_owner_exact_release_diagnostic(owner_exc)
                     needed=_change_scope(
                         root,row["number"],policy,
                         allowed_owner_exact_paths=frozenset(
@@ -436,7 +456,8 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                                 authorization_mode=safe["authorizationMode"]
                             except (owner456.AuthorizationHold,ReviewHold) as safe_exc:
                                 raise ReviewHold(
-                                    str(peer_exc)+" | "+str(safe_exc)) from peer_exc
+                                    (owner_exact_hold+" | " if owner_exact_hold else "")
+                                    +str(peer_exc)+" | "+str(safe_exc)) from peer_exc
                     else:
                         _owner_delegated_low_risk(root,row,policy)
                         reviewers=[]
