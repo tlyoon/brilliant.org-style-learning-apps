@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-460 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261212-461 | ACTIVE
+
+> BSA461 (12 Dec 2026): implement secure review-request preparation and genuine creative-author capability discrimination IN BSA400 normal controller. BSA459 consumer/BSA460 immutable review case are already deployed, but external reviewer is owner-unprovisioned; BSA431 interactive Chrome author from 11 Dec is stale vs merged protected main. New normal-path private A107 source/signed-106-bound review request must be created once and reused, with no source publication, browser focus, synthetic reviewer or HMAC. Candidate PR still requires exact dual CI and guarded deployment; academic high-water remains 106/429.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-460 | ACTIVE
 
 > BSA460 (12 Dec 2026): contract §21 recurring BSA446/BSA459 is now being implemented as a registered *normal BSA400* deterministic code-development recovery router, actual handler-scoped evaluation and unique exact source/main/task/proof SHA case handoff, preserving 106/429 and separate true reviewer/private signer. New generic engineering faults and historical exact registered recurrence are triaged without arbitrary code execution. Pending protected dual GitHub CI and Dell deployed two-cycle readback.
 

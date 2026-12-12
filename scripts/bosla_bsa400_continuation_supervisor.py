@@ -552,6 +552,37 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                     "studentPublicationAuthorized": False,
                     "otherIndependentLanesMayContinue": True,
                 }
+        # BSA461: A real source-bound PRIVATE external reviewer work packet
+        # is the actionable missing step after BSA459/BSA460. No email,
+        # external model Send, browser/focus takeover, generated key or
+        # academic sign-once is permitted by this safe normal-path stage.
+        # An existing BSA415 author process is only observed, never assumed
+        # authenticated or silently launched onto an occupied Dell desktop.
+        if (active.get("scienceEvidence") is not None and
+                active.get("scientificReviewConsumer", {}).get("status") in (
+                    "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED",
+                    "BSA459_AUTHENTIC_REVIEWER_EVIDENCE_NOT_RECEIVED",
+                    "BSA459_AUTHENTIC_SCIENCE_REVIEW_READY_FOR_SEPARATE_SIGN_ONCE")):
+            try:
+                from scripts import (
+                    bosla_bsa461_independent_review_and_author_bridge as provision)
+                active["independentReviewerProvisioning"] = provision.reconcile(
+                    root=root, state_dir=state_dir.parent / "BoslaBSA461",
+                    owner_state=state_dir.parent,
+                    controller=active, source_pdf=SOURCE, candidate=CANDIDATE,
+                    private=private, current_main_sha=git["localSha"])
+            except (OSError, ValueError, TypeError, KeyError) as provision_exc:
+                active["independentReviewerProvisioning"] = {
+                    "status": "BSA461_SOURCE_BOUND_REVIEW_PROVISIONING_HELD",
+                    "errorCode": str(provision_exc)[:160],
+                    "newAcademicAdmissions": 0,
+                    "studentPublicationAuthorized": False,
+                    "reviewerOrSignerFabricated": False,
+                }
+                blocked.append({
+                    "lane": "independentReviewerProvisioning",
+                    "errorClass": "BSA461_SOURCE_BOUND_REVIEW_PROVISIONING_HELD"})
+                active["isolatedBlockers"] = blocked
         _write(completed_file, active)
         _write(previous_file, active)
         return active
