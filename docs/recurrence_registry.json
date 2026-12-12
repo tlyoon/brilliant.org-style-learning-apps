@@ -22083,7 +22083,7 @@
       "id": "BSA-20261212-466",
       "class": "genuine-owner-exact-code-approval-rejected-by-second-premerge-blanket-review-required-check",
       "status": "active",
-      "rootCauseFamily": "recurrence-governance",
+      "rootCauseFamily": "integration-readiness",
       "relatedIncidentIds": [
         "BSA-20261211-456",
         "BSA-20261211-455",
