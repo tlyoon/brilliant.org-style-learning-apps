@@ -20,6 +20,9 @@ from app_generator.runtime.v3_long_horizon_development import (
     read_long_horizon_development,
 )
 from scripts import bosla_portable_development_governor as governor
+from scripts.bosla_bsa411_unsigned_science_preflight import (
+    independently_reopen_latest_signed_stage,
+)
 from scripts.bosla_portable_sourcefree_v36 import _hash_file
 from scripts.bosla_bsa470_state_io import _read, _write
 
@@ -171,17 +174,33 @@ def release_one(*, root: Path = ROOT, state: Path = STATE_DIR,
         if (git["localSha"] != git["mainSha"]
                 or git["branch"] not in ("", "main")):
             raise ReleaseHold("BSA470_PROTECTED_MAIN_READBACK_REQUIRED")
+        # L0 must not require BSA400 ever to have run. Open the authentic
+        # signed source frontier independently; the native checkpoint is an
+        # optional corroboration, never a permission or bootstrap dependency.
+        signed = independently_reopen_latest_signed_stage(private)
+        count = signed.get("verifiedCount")
+        signed_head = signed.get("sourceHead")
+        if (type(count) is not int or not 89 <= count <= 429
+                or not governor.SHA40.fullmatch(str(signed_head))):
+            raise ReleaseHold("BSA470_INDEPENDENT_SIGNED_FRONTIER_INVALID")
         previous_file = state / "last-completed.json"
-        if not previous_file.is_file():
-            raise ReleaseHold("BSA470_ORIGINAL_ACCEPTED_FRONTIER_MISSING")
-        recorded = _read(previous_file, maximum=800_000)
-        if (recorded.get("currentMainSha") != git["mainSha"]
-                or type(recorded.get("scientificAccepted")) is not int
-                or recorded.get("publicationAuthorized") is not False
-                or recorded.get("newAcademicAdmissions") != 0):
-            raise ReleaseHold("BSA470_STALE_OR_UNVERIFIED_NATIVE_FRONTIER")
-        proof = _reopen_original_science(
-            private, recorded["scientificAccepted"])
+        native_status = "ABSENT_NO_CONTROLLER_REQUIRED"
+        if previous_file.is_file() or previous_file.is_symlink():
+            recorded = _read(previous_file, maximum=800_000)
+            accepted = recorded.get("scientificAccepted")
+            if (type(accepted) is not int or not 89 <= accepted <= count
+                    or recorded.get("publicationAuthorized") is not False
+                    or recorded.get("newAcademicAdmissions") != 0
+                    or not governor.SHA40.fullmatch(
+                        str(recorded.get("currentMainSha", "")))):
+                raise ReleaseHold("BSA470_STALE_OR_UNVERIFIED_NATIVE_FRONTIER")
+            native_status = ("CURRENT_CORROBORATING_CHECKPOINT"
+                             if recorded["currentMainSha"] == git["mainSha"]
+                             else "STALE_CHECKPOINT_NOT_RELEASE_AUTHORITY")
+        proof = _reopen_original_science(private, count)
+        if (proof["independentlyAccepted"] != count
+                or proof["academicProofHead"] != signed_head):
+            raise ReleaseHold("BSA470_INDEPENDENT_SIGNED_FRONTIER_MISMATCH")
         controller = {"currentMainSha": git["mainSha"],
                       "scientificAccepted": proof["independentlyAccepted"],
                       "scienceEvidence": proof,
@@ -206,6 +225,7 @@ def release_one(*, root: Path = ROOT, state: Path = STATE_DIR,
         return {"status": "BSA470_INDEPENDENT_RELEASE_EVALUATED",
                 "release": staged, "protectedMainSha": observed_main,
                 "masterSource": master,
+                "nativeCheckpointStatus": native_status,
                 "independentScienceEvidenceSha256":
                     proof["verifiedEvidenceSha256"],
                 "scientificAcceptedUnchanged": proof["independentlyAccepted"],

@@ -22144,7 +22144,7 @@
         "BSA-20261212-468",
         "BSA-20261211-456"
       ],
-      "differenceFromLinkedIncident": "BSA468 provides finite source recovery logic but BSA444 still imports BSA400 and demands a BSA400-produced science checkpoint; BSA443 and BSA444 also accepted repeat identical merge-intent bytes that could allow duplicate GitHub effects. Windows CRLF conversion of SHA-pinned BSA443/444/456 policies created false permission holds.",
+      "differenceFromLinkedIncident": "BSA468 provides finite source recovery logic but BSA444 still imports BSA400 and demands a BSA400-produced science checkpoint; BSA443 and BSA444 also accepted repeat identical merge-intent bytes that could allow duplicate GitHub effects. Windows CRLF conversion of SHA-pinned BSA443/444/456 policies created false permission holds. BSA470 L0 independently reopens the signed science frontier even when BSA400 last-completed is absent/stale; the native checkpoint is only corroborating evidence, never a prerequisite.",
       "handler": "scripts/bosla_bsa470_independent_release.py",
       "automaticRemedy": {
         "runtimePath": "scripts/bosla_bsa470_independent_release.py",
@@ -22269,6 +22269,36 @@
           "path": "tests/test_bsa470_independent_release.py",
           "kind": "python",
           "marker": "test_wrong_execution_path_refuses_mutation"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_no_controller_checkpoint_needed_for_l0"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_stale_controller_main_cannot_block_independent_l0"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_native_checkpoint_claim_above_signed_frontier_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_independent_signer_source_head_disagreement_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_independent_signed_frontier_wrong_count_refused"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_controller_checkpoint_forged_publication_claim_rejected"
         }
       ],
       "lastValidatedDate": "2026-12-13",

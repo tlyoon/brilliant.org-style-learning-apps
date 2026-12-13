@@ -57,7 +57,82 @@ class IndependentReleaseTest(unittest.TestCase):
             bootstrap.governor, "git_reconcile", return_value=self.git))
         stack.enter_context(patch.object(
             bootstrap, "_reopen_original_science", return_value=self.proof))
+        stack.enter_context(patch.object(
+            bootstrap, "independently_reopen_latest_signed_stage",
+            return_value={"verifiedCount": 106, "sourceHead": HEAD}))
         return stack
+
+    def test_no_controller_checkpoint_needed_for_l0(self):
+        self._mock_originals()
+        (self.state / "last-completed.json").unlink()
+        with patch.object(standing, "reconcile",
+                          return_value={"status": "BSA444_NO_ELIGIBLE_PR"}):
+            r = bootstrap.release_one(root=self.root, state=self.state,
+                                      private=self.private, lease=self.lease)
+        self.assertEqual(r["status"], "BSA470_INDEPENDENT_RELEASE_EVALUATED")
+        self.assertEqual(r["nativeCheckpointStatus"],
+                         "ABSENT_NO_CONTROLLER_REQUIRED")
+        self.assertEqual(r["newAcademicAdmissions"], 0)
+
+    def test_stale_controller_main_cannot_block_independent_l0(self):
+        self._mock_originals()
+        store._write(self.state / "last-completed.json", {
+            "currentMainSha": "f" * 40, "scientificAccepted": 106,
+            "newAcademicAdmissions": 0, "publicationAuthorized": False})
+        with patch.object(standing, "reconcile",
+                          return_value={"status": "BSA444_NO_ELIGIBLE_PR"}):
+            r = bootstrap.release_one(root=self.root, state=self.state,
+                                      private=self.private, lease=self.lease)
+        self.assertEqual(r["status"], "BSA470_INDEPENDENT_RELEASE_EVALUATED")
+        self.assertEqual(r["nativeCheckpointStatus"],
+                         "STALE_CHECKPOINT_NOT_RELEASE_AUTHORITY")
+
+    def test_native_checkpoint_claim_above_signed_frontier_is_rejected(self):
+        self._mock_originals()
+        store._write(self.state / "last-completed.json", {
+            "currentMainSha": MAIN, "scientificAccepted": 107,
+            "newAcademicAdmissions": 0, "publicationAuthorized": False})
+        with patch.object(standing, "reconcile") as broker:
+            r = bootstrap.release_one(root=self.root, state=self.state,
+                                      private=self.private, lease=self.lease)
+        self.assertEqual(r["status"], "BSA470_SCOPED_RELEASE_HELD")
+        self.assertIn("UNVERIFIED_NATIVE_FRONTIER", r["hold"]["errorCode"])
+        broker.assert_not_called()
+
+    def test_independent_signer_source_head_disagreement_is_rejected(self):
+        self._mock_originals()
+        with patch.object(bootstrap, "independently_reopen_latest_signed_stage",
+                          return_value={"verifiedCount": 106,
+                                        "sourceHead": "f" * 40}):
+            with patch.object(standing, "reconcile") as broker:
+                r = bootstrap.release_one(root=self.root, state=self.state,
+                                          private=self.private, lease=self.lease)
+        self.assertEqual(r["status"], "BSA470_SCOPED_RELEASE_HELD")
+        self.assertIn("FRONTIER_MISMATCH", r["hold"]["errorCode"])
+        broker.assert_not_called()
+
+    def test_independent_signed_frontier_wrong_count_refused(self):
+        self._mock_originals()
+        with patch.object(bootstrap, "independently_reopen_latest_signed_stage",
+                          return_value={"verifiedCount": 430,
+                                        "sourceHead": HEAD}):
+            with patch.object(standing, "reconcile") as broker:
+                r = bootstrap.release_one(root=self.root, state=self.state,
+                                          private=self.private, lease=self.lease)
+        self.assertEqual(r["status"], "BSA470_SCOPED_RELEASE_HELD")
+        self.assertIn("FRONTIER_INVALID", r["hold"]["errorCode"])
+        broker.assert_not_called()
+
+    def test_controller_checkpoint_forged_publication_claim_rejected(self):
+        self._mock_originals()
+        store._write(self.state / "last-completed.json", {
+            "currentMainSha": MAIN, "scientificAccepted": 106,
+            "newAcademicAdmissions": 0, "publicationAuthorized": True})
+        with patch.object(standing, "reconcile") as broker:
+            r = bootstrap.release_one(root=self.root, state=self.state,
+                                      private=self.private, lease=self.lease)
+        self.assertEqual(r["status"], "BSA470_SCOPED_RELEASE_HELD")
+        broker.assert_not_called()
 
     def test_atomic_state_roundtrip(self):
         path = self.state / "nested" / "record.json"

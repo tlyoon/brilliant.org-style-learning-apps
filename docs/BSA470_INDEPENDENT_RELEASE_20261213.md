@@ -24,7 +24,10 @@ cannot authorize themselves.
   entrypoint. It can run without the BSA400 process. It verifies the reviewed
   local master and original authenticated-lease record, current protected main,
   the original SHA-pinned Serway source/candidate, and independent HMAC-backed
-  existing academic progress. It then invokes the incumbent BSA444 authorizer.
+  existing academic progress **without requiring a BSA400 checkpoint**. An
+  existing native checkpoint is optional corroboration; missing or stale
+  checkpoint/main cannot block direct signed-science verification. It then
+  invokes the incumbent BSA444 authorizer.
 - All identical previous merge intents now require original-outcome readback.
   A repeated source effect never means "send merge again."
 - Repeated identical scoped permission holds have one content-addressed

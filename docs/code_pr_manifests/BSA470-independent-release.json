@@ -26,5 +26,7 @@
   "newAcademicAdmissions": 0,
   "automaticMerge": false,
   "ownerExactRecordWithoutAuthenticatedOriginAccepted": false,
-  "sourceOnlyUntilProtectedMerge": true
+  "sourceOnlyUntilProtectedMerge": true,
+  "fixesMissingOrStaleControllerReceipt": true,
+  "originalSignedFrontierRecoveredWithoutBSA400": true
 }
