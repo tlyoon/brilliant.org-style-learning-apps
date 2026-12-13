@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-468 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261213-470 | ACTIVE
+
+> BSA470 (13 Dec 2026): isolated source candidate adds BSA400-independent L0 release preflight, original signed-source HMAC reproof, BSA443/BSA444 duplicate merge-intent anti-replay and SHA-pinned BSA443/444/456 Windows LF restoration. New BSA470 adversarial 21-case suite and historical code tests are local evidence only. Protected technical review or independently authenticated exact owner release, current-head dual GitHub CI, guarded main integration, Dell two-cycle witnessed execution and actual distinct successor remain required. Local owner JSON alone cannot authorize an L0 merge. Academic frontier remains 106/429.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-468 | ACTIVE
 
 > BSA468 (12 Dec 2026): independent finite preinstallation BOSLA recovery source/tests copied from MAW architecture. Source branch PR #311: Dell 30/30 isolated tests PASS and real one-shot local QA yielded exact PR_REVIEW external authorization hold, with two-repeat architectural escalation. This is NOT a protected-main deployment, normal BSA400 activation or academic 107 proof. Master §25 technical trust gate and protected CI still required.
 

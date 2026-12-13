@@ -21,7 +21,7 @@ from scripts import bosla_portable_main_integrator as integrator
 from scripts import bosla_bsa443_reviewed_integration_broker as legacy
 from scripts import bosla_bsa455_stalled_integration_recovery as stalled
 from scripts import bosla_bsa456_owner_delegated_core_review as owner456
-from scripts.bosla_bsa400_continuation_supervisor import _write, _read
+from scripts.bosla_bsa470_state_io import _read, _write
 
 REPO="tlyoon/brilliant.org-style-learning-apps"
 POLICY=Path("docs/bosla_bsa444_reviewed_integration_authorization.json")
@@ -100,7 +100,9 @@ def _check_controller(controller: dict,root: Path) -> dict:
     proof=controller.get("scienceEvidence") or {}
     count=controller.get("scientificAccepted")
     if (type(count) is not int or not 89 <= count <= 429
-            or proof.get("status") != "BSA400_ORIGINAL_SERWAY_SIGNED_SCIENCE_REVERIFIED"
+            or proof.get("status") not in (
+                "BSA400_ORIGINAL_SERWAY_SIGNED_SCIENCE_REVERIFIED",
+                "BSA470_ORIGINAL_SIGNED_SCIENCE_INDEPENDENTLY_REVERIFIED")
             or proof.get("independentlyAccepted") != count
             or proof.get("publicationAuthorized") is not False
             or controller.get("publicationAuthorized") is not False
@@ -294,8 +296,9 @@ def _record_intent(state:Path,number:int,head:str,before:str,
     if path.is_file():
         if _read(path)!=body:
             raise ReviewHold("BSA444_PRIOR_UNCERTAIN_MERGE_INTENT")
-    else:
-        _write(path,body)
+        # An identical intent is an uncertain effect; never resubmit.
+        raise ReviewHold("BSA444_PRIOR_MERGE_INTENT_REQUIRES_READBACK")
+    _write(path,body)
 
 
 def _recover_pending_inner(*,root:Path,state:Path) -> dict:

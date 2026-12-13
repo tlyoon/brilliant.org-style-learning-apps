@@ -22134,6 +22134,145 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-head Windows offline QA and dual GitHub CI, integrate only under genuine protected technical code authorization, then prove finite bootstrap succeeds independently of BSA400 and that the existing 15-minute scheduled controller consumes a verified integration. No self-created owner release, new scheduler, paid provider, academic signature or student publication."
+    },
+    {
+      "id": "BSA-20261213-470",
+      "class": "protected-release-controller-circularity-and-pr-merge-intent-replay",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-468",
+        "BSA-20261211-456"
+      ],
+      "differenceFromLinkedIncident": "BSA468 provides finite source recovery logic but BSA444 still imports BSA400 and demands a BSA400-produced science checkpoint; BSA443 and BSA444 also accepted repeat identical merge-intent bytes that could allow duplicate GitHub effects. Windows CRLF conversion of SHA-pinned BSA443/444/456 policies created false permission holds.",
+      "handler": "scripts/bosla_bsa470_independent_release.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa470_independent_release.py",
+        "triggerMarker": "BSA470_SCOPED_RELEASE_HELD",
+        "remedyMarker": "BSA470_INDEPENDENT_RELEASE_EVALUATED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa470_independent_release.py",
+            "marker": "def release_one("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "def _record_intent("
+          },
+          {
+            "path": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+            "marker": "def _record_merge_intent("
+          },
+          {
+            "path": "scripts/bosla_bsa470_state_io.py",
+            "marker": "def _write("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_atomic_state_roundtrip"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_reject_nonobject_or_oversize_state"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_missing_record_does_not_become_permission"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_bsa444_duplicate_identical_intent_requires_readback"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_bsa444_different_head_rejects_intent_replay"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_bsa443_identical_intent_rejected"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_same_hold_is_one_content_addressed_event"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_tampered_existing_hold_cannot_pass_replay"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_forged_master_integrity_does_not_authenticate"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_expired_master_cannot_mutate_but_can_read_pinned"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_original_pdf_hash_mismatch_blocks_reuse"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_fake_signer_result_cannot_change_frontier"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_original_reproof_never_claims_new_admission"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_blocked_pr_does_not_block_independent_safe_lane"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_forged_arbitrary_action_not_dispatched"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_current_main_must_equal_installed_source"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_source_science_cannot_be_substituted_from_input"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_exact_owner_json_alone_cannot_merge_from_l0"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_eligible_standing_route_rechecked_before_effect"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_wrong_execution_path_refuses_mutation"
+        }
+      ],
+      "lastValidatedDate": "2026-12-13",
+      "nextAction": "Maintain source-specific owner/peer/standing authorization routes without invented approvals. Obtain exact-head hosted push+pull_request CI, independently authorized protected source merge, original Dell-115 guarded checkout and two live 900-second controller-cycle readbacks, followed by one independently evidenced successor start. L0 pre-install code release cannot use a local owner JSON alone as proof of origin. Academic 106/429 remains unchanged without a genuine independently signed science receipt."
     }
   ]
 }
