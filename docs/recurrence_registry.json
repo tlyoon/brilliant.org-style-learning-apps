@@ -22308,6 +22308,73 @@
       ],
       "lastValidatedDate": "2026-12-13",
       "nextAction": "Maintain source-specific owner/peer/standing authorization routes without invented approvals. Obtain exact-head hosted push+pull_request CI, independently authorized protected source merge, original Dell-115 guarded checkout and two live 900-second controller-cycle readbacks, followed by one independently evidenced successor start. L0 pre-install code release cannot use a local owner JSON alone as proof of origin. Academic 106/429 remains unchanged without a genuine independently signed science receipt."
+    },
+    {
+      "id": "BSA-20261213-471",
+      "class": "repeated-protected-authorization-hold-resets-safe-lane-counter-and-self-successor-cycle",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-468",
+        "BSA-20261213-470",
+        "BSA-20261211-456"
+      ],
+      "differenceFromLinkedIncident": "Codex GPT-6.3-Astra source-grounded fault review identified BSA468 finite bootstrap could select the withheld release task as its own successor, count dependent tasks as independently eligible, include changing unrelated safe QA in the same authorization-hold fingerprint, and overwrite readback/closure phase after two repeats. This repair changes only source-bound advisory selection and receipt classification; does not authenticate owner, review code, merge a PR, or dispatch a task.",
+      "handler": "app_generator/runtime/bsa468_recovery_graph.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa468_recovery_graph.py",
+        "triggerMarker": "ARCHITECTURAL_ESCALATION_NOT_ANOTHER_IDENTICAL_RETRY",
+        "remedyMarker": "BSA468_DISTINCT_LOCAL_LANE_READY",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/bsa468_recovery_graph.py",
+            "marker": "def choose_safe_lane("
+          },
+          {
+            "path": "app_generator/runtime/bsa468_recovery_graph.py",
+            "marker": "def finite_bootstrap("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_same_task_cannot_be_its_own_successor"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_transitive_dependency_cannot_be_independent"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_other_work_does_not_reset_the_same_hold"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_readback_and_closure_keep_precedence"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_direct_dependent_of_withheld_is_not_successor"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_only_withheld_lane_has_no_effect_authority"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_changed_identity_rejects_stale_recurrence_receipt"
+        }
+      ],
+      "lastValidatedDate": "2026-12-13",
+      "nextAction": "First complete genuine independently authenticated protected technical release of current BSA470 PR314 or a reviewed core selector correction. Then deploy pinned microkernel and prove two actual Dell-115 900-second cycles plus real separate successor execution. This advisory BSA471 patch is not release approval, an auto merge or academic admission. Evaluate peer, authentic exact owner, standing machine CI independently under Universal Contract §25."
     }
   ]
 }

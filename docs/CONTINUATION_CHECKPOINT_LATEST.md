@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261213-470 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261213-471 | ACTIVE
+
+> BSA471 (13 Dec 2026): GPT-6.3-Astra source-grounded protected-release recurrence audit. Implemented source-only BSA468 finite-bootstrap correction: withheld release task and descendants cannot self-select, unrelated QA does not reset exact held-case fingerprint, and real original-effect readback / verified closure phases cannot be overwritten by anti-Zeno escalation. 7 new adversarial tests and historical regressions run locally; protected integration for PR314 and independent technical authorization remain unresolved. This is not a new code reviewer, an owner approval, a controller deployment, or 107/429 proof.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261213-470 | ACTIVE
 
 > BSA470 (13 Dec 2026): isolated source candidate adds BSA400-independent L0 release preflight, original signed-source HMAC reproof, BSA443/BSA444 duplicate merge-intent anti-replay and SHA-pinned BSA443/444/456 Windows LF restoration. New BSA470 adversarial 21-case suite and historical code tests are local evidence only. Protected technical review or independently authenticated exact owner release, current-head dual GitHub CI, guarded main integration, Dell two-cycle witnessed execution and actual distinct successor remain required. Local owner JSON alone cannot authorize an L0 merge. Academic frontier remains 106/429.
 
