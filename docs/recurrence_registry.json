@@ -22299,6 +22299,11 @@
           "path": "tests/test_bsa470_independent_release.py",
           "kind": "python",
           "marker": "test_controller_checkpoint_forged_publication_claim_rejected"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_ambiguous_merge_result_is_not_retried"
         }
       ],
       "lastValidatedDate": "2026-12-13",

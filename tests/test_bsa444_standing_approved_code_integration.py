@@ -230,14 +230,24 @@ class StandingIndependentReviewTests(TestCase):
              patch.object(b.integrator,"premerge_review",
                           return_value=self.proof),\
              patch.object(b.legacy,"_worker_inventory"),\
+             patch.object(b.legacy,"_refresh") as refresh,\
              patch.object(b.integrator,"merge_verified_pr",
                           side_effect=g.GateStop("BSA396_MERGE_OUTCOME_UNCERTAIN")) as merge:
             out=b.reconcile(root=self.root,state=self.state,
                             controller=self.controller,execute=True)
+            intent = b._intent_file(self.state,291)
+            persisted = intent.read_bytes()
+            retry=b.reconcile(root=self.root,state=self.state,
+                              controller=self.controller,execute=True)
         self.assertEqual(out["status"],
                          "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
-        self.assertTrue(b._intent_file(self.state,291).exists())
+        self.assertEqual(retry["status"],
+                         "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
+        self.assertIn("BSA444_PRIOR_MERGE_INTENT_REQUIRES_READBACK",
+                      str(retry["technicalReviewHolds"]))
+        self.assertEqual(intent.read_bytes(),persisted)
         self.assertEqual(merge.call_count,1)
+        refresh.assert_not_called()
 
     def test_startup_recovers_actual_confirmed_merge_without_replay(self):
         b._record_intent(self.state,291,HEAD,OLD)
