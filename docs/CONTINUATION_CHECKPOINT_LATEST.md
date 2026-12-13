@@ -2,7 +2,7 @@
 
 > CURRENT RECOVERY CHECKPOINT: BSA-20261213-471 | ACTIVE
 
-> BSA471 (13 Dec 2026): GPT-6.3-Astra source-grounded protected-release recurrence audit. Implemented source-only BSA468 finite-bootstrap correction: withheld release task and descendants cannot self-select, unrelated QA does not reset exact held-case fingerprint, and real original-effect readback / verified closure phases cannot be overwritten by anti-Zeno escalation. 7 new adversarial tests and historical regressions run locally; protected integration for PR314 and independent technical authorization remain unresolved. This is not a new code reviewer, an owner approval, a controller deployment, or 107/429 proof.
+> BSA471 (13 Dec 2026): GPT-6.3-Astra source-grounded protected-release recurrence audit. Implemented source-only BSA468 finite-bootstrap correction and BSA444 peer-first route ordering: withheld release task and descendants cannot self-select, unrelated QA does not reset exact held-case fingerprint, and real original-effect readback / verified closure phases cannot be overwritten by anti-Zeno escalation. 7 new adversarial tests and historical regressions run locally; protected integration for PR314 and independent technical authorization remain unresolved. This is not a new code reviewer, an owner approval, a controller deployment, or 107/429 proof.
 
 > HISTORICAL RECOVERY CHECKPOINT: BSA-20261213-470 | ACTIVE
 

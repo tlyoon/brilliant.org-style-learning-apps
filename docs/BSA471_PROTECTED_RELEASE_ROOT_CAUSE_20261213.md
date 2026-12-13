@@ -16,6 +16,10 @@ BSA444's route selection sometimes lets owner-delegated validation shape shadow 
 
 The BSA468 advisory graph now excludes the withheld release task and all descendants when choosing an independently eligible next task. A changing unrelated QA candidate no longer resets recurrence identity for the same failed protected effect. Confirmed cycle closure and uncertain-effect readback cannot be overwritten by two-repeat architectural escalation. The selector proposes independent work, but never attests an actual worker launch, authorizes a merge, signs scientific evidence or publishes materials.
 
+## Implemented peer-first selector correction (source candidate only)
+
+The BSA444 route selector now evaluates actual qualifying independent peer approval before exact-owner and bounded standing fallback. A genuine peer-approved low-risk validation PR can no longer be rejected solely because its author is outside the owner-delegated maintenance lane. The exact-owner route remains independent of the optional peer quorum and checks latest review objections, including when GitHub aggregate review status is APPROVED. The standing route continues to require its original narrow owner-author scope. Three adversarial tests prove peer-first choice, permitted exact fallback and refusal after an unresolved review objection. This changes existing protected integration code and **does not** authenticate a local owner-issued JSON file or authorize itself.
+
 ## Permanent release architecture and non-negotiable trust bootstrap
 
 - Install a small source-pinned, last-known-good L0 release microkernel outside the candidate checkout. Verify code and policy bytes; read the original signed science frontier without requiring BSA400 to run. Do not import unapproved modules from the candidate.

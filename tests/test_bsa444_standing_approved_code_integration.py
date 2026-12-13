@@ -312,6 +312,56 @@ class StandingIndependentReviewTests(TestCase):
         self.review=dict(user={"login":"external"},state="COMMENTED",
                          commit_id=HEAD,submitted_at="2026-12-10T02:00:00Z")
 
+    def test_genuine_peer_approved_validation_pr_not_shadowed_by_owner_lane(self):
+        self._owner_lowrisk()
+        self.pr["author"]={"login":"external-author"}
+        self.pr["reviewDecision"]="APPROVED"
+        self.review=dict(user={"login":"independent-reviewer"},
+                         state="APPROVED",commit_id=HEAD,
+                         submitted_at="2026-12-10T04:00:00Z")
+        out,_,merge,worker,refresh=self._call(execute=False)
+        self.assertEqual(out["status"],
+                         "BSA444_STANDING_APPROVED_CODE_ELIGIBLE")
+        self.assertEqual(out["authorizationMode"],"INDEPENDENT_GITHUB_REVIEW")
+        self.assertEqual(out["reviewers"],["independent-reviewer"])
+        merge.assert_not_called()
+
+    def test_owner_exact_fallback_not_shadowed_by_approved_peer_state(self):
+        self._owner_lowrisk()
+        self.pr["reviewDecision"]="APPROVED"
+        self.review=dict(user={"login":"independent-reviewer"},
+                         state="APPROVED",commit_id=HEAD,
+                         submitted_at="2026-12-10T04:00:00Z")
+        self.paths.append("scripts/bosla_bsa400_continuation_supervisor.py")
+        authenticated={"authorizationMode":
+                       "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI",
+                       "allowedExceptionalPaths":[]}
+        # This stub tests route ordering only, not issuer authentication.
+        with patch.object(b.owner456,"owner_exact",return_value=authenticated):
+            out,_,merge,_,_=self._call(execute=False)
+        self.assertEqual(out["status"],
+                         "BSA444_STANDING_APPROVED_CODE_ELIGIBLE")
+        self.assertEqual(out["authorizationMode"],
+                         "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI")
+        merge.assert_not_called()
+
+    def test_owner_exact_cannot_override_unresolved_review_objection(self):
+        self._owner_lowrisk()
+        self.review=dict(user={"login":"external-reviewer"},
+                         state="CHANGES_REQUESTED",commit_id=HEAD,
+                         submitted_at="2026-12-10T05:00:00Z")
+        self.paths.append("scripts/bosla_bsa400_continuation_supervisor.py")
+        authenticated={"authorizationMode":
+                       "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI",
+                       "allowedExceptionalPaths":[]}
+        with patch.object(b.owner456,"owner_exact",return_value=authenticated):
+            out,_,merge,_,_=self._call(execute=True)
+        self.assertEqual(out["status"],
+                         "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
+        self.assertIn("BSA445_UNRESOLVED_INDEPENDENT_REVIEW_OBJECTION",
+                      str(out["technicalReviewHolds"]))
+        merge.assert_not_called()
+
     def test_owner_delegated_new_validation_module_merged_with_dual_ci(self):
         self._owner_lowrisk()
         out,proof,merge,worker,refresh=self._call(execute=True)

@@ -22319,7 +22319,7 @@
         "BSA-20261213-470",
         "BSA-20261211-456"
       ],
-      "differenceFromLinkedIncident": "Codex GPT-6.3-Astra source-grounded fault review identified BSA468 finite bootstrap could select the withheld release task as its own successor, count dependent tasks as independently eligible, include changing unrelated safe QA in the same authorization-hold fingerprint, and overwrite readback/closure phase after two repeats. This repair changes only source-bound advisory selection and receipt classification; does not authenticate owner, review code, merge a PR, or dispatch a task.",
+      "differenceFromLinkedIncident": "Codex GPT-6.3-Astra source-grounded fault review identified BSA468 finite bootstrap could select the withheld release task as its own successor, count dependent tasks as independently eligible, include changing unrelated safe QA in the same authorization-hold fingerprint, and overwrite readback/closure phase after two repeats. This repair changes only source-bound advisory selection and receipt classification; does not authenticate owner, review code, merge a PR, or dispatch a task. BSA444 route selector could let owner-maintenance classification shadow a valid non-owner independent peer review or let an exact-owner candidate shadow peer first. BSA471 now evaluates peer independently before auth-owner or standing fallback and retains unresolved review objection gate.",
       "handler": "app_generator/runtime/bsa468_recovery_graph.py",
       "automaticRemedy": {
         "runtimePath": "app_generator/runtime/bsa468_recovery_graph.py",
@@ -22333,6 +22333,10 @@
           {
             "path": "app_generator/runtime/bsa468_recovery_graph.py",
             "marker": "def finite_bootstrap("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "def _reconcile_inner("
           }
         ]
       },
@@ -22371,10 +22375,25 @@
           "path": "tests/test_bsa468_recovery_scheduling.py",
           "kind": "python",
           "marker": "test_changed_identity_rejects_stale_recurrence_receipt"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_genuine_peer_approved_validation_pr_not_shadowed_by_owner_lane"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_exact_fallback_not_shadowed_by_approved_peer_state"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_exact_cannot_override_unresolved_review_objection"
         }
       ],
       "lastValidatedDate": "2026-12-13",
-      "nextAction": "First complete genuine independently authenticated protected technical release of current BSA470 PR314 or a reviewed core selector correction. Then deploy pinned microkernel and prove two actual Dell-115 900-second cycles plus real separate successor execution. This advisory BSA471 patch is not release approval, an auto merge or academic admission. Evaluate peer, authentic exact owner, standing machine CI independently under Universal Contract §25."
+      "nextAction": "First complete genuine independently authenticated protected technical release of current BSA470 PR314 or a reviewed core selector correction. Then deploy pinned microkernel and prove two actual Dell-115 900-second cycles plus real separate successor execution. This advisory BSA471 patch is not release approval, an auto merge or academic admission. Evaluate peer, authentic exact owner, standing machine CI independently under Universal Contract §25. The source-only BSA444 peer-first selector correction must be independently authorized at the same protected boundary; test fixtures do not establish genuine owner provenance."
     }
   ]
 }
