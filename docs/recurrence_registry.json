@@ -22394,6 +22394,91 @@
       ],
       "lastValidatedDate": "2026-12-13",
       "nextAction": "First complete genuine independently authenticated protected technical release of current BSA470 PR314 or a reviewed core selector correction. Then deploy pinned microkernel and prove two actual Dell-115 900-second cycles plus real separate successor execution. This advisory BSA471 patch is not release approval, an auto merge or academic admission. Evaluate peer, authentic exact owner, standing machine CI independently under Universal Contract §25. The source-only BSA444 peer-first selector correction must be independently authorized at the same protected boundary; test fixtures do not establish genuine owner provenance."
+    },
+    {
+      "id": "BSA-20261214-473",
+      "class": "unverified-owner-exact-local-json-and-unbound-two-pass-protected-release",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261213-470",
+        "BSA-20261213-471",
+        "BSA-20261211-456"
+      ],
+      "differenceFromLinkedIncident": "BSA456 accepted a model-writable JSON receipt with exact text but no verified owner issuer; BSA470 therefore refused owner exact entirely. BSA470 staged and executed independently without enforcing the original selected PR/head/base/mode. BSA473 adds detached Ed25519 over immutable owner release payload anchored to a genuinely independent owner-pinned key, and binds BSA444 staging to execution. Owner-key pin intentionally unprovisioned; no new authority, reviewer, scheduler or academic sign-off is claimed.",
+      "handler": "scripts/bosla_bsa473_owner_release_signature.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa473_owner_release_signature.py",
+        "triggerMarker": "BSA473_OWNER_KEY_ATTESTATION_MISSING",
+        "remedyMarker": "BSA473_INDEPENDENT_PINNED_OWNER_SIGNATURE_VERIFIED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+            "marker": "def owner_exact("
+          },
+          {
+            "path": "scripts/bosla_bsa473_owner_release_signature.py",
+            "marker": "def verify_against_owner_key_file("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "expected_decision:dict|None=None"
+          },
+          {
+            "path": "scripts/bosla_bsa470_independent_release.py",
+            "marker": "expected_decision=decision"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_valid_cryptographic_owner_signature"
+        },
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_missing_owner_key_pin_refuses_even_genuine_signature"
+        },
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_changed_head_does_not_inherit_old_signoff"
+        },
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_model_supplied_public_key_is_not_trusted"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_development_process_cannot_self_provision_owner_key"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_legacy_unsigned_json_is_not_owner_authorization"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_changed_staged_head_never_merges"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_changed_staged_route_never_merges"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_exact_owner_json_alone_cannot_merge_from_l0"
+        }
+      ],
+      "lastValidatedDate": "2026-12-14",
+      "nextAction": "Pass source tests and latest GitHub dual CI, freeze exact PR/head/main/file set, obtain externally authenticated owner public-key pin and detached signature (or genuine qualifying separate peer reviewers), verify origin in a protected pinned executor, merge and live refresh with actual BSA400 two-cycle and distinct task witness. No self-issued owner key or academic signer."
     }
   ]
 }

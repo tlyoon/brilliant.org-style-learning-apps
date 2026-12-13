@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA473-authenticated-owner-release",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261214-473",
+  "failureMode": "BSA470 cannot safely release core PR because BSA456 only verified self-consistent agent-writable owner JSON, and BSA470 staged and executed separately without binding the chosen PR/head/base/route.",
+  "rootCause": "Missing independent issuer cryptographic trust anchor and exact staged-to-execution decision identity. Each repeatedly creates a circular protected release approval hold.",
+  "tests": [
+    "tests/test_bsa473_owner_release_signature.py",
+    "tests/test_bsa456_owner_delegated_core_review.py",
+    "tests/test_bsa444_standing_approved_code_integration.py",
+    "tests/test_bsa470_independent_release.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa473_owner_release_signature.py",
+    "tests/test_bsa456_owner_delegated_core_review.py",
+    "tests/test_bsa444_standing_approved_code_integration.py",
+    "tests/test_bsa470_independent_release.py"
+  ],
+  "sourceGroundedOriginalIncident": "BSA-20261214-473",
+  "technicalOnly": true,
+  "noOwnerKeyCreated": true,
+  "noOwnerSignatureCreated": true,
+  "ownerTrustRootProvisioned": false,
+  "academicScienceSignerGranted": false,
+  "studentPublicationAuthorized": false,
+  "noNewScheduledTasks": true,
+  "protectedMainIntegrated": false
+}

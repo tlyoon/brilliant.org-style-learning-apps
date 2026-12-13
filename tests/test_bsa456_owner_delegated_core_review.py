@@ -1,6 +1,10 @@
 """BSA456: historical two-collaborator deadlock and owner-route regressions."""
+import base64
+from hashlib import sha256
 import json
 from pathlib import Path
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives import serialization
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -40,6 +44,21 @@ class OwnerQuorumTests(TestCase):
             p = self.root / file
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes((SRC / file).read_bytes())
+        # Test-only independently supplied trust anchor, never a production
+        # fallback or developer-generated production owner signature.
+        self.owner_key=Ed25519PrivateKey.generate()
+        public=self.owner_key.public_key().public_bytes(
+            encoding=serialization.Encoding.Raw,
+            format=serialization.PublicFormat.Raw)
+        self.owner_pin=sha256(public).hexdigest()
+        self.owner_key_file=Path(t.name)/"owner-issuer-public.b64"
+        self.owner_key_file.write_text(base64.b64encode(public).decode("ascii"))
+        for name,value in (
+            ("OWNER_RELEASE_PIN_SHA256",self.owner_pin),
+            ("OWNER_RELEASE_PUBLIC_KEY_FILE",self.owner_key_file)):
+            patcher=patch.object(v,name,value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         self.pr = dict(BASE_PR)
         self.files = [{"filename": x, "status": (
             "modified" if x == CORE[-1] else "added")}
@@ -71,9 +90,47 @@ class OwnerQuorumTests(TestCase):
             "technicalOnly": True, "academicReviewSigned": False,
             "publicationAuthorized": False,
         }
+        d["issuerKeyId"]="owner-ed25519:"+self.owner_pin
+        d["signatureEd25519"]=base64.b64encode(self.owner_key.sign(
+            v.issuer473.canonical({
+                k: value for k,value in d.items()
+                if k not in ("issuerKeyId","signatureEd25519")}))).decode("ascii")
         path = self.state / f"bsa456-owner-exact-code-{self.pr['number']}-{HEAD}.json"
         path.write_text(json.dumps(d), encoding="utf8")
         return path, d
+
+    def test_development_process_cannot_self_provision_owner_key(self):
+        self._set_paths(CORE)
+        self._owner_receipt()
+        with patch.object(v,"OWNER_RELEASE_PIN_SHA256",None), \
+             patch.object(v.g,"_gh_json",side_effect=self._api):
+            with self.assertRaisesRegex(v.AuthorizationHold,
+                                        "BSA473_OWNER_KEY_ATTESTATION_MISSING"):
+                v.owner_exact(root=self.root,state=self.state,
+                              pr=self.pr,main_sha=MAIN)
+
+    def test_legacy_unsigned_json_is_not_owner_authorization(self):
+        self._set_paths(CORE)
+        path,claim=self._owner_receipt()
+        claim.pop("signatureEd25519")
+        claim.pop("issuerKeyId")
+        path.write_text(json.dumps(claim),encoding="utf8")
+        with patch.object(v.g,"_gh_json",side_effect=self._api):
+            with self.assertRaisesRegex(v.AuthorizationHold,
+                                        "BSA473_RELEASE_FIELDS_NOT_EXACT"):
+                v.owner_exact(root=self.root,state=self.state,
+                              pr=self.pr,main_sha=MAIN)
+
+    def test_authentic_owner_key_not_substitutable_from_local_json(self):
+        self._set_paths(CORE)
+        path,claim=self._owner_receipt()
+        claim["issuerKeyId"]="owner-ed25519:"+"f"*64
+        path.write_text(json.dumps(claim),encoding="utf8")
+        with patch.object(v.g,"_gh_json",side_effect=self._api):
+            with self.assertRaisesRegex(v.AuthorizationHold,
+                                        "BSA473_OWNER_ISSUER_KEY_MISMATCH"):
+                v.owner_exact(root=self.root,state=self.state,
+                              pr=self.pr,main_sha=MAIN)
 
     def test_pin_master_and_separate_academic_safety(self):
         j = v._policy(self.root)

@@ -380,7 +380,8 @@ def _recover_pending_inner(*,root:Path,state:Path) -> dict:
                 automaticCodeMerge=False))
 
 
-def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) -> dict:
+def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False,
+                     expected_decision:dict|None=None) -> dict:
     """Bounded peer-reviewed or owner-delegated technical PR continuation."""
     with legacy._singleflight(state):
         try:
@@ -471,8 +472,33 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                             or (proof.get("ci") or {}).get("status")
                                != "BSA396_EXACT_TWO_CI_GREEN"):
                         raise ReviewHold("BSA444_EXACT_PROTECTED_CODE_GATE_UNVERIFIED")
+                    release_decision={
+                        "pr":row["number"],"headSha":head,
+                        "mainBefore":git["mainSha"],
+                        "authorizationMode":authorization_mode,
+                        "reviewers":sorted(reviewers),
+                    }
+                    if exact_owner and authorization_mode==(
+                            "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI"):
+                        signed=exact_owner.get("ownerIssuerVerification")
+                        if (type(signed) is not dict
+                                or signed.get("status")!=
+                                  "BSA473_INDEPENDENT_PINNED_OWNER_SIGNATURE_VERIFIED"
+                                or not re.fullmatch(r"[0-9a-f]{64}",
+                                    str(signed.get("exactReleasePayloadSha256", "")))):
+                            raise ReviewHold("BSA473_OWNER_ISSUER_EVIDENCE_UNVERIFIED")
+                        release_decision["ownerIssuerEvidenceSha256"]=(
+                            signed["exactReleasePayloadSha256"])
+                    if execute and expected_decision is not None:
+                        if (type(expected_decision) is not dict
+                                or release_decision!=expected_decision):
+                            raise ReviewHold(
+                                "BSA473_STAGED_RELEASE_DECISION_CHANGED_NO_MERGE")
+                    elif not execute and expected_decision is not None:
+                        raise ReviewHold("BSA473_DECISION_ONLY_VALID_FOR_EXECUTION")
                     if not execute:
                         return _checkpoint(state,dict(
+                            releaseDecision=release_decision,
                             status="BSA444_STANDING_APPROVED_CODE_ELIGIBLE",
                             pr=row["number"],headSha=head,reviewers=reviewers,
                             authorizationMode=authorization_mode,
@@ -509,11 +535,12 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                 automaticCodeMerge=False))
 
 
-def reconcile(*,root:Path,state:Path,controller:dict,execute:bool=False) -> dict:
+def reconcile(*,root:Path,state:Path,controller:dict,execute:bool=False,
+              expected_decision:dict|None=None) -> dict:
     """Normal BSA400 entrypoint; lock contention is a durable safe hold."""
     try:
         return _reconcile_inner(root=root,state=state,controller=controller,
-                                execute=execute)
+                                execute=execute,expected_decision=expected_decision)
     except legacy.IntegrationHold as exc:
         return _checkpoint(state,dict(
             status="BSA444_STANDING_REVIEWED_CODE_INTEGRATION_HELD",

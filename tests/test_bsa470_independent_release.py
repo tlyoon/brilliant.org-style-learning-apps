@@ -323,9 +323,14 @@ class IndependentReleaseTest(unittest.TestCase):
 
     def test_exact_owner_json_alone_cannot_merge_from_l0(self):
         self._mock_originals()
+        decision = {"pr": 314, "headSha": HEAD, "mainBefore": MAIN,
+                    "authorizationMode":
+                        "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI",
+                    "reviewers": []}
         eligible = {"status": "BSA444_STANDING_APPROVED_CODE_ELIGIBLE",
                     "authorizationMode":
-                        "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI"}
+                        "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI",
+                    "pr": 314, "headSha": HEAD, "releaseDecision": decision}
         with patch.object(bootstrap, "ROOT", self.root), \
              patch.object(bootstrap, "STATE_DIR", self.state), \
              patch.object(bootstrap, "PRIVATE", self.private), \
@@ -336,15 +341,21 @@ class IndependentReleaseTest(unittest.TestCase):
                 root=self.root, state=self.state, private=self.private,
                 lease=self.lease, execute=True)
         self.assertEqual(result["status"], "BSA470_SCOPED_RELEASE_HELD")
-        self.assertIn("OWNER_RECORD_ORIGIN", result["hold"]["errorCode"])
+        self.assertIn("INDEPENDENT_OWNER_ISSUER", result["hold"]["errorCode"])
         self.assertEqual(broker.call_count, 1)
         self.assertFalse(broker.call_args.kwargs["execute"])
 
     def test_eligible_standing_route_rechecked_before_effect(self):
         self._mock_originals()
+        decision = {"pr": 314, "headSha": HEAD, "mainBefore": MAIN,
+                    "authorizationMode": "OWNER_DELEGATED_DUAL_CI",
+                    "reviewers": []}
         ready = {"status": "BSA444_STANDING_APPROVED_CODE_ELIGIBLE",
+                 "pr": 314, "headSha": HEAD, "releaseDecision": decision,
                  "authorizationMode": "OWNER_DELEGATED_DUAL_CI"}
-        claimed = {"status": "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED"}
+        claimed = {"status": "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED",
+                   "pr": 314, "headSha": HEAD, "mainBefore": MAIN,
+                   "authorizationMode": "OWNER_DELEGATED_DUAL_CI"}
         with patch.object(bootstrap, "ROOT", self.root), \
              patch.object(bootstrap, "STATE_DIR", self.state), \
              patch.object(bootstrap, "PRIVATE", self.private), \
@@ -359,6 +370,33 @@ class IndependentReleaseTest(unittest.TestCase):
                           broker.call_args_list], [False, True])
         self.assertFalse(result["authorizesEffect"])
         self.assertEqual(result["newAcademicAdmissions"], 0)
+
+    def test_swapped_second_pass_merge_receipt_is_not_accepted(self):
+        self._mock_originals()
+        decision={"pr":314,"headSha":HEAD,"mainBefore":MAIN,
+                  "authorizationMode":"OWNER_DELEGATED_DUAL_CI",
+                  "reviewers":[]}
+        ready={"status":"BSA444_STANDING_APPROVED_CODE_ELIGIBLE",
+               "pr":314,"headSha":HEAD,
+               "authorizationMode":"OWNER_DELEGATED_DUAL_CI",
+               "releaseDecision":decision}
+        swapped={"status":"BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED",
+                 "pr":315,"headSha":HEAD,"mainBefore":MAIN,
+                 "authorizationMode":"OWNER_DELEGATED_DUAL_CI"}
+        with patch.object(bootstrap,"ROOT",self.root), \
+             patch.object(bootstrap,"STATE_DIR",self.state), \
+             patch.object(bootstrap,"PRIVATE",self.private), \
+             patch.object(bootstrap,"LEASE",self.lease), \
+             patch.object(standing,"reconcile",
+                          side_effect=[ready,swapped]) as integration:
+            result=bootstrap.release_one(
+                root=self.root,state=self.state,private=self.private,
+                lease=self.lease,execute=True)
+        self.assertEqual(result["status"],"BSA470_SCOPED_RELEASE_HELD")
+        self.assertIn("BSA473_EXECUTED_RELEASE_EFFECT_UNVERIFIED",
+                      result["hold"]["errorCode"])
+        self.assertEqual(integration.call_args.kwargs["expected_decision"],
+                         decision)
 
     def test_wrong_execution_path_refuses_mutation(self):
         self._mock_originals()

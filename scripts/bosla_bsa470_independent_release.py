@@ -216,12 +216,37 @@ def release_one(*, root: Path = ROOT, state: Path = STATE_DIR,
         if execute:
             if staged.get("status") != "BSA444_STANDING_APPROVED_CODE_ELIGIBLE":
                 raise ReleaseHold("BSA470_NO_VERIFIED_RELEASABLE_PR")
+            # A staged evaluation is not authority unless the exact identity
+            # reappears inside the same (singleflight) irreversible merge pass.
+            decision=staged.get("releaseDecision")
+            if (type(decision) is not dict
+                    or type(decision.get("pr")) is not int
+                    or not governor.SHA40.fullmatch(str(decision.get("headSha", "")))
+                    or decision.get("mainBefore")!=git["mainSha"]
+                    or decision.get("authorizationMode")!=staged.get("authorizationMode")
+                    or decision.get("headSha")!=staged.get("headSha")
+                    or decision.get("pr")!=staged.get("pr")):
+                raise ReleaseHold("BSA473_SOURCE_BOUND_RELEASE_DECISION_MISSING")
             if staged.get("authorizationMode") == (
                     "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI"):
-                raise ReleaseHold("BSA470_EXACT_OWNER_RECORD_ORIGIN_NOT_AUTHENTICATED")
-            # BSA444 independently repeats the decision and exact hosted CI.
-            staged = standing.reconcile(
-                root=root, state=state, controller=controller, execute=True)
+                # A JSON permission without an independently pinned signer is
+                # not allowed even if BSA444 was improperly mocked/changed.
+                signed=decision.get("ownerIssuerEvidenceSha256")
+                if not isinstance(signed,str) or not governor.SHA64.fullmatch(signed):
+                    raise ReleaseHold("BSA473_INDEPENDENT_OWNER_ISSUER_REQUIRED")
+            # Re-run real GitHub/CI/issuer checks in BSA444 and require the
+            # same PR/head/base/reviewers/route; do not switch to another PR.
+            executed = standing.reconcile(
+                root=root, state=state, controller=controller, execute=True,
+                expected_decision=decision)
+            if (executed.get("status")!=
+                    "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED"
+                    or executed.get("pr")!=decision["pr"]
+                    or executed.get("headSha")!=decision["headSha"]
+                    or executed.get("authorizationMode")!=decision["authorizationMode"]
+                    or executed.get("mainBefore")!=decision["mainBefore"]):
+                raise ReleaseHold("BSA473_EXECUTED_RELEASE_EFFECT_UNVERIFIED")
+            staged=executed
         return {"status": "BSA470_INDEPENDENT_RELEASE_EVALUATED",
                 "release": staged, "protectedMainSha": observed_main,
                 "masterSource": master,

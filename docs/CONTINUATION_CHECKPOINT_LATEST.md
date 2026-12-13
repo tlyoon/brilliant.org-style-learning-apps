@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261213-471 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261214-473 | ACTIVE
+
+> BSA473: independently anchored Ed25519 exact-owner release verification and BSA470-to-BSA444 staged decision binding are being tested. Owner key is NOT provisioned and no real exact-owner signature exists for PR314; do not claim protected merge or 107/429 academic progress. BSA472 resident monitoring remains separate. Changes require exact-head CI and authentically authorized protected integration.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261213-471 | ACTIVE
 
 > BSA471 (13 Dec 2026): GPT-6.3-Astra source-grounded protected-release recurrence audit. Implemented source-only BSA468 finite-bootstrap correction and BSA444 peer-first route ordering: withheld release task and descendants cannot self-select, unrelated QA does not reset exact held-case fingerprint, and real original-effect readback / verified closure phases cannot be overwritten by anti-Zeno escalation. 7 new adversarial tests and historical regressions run locally; protected integration for PR314 and independent technical authorization remain unresolved. This is not a new code reviewer, an owner approval, a controller deployment, or 107/429 proof.
 
