@@ -21,5 +21,7 @@
   "studentPublicationAuthorized": false,
   "newAcademicAdmissions": 0,
   "ownerReleaseAuthorized": false,
-  "controllerNudgeUntilReviewedConsumer": "proposal-only"
+  "controllerNudgeUntilReviewedConsumer": "proposal-only",
+  "failureMode": "BSA400 No-Codex 15-minute native task cannot supervise the larger source development process without model polling, duplicate owner requests, or uncontrolled scheduled tasks.",
+  "rootCause": "Controller review/permission dependencies are external, while development-state monitoring previously depended on repeated chat nudges rather than a separately bounded source-grounded, headless resident Python supervisor."
 }
