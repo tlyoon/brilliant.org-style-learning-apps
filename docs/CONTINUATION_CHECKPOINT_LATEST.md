@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-468 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261213-472 | ACTIVE
+
+> BSA472: resident headless Python monitor, internal 900-second monotonic loop, no scheduled task. Original Dell BSA400 106/429 and GitHub PR status are source evidence. Deduplicated external-authority requests and conditional cost-budgeted Codex checks cannot bypass original codexAllowed false policy. No actual controller dispatch/reviewer grant is implied.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-468 | ACTIVE
 
 > BSA468 (12 Dec 2026): independent finite preinstallation BOSLA recovery source/tests copied from MAW architecture. Source branch PR #311: Dell 30/30 isolated tests PASS and real one-shot local QA yielded exact PR_REVIEW external authorization hold, with two-repeat architectural escalation. This is NOT a protected-main deployment, normal BSA400 activation or academic 107 proof. Master §25 technical trust gate and protected CI still required.
 

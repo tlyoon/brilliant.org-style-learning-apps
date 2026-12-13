@@ -22134,6 +22134,170 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-head Windows offline QA and dual GitHub CI, integrate only under genuine protected technical code authorization, then prove finite bootstrap succeeds independently of BSA400 and that the existing 15-minute scheduled controller consumes a verified integration. No self-created owner release, new scheduler, paid provider, academic signature or student publication."
+    },
+    {
+      "id": "BSA-20261213-472",
+      "class": "resident-conditional-codex-monitor-without-task-scheduler",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-468",
+        "BSA-20261211-456"
+      ],
+      "differenceFromLinkedIncident": "The installed BSA400 task is no-Codex. This is a separate single headless Python resident loop every 900 seconds, uses original native/GitHub evidence and never chat statements as execution evidence. Identical external approval holds persist once; proposal-only safe nudges cannot self-authorize; the source-project policy currently denies Codex calls. No Task Scheduler entry is added.",
+      "handler": "scripts/bosla_bsa472_resident_codex_supervisor.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa472_resident_codex_supervisor.py",
+        "triggerMarker": "BSA472_BOUNDED_MONITOR_DECISION",
+        "remedyMarker": "BSA472_EVIDENCE_HELD",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa472_resident_codex_supervisor.py",
+            "marker": "def loop("
+          },
+          {
+            "path": "scripts/bosla_bsa472_resident_codex_supervisor.py",
+            "marker": "def tick("
+          },
+          {
+            "path": "scripts/bosla_bsa472_resident_codex_supervisor.py",
+            "marker": "def decide("
+          },
+          {
+            "path": "scripts/bosla_bsa472_resident_codex_supervisor.py",
+            "marker": "def model_route("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_interval_is_15_minutes"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_green_unmodified_idle_never_spends_codex"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_heartbeat_is_not_falsely_counted_as_progress"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_main_change_resets_stall_counter"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_active_codex_never_starts_second_worker"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_pending_ci_waits_without_model"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_no_git_remote_proof_does_not_infer_success"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_unknown_ci_is_never_green"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_failing_ci_triggers_local_remediation_before_codex"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_failed_local_attempt_can_escalate_to_codex"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_foreign_local_repair_receipt_is_not_trusted"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_missing_science_reviewer_is_external_not_codex"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_missing_protected_approval_is_external_not_codex"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_bounded_nudge_is_only_proposal"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_untrusted_command_cannot_be_nudged"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_stall_without_pinned_source_never_calls_codex"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_pinned_novel_blocker_can_escalate_after_two_stalled_ticks"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_original_codex_policy_denies_model"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_wrong_policy_project_denies_model"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_low_cost_model_then_strong_model"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_model_cooldown_blocks_extra_cost"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_two_calls_per_day_maximum"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_singleflight_rejects_two_residents"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_once_creates_no_external_effect"
+        },
+        {
+          "path": "tests/test_bsa472_resident_codex_supervisor.py",
+          "kind": "python",
+          "marker": "test_repeat_external_request_is_deduplicated"
+        }
+      ],
+      "lastValidatedDate": "2026-12-13",
+      "nextAction": "Verify 25 new adversarial tests, real Dell one-shot, resident pythonw PID and lock, GitHub CI; no new scheduler and no automatic Codex while the authentic project source policy codexAllowed is false. Real task dispatch and protected code merge require separately reviewed consumers."
     }
   ]
 }

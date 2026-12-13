@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA472-resident-conditional-codex-monitor",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261213-472",
+  "normalEntryPoint": "scripts/bosla_bsa472_resident_codex_supervisor.py",
+  "tests": [
+    "tests/test_bsa472_resident_codex_supervisor.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa472_resident_codex_supervisor.py"
+  ],
+  "newScheduledTasks": 0,
+  "windowsTaskSchedulerCreated": false,
+  "existingBSA400Modified": false,
+  "existingCodexPolicyBypassed": false,
+  "unattendedCodexModelBudgetMaxPerUTCday": 2,
+  "monitorFrequencySeconds": 900,
+  "studentPublicationAuthorized": false,
+  "newAcademicAdmissions": 0,
+  "ownerReleaseAuthorized": false,
+  "controllerNudgeUntilReviewedConsumer": "proposal-only"
+}
