@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 
 from scripts import bosla_portable_development_governor as g
+from scripts import bosla_bsa473_owner_release_signature as issuer473
 
 REPO = "tlyoon/brilliant.org-style-learning-apps"
 POLICY = Path("docs/bosla_bsa456_owner_review_quorum_policy.json")
@@ -40,6 +41,19 @@ DIRECTIVE = (
     "base development mechanism. Then proceed with the code development next."
 )
 
+
+# The independent owner trust root is NOT provisioned by a development
+# branch. A genuine owner-controlled, separately authenticated activation
+# must establish this key pin before any exact-owner release can succeed.
+OWNER_RELEASE_PIN_SHA256: str | None = None
+OWNER_RELEASE_PUBLIC_KEY_FILE = (
+    Path.home() / "BoslaDevelopment" / "private" /
+    "BSA473_OWNER_RELEASE_PUBLIC_KEY.b64")
+
+def _verify_independent_owner_issuer(claim: dict) -> dict:
+    return issuer473.verify_against_owner_key_file(
+        claim, independent_key_path=OWNER_RELEASE_PUBLIC_KEY_FILE,
+        independently_attested_key_sha256=OWNER_RELEASE_PIN_SHA256)
 
 class AuthorizationHold(RuntimeError):
     """No claimed human or scientific review on failure."""
@@ -211,7 +225,14 @@ def owner_exact(
                 "docs/bosla_bsa443_reviewed_integration_pin.json",
             ) for x in expected_paths)):
         raise AuthorizationHold("BSA456_ALWAYS_DENIED_PATH")
+    # A local JSON claim is never proof of who created it. The master-pinned
+    # independent owner Ed25519 key verifies an exact-head detached signature.
+    try:
+        signed_issuer = _verify_independent_owner_issuer(claim)
+    except issuer473.OwnerIssuerHold as exc:
+        raise AuthorizationHold(str(exc)) from exc
     return {"authorizationMode": "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI",
+            "ownerIssuerVerification": signed_issuer,
             "ownerLogin": "tlyoon", "reviewers": [],
             "humanReviewClaimed": False, "ownerReceiptPath": str(receipt),
             "allowedExceptionalPaths": sorted(

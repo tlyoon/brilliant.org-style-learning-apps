@@ -64,7 +64,7 @@ class StandingIndependentReviewTests(TestCase):
             return {"permission":"write"}
         raise AssertionError("Unexpected API "+cmd)
 
-    def _call(self,execute=True):
+    def _call(self,execute=True,expected_decision=None):
         with (patch.object(b.g,"git_reconcile",return_value=self.git),
               patch.object(b.g,"_gh_json",side_effect=self._github),
               patch.object(b.integrator,"premerge_review",
@@ -75,8 +75,55 @@ class StandingIndependentReviewTests(TestCase):
               patch.object(b.legacy,"_worker_inventory") as worker,
               patch.object(b.legacy,"_refresh") as refresh):
             out=b.reconcile(root=self.root,state=self.state,
-                            controller=self.controller,execute=execute)
+                            controller=self.controller,execute=execute,
+                            expected_decision=expected_decision)
         return out,verify,merge,worker,refresh
+
+    def test_staged_same_exact_release_decision_can_be_executed(self):
+        staged,_,_,_,_=self._call(execute=False)
+        decision=staged["releaseDecision"]
+        self.assertEqual(decision["pr"],291)
+        self.assertEqual(decision["headSha"],HEAD)
+        self.assertEqual(decision["mainBefore"],OLD)
+        result,_,merge,_,_=self._call(execute=True,expected_decision=decision)
+        self.assertEqual(result["status"],
+                         "BSA444_APPROVED_CODE_MERGED_GUARDED_DEPLOYED")
+        merge.assert_called_once()
+
+    def test_changed_staged_head_never_merges(self):
+        staged,_,_,_,_=self._call(execute=False)
+        bad={**staged["releaseDecision"],"headSha":"f"*40}
+        result,_,merge,_,_=self._call(execute=True,expected_decision=bad)
+        self.assertEqual(result["status"],
+                         "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
+        self.assertIn("BSA473_STAGED_RELEASE_DECISION_CHANGED_NO_MERGE",
+                      str(result["technicalReviewHolds"]))
+        merge.assert_not_called()
+
+    def test_changed_staged_pr_never_merges(self):
+        staged,_,_,_,_=self._call(execute=False)
+        bad={**staged["releaseDecision"],"pr":292}
+        result,_,merge,_,_=self._call(execute=True,expected_decision=bad)
+        self.assertIn("BSA473_STAGED_RELEASE_DECISION_CHANGED_NO_MERGE",
+                      str(result["technicalReviewHolds"]))
+        merge.assert_not_called()
+
+    def test_changed_staged_route_never_merges(self):
+        staged,_,_,_,_=self._call(execute=False)
+        bad={**staged["releaseDecision"],
+             "authorizationMode":"BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI"}
+        result,_,merge,_,_=self._call(execute=True,expected_decision=bad)
+        self.assertIn("BSA473_STAGED_RELEASE_DECISION_CHANGED_NO_MERGE",
+                      str(result["technicalReviewHolds"]))
+        merge.assert_not_called()
+
+    def test_changed_staged_main_never_merges(self):
+        staged,_,_,_,_=self._call(execute=False)
+        bad={**staged["releaseDecision"],"mainBefore":"d"*40}
+        result,_,merge,_,_=self._call(execute=True,expected_decision=bad)
+        self.assertIn("BSA473_STAGED_RELEASE_DECISION_CHANGED_NO_MERGE",
+                      str(result["technicalReviewHolds"]))
+        merge.assert_not_called()
 
     def test_exact_pinned_standing_policy_does_not_allow_unreviewed_model(self):
         self.assertTrue(self.policy["standingReviewedCodeIntegrationAuthorized"])
@@ -230,14 +277,24 @@ class StandingIndependentReviewTests(TestCase):
              patch.object(b.integrator,"premerge_review",
                           return_value=self.proof),\
              patch.object(b.legacy,"_worker_inventory"),\
+             patch.object(b.legacy,"_refresh") as refresh,\
              patch.object(b.integrator,"merge_verified_pr",
                           side_effect=g.GateStop("BSA396_MERGE_OUTCOME_UNCERTAIN")) as merge:
             out=b.reconcile(root=self.root,state=self.state,
                             controller=self.controller,execute=True)
+            intent = b._intent_file(self.state,291)
+            persisted = intent.read_bytes()
+            retry=b.reconcile(root=self.root,state=self.state,
+                              controller=self.controller,execute=True)
         self.assertEqual(out["status"],
                          "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
-        self.assertTrue(b._intent_file(self.state,291).exists())
+        self.assertEqual(retry["status"],
+                         "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
+        self.assertIn("BSA444_PRIOR_MERGE_INTENT_REQUIRES_READBACK",
+                      str(retry["technicalReviewHolds"]))
+        self.assertEqual(intent.read_bytes(),persisted)
         self.assertEqual(merge.call_count,1)
+        refresh.assert_not_called()
 
     def test_startup_recovers_actual_confirmed_merge_without_replay(self):
         b._record_intent(self.state,291,HEAD,OLD)
@@ -301,6 +358,59 @@ class StandingIndependentReviewTests(TestCase):
             "docs/FAILURE_TO_FIX_LEDGER.md"]
         self.review=dict(user={"login":"external"},state="COMMENTED",
                          commit_id=HEAD,submitted_at="2026-12-10T02:00:00Z")
+
+    def test_genuine_peer_approved_validation_pr_not_shadowed_by_owner_lane(self):
+        self._owner_lowrisk()
+        self.pr["author"]={"login":"external-author"}
+        self.pr["reviewDecision"]="APPROVED"
+        self.review=dict(user={"login":"independent-reviewer"},
+                         state="APPROVED",commit_id=HEAD,
+                         submitted_at="2026-12-10T04:00:00Z")
+        out,_,merge,worker,refresh=self._call(execute=False)
+        self.assertEqual(out["status"],
+                         "BSA444_STANDING_APPROVED_CODE_ELIGIBLE")
+        self.assertEqual(out["authorizationMode"],"INDEPENDENT_GITHUB_REVIEW")
+        self.assertEqual(out["reviewers"],["independent-reviewer"])
+        merge.assert_not_called()
+
+    def test_owner_exact_fallback_not_shadowed_by_approved_peer_state(self):
+        self._owner_lowrisk()
+        self.pr["reviewDecision"]="APPROVED"
+        self.review=dict(user={"login":"independent-reviewer"},
+                         state="APPROVED",commit_id=HEAD,
+                         submitted_at="2026-12-10T04:00:00Z")
+        self.paths.append("scripts/bosla_bsa400_continuation_supervisor.py")
+        authenticated={"authorizationMode":
+                       "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI",
+                       "allowedExceptionalPaths":[],
+                       "ownerIssuerVerification": {
+                           "status": "BSA473_INDEPENDENT_PINNED_OWNER_SIGNATURE_VERIFIED",
+                           "exactReleasePayloadSha256": "f" * 64}}
+        # This stub tests route ordering only, not issuer authentication.
+        with patch.object(b.owner456,"owner_exact",return_value=authenticated):
+            out,_,merge,_,_=self._call(execute=False)
+        self.assertEqual(out["status"],
+                         "BSA444_STANDING_APPROVED_CODE_ELIGIBLE")
+        self.assertEqual(out["authorizationMode"],
+                         "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI")
+        merge.assert_not_called()
+
+    def test_owner_exact_cannot_override_unresolved_review_objection(self):
+        self._owner_lowrisk()
+        self.review=dict(user={"login":"external-reviewer"},
+                         state="CHANGES_REQUESTED",commit_id=HEAD,
+                         submitted_at="2026-12-10T05:00:00Z")
+        self.paths.append("scripts/bosla_bsa400_continuation_supervisor.py")
+        authenticated={"authorizationMode":
+                       "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI",
+                       "allowedExceptionalPaths":[]}
+        with patch.object(b.owner456,"owner_exact",return_value=authenticated):
+            out,_,merge,_,_=self._call(execute=True)
+        self.assertEqual(out["status"],
+                         "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
+        self.assertIn("BSA445_UNRESOLVED_INDEPENDENT_REVIEW_OBJECTION",
+                      str(out["technicalReviewHolds"]))
+        merge.assert_not_called()
 
     def test_owner_delegated_new_validation_module_merged_with_dual_ci(self):
         self._owner_lowrisk()

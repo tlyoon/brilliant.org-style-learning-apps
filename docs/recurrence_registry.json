@@ -22134,6 +22134,351 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-head Windows offline QA and dual GitHub CI, integrate only under genuine protected technical code authorization, then prove finite bootstrap succeeds independently of BSA400 and that the existing 15-minute scheduled controller consumes a verified integration. No self-created owner release, new scheduler, paid provider, academic signature or student publication."
+    },
+    {
+      "id": "BSA-20261213-470",
+      "class": "protected-release-controller-circularity-and-pr-merge-intent-replay",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-468",
+        "BSA-20261211-456"
+      ],
+      "differenceFromLinkedIncident": "BSA468 provides finite source recovery logic but BSA444 still imports BSA400 and demands a BSA400-produced science checkpoint; BSA443 and BSA444 also accepted repeat identical merge-intent bytes that could allow duplicate GitHub effects. Windows CRLF conversion of SHA-pinned BSA443/444/456 policies created false permission holds. BSA470 L0 independently reopens the signed science frontier even when BSA400 last-completed is absent/stale; the native checkpoint is only corroborating evidence, never a prerequisite.",
+      "handler": "scripts/bosla_bsa470_independent_release.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa470_independent_release.py",
+        "triggerMarker": "BSA470_SCOPED_RELEASE_HELD",
+        "remedyMarker": "BSA470_INDEPENDENT_RELEASE_EVALUATED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa470_independent_release.py",
+            "marker": "def release_one("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "def _record_intent("
+          },
+          {
+            "path": "scripts/bosla_bsa443_reviewed_integration_broker.py",
+            "marker": "def _record_merge_intent("
+          },
+          {
+            "path": "scripts/bosla_bsa470_state_io.py",
+            "marker": "def _write("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_atomic_state_roundtrip"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_reject_nonobject_or_oversize_state"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_missing_record_does_not_become_permission"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_bsa444_duplicate_identical_intent_requires_readback"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_bsa444_different_head_rejects_intent_replay"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_bsa443_identical_intent_rejected"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_same_hold_is_one_content_addressed_event"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_tampered_existing_hold_cannot_pass_replay"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_forged_master_integrity_does_not_authenticate"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_expired_master_cannot_mutate_but_can_read_pinned"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_original_pdf_hash_mismatch_blocks_reuse"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_fake_signer_result_cannot_change_frontier"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_original_reproof_never_claims_new_admission"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_blocked_pr_does_not_block_independent_safe_lane"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_forged_arbitrary_action_not_dispatched"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_current_main_must_equal_installed_source"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_source_science_cannot_be_substituted_from_input"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_exact_owner_json_alone_cannot_merge_from_l0"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_eligible_standing_route_rechecked_before_effect"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_wrong_execution_path_refuses_mutation"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_no_controller_checkpoint_needed_for_l0"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_stale_controller_main_cannot_block_independent_l0"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_native_checkpoint_claim_above_signed_frontier_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_independent_signer_source_head_disagreement_is_rejected"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_independent_signed_frontier_wrong_count_refused"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_controller_checkpoint_forged_publication_claim_rejected"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_ambiguous_merge_result_is_not_retried"
+        }
+      ],
+      "lastValidatedDate": "2026-12-13",
+      "nextAction": "Maintain source-specific owner/peer/standing authorization routes without invented approvals. Obtain exact-head hosted push+pull_request CI, independently authorized protected source merge, original Dell-115 guarded checkout and two live 900-second controller-cycle readbacks, followed by one independently evidenced successor start. L0 pre-install code release cannot use a local owner JSON alone as proof of origin. Academic 106/429 remains unchanged without a genuine independently signed science receipt."
+    },
+    {
+      "id": "BSA-20261213-471",
+      "class": "repeated-protected-authorization-hold-resets-safe-lane-counter-and-self-successor-cycle",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261212-468",
+        "BSA-20261213-470",
+        "BSA-20261211-456"
+      ],
+      "differenceFromLinkedIncident": "Codex GPT-6.3-Astra source-grounded fault review identified BSA468 finite bootstrap could select the withheld release task as its own successor, count dependent tasks as independently eligible, include changing unrelated safe QA in the same authorization-hold fingerprint, and overwrite readback/closure phase after two repeats. This repair changes only source-bound advisory selection and receipt classification; does not authenticate owner, review code, merge a PR, or dispatch a task. BSA444 route selector could let owner-maintenance classification shadow a valid non-owner independent peer review or let an exact-owner candidate shadow peer first. BSA471 now evaluates peer independently before auth-owner or standing fallback and retains unresolved review objection gate.",
+      "handler": "app_generator/runtime/bsa468_recovery_graph.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa468_recovery_graph.py",
+        "triggerMarker": "ARCHITECTURAL_ESCALATION_NOT_ANOTHER_IDENTICAL_RETRY",
+        "remedyMarker": "BSA468_DISTINCT_LOCAL_LANE_READY",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/bsa468_recovery_graph.py",
+            "marker": "def choose_safe_lane("
+          },
+          {
+            "path": "app_generator/runtime/bsa468_recovery_graph.py",
+            "marker": "def finite_bootstrap("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "def _reconcile_inner("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_same_task_cannot_be_its_own_successor"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_transitive_dependency_cannot_be_independent"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_other_work_does_not_reset_the_same_hold"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_readback_and_closure_keep_precedence"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_direct_dependent_of_withheld_is_not_successor"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_only_withheld_lane_has_no_effect_authority"
+        },
+        {
+          "path": "tests/test_bsa468_recovery_scheduling.py",
+          "kind": "python",
+          "marker": "test_changed_identity_rejects_stale_recurrence_receipt"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_genuine_peer_approved_validation_pr_not_shadowed_by_owner_lane"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_exact_fallback_not_shadowed_by_approved_peer_state"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_owner_exact_cannot_override_unresolved_review_objection"
+        }
+      ],
+      "lastValidatedDate": "2026-12-13",
+      "nextAction": "First complete genuine independently authenticated protected technical release of current BSA470 PR314 or a reviewed core selector correction. Then deploy pinned microkernel and prove two actual Dell-115 900-second cycles plus real separate successor execution. This advisory BSA471 patch is not release approval, an auto merge or academic admission. Evaluate peer, authentic exact owner, standing machine CI independently under Universal Contract §25. The source-only BSA444 peer-first selector correction must be independently authorized at the same protected boundary; test fixtures do not establish genuine owner provenance."
+    },
+    {
+      "id": "BSA-20261214-473",
+      "class": "unverified-owner-exact-local-json-and-unbound-two-pass-protected-release",
+      "status": "active",
+      "rootCauseFamily": "recurrence-governance",
+      "relatedIncidentIds": [
+        "BSA-20261213-470",
+        "BSA-20261213-471",
+        "BSA-20261211-456"
+      ],
+      "differenceFromLinkedIncident": "BSA456 accepted a model-writable JSON receipt with exact text but no verified owner issuer; BSA470 therefore refused owner exact entirely. BSA470 staged and executed independently without enforcing the original selected PR/head/base/mode. BSA473 adds detached Ed25519 over immutable owner release payload anchored to a genuinely independent owner-pinned key, and binds BSA444 staging to execution. Owner-key pin intentionally unprovisioned; no new authority, reviewer, scheduler or academic sign-off is claimed.",
+      "handler": "scripts/bosla_bsa473_owner_release_signature.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa473_owner_release_signature.py",
+        "triggerMarker": "BSA473_OWNER_KEY_ATTESTATION_MISSING",
+        "remedyMarker": "BSA473_INDEPENDENT_PINNED_OWNER_SIGNATURE_VERIFIED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa456_owner_delegated_core_review.py",
+            "marker": "def owner_exact("
+          },
+          {
+            "path": "scripts/bosla_bsa473_owner_release_signature.py",
+            "marker": "def verify_against_owner_key_file("
+          },
+          {
+            "path": "scripts/bosla_bsa444_general_reviewed_integration.py",
+            "marker": "expected_decision:dict|None=None"
+          },
+          {
+            "path": "scripts/bosla_bsa470_independent_release.py",
+            "marker": "expected_decision=decision"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_valid_cryptographic_owner_signature"
+        },
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_missing_owner_key_pin_refuses_even_genuine_signature"
+        },
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_changed_head_does_not_inherit_old_signoff"
+        },
+        {
+          "path": "tests/test_bsa473_owner_release_signature.py",
+          "kind": "python",
+          "marker": "test_model_supplied_public_key_is_not_trusted"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_development_process_cannot_self_provision_owner_key"
+        },
+        {
+          "path": "tests/test_bsa456_owner_delegated_core_review.py",
+          "kind": "python",
+          "marker": "test_legacy_unsigned_json_is_not_owner_authorization"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_changed_staged_head_never_merges"
+        },
+        {
+          "path": "tests/test_bsa444_standing_approved_code_integration.py",
+          "kind": "python",
+          "marker": "test_changed_staged_route_never_merges"
+        },
+        {
+          "path": "tests/test_bsa470_independent_release.py",
+          "kind": "python",
+          "marker": "test_exact_owner_json_alone_cannot_merge_from_l0"
+        }
+      ],
+      "lastValidatedDate": "2026-12-14",
+      "nextAction": "Pass source tests and latest GitHub dual CI, freeze exact PR/head/main/file set, obtain externally authenticated owner public-key pin and detached signature (or genuine qualifying separate peer reviewers), verify origin in a protected pinned executor, merge and live refresh with actual BSA400 two-cycle and distinct task witness. No self-issued owner key or academic signer."
     }
   ]
 }

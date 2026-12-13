@@ -21,7 +21,7 @@ from scripts import bosla_portable_main_integrator as integrator
 from scripts import bosla_bsa443_reviewed_integration_broker as legacy
 from scripts import bosla_bsa455_stalled_integration_recovery as stalled
 from scripts import bosla_bsa456_owner_delegated_core_review as owner456
-from scripts.bosla_bsa400_continuation_supervisor import _write, _read
+from scripts.bosla_bsa470_state_io import _read, _write
 
 REPO="tlyoon/brilliant.org-style-learning-apps"
 POLICY=Path("docs/bosla_bsa444_reviewed_integration_authorization.json")
@@ -100,7 +100,9 @@ def _check_controller(controller: dict,root: Path) -> dict:
     proof=controller.get("scienceEvidence") or {}
     count=controller.get("scientificAccepted")
     if (type(count) is not int or not 89 <= count <= 429
-            or proof.get("status") != "BSA400_ORIGINAL_SERWAY_SIGNED_SCIENCE_REVERIFIED"
+            or proof.get("status") not in (
+                "BSA400_ORIGINAL_SERWAY_SIGNED_SCIENCE_REVERIFIED",
+                "BSA470_ORIGINAL_SIGNED_SCIENCE_INDEPENDENTLY_REVERIFIED")
             or proof.get("independentlyAccepted") != count
             or proof.get("publicationAuthorized") is not False
             or controller.get("publicationAuthorized") is not False
@@ -230,12 +232,15 @@ def _independent_approvals(root: Path, pr:dict, required:int) -> list[str]:
     return reviewers
 
 
-def _owner_delegated_low_risk(root:Path, pr:dict, policy:dict) -> None:
+def _owner_delegated_low_risk(root:Path, pr:dict, policy:dict,
+                              *, allow_approved:bool=False) -> None:
     """Owner-delegated CI is NOT a GitHub code review or science approval."""
     author=pr.get("author")
     login=author.get("login") if isinstance(author,dict) else None
+    accepted_decisions = ("",None,"REVIEW_REQUIRED","APPROVED") if allow_approved else (
+        "",None,"REVIEW_REQUIRED")
     if (login != policy["ownerDelegatedOnlyOwnAuthoredPrs"]
-            or pr.get("reviewDecision") not in ("",None,"REVIEW_REQUIRED")):
+            or pr.get("reviewDecision") not in accepted_decisions):
         raise ReviewHold("BSA445_OWNER_SCOPE_OR_REVIEW_OBJECTION")
     reviews=g._gh_json(root,["api",
         f"repos/{REPO}/pulls/{pr['number']}/reviews?per_page=100",
@@ -294,8 +299,9 @@ def _record_intent(state:Path,number:int,head:str,before:str,
     if path.is_file():
         if _read(path)!=body:
             raise ReviewHold("BSA444_PRIOR_UNCERTAIN_MERGE_INTENT")
-    else:
-        _write(path,body)
+        # An identical intent is an uncertain effect; never resubmit.
+        raise ReviewHold("BSA444_PRIOR_MERGE_INTENT_REQUIRES_READBACK")
+    _write(path,body)
 
 
 def _recover_pending_inner(*,root:Path,state:Path) -> dict:
@@ -374,7 +380,8 @@ def _recover_pending_inner(*,root:Path,state:Path) -> dict:
                 automaticCodeMerge=False))
 
 
-def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) -> dict:
+def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False,
+                     expected_decision:dict|None=None) -> dict:
     """Bounded peer-reviewed or owner-delegated technical PR continuation."""
     with legacy._singleflight(state):
         try:
@@ -410,33 +417,51 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                     # artifacts must exist outside the PR and match exact
                     # owner identity, head, main and complete changed path set.
                     exact_owner=None
+                    owner_error=None
                     try:
                         exact_owner=owner456.owner_exact(
                             root=root,state=state,pr=row,main_sha=git["mainSha"])
-                    except owner456.AuthorizationHold:
-                        pass  # No owner decision: retain normal BSA444 gates.
+                    except owner456.AuthorizationHold as exc:
+                        owner_error=exc  # Exact grant failure is not an approval.
+                    exceptional=frozenset((
+                        exact_owner or {}).get("allowedExceptionalPaths",[]))
                     needed=_change_scope(
                         root,row["number"],policy,
-                        allowed_owner_exact_paths=frozenset(
-                            (exact_owner or {}).get("allowedExceptionalPaths",[])))
-                    if exact_owner:
-                        _owner_delegated_low_risk(root,row,policy)
+                        allowed_owner_exact_paths=exceptional)
+                    peer_error=None
+                    peer_reviewers=None
+                    # A valid peer review must never be vetoed by BSA445 owner
+                    # eligibility, which applies only to the standing route.
+                    # An exact-only protected path cannot borrow peer rights.
+                    if not exceptional:
+                        try:
+                            peer_reviewers=_independent_approvals(
+                                root,row,needed or policy["minimumIndependentApprovalsNormal"])
+                        except ReviewHold as exc:
+                            peer_error=exc
+                    else:
+                        peer_error=ReviewHold("BSA444_EXACT_ONLY_PATH_NOT_PEER_REVIEW")
+                    if peer_reviewers is not None:
+                        reviewers=peer_reviewers
+                        authorization_mode="INDEPENDENT_GITHUB_REVIEW"
+                    elif exact_owner:
+                        # Exact owner authority is separate from standing CI;
+                        # APPROVED aggregate state is not an objection.
+                        # Detailed review history still blocks live objections.
+                        _owner_delegated_low_risk(
+                            root,row,policy,allow_approved=True)
                         reviewers=[]
                         authorization_mode=exact_owner["authorizationMode"]
                     elif needed:
                         try:
-                            reviewers=_independent_approvals(root,row,needed)
-                            authorization_mode="INDEPENDENT_GITHUB_REVIEW"
-                        except ReviewHold as peer_exc:
-                            try:
-                                safe=owner456.standing_safe_new_technical(
-                                    root=root,pr=row,main_sha=git["mainSha"])
-                                _owner_delegated_low_risk(root,row,policy)
-                                reviewers=[]
-                                authorization_mode=safe["authorizationMode"]
-                            except (owner456.AuthorizationHold,ReviewHold) as safe_exc:
-                                raise ReviewHold(
-                                    str(peer_exc)+" | "+str(safe_exc)) from peer_exc
+                            safe=owner456.standing_safe_new_technical(
+                                root=root,pr=row,main_sha=git["mainSha"])
+                            _owner_delegated_low_risk(root,row,policy)
+                            reviewers=[]
+                            authorization_mode=safe["authorizationMode"]
+                        except (owner456.AuthorizationHold,ReviewHold) as safe_exc:
+                            reasons=[str(x) for x in (owner_error,peer_error,safe_exc) if x]
+                            raise ReviewHold(" | ".join(reasons)) from safe_exc
                     else:
                         _owner_delegated_low_risk(root,row,policy)
                         reviewers=[]
@@ -447,8 +472,33 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                             or (proof.get("ci") or {}).get("status")
                                != "BSA396_EXACT_TWO_CI_GREEN"):
                         raise ReviewHold("BSA444_EXACT_PROTECTED_CODE_GATE_UNVERIFIED")
+                    release_decision={
+                        "pr":row["number"],"headSha":head,
+                        "mainBefore":git["mainSha"],
+                        "authorizationMode":authorization_mode,
+                        "reviewers":sorted(reviewers),
+                    }
+                    if exact_owner and authorization_mode==(
+                            "BSA456_EXPLICIT_OWNER_EXACT_HEAD_DUAL_CI"):
+                        signed=exact_owner.get("ownerIssuerVerification")
+                        if (type(signed) is not dict
+                                or signed.get("status")!=
+                                  "BSA473_INDEPENDENT_PINNED_OWNER_SIGNATURE_VERIFIED"
+                                or not re.fullmatch(r"[0-9a-f]{64}",
+                                    str(signed.get("exactReleasePayloadSha256", "")))):
+                            raise ReviewHold("BSA473_OWNER_ISSUER_EVIDENCE_UNVERIFIED")
+                        release_decision["ownerIssuerEvidenceSha256"]=(
+                            signed["exactReleasePayloadSha256"])
+                    if execute and expected_decision is not None:
+                        if (type(expected_decision) is not dict
+                                or release_decision!=expected_decision):
+                            raise ReviewHold(
+                                "BSA473_STAGED_RELEASE_DECISION_CHANGED_NO_MERGE")
+                    elif not execute and expected_decision is not None:
+                        raise ReviewHold("BSA473_DECISION_ONLY_VALID_FOR_EXECUTION")
                     if not execute:
                         return _checkpoint(state,dict(
+                            releaseDecision=release_decision,
                             status="BSA444_STANDING_APPROVED_CODE_ELIGIBLE",
                             pr=row["number"],headSha=head,reviewers=reviewers,
                             authorizationMode=authorization_mode,
@@ -469,7 +519,7 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                         nextDeterministicExecution="EXISTING_SCHEDULE_ONLY"))
                 except (ReviewHold,legacy.IntegrationHold,g.GateStop,OSError,ValueError) as exc:
                     blocked.append(dict(pr=row["number"],
-                                        reason=getattr(exc,"code",str(exc))[:130]))
+                                        reason=getattr(exc,"code",str(exc))[:360]))
             return _checkpoint(state,dict(
                 status=("BSA455_CI_RECOVERY_CHECKPOINTED"
                         if recovery_result is not None
@@ -485,11 +535,12 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                 automaticCodeMerge=False))
 
 
-def reconcile(*,root:Path,state:Path,controller:dict,execute:bool=False) -> dict:
+def reconcile(*,root:Path,state:Path,controller:dict,execute:bool=False,
+              expected_decision:dict|None=None) -> dict:
     """Normal BSA400 entrypoint; lock contention is a durable safe hold."""
     try:
         return _reconcile_inner(root=root,state=state,controller=controller,
-                                execute=execute)
+                                execute=execute,expected_decision=expected_decision)
     except legacy.IntegrationHold as exc:
         return _checkpoint(state,dict(
             status="BSA444_STANDING_REVIEWED_CODE_INTEGRATION_HELD",

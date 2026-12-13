@@ -114,9 +114,13 @@ def choose_safe_lane(tasks: list[dict], *, withheld: str | None = None) -> dict:
     """Blocked science/release lanes cannot halt independently eligible QA."""
     order = graph_order(tasks)
     indexed = {row["id"]: row for row in tasks}
+    excluded = {withheld} if withheld is not None else set()
     for name in order:
         row = indexed[name]
-        if (row["state"] != "READY" or name == withheld
+        if name in excluded or excluded.intersection(row["dependsOn"]):
+            excluded.add(name)
+            continue
+        if (row["state"] != "READY"
                 or any(indexed[dep]["state"] != "VERIFIED"
                        for dep in row["dependsOn"])):
             continue
@@ -179,11 +183,12 @@ def finite_bootstrap(identity: dict, observe: Callable[[str], dict],
         phase = "INDEPENDENT_PREINSTALL_WORK_READY"
     elif end["state"] == "UNCERTAIN_EFFECT":
         phase = "READBACK_ORIGINAL_EFFECT_NO_REPLAY"
-    next_task = choose_safe_lane(independent_tasks or [])
-    fingerprint = digest({"identity": source, "last": end, "next": next_task})
+    next_task = choose_safe_lane(independent_tasks or [], withheld=source["task"])
+    fingerprint = digest({"identity": source, "last": end})
     repeat = ((prior or {}).get("fingerprint") == fingerprint)
     stale = min(2, int((prior or {}).get("unchangedCycles", 0)) + 1) if repeat else 0
-    if stale >= 2:
+    if stale >= 2 and phase not in (
+            "CYCLE_CLOSED", "READBACK_ORIGINAL_EFFECT_NO_REPLAY"):
         phase = "ARCHITECTURAL_ESCALATION_NOT_ANOTHER_IDENTICAL_RETRY"
     receipt = {"schemaVersion": 1, "identitySha256": digest(source),
                "rows": rows, "phase": phase, "nextSafeLane": next_task,

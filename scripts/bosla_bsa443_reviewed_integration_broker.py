@@ -19,6 +19,7 @@ import subprocess
 from scripts import bosla_portable_development_governor as gov
 from scripts import bosla_portable_main_integrator as integrator
 from app_generator.runtime.bsa449_headless_launch import no_console_subprocess_kwargs
+from scripts.bosla_bsa470_state_io import _read, _write
 
 POLICY = Path("docs/bosla_bsa443_reviewed_integration_authorization.json")
 PIN = Path("docs/bosla_bsa443_reviewed_integration_pin.json")
@@ -167,7 +168,6 @@ def _singleflight(state: Path):
 
 def _checkpoint(state: Path, outcome: dict) -> dict:
     state.mkdir(parents=True, exist_ok=True)
-    from scripts.bosla_bsa400_continuation_supervisor import _write
     full = {
         **outcome, "recordedUtc": datetime.now(timezone.utc).isoformat(),
         "newAcademicAdmissions": 0, "scientificHmacAdmissionAuthorized": False,
@@ -180,7 +180,6 @@ def _checkpoint(state: Path, outcome: dict) -> dict:
 def _record_merge_intent(state: Path, *, pr: int, head: str,
                          old_main: str) -> None:
     """Durable before-GitHub mutation evidence for crash-safe recovery."""
-    from scripts.bosla_bsa400_continuation_supervisor import _write, _read
     state.mkdir(parents=True,exist_ok=True)
     file = state / (INTENT_PREFIX + str(pr) + ".json")
     data = {
@@ -191,8 +190,9 @@ def _record_merge_intent(state: Path, *, pr: int, head: str,
     if file.is_file():
         if _read(file) != data:
             raise IntegrationHold("BSA443_INCOMPATIBLE_PRIOR_MERGE_INTENT")
-    else:
-        _write(file,data)
+        # Even matching bytes can represent an already-consumed GitHub effect.
+        raise IntegrationHold("BSA443_PRIOR_MERGE_INTENT_REQUIRES_READBACK")
+    _write(file,data)
 
 
 def recover_prior_merge(*, root: Path, state: Path) -> dict:
@@ -207,7 +207,6 @@ def recover_prior_merge(*, root: Path, state: Path) -> dict:
         return {"status":"BSA443_NO_IN_FLIGHT_MERGE"}
     with _singleflight(state):
         try:
-            from scripts.bosla_bsa400_continuation_supervisor import _read
             policy = _read_owner_policy(root)
             git = gov.git_reconcile(root, fetch=False)
             if git["localSha"] == git["mainSha"]:
