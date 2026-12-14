@@ -139,10 +139,35 @@ def _refresh(root: Path, state: Path, git: dict) -> dict:
     })
 
 
+def _candidate_prs(root: Path) -> list[int]:
+    """Discover future PRs, not only the historical #314/#315 pair.
+
+    Existing GitHub-paginated audit supplies a reviewed, bounded source.
+    Legacy and non-main PRs are not silently retargeted or mutated.
+    """
+    inventory = gov.audit_open_prs(root)
+    if type(inventory) is not list or len(inventory) > 150:
+        raise ContinuationHold("BSA475_PR_AUDIT_UNBOUNDED")
+    numbers = []
+    for row in inventory:
+        if type(row) is not dict or type(row.get("number")) is not int:
+            raise ContinuationHold("BSA475_UNTRUSTED_OPEN_PR_ROW")
+        if (row["number"] >= 314 and row.get("baseBranch") == "main"
+                and row.get("draft") is False):
+            numbers.append(row["number"])
+    if len(set(numbers)) != len(numbers):
+        raise ContinuationHold("BSA475_DUPLICATE_PR_IN_SOURCE_ROSTER")
+    ordered = [number for number in PR_PRIORITY if number in numbers]
+    ordered += sorted((n for n in numbers if n not in PR_PRIORITY), reverse=True)
+    if len(ordered) > 32:
+        raise ContinuationHold("BSA475_TOO_MANY_CURRENT_PR_CANDIDATES")
+    return ordered
+
+
 def _pr_audit(root: Path, state: Path, main: str) -> dict:
     """Only safe, bounded PR-source synchronization; never a protected merge."""
     held = []
-    for number in PR_PRIORITY:
+    for number in _candidate_prs(root):
         data = gov._gh_json(root, ["api", f"repos/{REPO}/pulls/{number}"])
         if type(data) is not dict or data.get("number") != number:
             raise ContinuationHold("BSA475_PR_SOURCE_RESPONSE_UNVERIFIED")
