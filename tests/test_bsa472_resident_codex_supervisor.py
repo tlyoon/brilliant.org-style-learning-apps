@@ -110,6 +110,95 @@ class ResidentCodexMonitorTests(unittest.TestCase):
         self.assertEqual(c["action"], "PROPOSE_BOUNDED_NUDGE")
         self.assertFalse(c["authorizesEffect"])
 
+    def test_authority_hold_does_not_shadow_independent_safe_qa(self):
+        c = watch.decide(snapshot(
+            holds=["BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED"],
+            controllerStatus="BSA459_REVIEW_CONSUMER_READY_REVIEWER_UNPROVISIONED",
+            verifiedNudgeCandidate={
+                "action": "RUN_OFFLINE_QA", "evidenceSha256": EVIDENCE}))
+        self.assertEqual(c["action"], "PROPOSE_BOUNDED_NUDGE")
+        self.assertFalse(c["authorizesEffect"])
+        self.assertFalse(c["modelEligible"])
+
+    def test_pending_or_failed_ci_preempts_safe_source_proposal(self):
+        candidate = {"action": "RUN_OFFLINE_QA", "evidenceSha256": EVIDENCE}
+        self.assertEqual(watch.decide(snapshot(
+            ci="PENDING", verifiedNudgeCandidate=candidate))["action"],
+            "WAIT_HOSTED_CI")
+        self.assertEqual(watch.decide(snapshot(
+            ci="FAILED", verifiedNudgeCandidate=candidate))["action"],
+            "LOCAL_REPAIR_CANDIDATE")
+
+    def test_verified_source_audit_proposal_binds_pr_head_base_and_ci(self):
+        github = {"observed": True, "pr": 314, "head": HEAD,
+                  "baseSha": MAIN, "baseRef": "main", "changedFiles": 25,
+                  "prState": "open", "merged": False,
+                  "mergeable": True, "ci": "GREEN"}
+        candidate = {
+            "action": "SOURCE_AUDIT", "pr": 314, "head": HEAD,
+            "evidenceSha256": watch._hash({
+                "main": MAIN, "pr": 314, "head": HEAD,
+                "changedFiles": 25, "ci": "GREEN",
+                "action": "SOURCE_AUDIT"})}
+        base = snapshot(
+            github=github, verifiedNudgeCandidate=candidate,
+            holds=["BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED"])
+        d = watch.decide(base)
+        self.assertEqual(d["action"], "PROPOSE_BOUNDED_NUDGE")
+        self.assertFalse(d["authorizesEffect"])
+        for override in (
+                {"changedFiles": 26}, {"head": "f" * 40},
+                {"baseSha": "e" * 40}, {"pr": 315},
+                {"mergeable": False}, {"merged": True}):
+            forged = snapshot(
+                github={**github, **override},
+                verifiedNudgeCandidate=candidate,
+                holds=["BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED"])
+            self.assertEqual(watch.decide(forged)["action"],
+                             "EXTERNAL_AUTH_ONCE")
+        altered = {**candidate, "evidenceSha256": "f" * 64}
+        self.assertEqual(watch.decide(snapshot(
+            github=github, verifiedNudgeCandidate=altered,
+            holds=["BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED"]))["action"],
+            "EXTERNAL_AUTH_ONCE")
+
+    def test_original_github_observation_can_discover_safe_source_audit(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as td:
+            native = Path(td) / "completed.json"
+            native.write_text(json.dumps({
+                "currentMainSha": MAIN, "scientificAccepted": 106,
+                "completedUtc": NOW.isoformat(),
+                "status": "BSA459_REVIEW_CONSUMER_READY_REVIEWER_UNPROVISIONED",
+                "newAcademicAdmissions": 0,
+                "standingReviewedCodeIntegration": {
+                    "technicalReviewHolds": [{
+                        "pr": 313,
+                        "reason": "BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED"}]}}),
+                encoding="utf8")
+            def original_github(endpoint):
+                if endpoint == "pulls/314":
+                    return {
+                        "number": 314, "head": {"sha": HEAD},
+                        "base": {"ref": "main", "sha": MAIN},
+                        "state": "open", "merged_at": None,
+                        "changed_files": 25, "mergeable": True}
+                event = "push" if "event=push" in endpoint else "pull_request"
+                return {"total_count": 1, "workflow_runs": [{
+                    "head_sha": HEAD, "event": event,
+                    "workflow_id": 1, "status": "completed",
+                    "conclusion": "success",
+                    "created_at": "2026-12-13T00:00:00Z",
+                    "run_attempt": 1}]}
+            with patch.object(watch, "_github_get",
+                              side_effect=original_github):
+                s = watch.observe(controller=native, pr_number=314)
+            self.assertEqual(s["github"]["ci"], "GREEN")
+            self.assertEqual(s["verifiedNudgeCandidate"]["action"],
+                             "SOURCE_AUDIT")
+            self.assertEqual(watch.decide(s)["action"],
+                             "PROPOSE_BOUNDED_NUDGE")
+
     def test_untrusted_command_cannot_be_nudged(self):
         c = watch.decide(snapshot(verifiedNudgeCandidate={
             "action": "MERGE_GITHUB", "evidenceSha256": EVIDENCE}))
