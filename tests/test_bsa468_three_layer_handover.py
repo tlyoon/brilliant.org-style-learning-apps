@@ -341,6 +341,7 @@ class NativeHandoffWriterTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         with TemporaryDirectory() as temp:
             folder = Path(temp) / "handoffs"
+            folder.mkdir()
             report = {"currentMainSha": MAIN_SHA, "scientificAccepted": 106,
                       "newAcademicAdmissions": 0, "publicationAuthorized": False,
                       "status": "BSA459_TEST", "completedUtc": "2026-12-12T12:00:00+00:00"}
