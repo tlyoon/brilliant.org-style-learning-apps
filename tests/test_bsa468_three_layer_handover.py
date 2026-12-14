@@ -353,6 +353,38 @@ class NativeHandoffWriterTests(unittest.TestCase):
         self.assertIn("verify_source_policy(ROOT)",regression)
 
 
+class CorrectedContractLineageTests(unittest.TestCase):
+    """Keep the corrected SHA epoch; the earlier whitespace epoch is historical."""
+
+    def test_v1_contract_and_policy_use_corrected_causal_epoch(self):
+        root = Path(__file__).resolve().parents[1]
+        raw = (root / "docs/BOSLA_Three_Layer_Continuation_Contract_20261212.md").read_bytes()
+        policy_raw = (root / "docs/bosla_three_layer_continuation_policy_v1.json").read_bytes()
+        policy = json.loads(policy_raw)
+        corrected_contract = "54440a557f38ac8bc72ea45e3c0386094898b39edb8db3feb7b26c95110e1ffd"
+        corrected_policy = "275126055ebe45ae60dcda5ccf5413746a5edcdf1b0dd666130ddcb5507ee8a9"
+        self.assertEqual(sha256(raw).hexdigest(), corrected_contract)
+        self.assertEqual(policy["contractSha256"], corrected_contract)
+        self.assertEqual(sha256(policy_raw).hexdigest(), corrected_policy)
+        self.assertNotIn(b"\\r\\n", raw)
+        self.assertTrue(policy["pendingSourceOnlyAdoption"])
+
+    def test_historical_markdown_hard_break_epoch_cannot_replace_corrected_contract(self):
+        root = Path(__file__).resolve().parents[1]
+        raw = (root / "docs/BOSLA_Three_Layer_Continuation_Contract_20261212.md").read_bytes()
+        policy = json.loads((root / "docs/bosla_three_layer_continuation_policy_v1.json").read_bytes())
+        lines = raw.splitlines(keepends=True)
+        for i in (2, 3, 4):
+            self.assertTrue(lines[i].endswith(b"\\n"))
+            lines[i] = lines[i][:-1] + b"  \\n"
+        historical = b"".join(lines)
+        self.assertEqual(
+            sha256(historical).hexdigest(),
+            "d307db0ea605ea9dc5c292a14fbfb86f2d5a5498cb1a5284eadff4223840c18f",
+        )
+        self.assertNotEqual(sha256(historical).hexdigest(), policy["contractSha256"])
+
+
 class CanonicalWindowsPolicyTests(unittest.TestCase):
     def test_sha_pinned_governance_json_keeps_lf_on_windows(self):
         root = Path(__file__).resolve().parents[1]
