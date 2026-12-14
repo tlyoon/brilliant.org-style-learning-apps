@@ -29,6 +29,12 @@ The incoming controller **must independently re-read and revalidate the Universa
 
 **L3 conditional Codex:** only for reviewed genuinely novel engineering work once local deterministic remedies are exhausted and actual permission, available quota, source/claim identity, one-worker exclusion and fully verified physical no-popup/no-focus launch are proven. Strongest accessible model may be used, but the model cannot sign, approve, merge or certify its own independent review. Previous Dell native Codex attempts failed the physical no-popup test; do **not** rerun that unsafe launcher automatically.
 
+## 2A. PEM-free code-development and release-gate isolation
+
+**Do not request a PEM file, private signing key, separate owner-device enrollment or one-time cryptographic owner bootstrap in order to develop BOSLA code.** The ordinary development lane uses the already-connected GitHub account and the existing source/task authorization: verify current main and claims, author an isolated code branch, run independent adversarial and historical regression tests, submit/reconcile a PR, and run exact-head CI. Continue these stages autonomously even while another PR is awaiting protected-release permission. A missing BSA473 Ed25519 owner pin must never become an L1/L2/L3 global blocker or an excuse for another empty controller tick.
+
+This follows the MAW project distinction: source development and CI are separate from protected integration. **It is not permission to bypass BOSLA's existing protected-main, technical-review, academic-signing, provider-budget, or physical no-popup gates.** BSA473 detached owner signing is one optional, independently controlled approval route for *sensitive protected integration*, not a source authoring prerequisite. Existing genuine peer review and narrowly eligible standing owner-delegated CI routes remain valid. If one particular protected merge lacks authentic release evidence, hold that merge only, preserve its exact head/base/paths, and dispatch the next independent authorized source/QA task; no code-generation agent may invent owner signatures or approvals.
+
 ## 3. Exactly how to resume a new UI session
 
 1. Identify the BOSLA Project/repository; read the highest verified versioned contract and the current protected `main`, not the previous session's answer.
