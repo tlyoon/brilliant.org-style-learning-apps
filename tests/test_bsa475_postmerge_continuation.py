@@ -201,11 +201,16 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(out["heldPRs"][0]["reason"], "FOREIGN_OR_WRONG_BASE")
 
     def test_future_owner_pr_is_discovered_without_source_rewrite(self):
+        def api(_root, argv):
+            if argv[-1].endswith("/317"):
+                return pr(317, head=PR2, merge_state="behind")
+            if "update-branch" in " ".join(argv):
+                return {"message": "Updating pull request branch"}
+            raise AssertionError(argv)
         with (patch.object(sut.gov, "audit_open_prs", return_value=[
                   {"number": 317, "baseBranch": "main", "draft": False}]),
               patch.object(sut.gov, "git_reconcile", return_value=git()),
-              patch.object(sut.gov, "_gh_json",
-                           return_value=pr(317, head=PR2, merge_state="behind"))):
+              patch.object(sut.gov, "_gh_json", side_effect=api)):
             out = sut.precycle(root=self.root, state=self.state)
         self.assertEqual(out["status"], "BSA475_PR_BRANCH_UPDATE_SUBMITTED")
         self.assertEqual(out["pr"], 317)
