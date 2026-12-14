@@ -284,8 +284,10 @@ class NativeHandoffWriterTests(unittest.TestCase):
             r = record_native_event(root=Path(__file__).resolve().parents[1],
                                     handoff_dir=Path(tmp), report=report,
                                     event="CYCLE_COMPLETED")
-            self.assertEqual(r["status"], "BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY")
-            v = verify_chain(Path(tmp))
+            self.assertEqual(r["status"], "BSA468_FIXTURE_HANDOFF_NO_AUTHORITY")
+            from scripts.bosla_bsa468_policy_admission import verify_source_policy
+            epoch = verify_source_policy(Path(__file__).resolve().parents[1])["policySha256"][:16]
+            v = verify_chain(Path(tmp) / ("fixture-policy-" + epoch))
             self.assertEqual(v["tip"]["evidence"]["academicCountReported"], 106)
             self.assertFalse(v["tip"]["evidence"]["protectedCodeReleaseAuthorizedByHandoff"])
             self.assertFalse(v["tip"]["grantsOwnerAuthority"])
@@ -331,6 +333,57 @@ class NativeHandoffWriterTests(unittest.TestCase):
                                        handoff_dir=handoff_dir, report=report,
                                        original_receipt=original, event="CYCLE_COMPLETED")
             self.assertEqual(good["status"], "BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY")
+
+    def test_fixture_and_original_native_receipts_have_disjoint_causal_chains(self):
+        # BSA469 / PR #312 reconciliation: a fixture never becomes a native parent.
+        from scripts.bosla_bsa468_handoff_writer import record_native_event
+        from scripts.bosla_bsa468_policy_admission import verify_source_policy
+        root = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as temp:
+            folder = Path(temp) / "handoffs"
+            report = {"currentMainSha": MAIN_SHA, "scientificAccepted": 106,
+                      "newAcademicAdmissions": 0, "publicationAuthorized": False,
+                      "status": "BSA459_TEST", "completedUtc": "2026-12-12T12:00:00+00:00"}
+            # A previous, possibly stale policy lineage cannot take authority.
+            old = append_receipt(folder, policy_sha=POLICY_SHA,
+                                 contract_sha=CONTRACT_SHA,
+                                 evidence=evidence("historic-fixture"),
+                                 status="HELD")
+            fixture = record_native_event(root=root, handoff_dir=folder,
+                                          report=report, event="CYCLE_COMPLETED")
+            original = Path(temp) / "last-completed.json"
+            original.write_text(json.dumps(report), encoding="utf8")
+            native = record_native_event(root=root, handoff_dir=folder,
+                                         report=report, event="CYCLE_COMPLETED",
+                                         original_receipt=original)
+            epoch = verify_source_policy(root)["policySha256"][:16]
+            fv = verify_chain(folder / ("fixture-policy-" + epoch))
+            nv = verify_chain(folder / ("native-policy-" + epoch))
+            self.assertEqual(old["sequence"], 0)
+            self.assertEqual(fixture["sequence"], 0)
+            self.assertEqual(native["sequence"], 0)
+            self.assertIsNone(nv["tip"]["parentSha256"])
+            self.assertIsNone(fv["tip"]["parentSha256"])
+            self.assertNotEqual(fv["headSha256"], nv["headSha256"])
+            self.assertEqual(verify_chain(folder)["headSha256"], old["headSha256"])
+            self.assertFalse(nv["tip"]["grantsOwnerAuthority"])
+            self.assertFalse(nv["tip"]["grantsAcademicSigning"])
+
+    def test_native_cycle_rejects_wrong_original_receipt_filename(self):
+        from scripts.bosla_bsa468_handoff_writer import record_native_event
+        root = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as temp:
+            report = {"currentMainSha": MAIN_SHA, "scientificAccepted": 106,
+                      "newAcademicAdmissions": 0, "publicationAuthorized": False,
+                      "status": "BSA459_TEST", "completedUtc": "2026-12-12T12:00:00+00:00"}
+            original = Path(temp) / "unrelated.json"
+            original.write_text(json.dumps(report), encoding="utf8")
+            dest = Path(temp) / "handoffs"
+            with self.assertRaisesRegex(HandoffHold, "WRONG_ORIGINAL_NATIVE_CYCLE_RECEIPT"):
+                record_native_event(root=root, handoff_dir=dest,
+                                    report=report, event="CYCLE_COMPLETED",
+                                    original_receipt=original)
+            self.assertFalse(dest.exists())
 
     def test_missing_cycle_timestamp_never_writes_even_to_test_handoff(self):
         from scripts.bosla_bsa468_handoff_writer import record_native_event
