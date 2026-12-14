@@ -147,6 +147,20 @@ class RepairTests(unittest.TestCase):
                             for row in observed))
         self.assertFalse(out["studentPublicationAuthorized"])
 
+    def test_historical_pr_base_sha_can_advance_if_github_conflict_free(self):
+        def api(root, argv):
+            if argv[-1].endswith("/314"):
+                return pr(314, merge_state="behind", main=OLD)
+            if "update-branch" in " ".join(argv):
+                return {"message": "Updating pull request branch"}
+            raise AssertionError(argv)
+        with (patch.object(sut.gov, "git_reconcile", return_value=git()),
+              patch.object(sut.gov, "_gh_json", side_effect=api)):
+            out = sut.precycle(root=self.root, state=self.state)
+        self.assertEqual(out["status"], "BSA475_PR_BRANCH_UPDATE_SUBMITTED")
+        self.assertEqual(out["pr"], 314)
+        self.assertTrue(out["ciRevalidationRequired"])
+
     def test_conflict_only_keeps_unrelated_review_and_science_lanes_running(self):
         def api(root, argv):
             return pr(314 if argv[-1].endswith("/314") else 315,
