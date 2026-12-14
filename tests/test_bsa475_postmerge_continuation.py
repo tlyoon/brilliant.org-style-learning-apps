@@ -55,6 +55,16 @@ class RepairTests(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
+    def test_independent_bootstrap_does_not_import_stale_bsa400(self):
+        code = (Path(__file__).resolve().parents[1] /
+                "scripts/bosla_bsa475_postmerge_continuation.py").read_text(
+                    encoding="utf-8")
+        self.assertNotIn(
+            "from scripts.bosla_bsa400_continuation_supervisor import", code)
+        self.assertNotIn(
+            "import scripts.bosla_bsa400_continuation_supervisor", code)
+        self.assertIn("def _atomic_local_json(", code)
+
     def test_external_protected_merge_refreshes_before_old_controller(self):
         with (patch.object(sut.gov, "git_reconcile",
                            side_effect=[git(OLD, NEW), git(NEW, NEW)]),
