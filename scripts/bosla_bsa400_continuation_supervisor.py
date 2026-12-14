@@ -759,7 +759,28 @@ def main(argv: list[str] | None = None) -> int:
                 "BSA443_INFLIGHT_MERGE_RECONCILIATION_HELD"):
             print(json.dumps(recovery,sort_keys=True),flush=True)
             return 3
+        # BSA468: source policy check during the actual scheduled entrypoint.
+        # L1 can admit this source independently before L2 is operational.
+        from scripts.bosla_bsa468_policy_admission import verify_source_policy
+        verify_source_policy(ROOT)
         result = run_once(lease=a.lease)
+        # BSA468: session-close resilience is part of the normal native cycle.
+        # A handoff is provenance only, NEVER owner/reviewer/science authority.
+        try:
+            from scripts.bosla_bsa468_handoff_writer import record_native_event
+            result["sessionHandoff"] = record_native_event(
+                root=ROOT,
+                handoff_dir=(Path.home() / "BoslaDevelopment" /
+                             "BOSLA_Three_Layer_Contract_20261212" / "handoffs"),
+                report=result, event="CYCLE_COMPLETED",
+                original_receipt=STATE_DIR / "last-completed.json")
+        except (OSError, ValueError, TypeError, KeyError) as handoff_exc:
+            # Independent academic/PR lanes must not be globally stopped by
+            # an unavailable handoff mirror. Preserve the exact scoped hold.
+            result["sessionHandoff"] = {
+                "status": "BSA468_HANDOFF_INTEGRITY_OR_STORAGE_HELD",
+                "errorCode": str(handoff_exc)[:160],
+                "newAcademicAdmissions": 0, "authorizationGranted": False}
         # BSA443: owner's 10 Dec SCOPED exception to the old blanket
         # no-auto-merge rule. This separately pinned sidecar may integrate
         # only two named, exact-SHA reviewed technical recovery PRs after

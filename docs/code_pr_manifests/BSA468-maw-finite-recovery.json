@@ -10,11 +10,13 @@
   "tests": [
     "tests/test_bsa468_recovery_graph.py",
     "tests/test_bsa468_recovery_probe.py",
-    "tests/test_bsa400_dell_no_codex_continuation.py"
+    "tests/test_bsa400_dell_no_codex_continuation.py",
+    "tests/test_bsa468_three_layer_handover.py"
   ],
   "negativeTests": [
     "tests/test_bsa468_recovery_graph.py",
-    "tests/test_bsa468_recovery_probe.py"
+    "tests/test_bsa468_recovery_probe.py",
+    "tests/test_bsa468_three_layer_handover.py"
   ],
   "reviewedMAWPattern": "Independent finite preinstallation bootstrap before 900-second local-first supervision and separately authorized conditional Codex; source HP selenium_pipeline/development_hp_bootstrap_continuation_v1.py.",
   "normalEntryPoint": "scripts/bosla_bsa468_recovery_probe.py",
@@ -24,5 +26,9 @@
   "codexAuthorized": false,
   "publicCoursePublicationAuthorized": false,
   "newAcademicAdmissions": 0,
-  "automaticMerge": false
+  "automaticMerge": false,
+  "nativeHandoffEntry": "scripts/bosla_bsa468_handoff_writer.py",
+  "freshSessionPrompt": "START_HERE_BOSLA.md",
+  "threeLayerContract": "docs/BOSLA_Three_Layer_Continuation_Contract_20261212.md",
+  "sourceBeforeRuntimeWitnessRequired": true
 }

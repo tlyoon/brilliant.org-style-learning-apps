@@ -13,6 +13,15 @@ TEXT_SUFFIXES = {".css", ".html", ".js", ".json", ".md", ".py", ".yml", ".yaml"}
 IGNORED_PARTS = {".git", ".venv", "node_modules"}
 
 
+def intentional_markdown_hard_break(path: Path, line: str) -> bool:
+    """Exactly two trailing spaces encode a Markdown hard line break.
+
+    Keep all other trailing whitespace failures, including three spaces,
+    all non-Markdown files, and tab characters.
+    """
+    return path.suffix == ".md" and line.endswith("  ") and not line.endswith("   ")
+
+
 def main() -> int:
     errors: list[str] = []
     for path in ROOT.rglob("*"):
@@ -25,7 +34,7 @@ def main() -> int:
             errors.append(f"{relative}: is not valid UTF-8")
             continue
         for number, line in enumerate(text.splitlines(), 1):
-            if line.rstrip() != line:
+            if line.rstrip() != line and not intentional_markdown_hard_break(path, line):
                 errors.append(f"{relative}:{number}: trailing whitespace")
             if "\t" in line:
                 errors.append(f"{relative}:{number}: tab character")

@@ -668,6 +668,16 @@ def verify(root: Path = ROOT) -> list[str]:
 
 
 def main() -> int:
+    # BSA468: three-layer source admission must NOT depend on live BSA400.
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    try:
+        from scripts.bosla_bsa468_policy_admission import verify_source_policy
+        verify_source_policy(ROOT)
+    except (OSError, ValueError, ImportError) as exc:
+        print("BSA468 THREE-LAYER SOURCE CONTRACT FAIL:", str(exc))
+        return 1
     problems = verify()
     if problems:
         for problem in problems[:50]:
