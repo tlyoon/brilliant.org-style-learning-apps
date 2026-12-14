@@ -190,12 +190,18 @@ def _pr_audit(root: Path, state: Path, main: str) -> dict:
             raise ContinuationHold("BSA475_PR_SOURCE_RESPONSE_UNVERIFIED")
         if data.get("state") != "open" or data.get("draft") is True:
             continue
-        head = (data.get("head") or {})
-        base = (data.get("base") or {})
+        head = data.get("head") or {}
+        base = data.get("base") or {}
+        if type(head) is not dict or type(base) is not dict:
+            raise ContinuationHold("BSA475_INVALID_PR_HEAD_OR_BASE_OBJECT")
         sha = _check_sha(head.get("sha"))
+        owner_repo = head.get("repo") or {}
+        author = data.get("user") or {}
+        if type(owner_repo) is not dict or type(author) is not dict:
+            raise ContinuationHold("BSA475_INVALID_PR_OWNER_OBJECT")
         if (base.get("ref") != "main"
-                or head.get("repo", {}).get("full_name") != REPO
-                or (data.get("user") or {}).get("login") != "tlyoon"):
+                or owner_repo.get("full_name") != REPO
+                or author.get("login") != "tlyoon"):
             held.append({"pr": number, "head": sha,
                          "reason": "FOREIGN_OR_WRONG_BASE"})
             continue
@@ -229,12 +235,15 @@ def _pr_audit(root: Path, state: Path, main: str) -> dict:
                 "nextSafeAction": "RECONCILE_ORIGINAL_GITHUB_EFFECT",
             })
         try:
-            gov._gh_json(root, [
+            reply = gov._gh_json(root, [
                 "api", "--method", "PUT",
                 f"repos/{REPO}/pulls/{number}/update-branch",
                 "-f", "expected_head_sha=" + sha,
             ])
-        except (gov.GateStop, OSError, ValueError) as exc:
+            if (type(reply) is not dict
+                    or reply.get("message") != "Updating pull request branch"):
+                raise ContinuationHold("BSA475_UPDATE_BRANCH_RESPONSE_UNVERIFIED")
+        except (gov.GateStop, OSError, ValueError, ContinuationHold) as exc:
             # The remote call might have succeeded before transport failed.
             raise ContinuationHold("BSA475_PR_UPDATE_OUTCOME_UNCERTAIN_NO_REPLAY") from exc
         return _checkpoint(state, {
