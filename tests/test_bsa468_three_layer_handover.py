@@ -368,6 +368,10 @@ class CorrectedContractLineageTests(unittest.TestCase):
         self.assertEqual(sha256(policy_raw).hexdigest(), corrected_policy)
         self.assertNotIn(b"\r\n", raw)
         self.assertTrue(policy["pendingSourceOnlyAdoption"])
+        start_here = (root / "START_HERE_BOSLA.md").read_text(encoding="utf8")
+        self.assertIn("native-policy-<SHA-prefix>", start_here)
+        self.assertIn("session-policy-<SHA-prefix>", start_here)
+        self.assertIn("Quarantine old fixture records", start_here)
 
     def test_historical_markdown_hard_break_epoch_cannot_replace_corrected_contract(self):
         root = Path(__file__).resolve().parents[1]
