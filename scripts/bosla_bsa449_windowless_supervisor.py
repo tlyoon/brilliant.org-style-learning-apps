@@ -69,6 +69,7 @@ def run_once(
     state: Path | None = None,
     platform: str | None = None,
     executable: str | None = None,
+    postmerge_precycle=None,
 ) -> int:
     """Require the GUI-subsystem pythonw and forward only reviewed --once."""
     args = sys.argv[1:] if argv is None else argv
@@ -89,6 +90,8 @@ def run_once(
         "schemaVersion": 1,
         "status": "BSA449_STARTED_NOT_YET_ACCEPTED",
         "controllerSourceSha256": source_sha,
+        "actualControllerInvoked": False,
+        "postmergeRecoveryStatus": None,
         "entryModule": "scripts.bosla_bsa449_windowless_supervisor",
         "controllerModule": "scripts.bosla_bsa400_continuation_supervisor",
         "pid": os.getpid(),
@@ -106,13 +109,58 @@ def run_once(
         with redirect_stdout(log), redirect_stderr(log):
             print("BSA449 started", record["startedUtc"], flush=True)
             try:
-                if controller_main is None:
-                    from scripts.bosla_bsa400_continuation_supervisor import main
-                    controller_main = main
-                returned = controller_main(["--once"])
-                if type(returned) is not int or not 0 <= returned <= 255:
-                    raise HeadlessLaunchHold("BSA449_UNTRUSTED_CONTROLLER_EXIT")
-                return_code = returned
+                # BSA475: this L1 recovery executes BEFORE loading BSA400,
+                # avoiding a stale-source circular dependency after an external
+                # protected-main merge. Existing synthetic controller injections
+                # never initiate real GitHub or filesystem effects.
+                if postmerge_precycle is not None or controller_main is None:
+                    if postmerge_precycle is None:
+                        from scripts.bosla_bsa475_postmerge_continuation import (
+                            precycle as postmerge_precycle,
+                        )
+                    recovery = postmerge_precycle(
+                        root=ROOT, state=directory.parent / "BoslaBSA475")
+                    print("BSA475 precycle", json.dumps(recovery, sort_keys=True),
+                          flush=True)
+                    record["postmergeRecoveryStatus"] = recovery.get("status")
+                    if (type(recovery) is not dict
+                            or recovery.get("newAcademicAdmissions") != 0
+                            or recovery.get("studentPublicationAuthorized") is not False
+                            or recovery.get("newScheduledTasks") != 0
+                            or recovery.get("codexInvoked") is not False):
+                        raise HeadlessLaunchHold("BSA475_UNTRUSTED_RECOVERY_RESULT")
+                    stage = recovery.get("status")
+                    if stage in (
+                            "BSA475_PROTECTED_MAIN_REFRESHED",
+                            "BSA475_PR_BRANCH_UPDATE_SUBMITTED"):
+                        # Source may have changed in this Python process.
+                        # Never import or dispatch the old BSA400 code.
+                        return_code = 0
+                    elif stage == "BSA475_RECOVERY_HELD_NO_UNSAFE_RETRY":
+                        return_code = 3
+                    elif stage not in (
+                            "BSA475_CURRENT_SOURCE_READY",
+                            "BSA475_PR_CONFLICTS_ISOLATED",
+                            "BSA475_PR_CONFLICT_ISOLATED",
+                            "BSA475_PR_PENDING_CI",
+                            "BSA475_PR_UPDATE_NOT_ELIGIBLE",
+                            "BSA475_REFRESH_ALREADY_RECONCILED"):
+                        raise HeadlessLaunchHold("BSA475_UNKNOWN_RECOVERY_STAGE")
+                    else:
+                        if controller_main is None:
+                            from scripts.bosla_bsa400_continuation_supervisor import main
+                            controller_main = main
+                        record["actualControllerInvoked"] = True
+                        returned = controller_main(["--once"])
+                        if type(returned) is not int or not 0 <= returned <= 255:
+                            raise HeadlessLaunchHold("BSA449_UNTRUSTED_CONTROLLER_EXIT")
+                        return_code = returned
+                else:
+                    record["actualControllerInvoked"] = True
+                    returned = controller_main(["--once"])
+                    if type(returned) is not int or not 0 <= returned <= 255:
+                        raise HeadlessLaunchHold("BSA449_UNTRUSTED_CONTROLLER_EXIT")
+                    return_code = returned
             except SystemExit as exc:
                 return_code = exc.code if type(exc.code) is int else 70
                 if not 0 <= return_code <= 255:
@@ -122,8 +170,13 @@ def run_once(
                 return_code = 70
             print("BSA449 finished", utc_now(), "exit=", return_code, flush=True)
 
+    recovery_only = (return_code == 0 and not record["actualControllerInvoked"]
+                     and record["postmergeRecoveryStatus"] in (
+                         "BSA475_PROTECTED_MAIN_REFRESHED",
+                         "BSA475_PR_BRANCH_UPDATE_SUBMITTED"))
     record.update(
-        status=("BSA449_CONTROLLER_EXIT_ZERO" if return_code == 0 else
+        status=("BSA449_POSTMERGE_RECOVERY_EXIT_ZERO" if recovery_only else
+                "BSA449_CONTROLLER_EXIT_ZERO" if return_code == 0 else
                 "BSA449_CONTROLLER_REVIEW_HOLD" if return_code == 3 else
                 "BSA449_CONTROLLER_FAILED_OR_HELD"),
         finishedUtc=utc_now(), exitCode=return_code,

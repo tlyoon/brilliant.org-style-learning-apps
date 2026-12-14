@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261212-468 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261214-475 | ACTIVE
+
+> BSA475 (14 Dec 2026): historic external PR #313 owner-authorized merge advanced protected main to 6a7df8, while original Dell BSA400 remained stale at ea1810 and BSA472 monitor was proposal-only. This new source candidate wires the existing quiet BSA449 900-second pythonw entry to verify protected main, durably journal and guarded-refresh a clean idle old checkout before loading BSA400; safely reconcile PR #314/#315 without forcing conflicts or reusing old CI; and preserve unrelated academic/creative lanes. This record is **source only**. Require historical hostile QA, exact-head hosted dual CI, independent protected technical authorization, real Dell headless deployment, two normal cycles and distinct actual code worker start. Academic high-water remains 106/429, no Codex, key, new scheduler or publication.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261212-468 | ACTIVE
 
 > BSA468 (12 Dec 2026): independent finite preinstallation BOSLA recovery source/tests copied from MAW architecture. Source branch PR #311: Dell 30/30 isolated tests PASS and real one-shot local QA yielded exact PR_REVIEW external authorization hold, with two-repeat architectural escalation. This is NOT a protected-main deployment, normal BSA400 activation or academic 107 proof. Master §25 technical trust gate and protected CI still required.
 
