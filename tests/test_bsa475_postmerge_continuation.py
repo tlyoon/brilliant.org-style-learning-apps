@@ -221,8 +221,10 @@ class RepairTests(unittest.TestCase):
 
     def test_malformed_remote_pr_owner_fails_closed_before_mutation(self):
         def api(root, argv):
-            bad = pr(314, merge_state="behind")
-            bad["head"]["repo"] = None
+            number = 314 if argv[-1].endswith("/314") else 315
+            bad = pr(number, merge_state="clean")
+            if number == 314:
+                bad["head"]["repo"] = None
             return bad
         with (patch.object(sut.gov, "git_reconcile", return_value=git()),
               patch.object(sut.gov, "_gh_json", side_effect=api) as remote):
