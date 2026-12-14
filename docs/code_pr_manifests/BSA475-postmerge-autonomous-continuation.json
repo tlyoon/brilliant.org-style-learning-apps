@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA475-postmerge-autonomous-continuation",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261214-475",
+  "rootCause": "BSA400 checked stale source before it could reconcile externally merged protected-main; BSA443/444 recovery only recognized its own intents and BSA472 monitored without executing",
+  "failureMode": "After owner-approved external PR313 merge, Dell BSA400 still referenced old HEAD; stale PR314/315 became nonmergeable and no genuine code worker dispatched",
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "handler": "scripts/bosla_bsa475_postmerge_continuation.py",
+  "tests": [
+    "tests/test_bsa475_postmerge_continuation.py",
+    "tests/test_bsa449_headless_launch.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa475_postmerge_continuation.py"
+  ],
+  "requiresExistingTask": true,
+  "createsNewScheduler": false,
+  "ownerPemRequiredForDevelopment": false,
+  "codeReviewAutomationDoesNotImpersonateHuman": true,
+  "forcePush": false,
+  "unreviewedCoreMerge": false,
+  "studentPublicationAuthorized": false,
+  "academicAdmissions": 0,
+  "codexAuthorized": false,
+  "providerCallsAuthorized": false,
+  "requiresOccupiedDesktopNoFocusAcceptance": true,
+  "nativeReleaseIsSeparate": true
+}
