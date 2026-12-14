@@ -22150,6 +22150,61 @@
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-head Windows offline QA and dual GitHub CI, integrate only under genuine protected technical code authorization, then prove finite bootstrap succeeds independently of BSA400 and that the existing 15-minute scheduled controller consumes a verified integration. No self-created owner release, new scheduler, paid provider, academic signature or student publication."
+    },
+    {
+      "id": "BSA-20261214-475",
+      "class": "externally-merged-protected-main-leaves-headless-bsa400-on-stale-checkout-and-pr-queue-stuck",
+      "status": "active",
+      "rootCauseFamily": "long-horizon-development-controller",
+      "relatedIncidentIds": [
+        "BSA-20261212-468",
+        "BSA-20261212-460",
+        "BSA-20261210-443",
+        "BSA-20261210-444",
+        "BSA-20261211-449",
+        "BSA-20261206-413"
+      ],
+      "differenceFromLinkedIncident": "BSA443/444 can refresh only their own merge-intent source changes; externally owner-approved PR313 merged protected main with original Dell BSA400 still running earlier SHA, while BSA472 monitor only proposed EXTERNAL_AUTH_ONCE. A pre-BSA400 900-second pythonw stage now reconciles protected main, atomically records before-effect SHA, reuses BSA443 clean-idle guarded refresh, skips stale controller import, and examines PR314/315 with exact-head one-shot CAS update only for conflict-free behind branches. Preserve unrelated safe lanes, no fake worker start and no Codex without verified physical zero-focus proof.",
+      "handler": "scripts/bosla_bsa475_postmerge_continuation.py",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa475_postmerge_continuation.py",
+        "triggerMarker": "BSA400_VERIFIED_MAIN_REFRESH_REQUIRED",
+        "remedyMarker": "BSA475_PROTECTED_MAIN_REFRESHED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa449_windowless_supervisor.py",
+            "marker": "postmerge_precycle("
+          },
+          {
+            "path": "scripts/bosla_bsa475_postmerge_continuation.py",
+            "marker": "def precycle("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa475_postmerge_continuation.py",
+          "kind": "python",
+          "marker": "test_external_protected_merge_refreshes_before_old_controller"
+        },
+        {
+          "path": "tests/test_bsa475_postmerge_continuation.py",
+          "kind": "python",
+          "marker": "test_guarded_refresh_does_not_replay_crash_before_or_during_mutation"
+        },
+        {
+          "path": "tests/test_bsa475_postmerge_continuation.py",
+          "kind": "python",
+          "marker": "test_conflicted_pr314_does_not_starve_pr315_stale_branch_recovery"
+        },
+        {
+          "path": "tests/test_bsa475_postmerge_continuation.py",
+          "kind": "python",
+          "marker": "test_existing_scheduler_skips_old_controller_after_refresh"
+        }
+      ],
+      "lastValidatedDate": "2026-12-14",
+      "nextAction": "Run full old Windows host and BSA475 regressions, exact-head dual GitHub CI, genuine sensitive protected integration, independently guarded one-time Dell native source cutover, two original pythonw 900-second runs and actual distinct worker dispatch. Never report source-only code as runtime activation; science remains separately signed."
     }
   ]
 }
