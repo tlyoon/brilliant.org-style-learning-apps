@@ -199,6 +199,97 @@ class ResidentCodexMonitorTests(unittest.TestCase):
             self.assertEqual(watch.decide(s)["action"],
                              "PROPOSE_BOUNDED_NUDGE")
 
+    def test_actual_bounded_source_audit_reads_original_changed_paths(self):
+        from types import SimpleNamespace
+        github = {"observed": True, "pr": 314, "head": HEAD,
+                  "baseSha": MAIN, "baseRef": "main", "changedFiles": 2,
+                  "prState": "open", "merged": False,
+                  "mergeable": True, "ci": "GREEN"}
+        candidate = {"action": "SOURCE_AUDIT", "pr": 314, "head": HEAD,
+                     "evidenceSha256": watch._hash({
+                         "main": MAIN, "pr": 314, "head": HEAD,
+                         "changedFiles": 2, "ci": "GREEN",
+                         "action": "SOURCE_AUDIT"})}
+        snap = snapshot(github=github, verifiedNudgeCandidate=candidate,
+                        holds=["BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED"])
+        original = {"number": 314, "head": {"sha": HEAD},
+                    "base": {"sha": MAIN, "ref": "main"},
+                    "state": "open", "merged_at": None, "changed_files": 2}
+        changed = [{"filename": "tests/test_bsa475_example.py",
+                    "status": "added"},
+                   {"filename": "scripts/bosla_bsa475_example.py",
+                    "status": "added"}]
+        with patch.object(watch, "_github_get", return_value=original), \\
+                patch.object(watch, "_quiet_run", return_value=SimpleNamespace(
+                    returncode=0, stdout=json.dumps(changed))) as shell:
+            audit = watch._source_scope_audit(snap)
+        self.assertEqual(audit["status"],
+                         "BSA475_SOURCE_SCOPE_AUDITED_NO_RELEASE_AUTHORITY")
+        self.assertEqual(audit["changedFiles"], 2)
+        self.assertEqual(audit["candidateDigest"],
+                         candidate["evidenceSha256"])
+        self.assertFalse(audit["authorizationGranted"])
+        self.assertFalse(audit["independentAcademicReviewGranted"])
+        self.assertEqual(audit["newAcademicAdmissions"], 0)
+        self.assertIn("gh", shell.call_args.args[0][0])
+        self.assertNotIn("merge", shell.call_args.args[0])
+
+        with patch.object(watch, "_github_get", return_value={
+                **original, "head": {"sha": "f" * 40}}), \\
+                patch.object(watch, "_quiet_run") as shell:
+            with self.assertRaisesRegex(
+                    watch.MonitorHold, "ORIGINAL_PR_CHANGED"):
+                watch._source_scope_audit(snap)
+            shell.assert_not_called()
+
+        for malformed in (
+                [{"filename": "../escape.py", "status": "added"},
+                 {"filename": "safe.py", "status": "added"}],
+                [{"filename": "safe.py", "status": "added"},
+                 {"filename": "safe.py", "status": "modified"}]):
+            with patch.object(watch, "_github_get", return_value=original), \\
+                    patch.object(watch, "_quiet_run", return_value=SimpleNamespace(
+                        returncode=0, stdout=json.dumps(malformed))):
+                with self.assertRaisesRegex(
+                        watch.MonitorHold, "UNTRUSTED_CHANGED_PATH"):
+                    watch._source_scope_audit(snap)
+
+    def test_actual_safe_audit_receipt_is_created_once_not_a_merge(self):
+        github = {"observed": True, "pr": 314, "head": HEAD,
+                  "baseSha": MAIN, "baseRef": "main", "changedFiles": 2,
+                  "prState": "open", "merged": False,
+                  "mergeable": True, "ci": "GREEN"}
+        candidate = {"action": "SOURCE_AUDIT", "pr": 314, "head": HEAD,
+                     "evidenceSha256": watch._hash({
+                         "main": MAIN, "pr": 314, "head": HEAD,
+                         "changedFiles": 2, "ci": "GREEN",
+                         "action": "SOURCE_AUDIT"})}
+        snap = snapshot(github=github, verifiedNudgeCandidate=candidate,
+                        holds=["BSA444_INDEPENDENT_GITHUB_APPROVAL_REQUIRED"])
+        result = {
+            "status": "BSA475_SOURCE_SCOPE_AUDITED_NO_RELEASE_AUTHORITY",
+            "candidateDigest": candidate["evidenceSha256"],
+            "authorizationGranted": False,
+            "independentAcademicReviewGranted": False,
+            "studentPublicationAuthorized": False,
+            "newAcademicAdmissions": 0,
+            "changedFiles": 2,
+            "files": [{"filename": "file.py", "status": "added"}]}
+        with TemporaryDirectory() as td:
+            with patch.object(watch, "observe", return_value=snap), \\
+                    patch.object(watch, "_source_scope_audit",
+                                 return_value=result) as audit:
+                a = watch.tick(state_dir=Path(td), now=NOW)
+                b = watch.tick(state_dir=Path(td), now=NOW)
+            audit.assert_called_once()
+            self.assertEqual(a["action"], "PROPOSE_BOUNDED_NUDGE")
+            self.assertTrue(a["sourceAuditExecutedThisTick"])
+            self.assertFalse(b["sourceAuditExecutedThisTick"])
+            self.assertEqual(len(list(Path(td).glob("source-audit-*.json"))), 1)
+            self.assertEqual(len(list(Path(td).glob("request-*.json"))), 1)
+            self.assertFalse(b["authorizesEffect"])
+            self.assertEqual(b["newAcademicAdmissions"], 0)
+
     def test_untrusted_command_cannot_be_nudged(self):
         c = watch.decide(snapshot(verifiedNudgeCandidate={
             "action": "MERGE_GITHUB", "evidenceSha256": EVIDENCE}))
