@@ -366,7 +366,7 @@ class CorrectedContractLineageTests(unittest.TestCase):
         self.assertEqual(sha256(raw).hexdigest(), corrected_contract)
         self.assertEqual(policy["contractSha256"], corrected_contract)
         self.assertEqual(sha256(policy_raw).hexdigest(), corrected_policy)
-        self.assertNotIn(b"\\r\\n", raw)
+        self.assertNotIn(b"\r\n", raw)
         self.assertTrue(policy["pendingSourceOnlyAdoption"])
 
     def test_historical_markdown_hard_break_epoch_cannot_replace_corrected_contract(self):
@@ -375,8 +375,8 @@ class CorrectedContractLineageTests(unittest.TestCase):
         policy = json.loads((root / "docs/bosla_three_layer_continuation_policy_v1.json").read_bytes())
         lines = raw.splitlines(keepends=True)
         for i in (2, 3, 4):
-            self.assertTrue(lines[i].endswith(b"\\n"))
-            lines[i] = lines[i][:-1] + b"  \\n"
+            self.assertTrue(lines[i].endswith(b"\n"))
+            lines[i] = lines[i][:-1] + b"  \n"
         historical = b"".join(lines)
         self.assertEqual(
             sha256(historical).hexdigest(),
