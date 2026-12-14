@@ -46,6 +46,10 @@ class RepairTests(unittest.TestCase):
             patch.object(sut.gov, "validate_project_policy", return_value={}),
             patch.object(sut.integrator, "verify_protected_main", return_value={}),
             patch.object(sut.legacy, "_worker_inventory", return_value=None),
+            patch.object(sut.gov, "audit_open_prs", return_value=[
+                {"number": 314, "baseBranch": "main", "draft": False},
+                {"number": 315, "baseBranch": "main", "draft": False},
+            ]),
         ]
         for p in self.patchers:
             p.start()
@@ -171,6 +175,33 @@ class RepairTests(unittest.TestCase):
             out = sut.precycle(root=self.root, state=self.state)
         self.assertEqual(out["status"], "BSA475_PR_CONFLICTS_ISOLATED")
         self.assertEqual(out["heldPRs"][0]["reason"], "FOREIGN_OR_WRONG_BASE")
+
+    def test_future_owner_pr_is_discovered_without_source_rewrite(self):
+        with (patch.object(sut.gov, "audit_open_prs", return_value=[
+                  {"number": 317, "baseBranch": "main", "draft": False}]),
+              patch.object(sut.gov, "git_reconcile", return_value=git()),
+              patch.object(sut.gov, "_gh_json",
+                           return_value=pr(317, head=PR2, merge_state="behind"))):
+            out = sut.precycle(root=self.root, state=self.state)
+        self.assertEqual(out["status"], "BSA475_PR_BRANCH_UPDATE_SUBMITTED")
+        self.assertEqual(out["pr"], 317)
+
+    def test_draft_and_legacy_prs_are_never_selected(self):
+        with patch.object(sut.gov, "audit_open_prs", return_value=[
+            {"number": 312, "baseBranch": "main", "draft": False},
+            {"number": 318, "baseBranch": "main", "draft": True},
+            {"number": 319, "baseBranch": "feature/other", "draft": False},
+            {"number": 320, "baseBranch": "main", "draft": False},
+        ]):
+            self.assertEqual(sut._candidate_prs(self.root), [320])
+
+    def test_unbounded_or_duplicate_pr_inventory_fails_closed(self):
+        with patch.object(sut.gov, "audit_open_prs", return_value=[
+            {"number": 314, "baseBranch": "main", "draft": False},
+            {"number": 314, "baseBranch": "main", "draft": False},
+        ]):
+            with self.assertRaisesRegex(sut.ContinuationHold, "DUPLICATE_PR"):
+                sut._candidate_prs(self.root)
 
     def test_existing_scheduler_skips_old_controller_after_refresh(self):
         seen = []
