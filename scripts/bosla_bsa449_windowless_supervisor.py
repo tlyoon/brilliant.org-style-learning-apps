@@ -90,6 +90,8 @@ def run_once(
         "schemaVersion": 1,
         "status": "BSA449_STARTED_NOT_YET_ACCEPTED",
         "controllerSourceSha256": source_sha,
+        "actualControllerInvoked": False,
+        "postmergeRecoveryStatus": None,
         "entryModule": "scripts.bosla_bsa449_windowless_supervisor",
         "controllerModule": "scripts.bosla_bsa400_continuation_supervisor",
         "pid": os.getpid(),
@@ -120,6 +122,7 @@ def run_once(
                         root=ROOT, state=directory.parent / "BoslaBSA475")
                     print("BSA475 precycle", json.dumps(recovery, sort_keys=True),
                           flush=True)
+                    record["postmergeRecoveryStatus"] = recovery.get("status")
                     if (type(recovery) is not dict
                             or recovery.get("newAcademicAdmissions") != 0
                             or recovery.get("studentPublicationAuthorized") is not False
@@ -137,6 +140,7 @@ def run_once(
                         return_code = 3
                     elif stage not in (
                             "BSA475_CURRENT_SOURCE_READY",
+                            "BSA475_PR_CONFLICTS_ISOLATED",
                             "BSA475_PR_CONFLICT_ISOLATED",
                             "BSA475_PR_PENDING_CI",
                             "BSA475_PR_UPDATE_NOT_ELIGIBLE",
@@ -146,11 +150,13 @@ def run_once(
                         if controller_main is None:
                             from scripts.bosla_bsa400_continuation_supervisor import main
                             controller_main = main
+                        record["actualControllerInvoked"] = True
                         returned = controller_main(["--once"])
                         if type(returned) is not int or not 0 <= returned <= 255:
                             raise HeadlessLaunchHold("BSA449_UNTRUSTED_CONTROLLER_EXIT")
                         return_code = returned
                 else:
+                    record["actualControllerInvoked"] = True
                     returned = controller_main(["--once"])
                     if type(returned) is not int or not 0 <= returned <= 255:
                         raise HeadlessLaunchHold("BSA449_UNTRUSTED_CONTROLLER_EXIT")
@@ -164,8 +170,13 @@ def run_once(
                 return_code = 70
             print("BSA449 finished", utc_now(), "exit=", return_code, flush=True)
 
+    recovery_only = (return_code == 0 and not record["actualControllerInvoked"]
+                     and record["postmergeRecoveryStatus"] in (
+                         "BSA475_PROTECTED_MAIN_REFRESHED",
+                         "BSA475_PR_BRANCH_UPDATE_SUBMITTED"))
     record.update(
-        status=("BSA449_CONTROLLER_EXIT_ZERO" if return_code == 0 else
+        status=("BSA449_POSTMERGE_RECOVERY_EXIT_ZERO" if recovery_only else
+                "BSA449_CONTROLLER_EXIT_ZERO" if return_code == 0 else
                 "BSA449_CONTROLLER_REVIEW_HOLD" if return_code == 3 else
                 "BSA449_CONTROLLER_FAILED_OR_HELD"),
         finishedUtc=utc_now(), exitCode=return_code,
