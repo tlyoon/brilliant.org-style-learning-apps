@@ -146,6 +146,9 @@ def observe(*, controller: Path = NATIVE, pr_number: int = 314,
                 "observed": True, "pr": pr_number, "head": head,
                 "prState": pr.get("state"), "merged": pr.get("merged_at") is not None,
                 "mergeable": pr.get("mergeable"),
+                "baseSha": (pr.get("base") or {}).get("sha"),
+                "baseRef": (pr.get("base") or {}).get("ref"),
+                "changedFiles": pr.get("changed_files"),
                 "ci": "UNKNOWN",
             }
             # CI is read-only. Missing/unavailable checks never imply green.
@@ -186,6 +189,25 @@ def observe(*, controller: Path = NATIVE, pr_number: int = 314,
                 remote_status["ci"] = "PENDING"
         except MonitorHold as exc:
             remote_status = {"observed": False, "error": str(exc)}
+    # A missing scientific or protected-release authority must not mask
+    # independently eligible, original-GitHub-bound technical source QA.
+    candidate = None
+    if (remote_status.get("observed") is True
+            and remote_status.get("ci") == "GREEN"
+            and remote_status.get("prState") == "open"
+            and remote_status.get("merged") is False
+            and remote_status.get("baseRef") == "main"
+            and remote_status.get("baseSha") == main
+            and remote_status.get("mergeable") is True
+            and type(remote_status.get("changedFiles")) is int
+            and 1 <= remote_status["changedFiles"] <= 40):
+        candidate = {"action": "SOURCE_AUDIT",
+                     "evidenceSha256": _hash({
+                         "main": main, "pr": pr_number,
+                         "head": remote_status["head"],
+                         "changedFiles": remote_status["changedFiles"],
+                         "ci": "GREEN", "action": "SOURCE_AUDIT"}),
+                     "pr": pr_number, "head": remote_status["head"]}
     return {
         "observedUtc": datetime.now(timezone.utc).isoformat(),
         "controllerCompletedUtc": original.get("completedUtc"),
@@ -194,8 +216,37 @@ def observe(*, controller: Path = NATIVE, pr_number: int = 314,
         "newAcademicAdmissions": 0,
         "controllerCodeStatus": integration.get("status"),
         "holds": reasons, "github": remote_status,
-        "verifiedNudgeCandidate": None,
+        "verifiedNudgeCandidate": candidate,
     }
+
+
+def _safe_candidate(snapshot: dict) -> dict | None:
+    """Proposal eligibility only; never grants effect or code-review authority."""
+    candidate, github = snapshot.get("verifiedNudgeCandidate"), snapshot.get("github")
+    if (type(candidate) is not dict or type(github) is not dict
+            or github.get("observed") is not True
+            or github.get("ci") != "GREEN"
+            or candidate.get("action") not in ALLOWED_NUDGES
+            or type(candidate.get("evidenceSha256")) is not str
+            or SHA64.fullmatch(candidate["evidenceSha256"]) is None):
+        return None
+    if candidate["action"] == "SOURCE_AUDIT":
+        main, head, num = snapshot.get("mainSha"), github.get("head"), github.get("pr")
+        count = github.get("changedFiles")
+        if (type(main) is not str or type(head) is not str
+                or SHA40.fullmatch(main) is None or SHA40.fullmatch(head) is None
+                or type(num) is not int or type(count) is not int
+                or not 1 <= count <= 40
+                or github.get("prState") != "open" or github.get("merged") is not False
+                or github.get("baseRef") != "main" or github.get("baseSha") != main
+                or github.get("mergeable") is not True
+                or candidate.get("pr") != num or candidate.get("head") != head
+                or candidate["evidenceSha256"] != _hash({
+                    "main": main, "pr": num, "head": head,
+                    "changedFiles": count, "ci": "GREEN",
+                    "action": "SOURCE_AUDIT"})):
+            return None
+    return candidate
 
 
 def decide(snapshot: dict, previous: dict | None = None) -> dict:
@@ -238,16 +289,12 @@ def decide(snapshot: dict, previous: dict | None = None) -> dict:
                 "CONDITIONAL_CODEX", "A verified local repair failed", True)
         else:
             action, cause = "LOCAL_REPAIR_CANDIDATE", "Run registered fix before Codex"
+    elif _safe_candidate(snapshot) is not None:
+        # Source QA remains eligible even when code/science release is held.
+        action, cause = "PROPOSE_BOUNDED_NUDGE", "Independent eligible lane found"
     elif any(any(token in str(reason) for token in MANUAL_TOKENS)
              for reason in holds + [snapshot.get("controllerStatus")]):
         action, cause = "EXTERNAL_AUTH_ONCE", "Verified external authority is missing"
-    elif snapshot.get("verifiedNudgeCandidate"):
-        candidate = snapshot["verifiedNudgeCandidate"]
-        if (type(candidate) is dict
-                and candidate.get("action") in ALLOWED_NUDGES
-                and type(candidate.get("evidenceSha256")) is str
-                and SHA64.fullmatch(candidate["evidenceSha256"])):
-            action, cause = "PROPOSE_BOUNDED_NUDGE", "Independent eligible lane found"
     elif repeats >= 2 and (
             type(snapshot.get("engineeringBlocker")) is dict
             and snapshot["engineeringBlocker"].get("independentlyVerified") is True
