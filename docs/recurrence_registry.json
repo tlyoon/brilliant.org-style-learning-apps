@@ -22205,6 +22205,63 @@
       ],
       "lastValidatedDate": "2026-12-14",
       "nextAction": "Run full old Windows host and BSA475 regressions, exact-head dual GitHub CI, genuine sensitive protected integration, independently guarded one-time Dell native source cutover, two original pythonw 900-second runs and actual distinct worker dispatch. Never report source-only code as runtime activation; science remains separately signed."
+    },
+    {
+      "id": "BSA-20261214-480",
+      "class": "recurring-independent-reviewer-human-enrollment-false-mandate-autonomous-gemini-A107-transport-absent",
+      "status": "active",
+      "rootCauseFamily": "academic-evidence",
+      "relatedIncidentIds": [
+        "BSA-20261212-459",
+        "BSA-20261212-460",
+        "BSA-20261212-461",
+        "BSA-20261212-463",
+        "BSA-20261206-413"
+      ],
+      "differenceFromLinkedIncident": "BSA459 only consumes an optional externally signed reviewer; BSA460 classified absent Ed25519 roster as EXTERNAL_AUTHORIZATION_REQUIRED and engineeringTaskPrepared=false; BSA461/463 wrote no-send owner handoffs. Binding Decision 0024 eliminates routine human academic signoff. BSA480 adds source-/head-/predecessor-/policy-bound two-Gemini review transport interface and actual pre-BSA460 normal-path no-send capability execution. A pin-matched absent transport creates a real ENGINEERING_REPAIR_REQUIRED case instead of indefinitely requesting a human reviewer. Real A107 source transport is NOT presently permitted under old generated-only paid charter; no Gemini requests, signatures, student publication, CI acceptance or science gain are claimed. User-approved guarded Codex run produced source then was killed on visible-console/focus violation, not restarted; independent offline tests required.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/bsa480_autonomous_source_review.py",
+        "triggerMarker": "BSA480_GEMINI_SOURCE_REVIEW_TRANSPORT_ABSENT",
+        "remedyMarker": "BSA480_GEMINI_SOURCE_REVIEW_TRANSPORT_ABSENT",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "auto_review.reconcile("
+          },
+          {
+            "path": "app_generator/validation/bsa480_autonomous_source_review.py",
+            "marker": "def reconcile("
+          },
+          {
+            "path": "scripts/bosla_bsa460_automatic_registered_repair.py",
+            "marker": "AUTHORIZED_A107_GEMINI_SOURCE_REVIEW_TRANSPORT_MISSING"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa480_autonomous_source_review.py",
+          "kind": "python",
+          "marker": "test_missing_transport_is_not_human_reviewer_requirement"
+        },
+        {
+          "path": "tests/test_bsa480_autonomous_source_review.py",
+          "kind": "python",
+          "marker": "test_bsa460_finite_router_promotes_real_transport_absence_to_engineering"
+        },
+        {
+          "path": "tests/test_bsa480_autonomous_source_review.py",
+          "kind": "python",
+          "marker": "test_repeated_identical_review_never_sends_twice"
+        },
+        {
+          "path": "tests/test_bsa480_autonomous_source_review.py",
+          "kind": "python",
+          "marker": "test_wrong_source_bound_head_is_rejected"
+        }
+      ],
+      "lastValidatedDate": "2026-12-14",
+      "nextAction": "Independent offline QA and exact-head dual CI; genuine technical owner/peer approval before protected merge; verified quiet Dell cutover and two normal cycles; separately authorized real A107 source-grounded Gemini transport + secure independent signer. Technical code worker still not launched by this patch."
     }
   ]
 }

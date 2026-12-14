@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA480-autonomous-ai-source-review-transport",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261214-480",
+  "rootCause": "BSA459 optional detached-review absence misread as mandatory human reviewer enrollment despite accepted Decision 0024; BSA460 treated repeated missing reviewer as external instead of actionable missing authenticated A107 Gemini transport",
+  "failureMode": "BSA400 616+ loops at 106/429 with 91 pending, BSA460 engineeringTaskPrepared false; real source-bound two-Gemini adapter absent and creative work blocked",
+  "normalEntryPoint": "scripts/bosla_bsa400_continuation_supervisor.py",
+  "handler": "app_generator/validation/bsa480_autonomous_source_review.py",
+  "tests": [
+    "tests/test_bsa480_autonomous_source_review.py",
+    "tests/test_bsa460_automatic_registered_repair.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa480_autonomous_source_review.py"
+  ],
+  "requiresExistingTask": true,
+  "createsNewScheduler": false,
+  "ownerPemRequiredForDevelopment": false,
+  "codeReviewAutomationDoesNotImpersonateHuman": true,
+  "forcePush": false,
+  "unreviewedCoreMerge": false,
+  "studentPublicationAuthorized": false,
+  "academicAdmissions": 0,
+  "codexAuthorized": false,
+  "providerCallsAuthorized": false,
+  "sourcePdfUploadAuthorized": false,
+  "humanAcademicApprovalRequired": false,
+  "independentGenuineGeminiReviewsRequired": true,
+  "independentScientificSignerRequired": true,
+  "requiresOccupiedDesktopNoFocusAcceptance": true,
+  "nativeReleaseIsSeparate": true,
+  "priorCodexDesktopSafetyFailureExplicitlyRecorded": true
+}
