@@ -199,12 +199,14 @@ def _pr_audit(root: Path, state: Path, main: str) -> dict:
             held.append({"pr": number, "head": sha,
                          "reason": "FOREIGN_OR_WRONG_BASE"})
             continue
-        # GitHub exposes base.sha as current main even when head is behind.
-        if base.get("sha") != main:
-            held.append({"pr": number, "head": sha,
-                         "reason": "MAIN_CHANGED_DURING_PR_AUDIT"})
-            continue
+        # GitHub may retain the original PR base SHA after main advances.
+        # Permit only a source-controlled GitHub "behind" update with CAS;
+        # all other stale-base outcomes require independent source repair.
         merge_state = data.get("mergeable_state")
+        if base.get("sha") != main and merge_state != "behind":
+            held.append({"pr": number, "head": sha,
+                         "reason": "STALE_BASE_" + str(merge_state)})
+            continue
         if merge_state in ("dirty", "blocked", "unknown", "unstable", None):
             held.append({"pr": number, "head": sha,
                          "reason": str(merge_state)})
