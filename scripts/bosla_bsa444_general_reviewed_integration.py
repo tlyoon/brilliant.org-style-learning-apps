@@ -413,16 +413,23 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                                     "newReviewRequests":0}
                         if (disposition=="BSA455_REQUIRED_CHECK_OR_REVIEW_BLOCKED"
                                 and recovery_result is None):
-                            needed=_change_scope(root,row["number"],policy)
-                            if needed:
-                                _independent_approvals(root,row,needed)
-                            else:
-                                _owner_delegated_low_risk(root,row,policy)
-                            recovery_result=stalled.recover_cancelled_push_ci_once(
-                                root=root,state=state,pr=row,
-                                main_sha=git["mainSha"],
-                                approved_code_scope=True,execute=execute)
-                            record["ciRecovery"]=recovery_result
+                            try:
+                                needed=_change_scope(root,row["number"],policy)
+                                if needed:
+                                    _independent_approvals(root,row,needed)
+                                else:
+                                    _owner_delegated_low_risk(root,row,policy)
+                                recovery_result=stalled.recover_cancelled_push_ci_once(
+                                    root=root,state=state,pr=row,
+                                    main_sha=git["mainSha"],
+                                    approved_code_scope=True,execute=execute)
+                                record["ciRecovery"]=recovery_result
+                            except (ReviewHold,legacy.IntegrationHold,
+                                    g.GateStop,OSError,ValueError) as ci_exc:
+                                # Unprovisioned review must not erase BSA481's
+                                # independently verified request/hold receipt.
+                                # Existing CI retry must remain fully gated.
+                                record["ciRecoveryHeld"]=str(ci_exc)[:130]
                         blocked.append(record)
                         continue
                     # BSA456: a genuine owner-directed, immutable exception

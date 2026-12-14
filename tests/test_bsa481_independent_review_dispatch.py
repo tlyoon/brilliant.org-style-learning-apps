@@ -86,6 +86,31 @@ class IndependentReviewBrokerTests(TestCase):
         self.assertLess(text.index("auto481.reconcile("),
                         text.index("recovery_result=stalled.recover_cancelled_push_ci_once("))
 
+    def test_bsa444_preserves_broker_receipt_when_peer_approval_is_held(self):
+        from contextlib import nullcontext
+        with patch.object(integrator.legacy,"_singleflight",return_value=nullcontext()), \
+             patch.object(integrator,"owner_policy",return_value={}), \
+             patch.object(integrator,"_check_controller",
+                          return_value={"mainSha":MAIN}), \
+             patch.object(integrator,"_open_prs",return_value=[self.pr]), \
+             patch.object(integrator,"_change_scope",return_value=2), \
+             patch.object(integrator,"_independent_approvals",
+                          side_effect=integrator.ReviewHold("MISSING_INDEPENDENT_PEER")), \
+             patch.object(integrator,"_checkpoint",
+                          side_effect=lambda state,body:body), \
+             patch.object(b,"reconcile",
+                          return_value={"status":b.NO_REVIEWER,
+                                        "newReviewRequests":0}) as broker:
+            result=integrator._reconcile_inner(
+                root=self.root,state=self.state,controller={},execute=False)
+        self.assertEqual(result["status"],
+                         "BSA444_NO_INDEPENDENTLY_APPROVED_ELIGIBLE_CODE_PR")
+        record=result["technicalReviewHolds"][0]
+        self.assertEqual(record["automaticTechnicalReview"]["status"],b.NO_REVIEWER)
+        self.assertIn("MISSING_INDEPENDENT_PEER",record["ciRecoveryHeld"])
+        broker.assert_called_once()
+        self.assertEqual(record["reason"],"BSA455_REQUIRED_CHECK_OR_REVIEW_BLOCKED")
+
     def test_forged_same_author_review_does_not_count(self):
         self.configure([AUTHOR])
         with patch.object(b.g,"_gh_json") as gh:
