@@ -44,7 +44,10 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
     if handoff_dir.is_symlink():
         raise HandoffHold("BSA468_HANDOFF_REDIRECTED_STATE_ROOT")
     original_hash = None
+    lineage = "fixture"  # A test report is not a native controller receipt.
     if original_receipt is not None:
+        if event == "CYCLE_COMPLETED" and original_receipt.name != "last-completed.json":
+            raise HandoffHold("BSA468_WRONG_ORIGINAL_NATIVE_CYCLE_RECEIPT")
         if original_receipt.is_symlink() or not original_receipt.is_file():
             raise HandoffHold("BSA468_ORIGINAL_NATIVE_RECEIPT_MISSING")
         if original_receipt.stat().st_size > 256 * 1024:
@@ -64,7 +67,7 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
                or saved[key] != report[key] for key in bound_keys):
             raise HandoffHold("BSA468_ORIGINAL_NATIVE_REPORT_MISMATCH")
         original_hash = sha256(raw).hexdigest()
-    handoff_dir.mkdir(parents=True, exist_ok=True)
+        lineage = "native"
     count = report.get("scientificAccepted")
     if type(count) is not int or not 0 <= count <= 429:
         raise HandoffHold("BSA468_SCIENTIFIC_COUNT_NOT_NUMERIC_EVIDENCE")
@@ -75,6 +78,13 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
         raise HandoffHold("BSA468_NATIVE_CYCLE_TIMESTAMP_UNVERIFIED") from exc
     if stamp.tzinfo is None:
         raise HandoffHold("BSA468_NATIVE_CYCLE_TIMESTAMP_UNVERIFIED")
+    # Preserve immutable historic root and old-policy records; never use a
+    # fixture record as the parent of a genuine native BSA400 cycle.
+    chain_dir = handoff_dir / (lineage + "-policy-" + policy["policySha256"][:16])
+    if chain_dir.is_symlink():
+        raise HandoffHold("BSA468_HANDOFF_REDIRECTED_POLICY_EPOCH")
+    handoff_dir.mkdir(parents=True, exist_ok=True)
+    chain_dir.mkdir(parents=True, exist_ok=True)
 
     evidence = {
         "project": "tlyoon/brilliant.org-style-learning-apps",
@@ -99,16 +109,17 @@ def record_native_event(*, root: Path, handoff_dir: Path, report: dict,
         "academicSigningAuthorizedByHandoff": False,
     }
     parent = None
-    if list(handoff_dir.glob("*.handoff.json")):
-        parent = verify_chain(handoff_dir,
+    if list(chain_dir.glob("*.handoff.json")):
+        parent = verify_chain(chain_dir,
                               expected_policy_sha=policy["policySha256"],
                               expected_contract_sha=policy["contractSha256"])
-    new = append_receipt(handoff_dir, policy_sha=policy["policySha256"],
+    new = append_receipt(chain_dir, policy_sha=policy["policySha256"],
                          contract_sha=policy["contractSha256"],
                          evidence=evidence,
                          status=("HELD" if event == "TERMINAL_HOLD"
                                  else "COMPLETED"), parent=parent)
-    return {"status": "BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY",
+    return {"status": ("BSA468_NATIVE_HANDOFF_RECORDED_NO_AUTHORITY"
+                       if lineage == "native" else "BSA468_FIXTURE_HANDOFF_NO_AUTHORITY"),
             "checkpointSha256": new["headSha256"],
             "sequence": new["sequence"],
             "nativeEvent": event, "newAcademicAdmissions": 0,
