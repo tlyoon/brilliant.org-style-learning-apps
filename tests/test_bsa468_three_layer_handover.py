@@ -353,6 +353,41 @@ class NativeHandoffWriterTests(unittest.TestCase):
         self.assertIn("verify_source_policy(ROOT)",regression)
 
 
+class PemFreeDevelopmentIsolationTests(unittest.TestCase):
+    """BSA474: a release identity hold must not stop independent source QA."""
+
+    def test_missing_owner_key_does_not_block_source_qa_selection(self):
+        def observe(stage):
+            if stage == "SOURCE":
+                return {"state": "VERIFIED", "receiptSha256": "f" * 64}
+            if stage == "INDEPENDENT_QA":
+                return {"state": "READY", "reason": "QA can run without owner PEM"}
+            self.fail("A release stage was visited before source QA was ready")
+
+        tasks = [
+            task("bsa474-protected-merge", action="PROTECTED_MERGE"),
+            task("bsa474-independent-qa", action="RUN_OFFLINE_QA"),
+        ]
+        out = finite_bootstrap(identity(), observe, independent_tasks=tasks)
+        self.assertEqual(out["phase"], "INDEPENDENT_PREINSTALL_WORK_READY")
+        lane = out["nextSafeLane"]
+        self.assertEqual(lane["taskId"], "bsa474-independent-qa")
+        self.assertEqual(lane["action"], "RUN_OFFLINE_QA")
+        self.assertFalse(lane["authorizesEffect"])
+        self.assertFalse(out["protectedMainIntegrated"])
+        self.assertFalse(out["codexInvoked"])
+        self.assertEqual(out["newAcademicAdmissions"], 0)
+
+    def test_source_startup_contract_does_not_require_pem_authentication(self):
+        startup = (Path(__file__).resolve().parents[1] /
+                   "START_HERE_BOSLA.md").read_text(encoding="utf8")
+        self.assertIn("PEM-free code-development and release-gate isolation", startup)
+        self.assertIn("Do not request a PEM file", startup)
+        self.assertIn("hold that merge only", startup)
+        self.assertIn("independent authorized source/QA task", startup)
+        self.assertIn("not a source authoring prerequisite", startup)
+
+
 class CorrectedContractLineageTests(unittest.TestCase):
     """Keep the corrected SHA epoch; the earlier whitespace epoch is historical."""
 
