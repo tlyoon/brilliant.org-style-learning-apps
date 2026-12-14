@@ -219,7 +219,7 @@ class ResidentCodexMonitorTests(unittest.TestCase):
                     "status": "added"},
                    {"filename": "scripts/bosla_bsa475_example.py",
                     "status": "added"}]
-        with patch.object(watch, "_github_get", return_value=original), \\
+        with patch.object(watch, "_github_get", return_value=original), \
                 patch.object(watch, "_quiet_run", return_value=SimpleNamespace(
                     returncode=0, stdout=json.dumps(changed))) as shell:
             audit = watch._source_scope_audit(snap)
@@ -235,7 +235,7 @@ class ResidentCodexMonitorTests(unittest.TestCase):
         self.assertNotIn("merge", shell.call_args.args[0])
 
         with patch.object(watch, "_github_get", return_value={
-                **original, "head": {"sha": "f" * 40}}), \\
+                **original, "head": {"sha": "f" * 40}}), \
                 patch.object(watch, "_quiet_run") as shell:
             with self.assertRaisesRegex(
                     watch.MonitorHold, "ORIGINAL_PR_CHANGED"):
@@ -247,7 +247,7 @@ class ResidentCodexMonitorTests(unittest.TestCase):
                  {"filename": "safe.py", "status": "added"}],
                 [{"filename": "safe.py", "status": "added"},
                  {"filename": "safe.py", "status": "modified"}]):
-            with patch.object(watch, "_github_get", return_value=original), \\
+            with patch.object(watch, "_github_get", return_value=original), \
                     patch.object(watch, "_quiet_run", return_value=SimpleNamespace(
                         returncode=0, stdout=json.dumps(malformed))):
                 with self.assertRaisesRegex(
@@ -276,7 +276,7 @@ class ResidentCodexMonitorTests(unittest.TestCase):
             "changedFiles": 2,
             "files": [{"filename": "file.py", "status": "added"}]}
         with TemporaryDirectory() as td:
-            with patch.object(watch, "observe", return_value=snap), \\
+            with patch.object(watch, "observe", return_value=snap), \
                     patch.object(watch, "_source_scope_audit",
                                  return_value=result) as audit:
                 a = watch.tick(state_dir=Path(td), now=NOW)
