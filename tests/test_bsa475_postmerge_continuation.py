@@ -219,6 +219,33 @@ class RepairTests(unittest.TestCase):
         ]):
             self.assertEqual(sut._candidate_prs(self.root), [320])
 
+    def test_malformed_remote_pr_owner_fails_closed_before_mutation(self):
+        def api(root, argv):
+            bad = pr(314, merge_state="behind")
+            bad["head"]["repo"] = None
+            return bad
+        with (patch.object(sut.gov, "git_reconcile", return_value=git()),
+              patch.object(sut.gov, "_gh_json", side_effect=api) as remote):
+            out = sut.precycle(root=self.root, state=self.state)
+        self.assertEqual(out["status"], "BSA475_PR_CONFLICTS_ISOLATED")
+        self.assertEqual(out["heldPRs"][0]["reason"], "FOREIGN_OR_WRONG_BASE")
+        self.assertEqual(remote.call_count, 2)
+
+    def test_unknown_github_update_response_is_not_reported_success(self):
+        def api(root, argv):
+            if argv[-1].endswith("/314"):
+                return pr(314, merge_state="behind")
+            if "update-branch" in " ".join(argv):
+                return {}
+            raise AssertionError(argv)
+        with (patch.object(sut.gov, "git_reconcile", return_value=git()),
+              patch.object(sut.gov, "_gh_json", side_effect=api)):
+            out = sut.precycle(root=self.root, state=self.state)
+        self.assertEqual(out["status"], "BSA475_RECOVERY_HELD_NO_UNSAFE_RETRY")
+        self.assertIn("BSA475_PR_UPDATE_OUTCOME_UNCERTAIN_NO_REPLAY",
+                      out["errorCode"])
+        self.assertTrue(list(self.state.glob("update-pr-*.intent.json")))
+
     def test_unbounded_or_duplicate_pr_inventory_fails_closed(self):
         with patch.object(sut.gov, "audit_open_prs", return_value=[
             {"number": 314, "baseBranch": "main", "draft": False},
