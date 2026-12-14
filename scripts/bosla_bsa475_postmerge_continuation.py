@@ -141,6 +141,7 @@ def _refresh(root: Path, state: Path, git: dict) -> dict:
 
 def _pr_audit(root: Path, state: Path, main: str) -> dict:
     """Only safe, bounded PR-source synchronization; never a protected merge."""
+    held = []
     for number in PR_PRIORITY:
         data = gov._gh_json(root, ["api", f"repos/{REPO}/pulls/{number}"])
         if type(data) is not dict or data.get("number") != number:
@@ -153,31 +154,19 @@ def _pr_audit(root: Path, state: Path, main: str) -> dict:
         if (base.get("ref") != "main"
                 or head.get("repo", {}).get("full_name") != REPO
                 or (data.get("user") or {}).get("login") != "tlyoon"):
-            return _checkpoint(state, {
-                "status": "BSA475_PR_UPDATE_NOT_ELIGIBLE",
-                "pr": number, "head": sha, "reason": "FOREIGN_OR_WRONG_BASE",
-                "nextSafeAction": "CONTINUE_EXISTING_SOURCE_AND_QA",
-            })
-        # GitHub exposes base.sha as the current main even when head is behind.
+            held.append({"pr": number, "head": sha,
+                         "reason": "FOREIGN_OR_WRONG_BASE"})
+            continue
+        # GitHub exposes base.sha as current main even when head is behind.
         if base.get("sha") != main:
-            return _checkpoint(state, {
-                "status": "BSA475_PR_UPDATE_NOT_ELIGIBLE",
-                "pr": number, "head": sha, "reason": "MAIN_CHANGED_DURING_PR_AUDIT",
-                "nextSafeAction": "REVERIFY_NEXT_TICK",
-            })
+            held.append({"pr": number, "head": sha,
+                         "reason": "MAIN_CHANGED_DURING_PR_AUDIT"})
+            continue
         merge_state = data.get("mergeable_state")
-        if merge_state in ("dirty", "blocked"):
-            return _checkpoint(state, {
-                "status": "BSA475_PR_CONFLICT_ISOLATED", "pr": number,
-                "head": sha, "reason": merge_state,
-                "nextSafeAction": "REVIEW_SOURCE_CONFLICT_IN_ISOLATED_BRANCH",
-            })
-        if merge_state in ("unknown", "unstable", None):
-            return _checkpoint(state, {
-                "status": "BSA475_PR_PENDING_CI", "pr": number,
-                "head": sha, "reason": str(merge_state),
-                "nextSafeAction": "RECHECK_OR_CONTINUE_OTHER_SAFE_LANES",
-            })
+        if merge_state in ("dirty", "blocked", "unknown", "unstable", None):
+            held.append({"pr": number, "head": sha,
+                         "reason": str(merge_state)})
+            continue
         if merge_state != "behind":
             continue
         legacy._worker_inventory()
@@ -211,8 +200,10 @@ def _pr_audit(root: Path, state: Path, main: str) -> dict:
             "nextSafeAction": "READ_NEW_HEAD_AND_WAIT_FRESH_CI",
         })
     return _checkpoint(state, {
-        "status": "BSA475_CURRENT_SOURCE_READY",
+        "status": ("BSA475_PR_CONFLICTS_ISOLATED" if held
+                   else "BSA475_CURRENT_SOURCE_READY"),
         "protectedMain": main, "sourceNowCurrent": True,
+        "heldPRs": held,
         "nextSafeAction": "CONTINUE_REVIEWED_BSA400_AND_SAFE_WORK",
     })
 
