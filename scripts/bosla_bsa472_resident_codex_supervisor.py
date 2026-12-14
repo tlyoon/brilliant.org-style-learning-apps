@@ -249,6 +249,71 @@ def _safe_candidate(snapshot: dict) -> dict | None:
     return candidate
 
 
+def _source_scope_audit(snapshot: dict) -> dict:
+    """Perform a bounded original-GitHub *read-only* code scope audit.
+
+    This is real independent L1 work while protected release is held, not
+    scientific review, an owner authorization, code approval, or a merge.
+    """
+    candidate = _safe_candidate(snapshot)
+    if candidate is None or candidate["action"] != "SOURCE_AUDIT":
+        raise MonitorHold("BSA475_UNVERIFIED_SOURCE_AUDIT_CANDIDATE")
+    github, main = snapshot["github"], snapshot["mainSha"]
+    pr_number, expected_head = candidate["pr"], candidate["head"]
+    current = _github_get("pulls/" + str(pr_number))
+    if (current.get("number") != pr_number
+            or (current.get("head") or {}).get("sha") != expected_head
+            or (current.get("base") or {}).get("sha") != main
+            or (current.get("base") or {}).get("ref") != "main"
+            or current.get("state") != "open"
+            or current.get("merged_at") is not None
+            or current.get("changed_files") != github["changedFiles"]):
+        raise MonitorHold("BSA475_ORIGINAL_PR_CHANGED_DURING_SOURCE_AUDIT")
+    endpoint = "repos/" + REPO + "/pulls/" + str(pr_number) + "/files?per_page=100"
+    try:
+        proc = _quiet_run(["gh", "api", endpoint], timeout=20)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise MonitorHold("BSA475_ORIGINAL_CHANGED_PATHS_UNAVAILABLE") from exc
+    if proc.returncode or len(proc.stdout) > 400_000:
+        raise MonitorHold("BSA475_ORIGINAL_CHANGED_PATHS_UNAVAILABLE")
+    try:
+        files = json.loads(proc.stdout)
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise MonitorHold("BSA475_ORIGINAL_CHANGED_PATHS_INVALID") from exc
+    if (type(files) is not list or
+            len(files) != github["changedFiles"] or not 1 <= len(files) <= 40):
+        raise MonitorHold("BSA475_UNBOUNDED_OR_INCOMPLETE_CHANGED_PATHS")
+    seen = set()
+    result = []
+    for row in files:
+        if type(row) is not dict:
+            raise MonitorHold("BSA475_MALFORMED_CHANGED_PATH_RECORD")
+        name, status = row.get("filename"), row.get("status")
+        if (type(name) is not str or not 1 <= len(name) <= 240
+                or name in seen or name.startswith("/")
+                or "\\" in name or ".." in name.split("/")
+                or any(ord(ch) < 32 or ord(ch) > 126 for ch in name)
+                or status not in ("added", "modified", "removed", "renamed",
+                                  "copied", "changed")):
+            raise MonitorHold("BSA475_UNTRUSTED_CHANGED_PATH")
+        seen.add(name)
+        result.append({"filename": name, "status": status})
+    result.sort(key=lambda row: row["filename"])
+    return {
+        "status": "BSA475_SOURCE_SCOPE_AUDITED_NO_RELEASE_AUTHORITY",
+        "candidateDigest": candidate["evidenceSha256"],
+        "protectedMainSha": main, "pr": pr_number, "head": expected_head,
+        "files": result, "changedFiles": len(result),
+        "containsDeletionOrRename": any(
+            row["status"] in ("removed", "renamed") for row in result),
+        "authorizationGranted": False,
+        "independentAcademicReviewGranted": False,
+        "studentPublicationAuthorized": False,
+        "newAcademicAdmissions": 0,
+        "codexCalls": 0,
+    }
+
+
 def decide(snapshot: dict, previous: dict | None = None) -> dict:
     """Pure, deterministic 15m decision. No effect permission from a model."""
     if type(snapshot) is not dict:
@@ -453,6 +518,32 @@ def tick(*, state_dir: Path = DEFAULT_STATE, controller: Path = NATIVE,
                         snapshot, model=route["model"],
                         effort=route["effort"], out=out)
         action = decision["action"]
+        # BSA475: executable, source-bound and read-only L1 work despite
+        # unrelated missing scientific or release authorization.
+        candidate = _safe_candidate(snapshot)
+        if (action == "PROPOSE_BOUNDED_NUDGE" and candidate is not None
+                and candidate["action"] == "SOURCE_AUDIT"):
+            target = (state_dir / ("source-audit-" +
+                                  candidate["evidenceSha256"] + ".json"))
+            try:
+                if target.exists():
+                    audit = _read(target, 100_000)
+                    if (audit.get("candidateDigest") !=
+                            candidate["evidenceSha256"]
+                            or audit.get("status") !=
+                            "BSA475_SOURCE_SCOPE_AUDITED_NO_RELEASE_AUTHORITY"
+                            or audit.get("authorizationGranted") is not False):
+                        raise MonitorHold("BSA475_PRIOR_AUDIT_RECEIPT_INVALID")
+                    extra["sourceAuditExecutedThisTick"] = False
+                else:
+                    audit = _source_scope_audit(snapshot)
+                    _atomic(target, audit)
+                    extra["sourceAuditExecutedThisTick"] = True
+                extra["sourceAuditStatus"] = audit["status"]
+                extra["sourceAuditReceipt"] = str(target)
+            except (MonitorHold, OSError, ValueError, TypeError) as exc:
+                extra["sourceAuditHold"] = str(exc)[:160]
+                extra["sourceAuditExecutedThisTick"] = False
         request = None
         if action in ("EXTERNAL_AUTH_ONCE", "PROPOSE_BOUNDED_NUDGE"):
             request = {
