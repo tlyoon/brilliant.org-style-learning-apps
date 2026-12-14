@@ -517,6 +517,46 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                 active["autonomousDevelopmentRecovery"][
                     "primaryUnresolvedStage"] = (
                         "INDEPENDENT_ORIGINAL_PDF_REVIEW_AND_ADMISSION")
+        # BSA480: a missing human-style Ed25519 reviewer is not a requirement
+        # for routine AI academic review (accepted Decision 0024). Execute
+        # the SOURCE-BOUND autonomous two-Gemini transport capability check
+        # before BSA460 classifies the dependency. No Gemini request occurs:
+        # a distinct version/role-bound reviewer adapter and genuine owner
+        # authority must be supplied separately before model Sends.
+        if (root.resolve() == ROOT.resolve()
+                and isinstance(active.get("scienceEvidence"), dict)
+                and active.get("scientificReviewConsumer", {}).get("status") ==
+                    "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED"):
+            try:
+                from app_generator.validation import (
+                    bsa480_autonomous_source_review as auto_review)
+                from app_generator.validation import (
+                    bsa451_live_original_source_review_bridge as original_review)
+                routed = auto_review.reconcile(
+                    root=root, journal=state_dir.parent / "BoslaBSA480",
+                    head=git["localSha"],
+                    predecessor_sha=active["scienceEvidence"]["verifiedEvidenceSha256"],
+                    reopen_subject=lambda: original_review.real_a107_review_subject(
+                        source_pdf=SOURCE, candidate=CANDIDATE, private=private,
+                        reviewed_code_head=git["localSha"]))
+                if (routed.get("newAcademicAdmissions") != 0
+                        or routed.get("studentPublicationAuthorized") is not False
+                        or routed.get("newModelRequests") != 0):
+                    raise Hold("BSA480_UNEXPECTED_UNAUTHORIZED_MODEL_OR_ADMISSION")
+                active["automatedScienceReview"] = routed
+                active["status"] = "BSA480_AUTONOMOUS_GEMINI_TRANSPORT_NOT_AVAILABLE"
+                active["nextTask"] = routed["nextAction"]
+            except (OSError, ValueError, TypeError, KeyError) as auto_exc:
+                active["automatedScienceReview"] = {
+                    "status": "BSA480_AUTONOMOUS_SOURCE_REVIEW_INTEGRITY_HELD",
+                    "errorCode": str(auto_exc)[:160],
+                    "newAcademicAdmissions": 0,
+                    "newModelRequests": 0,
+                    "studentPublicationAuthorized": False}
+                blocked.append({
+                    "lane": "autonomousGeminiSourceReview",
+                    "errorClass": "BSA480_AUTONOMOUS_SOURCE_REVIEW_INTEGRITY_HELD"})
+                active["isolatedBlockers"] = blocked
         # BSA460: registered structural recovery must execute at the normal
         # BSA400 boundary. A future session's discovery of this case is not a
         # replacement for having actually routed or tested the handler.
@@ -571,6 +611,18 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                     owner_state=state_dir.parent,
                     controller=active, source_pdf=SOURCE, candidate=CANDIDATE,
                     private=private, current_main_sha=git["localSha"])
+                # BSA480: preserve the legacy optional detached-review request,
+                # but do not present its optional human-style key enrollment as
+                # mandatory once a real source-bound automated AI-review route
+                # is selected. Nothing here authorizes a provider Send/signature.
+                auto = active.get("automatedScienceReview")
+                if (isinstance(auto, dict) and auto.get("status") ==
+                        "BSA480_GEMINI_SOURCE_REVIEW_TRANSPORT_ABSENT"):
+                    stage = active["independentReviewerProvisioning"]
+                    stage["automatedGeminiSourceReview"] = auto
+                    stage["manualAcademicReviewerRequired"] = False
+                    stage["externalDetachedReviewerPathOptional"] = True
+                    stage["nextAction"] = auto["nextAction"]
             except (OSError, ValueError, TypeError, KeyError) as provision_exc:
                 active["independentReviewerProvisioning"] = {
                     "status": "BSA461_SOURCE_BOUND_REVIEW_PROVISIONING_HELD",

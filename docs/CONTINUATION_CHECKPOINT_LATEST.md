@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261214-475 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261214-480 | ACTIVE
+
+> BSA480 14 Dec 2026: actual recurring BSA459 optional-review absence wrongly classified as a mandatory human authority prerequisite despite binding Decision 0024. Source-only Codex-reviewed A107 bound Gemini transport interface, BSA400 normal no-send hook and BSA460 finite engineering case classification are integrated in an ISOLATED branch, not protected main. Real source-signed Gemini original-review transport remains unauthorized; 106/429, 91 pending, no autonomous creative worker. One Codex run was safely stopped after observed popup/focus disturbance; never auto-retry. Needs hosted dual CI, independently authorized protected merge, Dell quiet cutover and real worker evidence.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261214-475 | ACTIVE
 
 > BSA475 (14 Dec 2026): historic external PR #313 owner-authorized merge advanced protected main to 6a7df8, while original Dell BSA400 remained stale at ea1810 and BSA472 monitor was proposal-only. This new source candidate wires the existing quiet BSA449 900-second pythonw entry to verify protected main, durably journal and guarded-refresh a clean idle old checkout before loading BSA400; safely reconcile PR #314/#315 without forcing conflicts or reusing old CI; and preserve unrelated academic/creative lanes. This record is **source only**. Require historical hostile QA, exact-head hosted dual CI, independent protected technical authorization, real Dell headless deployment, two normal cycles and distinct actual code worker start. Academic high-water remains 106/429, no Codex, key, new scheduler or publication.
 

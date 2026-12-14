@@ -212,6 +212,34 @@ def _triage(report: dict, review: dict, completion: dict,
                         or not HEX64.fullmatch(str(
                             consumer.get("authenticatedReviewEvidenceSha256", "")))))):
             raise RecoveryHold("BSA460_CONSUMER_REVIEW_AUTHENTICITY_CONTRADICTED")
+        # BSA480 restores the binding no-human reviewer policy. Only an
+        # actual source-/head-/task-/policy-bound normal-path capability result
+        # may supersede the older optional Ed25519-roster diagnosis. Missing
+        # authenticated A107 Gemini transport is an ENGINEERING task; it is
+        # not a successful scientific review, a human credential demand, or
+        # permission to send to an unauthorized provider.
+        auto = report.get("automatedScienceReview")
+        if (consumer["status"] == "BSA459_INDEPENDENT_REVIEWER_NOT_PROVISIONED"
+                and isinstance(auto, dict)
+                and auto.get("status") == "BSA480_GEMINI_SOURCE_REVIEW_TRANSPORT_ABSENT"):
+            if (auto.get("manualAcademicReviewerRequired") is not False
+                    or auto.get("reviewRoute") !=
+                        "AUTOMATED_SOURCE_GROUNDED_TWO_CONTEXT_GEMINI"
+                    or auto.get("canonicalTaskId") != completion.get("taskId")
+                    or auto.get("currentMainSha") != report.get("currentMainSha")
+                    or auto.get("sourceProofEvidenceSha256") !=
+                        completion.get("sourceEvidenceSha256")
+                    or type(auto.get("verifiedScientificAcceptedBefore")) is not int
+                    or auto.get("verifiedScientificAcceptedBefore") !=
+                        report.get("scientificAccepted")
+                    or auto.get("newAcademicAdmissions") != 0
+                    or auto.get("newModelRequests") != 0
+                    or auto.get("studentPublicationAuthorized") is not False):
+                raise RecoveryHold("BSA480_UNTRUSTED_AUTOMATED_REVIEW_RESULT")
+            return ("AUTHORIZED_A107_GEMINI_SOURCE_REVIEW_TRANSPORT_MISSING",
+                    "ENGINEERING_REPAIR_REQUIRED",
+                    "IMPLEMENT_SOURCE_BOUND_TWO_GEMINI_REVIEW_TRANSPORT_AND_RUN_BSA480_QA",
+                    True)
         return (cause, dependency, action,
                 consumer["status"] != "BSA459_REVIEW_CONSUMER_INTEGRITY_HELD")
     if consumer is not None:
