@@ -22155,7 +22155,7 @@
       "id": "BSA-20261214-475",
       "class": "externally-merged-protected-main-leaves-headless-bsa400-on-stale-checkout-and-pr-queue-stuck",
       "status": "active",
-      "rootCauseFamily": "long-horizon-development-controller",
+      "rootCauseFamily": "integration-readiness",
       "relatedIncidentIds": [
         "BSA-20261212-468",
         "BSA-20261212-460",
@@ -22168,7 +22168,7 @@
       "handler": "scripts/bosla_bsa475_postmerge_continuation.py",
       "automaticRemedy": {
         "runtimePath": "scripts/bosla_bsa475_postmerge_continuation.py",
-        "triggerMarker": "BSA400_VERIFIED_MAIN_REFRESH_REQUIRED",
+        "triggerMarker": "def precycle(",
         "remedyMarker": "BSA475_PROTECTED_MAIN_REFRESHED",
         "normalEntryPoints": [
           {
