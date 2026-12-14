@@ -17,7 +17,7 @@ import re
 from scripts import bosla_portable_development_governor as gov
 from scripts import bosla_portable_main_integrator as integrator
 from scripts import bosla_bsa443_reviewed_integration_broker as legacy
-from scripts.bosla_bsa400_continuation_supervisor import _write
+import tempfile
 
 REPO = "tlyoon/brilliant.org-style-learning-apps"
 HEX = re.compile(r"[a-f0-9]{40}\Z")
@@ -83,6 +83,23 @@ def _write_once(path: Path, intent: dict) -> bool:
         return False
 
 
+def _atomic_local_json(path: Path, body: dict) -> None:
+    """Write a bounded receipt without importing the stale BSA400 controller."""
+    if path.is_symlink() or path.parent.is_symlink():
+        raise ContinuationHold("BSA475_UNSAFE_CHECKPOINT_PATH")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp = tempfile.mkstemp(prefix=".bsa475-", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(body, stream, sort_keys=True, ensure_ascii=True)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, path)
+    finally:
+        Path(temp).unlink(missing_ok=True)
+
+
 def _checkpoint(state: Path, result: dict) -> dict:
     record = {
         **result, "recordedUtc": _utc(), "project": REPO,
@@ -90,7 +107,7 @@ def _checkpoint(state: Path, result: dict) -> dict:
         "newScheduledTasks": 0, "codexInvoked": False,
         "newProviderCalls": 0, "creativeWorkerStarted": False,
     }
-    _write(state / "last.json", record)
+    _atomic_local_json(state / "last.json", record)
     return record
 
 
