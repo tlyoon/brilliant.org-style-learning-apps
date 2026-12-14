@@ -391,6 +391,26 @@ def _reconcile_inner(*,root:Path,state:Path,controller:dict,execute:bool=False) 
                     disposition=stalled.precheck_hold(row,git["mainSha"])
                     if disposition is not None:
                         record={"pr":row["number"],"reason":disposition}
+                        # BSA481: an independent AUTOMATED reviewer can be
+                        # requested without owner nudges once the owner has
+                        # separately pinned an authenticated GitHub automation
+                        # identity. A review REQUEST is never an approval.
+                        # All BSA444/456 exact-head CI, trust and merge
+                        # requirements remain unchanged.
+                        if disposition=="BSA455_REQUIRED_CHECK_OR_REVIEW_BLOCKED":
+                            try:
+                                from scripts import (
+                                    bosla_bsa481_independent_review_dispatch as auto481)
+                                record["automaticTechnicalReview"] = auto481.reconcile(
+                                    root=root, state=state, pr=row,
+                                    main_sha=git["mainSha"], execute=execute)
+                            except (auto481.ReviewHold,g.GateStop,OSError,
+                                    ValueError,TypeError) as review_exc:
+                                record["automaticTechnicalReview"] = {
+                                    "status":"BSA481_REVIEW_REQUEST_SAFETY_HELD",
+                                    "errorCode":str(review_exc)[:150],
+                                    "automaticApproval":False,
+                                    "newReviewRequests":0}
                         if (disposition=="BSA455_REQUIRED_CHECK_OR_REVIEW_BLOCKED"
                                 and recovery_result is None):
                             needed=_change_scope(root,row["number"],policy)

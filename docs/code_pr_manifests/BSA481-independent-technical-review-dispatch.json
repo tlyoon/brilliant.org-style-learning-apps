@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA481-independent-technical-review-dispatch",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261214-481",
+  "rootCause": "BSA444 current-head core PR has hosted CI but no authenticated independent GitHub reviewer; BSA456 standing route only covers low-risk new code; core merge is correctly held.",
+  "failureMode": "Repeated 15-minute core PR blocked review status without an automatically requested genuine independent GitHub reviewer",
+  "normalEntryPoint": "scripts/bosla_bsa444_general_reviewed_integration.py",
+  "handler": "scripts/bosla_bsa481_independent_review_dispatch.py",
+  "tests": [
+    "tests/test_bsa481_independent_review_dispatch.py",
+    "tests/test_bsa456_owner_delegated_core_review.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa481_independent_review_dispatch.py"
+  ],
+  "requiresExistingTask": true,
+  "createsNewScheduler": false,
+  "codeReviewAutomationDoesNotImpersonateHuman": true,
+  "ownerPemRequiredForDevelopment": false,
+  "forcePush": false,
+  "unreviewedCoreMerge": false,
+  "studentPublicationAuthorized": false,
+  "academicAdmissions": 0,
+  "codexAuthorized": false,
+  "providerCallsAuthorized": false,
+  "automaticApprovalCreated": false,
+  "requiresOccupiedDesktopNoFocusAcceptance": true,
+  "nativeReleaseIsSeparate": true
+}

@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261214-475 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261214-481 | ACTIVE
+
+> BSA481 (14 Dec 2026): blocked CI-green protected-core PR #317 cannot be independently approved by the controller/PR author. A new genuine GitHub independent reviewer REQUEST broker is wired into the existing 900-second BSA444 normal review hold; permission/policy pin and immutable exact-head pre-effect journal precede a no-console request; a subsequent authentic approved GitHub review is independently checked by unmodified BSA444. Existing BSA456 low-risk machine CI and exact-owner exception remain distinct. Source-only until protected CI/owner release/cutover. The unprovisioned reviewer service is NOT auto-installed or spoofed, and science remains 106/429.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261214-475 | ACTIVE
 
 > BSA475 (14 Dec 2026): historic external PR #313 owner-authorized merge advanced protected main to 6a7df8, while original Dell BSA400 remained stale at ea1810 and BSA472 monitor was proposal-only. This new source candidate wires the existing quiet BSA449 900-second pythonw entry to verify protected main, durably journal and guarded-refresh a clean idle old checkout before loading BSA400; safely reconcile PR #314/#315 without forcing conflicts or reusing old CI; and preserve unrelated academic/creative lanes. This record is **source only**. Require historical hostile QA, exact-head hosted dual CI, independent protected technical authorization, real Dell headless deployment, two normal cycles and distinct actual code worker start. Academic high-water remains 106/429, no Codex, key, new scheduler or publication.
 

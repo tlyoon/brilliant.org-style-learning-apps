@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "mode": "genuine-independent-automated-github-review-request-only",
+  "automaticIndependentReviewRequestsAllowed": true,
+  "reviewerAutomationIdentities": [],
+  "humanReviewImpersonationAllowed": false,
+  "machineCIIsPeerApproval": false,
+  "academicSignerAuthorized": false,
+  "protectedMergeAuthorizedByThisPolicy": false,
+  "newSchedulerAllowed": false,
+  "paidReviewApiAllowed": false,
+  "ownerProvisioningNote": "Only an independently installed GitHub reviewer app/account with verifiable separate identity and write permission may be added, using separately reviewed protected policy/pin change. The assistant account, PR author and CI token cannot impersonate that actor. This is a request broker, never a reviewer."
+}
