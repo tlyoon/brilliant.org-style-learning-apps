@@ -278,6 +278,25 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "BSA449_POSTMERGE_RECOVERY_EXIT_ZERO")
         self.assertFalse(receipt["actualControllerInvoked"])
 
+    def test_original_bsa444_no_unique_prior_intent_is_bypassed_only_for_verified_refresh(self):
+        def legacy_controller(_):
+            raise RuntimeError("BSA444_NO_UNIQUE_PRIOR_MERGE_ORIGINAL")
+        with tempfile.TemporaryDirectory() as td:
+            state=Path(td)
+            result=wrapper.run_once(
+                ["--once"], platform="nt", executable="C:/conda/pythonw.exe",
+                state=state, controller_main=legacy_controller,
+                postmerge_precycle=lambda **_: {
+                    "status": "BSA475_PROTECTED_MAIN_REFRESHED",
+                    "newAcademicAdmissions": 0,
+                    "studentPublicationAuthorized": False,
+                    "newScheduledTasks": 0, "codexInvoked": False,
+                })
+            receipt=json.loads((state/"last.json").read_text())
+        self.assertEqual(result, 0)
+        self.assertFalse(receipt["actualControllerInvoked"])
+        self.assertEqual(receipt["status"], "BSA449_POSTMERGE_RECOVERY_EXIT_ZERO")
+
     def test_untrusted_precycle_cannot_forge_publication_or_admission(self):
         with tempfile.TemporaryDirectory() as td:
             result=wrapper.run_once(
