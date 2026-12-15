@@ -38,7 +38,9 @@ def _source_pin(root: Path) -> dict:
         pin = json.loads(file.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ValueError) as exc:
         raise MasterTransportHold("BSA485_PIN_INVALID") from exc
-    digest = pin.get("verifiedSourceSha256") if type(pin) is dict else None
+    if type(pin) is not dict:
+        raise MasterTransportHold("BSA485_PIN_INVALID")
+    digest = pin.get("verifiedSourceSha256")
     if (pin.get("sourceFileId") != MASTER_ID or type(digest) is not str
             or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest)):
         raise MasterTransportHold("BSA485_SOURCE_PIN_UNREVIEWED")
