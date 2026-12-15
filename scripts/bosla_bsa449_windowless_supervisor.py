@@ -116,8 +116,34 @@ def run_once(
                 if controller_main is None and postmerge_precycle is None:
                     try:
                         from scripts.bosla_bsa482_acyclic_engineering import precycle
+                        # BSA485: optional, genuinely remote and credentialed
+                        # READ-ONLY source evidence. Never infer fresh Drive
+                        # metadata from a local mirror or a cached chat receipt.
+                        # An unprovisioned ADC leaves L3 held; L2 still runs.
+                        l1_evidence = {}
+                        try:
+                            from scripts.bosla_bsa485_authenticated_master_transport import (
+                                fetch_current_authenticated_master,
+                            )
+                            live_master = fetch_current_authenticated_master(ROOT)
+                            l1_evidence["master"] = live_master
+                            record["liveMasterTransport"] = {
+                                "status": "BSA485_CURRENT_GOOGLE_DRIVE_SOURCE_ATTESTED",
+                                "sourceSha256": live_master["sha256"],
+                                "verifiedAtUtc": live_master["verifiedAtUtc"],
+                                "noModelRequest": True,
+                            }
+                        except (OSError, ValueError, TypeError, ImportError) as master_exc:
+                            record["liveMasterTransport"] = {
+                                "status": "BSA485_NONINTERACTIVE_AUTH_TRANSPORT_HELD",
+                                "reason": (str(master_exc)[:110]
+                                           if type(master_exc).__name__ == "MasterTransportHold"
+                                           else type(master_exc).__name__),
+                                "noModelRequest": True,
+                            }
                         record["independentEngineeringBootstrap"] = precycle(
-                            root=ROOT, state_dir=directory.parent / "BoslaBSA400")
+                            root=ROOT, state_dir=directory.parent / "BoslaBSA400",
+                            runtime_evidence=l1_evidence)
                     except (OSError, ValueError, TypeError, KeyError, ImportError) as l1_error:
                         # L1 failure must not swallow an independent BSA475
                         # source refresh or an authorized BSA400 read-only tick.

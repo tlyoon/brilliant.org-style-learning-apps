@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261215-483 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261215-485 | ACTIVE
+
+> BSA485 15 Dec 2026: source candidate PR #320 implements noninteractive read-only Google ADC current remote master hash/revision proof in existing BSA449 L1, with explicit missing-credential hold, no Chrome/DriveFS credential reuse, no Codex Send, no scheduler, and no student publication. Prior one-shot authenticated connector read validated current pin, but does not make recurring native ADC provisioned. CI, exact-head owner authorization, protected merge, Dell readback and actual L3 worker are pending.
+
+> BSA484 15 Dec 2026: Dell-115 read-only real WinSta0 Default desktop watcher observed no foreground change or Codex-owned visible windows during a zero-Send Codex CLI --version test (21 samples, exit 0). PR #320 includes reusable hash-bound source and negative tests. This is NOT independently approved actual model-Send quiet-host proof, academic review or a code worker start.
 
 > BSA483 15 Dec 2026: owner authorizes separately scoped conditional L1/L3 Codex engineering; existing L2 BSA400 task remains no-Codex. Source amendment and scoped policy pending exact-head dual CI, protected core merge, actual Dell physical no-popup, real Codex start and consecutive engineering task witness. No model actually launched from this PR.
 

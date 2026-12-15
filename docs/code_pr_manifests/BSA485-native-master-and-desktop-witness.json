@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA485-native-master-and-desktop-witness",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261215-485",
+  "relatedRegistryIncidentId": "BSA-20261215-484",
+  "rootCause": "BSA449 L1 could not authenticate current Google Drive master independently, while the remote Desktop Commander sandbox foreground state did not witness the actual occupied Default desktop.",
+  "failureMode": "Native BSA482 selected source-bound engineering A107 work but BSA483 refused source worker because no fresh authenticated remote master, then no independently witnessed physical occupied desktop proof; repeated 15-minute ticks cannot create these missing capabilities.",
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "handler": "scripts/bosla_bsa485_authenticated_master_transport.py",
+  "tests": [
+    "tests/test_bsa485_authenticated_master_transport.py",
+    "tests/test_bsa484_actual_input_desktop_witness.py",
+    "tests/test_bsa485_bsa449_native_wiring.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa485_authenticated_master_transport.py",
+    "tests/test_bsa484_actual_input_desktop_witness.py",
+    "tests/test_bsa485_bsa449_native_wiring.py"
+  ],
+  "createsNewScheduler": false,
+  "driveCredentialsInvented": false,
+  "usesOnlyLegitimateReadOnlyGoogleADC": true,
+  "fetchedSourceRevisionMustMatchSamePinnedSha": true,
+  "noLocalMirrorAsRemoteEvidence": true,
+  "noModelSendByThisRepair": true,
+  "noIndependentCodexSendWitnessClaimed": true,
+  "requiresExactHeadOwnerApprovalForControllerEdit": true,
+  "studentPublicationAuthorized": false,
+  "academicAdmissions": 0,
+  "modelWorkerNotYetStarted": true,
+  "requiresOccupiedDesktopNoFocusAcceptance": true,
+  "forcePush": false,
+  "unreviewedCoreMerge": false
+}
