@@ -110,6 +110,21 @@ class NativePreflightTests(unittest.TestCase):
         self.assertEqual(r["status"], "BSA488_HOST_PREFLIGHT_HELD")
         self.assertFalse(r["noSendInputDesktopObserved"])
 
+    def test_native_bsa449_integration_is_inside_genuine_entry_only(self):
+        entry = (Path(__file__).resolve().parents[1] /
+                 "scripts/bosla_bsa449_windowless_supervisor.py"
+                 ).read_text(encoding="utf-8")
+        start = entry.index("if controller_main is None and postmerge_precycle is None:")
+        l1 = entry.index('record["independentEngineeringBootstrap"] = precycle(')
+        probe = entry.index('record["independentQuietHostPreflight"] = (')
+        recovery = entry.index('recovery = postmerge_precycle(')
+        self.assertLess(start, l1)
+        self.assertLess(l1, probe)
+        self.assertLess(probe, recovery)
+        self.assertIn('if "master" in l1_evidence:', entry)
+        self.assertIn('"modelSendAuthorized": False', entry)
+        self.assertIn('"independentWitnessVerified": False', entry)
+
 
 if __name__ == "__main__":
     unittest.main()
