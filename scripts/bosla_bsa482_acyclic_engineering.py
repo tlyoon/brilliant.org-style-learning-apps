@@ -183,10 +183,29 @@ def precycle(*, root: Path, state_dir: Path,
                       current_main_sha=git["mainSha"], open_prs=prs,
                       project_policy=project, owner_scope=owner,
                       master_attestation=attestation)
+        # The independent L3 source role and the physical no-Send trial
+        # have separate meanings. Do not advertise a launched worker while
+        # BSA483 is still awaiting an independently witnessed model Send.
+        from scripts.bosla_bsa488_native_quiet_preflight import _safe_prior
+        host_receipt = _safe_prior(
+            state_dir.parent / "BoslaBSA488" /
+            ("no-send-" + git["mainSha"] + ".json"), git["mainSha"])
+        if scoped.get("status") == (
+                "BSA483_SCOPED_L3_EVIDENCE_READY_FOR_BSA465_CLAIM"):
+            action = "BSA482_SEPARATE_AUTHORIZED_EXECUTOR_AND_GLOBAL_CLAIM"
+        elif (host_receipt is not None
+              and host_receipt.get("status") == "BSA488_NO_SEND_HOST_OBSERVED"):
+            action = "BSA488_INDEPENDENT_REAL_SEND_WITNESS_REQUIRED"
+        elif scoped.get("reason") == "BSA483_REAL_QUIET_HOST_ACCEPTANCE_REQUIRED":
+            action = "BSA488_RUN_BOUNDED_NO_SEND_PREFLIGHT"
+        else:
+            action = scoped.get("reason") or (
+                "BSA482_SEPARATE_AUTHORIZED_CODE_EXECUTOR_REQUIRED")
         return {**response, "status": "BSA482_L1_SOURCE_BOUND_TASK_SELECTED",
-                "sourceMainSha": git["mainSha"],
-                "decision": plan,
-                "reason": "BSA482_SEPARATE_AUTHORIZED_CODE_EXECUTOR_REQUIRED"}
+                "sourceMainSha": git["mainSha"], "decision": plan,
+                "quietHostPreflightRecorded": host_receipt is not None,
+                "nextSafeAction": action,
+                "reason": action}
     except (OSError, ValueError, TypeError, KeyError, ImportError, governor.GateStop) as exc:
         return {**response, "reason": str(exc)[:160]}
 
