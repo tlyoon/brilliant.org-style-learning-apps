@@ -99,17 +99,16 @@ def verify_remote_exchange(root: Path, reader: DriveReader) -> dict:
 
 
 def _adc_file_present() -> bool:
-    """Never trigger interactive login or a speculative metadata-server probe."""
-    explicit = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
-    if explicit:
-        file = Path(explicit)
-        return file.is_file() and not file.is_symlink()
-    candidates = (
-        Path(os.environ.get("APPDATA", "")) / "gcloud" / "application_default_credentials.json",
-        Path.home() / ".config" / "gcloud" / "application_default_credentials.json",
-    )
-    return any(p.is_file() and not p.is_symlink() for p in candidates)
+    """Only discover safe native ADC candidates; existence is not authentication.
 
+    BSA486 finds Google Cloud SDK alternate config roots while preserving the
+    normal Google auth API as the sole verifier of real credentials and scopes.
+    Never convert a browser profile or DriveFS cached copy into attestation.
+    """
+    from scripts.bosla_bsa486_native_drive_credential_recovery import (
+        CANDIDATE, native_adc_probe,
+    )
+    return native_adc_probe()["status"] == CANDIDATE
 
 class GoogleADCReader:
     """Google-authenticated REST over TLS. Only fixed Drive URL and file ID."""
