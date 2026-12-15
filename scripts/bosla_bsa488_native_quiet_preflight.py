@@ -110,7 +110,7 @@ def run_once(*, root: Path, state: Path, master: dict | None,
     if now.tzinfo is None or now.utcoffset() is None:
         raise NativePreflightHold("BSA488_AWARE_CLOCK_REQUIRED")
     from scripts.bosla_bsa484_actual_input_desktop_witness import (
-        run_pinned_version_probe,
+        run_pinned_version_probe, QuietProbeHold,
     )
     probe = run_pinned_version_probe if probe_runner is None else probe_runner
     try:
@@ -131,6 +131,16 @@ def run_once(*, root: Path, state: Path, master: dict | None,
                     and observed.get("independentWitnessVerified") is False)
         reason = ("BSA488_SEPARATE_REAL_SEND_WITNESS_REQUIRED" if accepted
                   else "BSA488_NO_SEND_HOST_TRIAL_NOT_ACCEPTED")
+    except QuietProbeHold as exc:
+        if str(exc) == "BSA484_REAL_INPUT_DESKTOP_OBSERVER_UNAVAILABLE":
+            # Locked or unavailable input desktop is transient. No model Send
+            # was attempted. Keep this retryable on the NEXT existing tick;
+            # do not persist a permanent once-per-head failure checkpoint.
+            return {**result, "reason":
+                    "BSA488_INPUT_DESKTOP_UNAVAILABLE_RETRY_NEXT_EXISTING_TICK",
+                    "sourceMainSha": main}
+        accepted = False
+        reason = "BSA488_NO_SEND_HOST_TRIAL_FAILED_CLOSED"
     except (OSError, ValueError, TypeError, RuntimeError):
         accepted = False
         reason = "BSA488_NO_SEND_HOST_TRIAL_FAILED_CLOSED"
