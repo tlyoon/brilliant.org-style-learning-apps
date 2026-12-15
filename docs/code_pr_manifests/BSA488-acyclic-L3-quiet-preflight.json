@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "changeId": "BSA488-acyclic-l3-quiet-host-preflight",
+  "changeId": "BSA488-bsa489-native-quiet-preflight-and-acyclic-handoff",
   "mainIntegrationRequired": true,
   "reviewedSourceBoundaries": true,
   "fixesBlocker": false,
@@ -10,10 +10,12 @@
   "preflightModule": "scripts/bosla_bsa488_native_quiet_preflight.py",
   "sourceBasis": "Current protected main and fresh BSA485 authenticated Drive source in the same BSA449 cycle",
   "tests": [
-    "tests/test_bsa488_native_quiet_preflight.py"
+    "tests/test_bsa488_native_quiet_preflight.py",
+    "tests/test_bsa489_engineering_handoff.py"
   ],
   "negativeTests": [
-    "tests/test_bsa488_native_quiet_preflight.py"
+    "tests/test_bsa488_native_quiet_preflight.py",
+    "tests/test_bsa489_engineering_handoff.py"
   ],
   "existingBSA400Modified": false,
   "existingNoCodexPolicyBypassed": false,
@@ -26,5 +28,8 @@
   "requiresExactHeadCI": true,
   "requiresProtectedCoreAuthorization": true,
   "releaseState": "SOURCE_CANDIDATE_NOT_INSTALLED",
-  "nextNecessaryRepair": "Independently authorized and monitored actual model Send with immutable witness, current model access, isolated worktree, global claim and anti-replay; this no-Send step alone does not dispatch a code worker."
+  "nextNecessaryRepair": "An actual separately authorized L3 consumer must reconcile the single BSA489 request and independently verify fresh master, physical quiet-host proof, model availability, global task claim, clean isolated worktree, and anti-replay before a Codex Send. Neither BSA488 nor BSA489 authorizes itself.",
+  "additionalFailureMode": "BSA482 selected the same durable source-bound engineering incident each tick without producing a verifiable, deduplicated independent-L3 request.",
+  "bsa489HandoffPath": "scripts/bosla_bsa489_engineering_handoff.py",
+  "independentModelExecutorStillRequired": true
 }
