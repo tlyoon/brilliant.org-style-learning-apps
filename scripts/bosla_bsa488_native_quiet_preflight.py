@@ -47,6 +47,20 @@ def _safe_prior(path: Path, main: str) -> dict | None:
             or obj.get("modelSendAuthorized") is not False
             or obj.get("newScheduledTasks") != 0):
         raise NativePreflightHold("BSA488_PRIOR_RECEIPT_SCOPE_MISMATCH")
+    status = obj.get("status")
+    if not (
+        (status == "BSA488_NO_SEND_HOST_OBSERVED"
+         and obj.get("noSendInputDesktopObserved") is True
+         and obj.get("reason") == "BSA488_SEPARATE_REAL_SEND_WITNESS_REQUIRED")
+        or
+        (status == "BSA488_HOST_PREFLIGHT_HELD"
+         and obj.get("noSendInputDesktopObserved") is False
+         and obj.get("reason") in (
+             "BSA488_NO_SEND_HOST_TRIAL_NOT_ACCEPTED",
+             "BSA488_NO_SEND_HOST_TRIAL_FAILED_CLOSED",
+         ))
+    ):
+        raise NativePreflightHold("BSA488_PRIOR_OBSERVATION_INCONSISTENT")
     return obj
 
 
