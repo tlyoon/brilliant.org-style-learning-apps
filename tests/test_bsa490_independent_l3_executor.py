@@ -246,9 +246,10 @@ class RealSendWitnessTests(TestCase):
 
     def test_second_send_and_non_windows_cannot_create_model_process(self):
         runner = monitor.MonitoredFirstSend()
-        if monitor.os.name != "nt":
-            with self.assertRaises(monitor.PilotHold):
-                runner(["node.exe", "codex.js", "exec", "-C", "x"])
+        # First invocation must fail before any real Send when missing the
+        # required measured host and protected launcher arguments.
+        with self.assertRaises(monitor.PilotHold):
+            runner(["node.exe", "codex.js", "exec", "-C", "x"])
         with self.assertRaisesRegex(monitor.PilotHold, "SECOND_SEND_FORBIDDEN"):
             runner(["node.exe", "codex.js", "exec", "-C", "x"])
 
