@@ -22314,13 +22314,14 @@
     {
       "id": "BSA-20261215-482",
       "class": "historical-registered-repair-self-loop-prevents-creative-engineering-dispatch",
-      "status": "source-candidate",
-      "rootCauseFamily": "development-continuation",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
       "relatedIncidentIds": [
         "BSA-20261214-480",
         "BSA-20261212-459",
         "BSA-20261212-460",
-        "BSA-20261206-413"
+        "BSA-20261206-413",
+        "BSA-20261104-109"
       ],
       "differenceFromLinkedIncident": "BSA465 selector recycled any historical remedy ID even after BSA480/BSA460 established that BSA459 ran and the missing genuine Gemini transport requires a NEW source PR. BSA482 explicitly distinguishes verified exhausted handlers from unexecuted handlers, places the engineering selection before BSA400 import and outside BSA446 science-first launch suppression; no model Send, CI/merge or reviewer spoofing is authorized.",
       "automaticRemedy": {
