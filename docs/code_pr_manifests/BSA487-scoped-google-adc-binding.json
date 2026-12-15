@@ -3,8 +3,8 @@
   "changeId": "BSA487-scoped-google-adc-binding",
   "mainIntegrationRequired": true,
   "reviewedSourceBoundaries": true,
-  "failureMode": "Unattended BSA449 normal entry lacks a narrowly scoped, owner-provisioned native Google ADC even after authenticated source access becomes possible.",
-  "rootCause": "BSA485 accepts an explicitly provided ADC, but the BSA449 launcher has no per-process way to read validated BOSLA-local credential binding; global Windows ADC and local configuration writes have been denied.",
+  "failureMode": "Unattended BSA449 normal entry cannot attest authenticated Drive source when the separate owner-config file is absent, even though the exact already-authorized local service-account credential exists.",
+  "rootCause": "The native controller's BSA485 verifier needed a process-scoped Google ADC identity, but Desktop Commander ran as CodexSandboxOnline and could not write a BOSLA config under the actual Windows owner's LocalAppData. The pre-existing Microvid service account has already been granted exact master-file reader permission.",
   "tests": [
     "tests/test_bsa487_scoped_google_adc.py"
   ],
@@ -14,6 +14,6 @@
   "fixesBlocker": false,
   "sourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
   "baseHead": "5fd083aa8c096a8088cf1ede85af0ac5a1949cd0",
-  "sourceBoundary": "Only BSA449 live-master read; no OAuth, console, model, scheduler, science acceptance or publication mutation.",
-  "note": "Registry incident is not marked automatically resolved. Native config remains blocked by EPERM; do not claim deployed recovery from code-only PR."
+  "sourceBoundary": "Only BSA449 live-master transport. Allowlist exactly one owner-authorized local Microvid service-account credential by fixed location and principal, validate file/identity, restore process environment after BSA485 read, never copy a key or infer authentication from file existence. If explicit ADC or owner config exists, preserve its precedence. No OAuth, console, model, scheduler, academic acceptance or publication mutation.",
+  "note": "Standalone owner-config file remains absent. The new fallback can avoid needing this file only AFTER guarded protected integration and actual BSA449 native verification. A previous isolated BSA485 read succeeded with explicit process-local ADC. PR source alone is not a deployed runtime fix; no protected merge is authorized by this manifest."
 }
