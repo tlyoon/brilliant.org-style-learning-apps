@@ -22135,18 +22135,66 @@
           "kind": "python",
           "marker": "test_no_approval_can_be_made_by_worker_request"
         },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_standalone_source_admission_from_unrelated_workdir" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_valid_markdown_two_space_hard_break_does_not_weaken_other_lint" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_controller_reads_universal_contract_every_cycle" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_normal_code_entrypoints_are_wired_to_policy_and_handoff" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_immutable_append_and_reopen_after_ui_loss" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_bsa448_legacy_headless_header_stays_first" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_missing_cycle_timestamp_never_writes_even_to_test_handoff" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_original_receipt_must_match_report_before_writing_handoff" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_live_handoff_never_uses_unbound_fixture_report" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_bsa443_policy_digest_matches_git_blob_on_windows" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_fixture_and_original_native_receipts_have_disjoint_causal_chains" },
-        { "path": "tests/test_bsa468_three_layer_handover.py", "kind": "python", "marker": "test_native_cycle_rejects_wrong_original_receipt_filename" }
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_standalone_source_admission_from_unrelated_workdir"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_valid_markdown_two_space_hard_break_does_not_weaken_other_lint"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_controller_reads_universal_contract_every_cycle"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_normal_code_entrypoints_are_wired_to_policy_and_handoff"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_immutable_append_and_reopen_after_ui_loss"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_bsa448_legacy_headless_header_stays_first"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_missing_cycle_timestamp_never_writes_even_to_test_handoff"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_original_receipt_must_match_report_before_writing_handoff"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_live_handoff_never_uses_unbound_fixture_report"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_bsa443_policy_digest_matches_git_blob_on_windows"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_fixture_and_original_native_receipts_have_disjoint_causal_chains"
+        },
+        {
+          "path": "tests/test_bsa468_three_layer_handover.py",
+          "kind": "python",
+          "marker": "test_native_cycle_rejects_wrong_original_receipt_filename"
+        }
       ],
       "lastValidatedDate": "2026-12-12",
       "nextAction": "Run exact-head Windows offline QA and dual GitHub CI, integrate only under genuine protected technical code authorization, then prove finite bootstrap succeeds independently of BSA400 and that the existing 15-minute scheduled controller consumes a verified integration. No self-created owner release, new scheduler, paid provider, academic signature or student publication."
@@ -22262,6 +22310,94 @@
       ],
       "lastValidatedDate": "2026-12-14",
       "nextAction": "Independent offline QA and exact-head dual CI; genuine technical owner/peer approval before protected merge; verified quiet Dell cutover and two normal cycles; separately authorized real A107 source-grounded Gemini transport + secure independent signer. Technical code worker still not launched by this patch."
+    },
+    {
+      "id": "BSA-20261215-482",
+      "class": "historical-registered-repair-self-loop-prevents-creative-engineering-dispatch",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261214-480",
+        "BSA-20261212-459",
+        "BSA-20261212-460",
+        "BSA-20261206-413",
+        "BSA-20261104-109"
+      ],
+      "differenceFromLinkedIncident": "BSA465 selector recycled any historical remedy ID even after BSA480/BSA460 established that BSA459 ran and the missing genuine Gemini transport requires a NEW source PR. BSA482 explicitly distinguishes verified exhausted handlers from unexecuted handlers, places the engineering selection before BSA400 import and outside BSA446 science-first launch suppression; no model Send, CI/merge or reviewer spoofing is authorized.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa465_conditional_codex_invocation.py",
+        "triggerMarker": "AUTHORIZED_A107_GEMINI_SOURCE_REVIEW_TRANSPORT_MISSING",
+        "remedyMarker": "exhausted",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa449_windowless_supervisor.py",
+            "marker": "bosla_bsa482_acyclic_engineering"
+          },
+          {
+            "path": "scripts/bosla_bsa400_continuation_supervisor.py",
+            "marker": "codex_decision.inspect("
+          },
+          {
+            "path": "scripts/bosla_bsa482_acyclic_engineering.py",
+            "marker": "def precycle("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa482_acyclic_engineering.py",
+          "kind": "python",
+          "marker": "test_exhausted_registered_handler_does_not_loop_back_to_known_remedy"
+        },
+        {
+          "path": "tests/test_bsa482_acyclic_engineering.py",
+          "kind": "python",
+          "marker": "test_l1_rejects_stale_main_independently_of_l2"
+        }
+      ],
+      "lastValidatedDate": "2026-12-15",
+      "nextAction": "Run full dual GitHub CI; obtain genuine exact-head owner authorization for sensitive BSA400/BSA449 integration; guarded Dell refresh and two authentic cycles; independently enable physically quiet actual code worker only if genuine source scope and quota permit."
+    },
+    {
+      "id": "BSA-20261215-483",
+      "class": "codex-role-policy-contradiction-and-unsafe-launch-architectural-recursion",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261215-482",
+        "BSA-20261104-109",
+        "BSA-20261214-480"
+      ],
+      "differenceFromLinkedIncident": "Source BSA482 breaks the known-handler loop but BSA400's real no-Codex role is still misapplied globally; the owner has now explicitly approved separately scoped conditional Codex engineering without consenting to visible terminals, self-signature, or protected merge. This repair introduces a separate reviewed L1/L3 source role and keeps BSA400 no-Codex, avoiding self-authorization and recursive bootstrap.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa483_engineering_role_gate.py",
+        "triggerMarker": "BSA483_INDEPENDENT_ENGINEERING_CODEX_SCOPE",
+        "remedyMarker": "BSA483_ENGINEERING_L3_ELIGIBLE_ONLY_AFTER_REAL_HOST_AND_MASTER_EVIDENCE",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa482_acyclic_engineering.py",
+            "marker": "bsa483_engineering_role_gate"
+          },
+          {
+            "path": "scripts/bosla_bsa483_engineering_role_gate.py",
+            "marker": "def evaluate("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa483_engineering_role_gate.py",
+          "kind": "python",
+          "marker": "test_l2_still_denied_even_when_l3_owner_scoped"
+        },
+        {
+          "path": "tests/test_bsa483_engineering_role_gate.py",
+          "kind": "python",
+          "marker": "test_missing_physical_quiet_host_proof_still_holds"
+        }
+      ],
+      "lastValidatedDate": "2026-12-15",
+      "nextAction": "Run current exact-head dual GitHub CI, obtain genuinely owner-authorized protected-core PR release, guarded Dell refresh and independent physical zero-popup runtime verification, then actual Codex worker start plus two-task successor witness; never treat contract source alone as a running worker."
     }
   ]
 }

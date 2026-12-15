@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA482-acyclic-engineering-dispatch",
+  "fixesBlocker": true,
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "registryIncidentId": "BSA-20261215-482",
+  "rootCause": "Exhausted BSA459 handler is repeatedly classified as reusable by BSA465 because a historical ID exists, while BSA446 suppresses code worker dispatch",
+  "failureMode": "670 repeated 900-second checks at 106/429; BSA480 missing approved science-review transport becomes prepared engineering task but no creative source worker starts",
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "handler": "app_generator/runtime/bsa465_conditional_codex_invocation.py",
+  "tests": [
+    "tests/test_bsa482_acyclic_engineering.py",
+    "tests/test_bsa465_conditional_codex_invocation.py",
+    "tests/test_bsa465_conditional_codex_worker.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa482_acyclic_engineering.py"
+  ],
+  "requiresExistingTask": true,
+  "createsNewScheduler": false,
+  "forcePush": false,
+  "unreviewedCoreMerge": false,
+  "studentPublicationAuthorized": false,
+  "academicAdmissions": 0,
+  "codexAuthorized": false,
+  "providerCallsAuthorized": false,
+  "modelWorkerNotYetStarted": true,
+  "requiresOccupiedDesktopNoFocusAcceptance": true
+}
