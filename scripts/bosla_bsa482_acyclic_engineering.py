@@ -117,7 +117,8 @@ def recover_without_l2(*, state_dir: Path, main_sha: str,
     }
 
 
-def precycle(*, root: Path, state_dir: Path) -> dict:
+def precycle(*, root: Path, state_dir: Path,
+             runtime_evidence: dict | None = None) -> dict:
     """Existing pythonw BSA449 calls this BEFORE importing BSA400.
 
     On a blocked/absent receipt, leave L2 runnable. This is an independent
@@ -127,7 +128,13 @@ def precycle(*, root: Path, state_dir: Path) -> dict:
     # Source policy is NOT a grant to launch a model or self-merge source.
     from scripts import bosla_bsa483_engineering_role_gate
     try:
-        scoped = bosla_bsa483_engineering_role_gate.evaluate(root=root)
+        evidence = runtime_evidence if isinstance(runtime_evidence, dict) else {}
+        scoped = bosla_bsa483_engineering_role_gate.evaluate(
+            root=root, master=evidence.get("master"),
+            quiet_host=evidence.get("quiet_host"),
+            model_access=evidence.get("model_access"),
+            verified_worker_inventory=evidence.get("worker_inventory"),
+            now=datetime.now(timezone.utc))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         scoped = {"status": "BSA483_SOURCE_ROLE_UNVERIFIED",
                   "reason": str(exc)[:120], "codexInvoked": False}
@@ -155,10 +162,20 @@ def precycle(*, root: Path, state_dir: Path) -> dict:
                 private=state_dir.parent / "BoslaV3ReviewYoga6")
         project = governor.validate_project_policy(root)
         owner = _read(root / "docs" / "bosla_bsa400_owner_authorization.json")
-        # An old read-only L2 lease is never fresh model authorization.
+        # Independently verified real L1/L3 source role supersedes only for
+        # THAT decision, never for BSA400 or an old cached lease. The actual
+        # Codex executor still checks claim, isolation, quota and quiet host.
+        # Ordinary BSA449 has no fresh remote attestation and stays read-only.
         attestation = {
             "contractVerificationMode": report.get("contractVerificationMode"),
             "remoteFreshnessVerifiedThisCycle": False}
+        if scoped.get("status") == (
+                "BSA483_SCOPED_L3_EVIDENCE_READY_FOR_BSA465_CLAIM"):
+            role = bosla_bsa483_engineering_role_gate
+            project = role._json(root, role.PROJECT)
+            owner = role._json(root, role.ROLE)
+            attestation = evidence["master"]
+            report["independentCodeWorkerIdleConfirmed"] = True
         # Do not infer an empty PR inventory from a stale checkpoint.
         # Run the same audited, paginated *read-only* GitHub check as L2.
         prs = governor.audit_open_prs(root)

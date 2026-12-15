@@ -266,11 +266,16 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
         return done(STATUS_UNCERTAIN, "RECONCILE_ALREADY_RESERVED_CODEX_TASK",
                     caseSha256=repair["caseSha256"])
 
-    # The existing BSA400 task, live project policy and master all currently
-    # disallow Codex. Do not inherit MAW's HP 20/day budget or its credentials.
+    # BSA483: the old provider-free BSA400 task always stays no-Codex.
+    # A separately SHA-pinned source engineering role may be evaluated by
+    # independently bootstrapped L1/L3. Its physical/runtime Send gates
+    # remain separate; selector eligibility is not a model execution.
+    legacy_role = (project_policy.get("codexAllowed") is True
+                   and owner_authorization.get("codexAllowed") is True)
+    independent_role = separately_authorized_independent_l3(
+        root, project_policy, owner_authorization)
     enabled = (policy["enabled"] is True
-               and project_policy.get("codexAllowed") is True
-               and owner_authorization.get("codexAllowed") is True
+               and (legacy_role or independent_role)
                and master_attestation.get("contractVerificationMode") ==
                    "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW"
                and master_attestation.get("remoteFreshnessVerifiedThisCycle") is True)
@@ -301,6 +306,30 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
                 globalTaskClaimStillRequired=True,
                 isolatedCleanWorktreeStillRequired=True,
                 verifiedNoPopupLauncherStillRequired=True)
+
+
+def separately_authorized_independent_l3(root: Path, project: dict,
+                                          owner: dict) -> bool:
+    """BSA483: validate the source-pinned OWNER L1/L3 role, not old BSA400.
+
+    A stale owner/policy copy, arbitrary caller-supplied "codexAllowed" boolean,
+    or SHA-named but unreviewed role dict does not suffice.
+    """
+    if project.get("independentEngineeringCodexAllowed") is not True:
+        return False
+    from scripts import bosla_bsa483_engineering_role_gate as role
+    admitted = role.verified_source_scope(root)
+    project_on_disk = role._json(root, role.PROJECT)
+    owner_on_disk = role._json(root, role.ROLE)
+    return (
+        admitted["l2CodexAllowed"] is False
+        and admitted["l3SourceDevelopmentAuthorized"] is True
+        and project == project_on_disk
+        and owner == owner_on_disk
+        and owner.get("existingBSA400NoCodexTaskRemainsUnchanged") is True
+        and owner.get("protectedCoreMergeAuthorizedByThisRecord") is False
+        and project.get("codexAllowed") is False
+    )
 
 
 @contextmanager

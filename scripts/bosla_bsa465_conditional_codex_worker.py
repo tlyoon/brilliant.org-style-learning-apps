@@ -100,10 +100,17 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
     # At the possible-Send boundary, independently reopen protected
     # repo policy and both separately authenticated project/owner scopes.
     scope = decision.reviewed_policy(policy_root)
+    # Reopen the *real* pinned L1/L3 scope at the possible Send boundary.
+    # Never broaden the existing BSA400 no-Codex task. This source check
+    # is necessary but still not sufficient without physical no-focus,
+    # current master, exact task and independent global claim.
+    original_legacy = (authenticated_project_policy.get("codexAllowed") is True
+                       and authenticated_owner_scope.get("codexAllowed") is True)
+    original_independent = decision.separately_authorized_independent_l3(
+        policy_root, authenticated_project_policy, authenticated_owner_scope)
     if (scope["enabled"] is not True
             or scope["maxLaunchesPerMalaysiaDay"] == 0
-            or authenticated_project_policy.get("codexAllowed") is not True
-            or authenticated_owner_scope.get("codexAllowed") is not True
+            or not (original_legacy or original_independent)
             or live_master.get("contractVerificationMode") !=
                 "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW"
             or live_master.get("remoteFreshnessVerifiedThisCycle") is not True

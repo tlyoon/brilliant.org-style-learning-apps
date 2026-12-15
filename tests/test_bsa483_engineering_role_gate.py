@@ -114,6 +114,19 @@ class BSA483EngineeringRoleTests(TestCase):
                   ).read_text(encoding="utf8")
         self.assertNotIn("import bosla_bsa400_continuation_supervisor", content)
 
+    def test_new_role_not_a_relabelled_bsa400_controller(self):
+        from app_generator.runtime import bsa465_conditional_codex_invocation as selector
+        project=json.loads((ROOT/role.PROJECT).read_text(encoding="utf8"))
+        owner=json.loads((ROOT/role.ROLE).read_text(encoding="utf8"))
+        self.assertTrue(selector.separately_authorized_independent_l3(
+            ROOT, project, owner))
+        self.assertFalse(selector.separately_authorized_independent_l3(
+            ROOT, {"codexAllowed": False}, {"codexAllowed": False}))
+        forged=dict(owner)
+        forged["protectedCoreMergeAuthorizedByThisRecord"]=True
+        self.assertFalse(selector.separately_authorized_independent_l3(
+            ROOT, project, forged))
+
 
 if __name__ == "__main__":
     import unittest
