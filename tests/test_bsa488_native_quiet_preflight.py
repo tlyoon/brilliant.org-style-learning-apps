@@ -105,6 +105,15 @@ class NativePreflightTests(unittest.TestCase):
         with self.assertRaisesRegex(b.NativePreflightHold, "SCOPE_MISMATCH"):
             self.trial()
 
+    def test_contradictory_cached_observation_does_not_impersonate_progress(self):
+        self.trial()
+        receipt = next(self.state.glob("no-send-*.json"))
+        obj = json.loads(receipt.read_text(encoding="utf-8"))
+        obj["noSendInputDesktopObserved"] = False
+        receipt.write_text(json.dumps(obj), encoding="utf-8")
+        with self.assertRaisesRegex(b.NativePreflightHold, "OBSERVATION_INCONSISTENT"):
+            self.trial()
+
     def test_probe_failure_never_claims_success(self):
         r = self.trial(observed={"status": b.POSITIVE})
         self.assertEqual(r["status"], "BSA488_HOST_PREFLIGHT_HELD")
