@@ -119,6 +119,50 @@ class NativePreflightTests(unittest.TestCase):
         self.assertEqual(r["status"], "BSA488_HOST_PREFLIGHT_HELD")
         self.assertFalse(r["noSendInputDesktopObserved"])
 
+    def test_l1_advances_from_no_send_to_independent_witness_stage(self):
+        from scripts import bosla_bsa482_acyclic_engineering as l1
+        with patch.object(l1.governor, "git_reconcile",
+                          return_value={"mainSha": MAIN, "localSha": MAIN, "branch": ""}), \
+             patch.object(l1.governor, "validate_project_policy",
+                          return_value={"codexAllowed": False}), \
+             patch.object(l1.governor, "audit_open_prs", return_value=[]), \
+             patch.object(l1, "_read", return_value={"codexAllowed": False}), \
+             patch.object(l1, "recover_without_l2", return_value={
+                 "currentMainSha": MAIN, "scientificAccepted": 106,
+                 "newAcademicAdmissions": 0, "publicationAuthorized": False}), \
+             patch.object(l1, "select", return_value={"status": "SAFE_PLAN"}), \
+             patch.object(b.role, "evaluate", return_value={
+                 "status": "BSA483_L3_GUARDED_EXECUTION_HELD",
+                 "reason": "BSA483_REAL_QUIET_HOST_ACCEPTANCE_REQUIRED"}), \
+             patch.object(b, "_safe_prior", return_value={
+                 "status": "BSA488_NO_SEND_HOST_OBSERVED"}):
+            result = l1.precycle(root=self.root, state_dir=self.state)
+        self.assertEqual(result["nextSafeAction"],
+                         "BSA488_INDEPENDENT_REAL_SEND_WITNESS_REQUIRED")
+        self.assertFalse(result["newCodeWorkerStarted"])
+        self.assertTrue(result["quietHostPreflightRecorded"])
+
+    def test_l1_no_host_receipt_uses_bounded_no_send_stage(self):
+        from scripts import bosla_bsa482_acyclic_engineering as l1
+        with patch.object(l1.governor, "git_reconcile",
+                          return_value={"mainSha": MAIN, "localSha": MAIN, "branch": ""}), \
+             patch.object(l1.governor, "validate_project_policy",
+                          return_value={"codexAllowed": False}), \
+             patch.object(l1.governor, "audit_open_prs", return_value=[]), \
+             patch.object(l1, "_read", return_value={"codexAllowed": False}), \
+             patch.object(l1, "recover_without_l2", return_value={
+                 "currentMainSha": MAIN, "scientificAccepted": 106,
+                 "newAcademicAdmissions": 0, "publicationAuthorized": False}), \
+             patch.object(l1, "select", return_value={"status": "SAFE_PLAN"}), \
+             patch.object(b.role, "evaluate", return_value={
+                 "status": "BSA483_L3_GUARDED_EXECUTION_HELD",
+                 "reason": "BSA483_REAL_QUIET_HOST_ACCEPTANCE_REQUIRED"}), \
+             patch.object(b, "_safe_prior", return_value=None):
+            result = l1.precycle(root=self.root, state_dir=self.state)
+        self.assertEqual(result["nextSafeAction"],
+                         "BSA488_RUN_BOUNDED_NO_SEND_PREFLIGHT")
+        self.assertFalse(result["newCodeWorkerStarted"])
+
     def test_native_bsa449_integration_is_inside_genuine_entry_only(self):
         entry = (Path(__file__).resolve().parents[1] /
                  "scripts/bosla_bsa449_windowless_supervisor.py"
