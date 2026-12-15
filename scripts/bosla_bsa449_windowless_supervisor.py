@@ -145,6 +145,34 @@ def run_once(
                                            else type(master_exc).__name__),
                                 "noModelRequest": True,
                             }
+                        # BSA488 is a measured, separate-process Windows
+                        # no-console preflight. It never calls a model or
+                        # changes BSA400 permissions; a hold leaves L2 runnable.
+                        # Never synthesize successful host booleans.
+                        if (l1_evidence.get("master", {}).get(
+                                "remoteFreshnessVerifiedThisCycle") is True):
+                            try:
+                                from scripts.bosla_bsa488_quiet_host_witness import (
+                                    probe as quiet_probe,
+                                )
+                                measured = quiet_probe(root=ROOT)
+                                l1_evidence["quiet_host"] = measured
+                                record["quietHostPreflight"] = {
+                                    "status": "BSA488_NATIVE_QUIET_TEST_MEASURED",
+                                    "sourceMainSha": measured["sourceMainSha"],
+                                    "verifiedAtUtc": measured["verifiedAtUtc"],
+                                    "newModelRequests": 0,
+                                    "newAcademicAdmissions": 0,
+                                }
+                            except Exception as host_exc:
+                                record["quietHostPreflight"] = {
+                                    "status": "BSA488_NATIVE_QUIET_TEST_HELD",
+                                    "reason": (str(host_exc)[:100]
+                                               if type(host_exc).__name__ == "QuietHostHold"
+                                               else type(host_exc).__name__),
+                                    "newModelRequests": 0,
+                                    "newAcademicAdmissions": 0,
+                                }
                         record["independentEngineeringBootstrap"] = precycle(
                             root=ROOT, state_dir=directory.parent / "BoslaBSA400",
                             runtime_evidence=l1_evidence)
