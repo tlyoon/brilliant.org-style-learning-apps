@@ -17,7 +17,7 @@ import threading
 import time
 from typing import Any
 
-from scripts.bosla_bsa484_actual_input_desktop_witness import QuietProbeHold
+from scripts import bosla_bsa483_engineering_role_gate as role
 
 MAX_SECONDS = 1200
 MAX_INPUT_IDLE_MS = 180_000
@@ -184,13 +184,22 @@ class MonitoredFirstSend:
                 or type(args) is not list or len(args) < 5
                 or Path(args[0]).name.casefold() != "node.exe"
                 or Path(args[1]).name != "codex.js"
-                or args[2] != "exec" or kw.get("shell") is True
+                or args[2] != "exec"
+                or args[3:5] != ["-C", str(kw.get("cwd", ""))]
+                or args[5:7] != ["-m", role.EXPECTED_MODEL]
+                or args[7:9] != ["-s", "workspace-write"]
+                or args[9:11] != ["--color", "never"]
+                or args[-1] != "-"
+                or "--dangerously-bypass-approvals-and-sandbox" in args
+                or kw.get("shell") is True
                 or kw.get("stderr") is not subprocess.STDOUT
                 or kw.get("timeout", 0) > MAX_SECONDS
                 or kw.get("timeout", 0) < 1
                 or (kw.get("creationflags", 0) & subprocess.CREATE_NO_WINDOW) == 0
                 or kw.get("startupinfo") is None
-                or kw["startupinfo"].wShowWindow != subprocess.SW_HIDE):
+                or kw["startupinfo"].wShowWindow != subprocess.SW_HIDE
+                or not (kw["startupinfo"].dwFlags &
+                        subprocess.STARTF_USESHOWWINDOW)):
             raise PilotHold("BSA490_NATIVE_QUIET_EXECUTION_REQUIREMENTS_MISSING")
         # The preflight is already required by BSA465's first-Send supervisor;
         # this is an additional *during-Send* observation, not a replacement.
