@@ -125,7 +125,11 @@ def run_once(
                             from scripts.bosla_bsa485_authenticated_master_transport import (
                                 fetch_current_authenticated_master,
                             )
-                            live_master = fetch_current_authenticated_master(ROOT)
+                            from app_generator.runtime.bsa487_scoped_google_adc import (
+                                scoped_drive_adc,
+                            )
+                            with scoped_drive_adc(directory):
+                                live_master = fetch_current_authenticated_master(ROOT)
                             l1_evidence["master"] = live_master
                             record["liveMasterTransport"] = {
                                 "status": "BSA485_CURRENT_GOOGLE_DRIVE_SOURCE_ATTESTED",
