@@ -123,7 +123,16 @@ def precycle(*, root: Path, state_dir: Path) -> dict:
     On a blocked/absent receipt, leave L2 runnable. This is an independent
     bootstrap decision, never a synthetic process start or self-approval.
     """
-    response = {"status": "BSA482_L1_NO_VERIFIED_DISPATCH",
+    # Separate BSA483 L3 role is checked by the independent L1 entrypoint.
+    # Source policy is NOT a grant to launch a model or self-merge source.
+    from scripts import bosla_bsa483_engineering_role_gate
+    try:
+        scoped = bosla_bsa483_engineering_role_gate.evaluate(root=root)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        scoped = {"status": "BSA483_SOURCE_ROLE_UNVERIFIED",
+                  "reason": str(exc)[:120], "codexInvoked": False}
+    response = {"scopedCodexEngineeringRole": scoped,
+                "status": "BSA482_L1_NO_VERIFIED_DISPATCH",
                 "newCodeWorkerStarted": False, "codexInvoked": False,
                 "academicAdmissions": 0, "studentPublicationAuthorized": False}
     try:
