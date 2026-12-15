@@ -180,11 +180,17 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
     args = [str(node), str(codex_js), "exec", "-C", str(worktree),
             "-m", engineering_role.EXPECTED_MODEL,
             "-s", "workspace-write", "--color", "never",
+            "-c", 'approval_policy="never"',
+            "-c", 'model_reasoning_effort="high"',
             "-o", str(summary), "-"]
     env = os.environ.copy()
     for key in _FORBIDDEN_ENV:
         env.pop(key, None)
-    env.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    # Never allow interactive authentication, terminal credential prompts
+    # or a fallback that steals the signed-in user's screen.
+    env.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8",
+               CI="1", NO_COLOR="1", GIT_TERMINAL_PROMPT="0",
+               GCM_INTERACTIVE="never", TERM="dumb")
     run = command_runner or subprocess.run
     # command_runner exists for OFFLINE tests only; on Windows, every actual
     # command must suppress visible console and not interact with user Chrome.
