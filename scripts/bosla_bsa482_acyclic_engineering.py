@@ -161,7 +161,7 @@ def precycle(*, root: Path, state_dir: Path) -> dict:
                 "sourceMainSha": git["mainSha"],
                 "decision": plan,
                 "reason": "BSA482_SEPARATE_AUTHORIZED_CODE_EXECUTOR_REQUIRED"}
-    except (OSError, ValueError, TypeError, KeyError, governor.GateStop) as exc:
+    except (OSError, ValueError, TypeError, KeyError, ImportError, governor.GateStop) as exc:
         return {**response, "reason": str(exc)[:160]}
 
 

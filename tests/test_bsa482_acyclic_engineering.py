@@ -141,6 +141,14 @@ class BSA482AcyclicRepairTests(unittest.TestCase):
         self.assertLess(entry.index("record[\"independentEngineeringBootstrap\"]"),
                         entry.index("recovery = postmerge_precycle("))
 
+    def test_l1_source_failure_does_not_block_bsa475_recovery(self):
+        entry = (Path(__file__).resolve().parents[1] /
+                 "scripts/bosla_bsa449_windowless_supervisor.py").read_text(
+                     encoding="utf8")
+        self.assertIn("BSA482_L1_UNAVAILABLE_OTHER_LANES_CONTINUE", entry)
+        self.assertLess(entry.index("BSA482_L1_UNAVAILABLE_OTHER_LANES_CONTINUE"),
+                        entry.index("recovery = postmerge_precycle("))
+
     def test_l1_real_invocation_preserves_mocked_bsa449_injections(self):
         import inspect
         source = inspect.getsource(bootstrap.governor.git_reconcile)

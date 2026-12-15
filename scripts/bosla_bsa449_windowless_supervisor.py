@@ -114,9 +114,20 @@ def run_once(
                 # task discovery. No Codex, provider Send or creative worker
                 # is started; the actual academic/runtime gates remain intact.
                 if controller_main is None and postmerge_precycle is None:
-                    from scripts.bosla_bsa482_acyclic_engineering import precycle
-                    record["independentEngineeringBootstrap"] = precycle(
-                        root=ROOT, state_dir=directory.parent / "BoslaBSA400")
+                    try:
+                        from scripts.bosla_bsa482_acyclic_engineering import precycle
+                        record["independentEngineeringBootstrap"] = precycle(
+                            root=ROOT, state_dir=directory.parent / "BoslaBSA400")
+                    except (OSError, ValueError, TypeError, KeyError, ImportError) as l1_error:
+                        # L1 failure must not swallow an independent BSA475
+                        # source refresh or an authorized BSA400 read-only tick.
+                        record["independentEngineeringBootstrap"] = {
+                            "status": "BSA482_L1_UNAVAILABLE_OTHER_LANES_CONTINUE",
+                            "reason": type(l1_error).__name__,
+                            "newCodeWorkerStarted": False,
+                            "codexInvoked": False,
+                            "academicAdmissions": 0,
+                        }
                 # BSA475: this L1 recovery executes BEFORE loading BSA400,
                 # avoiding a stale-source circular dependency after an external
                 # protected-main merge. Existing synthetic controller injections
