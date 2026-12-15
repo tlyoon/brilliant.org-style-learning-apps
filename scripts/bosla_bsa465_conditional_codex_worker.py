@@ -20,6 +20,7 @@ import subprocess
 from typing import Callable, Any
 
 from app_generator.runtime import bsa465_conditional_codex_invocation as decision
+from scripts import bosla_bsa483_engineering_role_gate as engineering_role
 
 _ALLOWED_BINARY_NAMES = {"node.exe", "node"}
 _MAX_SECONDS = 1200
@@ -172,7 +173,12 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
         out.write(decision.canonical(body))
         out.flush()
         os.fsync(out.fileno())
+    # Pin the actual model in the executable request. A menu preference or
+    # a policy label does not prove the selected model was used.
+    if scope.get("preferredModel") != engineering_role.EXPECTED_MODEL:
+        raise CodexLaunchHold("BSA465_MODEL_PIN_OR_POLICY_DISAGREES")
     args = [str(node), str(codex_js), "exec", "-C", str(worktree),
+            "-m", engineering_role.EXPECTED_MODEL,
             "-s", "workspace-write", "--color", "never",
             "-o", str(summary), "-"]
     env = os.environ.copy()
