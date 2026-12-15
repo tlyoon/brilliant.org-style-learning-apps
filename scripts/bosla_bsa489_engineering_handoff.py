@@ -50,6 +50,10 @@ def _valid_case(source: dict, state_dir: Path) -> tuple[str, str, dict]:
     except (ValueError, OSError, UnicodeError) as exc:
         raise HandoffHold("BSA489_SOURCE_CASE_NOT_JSON") from exc
     if (type(case) is not dict or gate.sha(case) != digest
+            or case.get("schemaVersion") != 1
+            or case.get("dependencyClass") not in
+                ("ENGINEERING_REPAIR_REQUIRED", "ENGINEERING_TRIAGE_REQUIRED")
+            or case.get("newProviderCalls") != 0
             or case.get("currentProtectedMainSha") != main
             or case.get("requiresNewSourceCodePR") is not True
             or case.get("normalHandlerExecutionVerified") is not True
@@ -106,7 +110,9 @@ def prepare(*, selected: dict, state_dir: Path,
     try:
         fd = os.open(path, os.O_CREAT | os.O_WRONLY | os.O_EXCL, 0o600)
     except FileExistsError:
-        if path.read_bytes() != canonical:
+        if (path.is_symlink() or not path.is_file()
+                or path.stat().st_size != len(canonical)
+                or path.read_bytes() != canonical):
             raise HandoffHold("BSA489_EXISTING_REQUEST_TAMPERED")
         return {"status": "BSA489_EXISTING_HANDOFF_REUSED",
                 "requestSha256": sha256(canonical).hexdigest(),
