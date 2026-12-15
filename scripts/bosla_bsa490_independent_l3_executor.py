@@ -125,6 +125,7 @@ def first_send_eligibility(*, root: Path, owner_state: Path, main_sha: str,
             or scope.get("protectedMergeAuthorized") is not False
             or not isinstance(now, datetime) or now.tzinfo is None
             or now.utcoffset() is None
+            or type(master) is not dict
             or master.get("contractVerificationMode") != role.MASTER_STATUS
             or master.get("remoteFreshnessVerifiedThisCycle") is not True):
         raise L3ConsumeHold("BSA490_FRESH_L3_SOURCE_AND_MASTER_REQUIRED")
@@ -196,11 +197,10 @@ def _last_receipt(owner_state: Path, event: dict) -> None:
     body = {
         "schemaVersion": 1,
         "checkedAtUtc": datetime.now(timezone.utc).isoformat(),
-        "modelRequestsClaimedByReceipt": 0,
+        **event,
         "newAcademicAdmissions": 0,
         "protectedMergeAuthorized": False,
         "studentPublicationAuthorized": False,
-        **event,
     }
     fd, temp = tempfile.mkstemp(prefix=".bsa490-", dir=state)
     try:
