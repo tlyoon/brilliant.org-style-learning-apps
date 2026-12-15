@@ -198,6 +198,28 @@ def run_once(
                         record["independentEngineeringBootstrap"] = precycle(
                             root=ROOT, state_dir=directory.parent / "BoslaBSA400",
                             runtime_evidence=l1_evidence)
+                        # BSA489: create one immutable, non-authorizing repair
+                        # request for the distinct L3 engineering executor.
+                        # BSA400's no-Codex role and all Send gates remain intact.
+                        try:
+                            from scripts.bosla_bsa489_engineering_handoff import (
+                                prepare as prepare_l3_handoff,
+                            )
+                            record["engineeringHandoff"] = prepare_l3_handoff(
+                                selected=record["independentEngineeringBootstrap"],
+                                state_dir=directory.parent / "BoslaBSA400",
+                                owner_state=directory.parent)
+                        except Exception as handoff_exc:
+                            record["engineeringHandoff"] = {
+                                "status": "BSA489_HANDOFF_HELD",
+                                "reason": (str(handoff_exc)[:110]
+                                           if type(handoff_exc).__name__ == "HandoffHold"
+                                           else type(handoff_exc).__name__),
+                                "newCodeWorkerStarted": False,
+                                "modelRequests": 0,
+                                "newAcademicAdmissions": 0,
+                            }
+
                     except (OSError, ValueError, TypeError, KeyError, ImportError) as l1_error:
                         # L1 failure must not swallow an independent BSA475
                         # source refresh or an authorized BSA400 read-only tick.
