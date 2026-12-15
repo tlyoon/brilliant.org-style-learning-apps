@@ -22407,7 +22407,7 @@
       "relatedIncidentIds": [
         "BSA-20261215-483",
         "BSA-20261215-482",
-        "BSA-20261211-448"
+        "BSA-20261104-109"
       ],
       "differenceFromLinkedIncident": "BSA483 correctly refuses a role without physical no-focus acceptance. An earlier Codex CLI no-Send version trial observed foreground handle zero only on WinSta0 sandbox. On real Dell-115, independently attaching a read-only observer thread to WinSta0 Default via OpenInputDesktop and SetThreadDesktop yielded 21 actual-input-desktop samples with unchanged foreground and zero visible Codex windows. This is a real zero-Send CLI smoke check but NOT an independent real model-Send witness or engineering approval.",
       "automaticRemedy": {
