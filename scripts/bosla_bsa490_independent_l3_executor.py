@@ -18,6 +18,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import tempfile
 
 from app_generator.runtime import bsa465_conditional_codex_invocation as selector
 from app_generator.runtime.bsa449_headless_launch import (
@@ -147,10 +148,7 @@ def first_send_eligibility(*, root: Path, owner_state: Path, main_sha: str,
             or verified_workers.get("activeCodeWorkerCount") != 0
             or verified_workers.get("otherUncertainSends") is not False):
         raise L3ConsumeHold("BSA490_UNCERTAIN_OR_ACTIVE_CODE_WORKER")
-    if any((owner_state / "BoslaBSA465" / "claims").glob("claim-*.json")):
-        # BSA465 does further exact-case checks. A prior uncertain Send still
-        # forbids this simple first-Send path; no retries on any case.
-        raise L3ConsumeHold("BSA490_PRIOR_OWNER_CODEX_CLAIM_REQUIRES_RECONCILIATION")
+    _prior_claims_reconciled(owner_state, original["caseSha256"])
     return {
         "status": "BSA490_ONE_MONITORED_FIRST_SEND_ELIGIBLE",
         "sourceMainSha": main_sha,
@@ -162,6 +160,58 @@ def first_send_eligibility(*, root: Path, owner_state: Path, main_sha: str,
         "protectedMergeAuthorized": False,
         "studentPublicationAuthorized": False,
     }
+
+
+def _prior_claims_reconciled(owner_state: Path, case_sha: str) -> None:
+    """Other completed cases are allowed; uncertain or same-case Sends are not."""
+    folder = owner_state / "BoslaBSA465" / "claims"
+    if folder.is_symlink():
+        raise L3ConsumeHold("BSA490_UNSAFE_CODEX_CLAIM_JOURNAL")
+    paths = list(folder.glob("claim-*.json"))
+    if len(paths) > MAX_REQUESTS:
+        raise L3ConsumeHold("BSA490_UNBOUNDED_CODEX_CLAIMS")
+    for path in paths:
+        claim = _safe_json(path)
+        digest = selector.sha(claim)
+        if path.name != "claim-" + digest + ".json":
+            raise L3ConsumeHold("BSA490_TAMPERED_CODEX_CLAIM")
+        if claim.get("caseSha256") == case_sha:
+            raise L3ConsumeHold("BSA490_PRIOR_OWNER_CODEX_CLAIM_REQUIRES_RECONCILIATION")
+        completed = owner_state / "BoslaBSA465" / "runs" / (
+            "completed-" + digest + ".json")
+        receipt = _safe_json(completed)
+        if (receipt.get("claimSha256") != digest
+                or receipt.get("status") != "BSA465_CODEX_PROCESS_COMPLETED"
+                or receipt.get("exitCode") != 0
+                or receipt.get("errorClass") is not None):
+            raise L3ConsumeHold("BSA490_OTHER_CODEX_SEND_UNCERTAIN")
+
+
+def _last_receipt(owner_state: Path, event: dict) -> None:
+    """Atomic owner-private progress/hold receipt; do not mask real failures."""
+    state = owner_state / "BoslaBSA490"
+    if state.is_symlink() or owner_state.is_symlink():
+        raise L3ConsumeHold("BSA490_UNSAFE_RECEIPT_DIRECTORY")
+    state.mkdir(parents=True, exist_ok=True)
+    body = {
+        "schemaVersion": 1,
+        "checkedAtUtc": datetime.now(timezone.utc).isoformat(),
+        "modelRequestsClaimedByReceipt": 0,
+        "newAcademicAdmissions": 0,
+        "protectedMergeAuthorized": False,
+        "studentPublicationAuthorized": False,
+        **event,
+    }
+    fd, temp = tempfile.mkstemp(prefix=".bsa490-", dir=state)
+    try:
+        with os.fdopen(fd, "w", encoding="utf8") as out:
+            json.dump(body, out, sort_keys=True, ensure_ascii=True)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(temp, state / "last.json")
+    finally:
+        Path(temp).unlink(missing_ok=True)
 
 
 def atomic_global_claim(*, root: Path, case_sha: str, main_sha: str,
@@ -310,6 +360,13 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
         case_sha=request["caseSha256"])
     global_digest = atomic_global_claim(
         root=root, case_sha=request["caseSha256"], main_sha=main)
+    # Reopen protected main once more AT THE POSSIBLE SEND BOUNDARY.
+    # A changed source must hold, even though the global claim is consumed.
+    last_head = governor.git_reconcile(root, fetch=True)
+    if (last_head.get("mainSha") != main
+            or last_head.get("localSha") != main
+            or last_head.get("branch") not in ("main", "")):
+        raise L3ConsumeHold("BSA490_MAIN_CHANGED_AFTER_GLOBAL_CLAIM_NO_REPLAY")
     physical = MonitoredFirstSend()
     outcome = execute_once(
         decision_receipt=decision, owner_state=owner_state,
@@ -325,7 +382,7 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
             selector.canonical(no_send)).hexdigest(),
         quiet_host_tested_on_this_head=True, now=before,
         command_runner=physical)
-    return {
+    result = {
         "status": "BSA490_FIRST_SEND_ATTEMPT_COMPLETE_NOT_INTEGRATED",
         "sourceMainSha": main, "caseSha256": request["caseSha256"],
         "modelExecution": outcome.get("status"),
@@ -336,6 +393,8 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
         "studentPublicationAuthorized": False,
         "mayReplay": False,
     }
+    _last_receipt(owner_state, result)
+    return result
 
 
 if __name__ == "__main__":
@@ -350,5 +409,14 @@ if __name__ == "__main__":
                 "LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
                 / "Microvid")
         raise SystemExit(0 if result.get("modelExitCode") == 0 else 3)
-    except (L3ConsumeHold, ValueError, OSError):
+    except (L3ConsumeHold, ValueError, OSError) as exc:
+        _last_receipt(
+            Path(os.environ.get(
+                "LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
+                / "Microvid",
+            {"status": "BSA490_INDEPENDENT_L3_HELD_NO_UNSAFE_REPLAY",
+             "reason": (str(exc)[:120]
+                        if type(exc).__name__ in
+                        ("L3ConsumeHold", "PilotHold") else type(exc).__name__),
+             "newCodeWorkerStarted": False, "newAcademicAdmissions": 0})
         raise SystemExit(3)
