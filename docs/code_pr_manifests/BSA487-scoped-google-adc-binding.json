@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "BOSLA_CODE_PR_MANIFEST",
+  "taskId": "BSA487_SCOPED_GOOGLE_ADC_BINDING",
+  "baseHead": "5fd083aa8c096a8088cf1ede85af0ac5a1949cd0",
+  "scope": "BSA449-only per-process Google ADC binding; owner-managed local config under LOCALAPPDATA/Microvid/BoslaBSA449; never ships credentials",
+  "sourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "requiredEvidence": [
+    "Owner-provisioned reader-only file permission",
+    "Real BSA485 authenticated live Drive API and pinned SHA",
+    "Headless native scheduler receipt",
+    "Exact-head hosted CI and protected authorization"
+  ],
+  "noCredentialsInRepository": true,
+  "noSchedulerMutation": true,
+  "noScientificAdmission": true
+}
