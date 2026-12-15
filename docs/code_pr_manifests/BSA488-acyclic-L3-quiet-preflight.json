@@ -13,13 +13,15 @@
     "tests/test_bsa488_native_quiet_preflight.py",
     "tests/test_bsa489_engineering_handoff.py",
     "tests/test_bsa490_independent_l3_executor.py",
-    "tests/test_bsa465_conditional_codex_worker.py"
+    "tests/test_bsa465_conditional_codex_worker.py",
+    "tests/test_bsa491_independent_l3_resident.py"
   ],
   "negativeTests": [
     "tests/test_bsa488_native_quiet_preflight.py",
     "tests/test_bsa489_engineering_handoff.py",
     "tests/test_bsa490_independent_l3_executor.py",
-    "tests/test_bsa465_conditional_codex_worker.py"
+    "tests/test_bsa465_conditional_codex_worker.py",
+    "tests/test_bsa491_independent_l3_resident.py"
   ],
   "existingBSA400Modified": false,
   "existingNoCodexPolicyBypassed": false,
@@ -32,7 +34,7 @@
   "requiresExactHeadCI": true,
   "requiresProtectedCoreAuthorization": true,
   "releaseState": "SOURCE_CANDIDATE_NOT_INSTALLED",
-  "nextNecessaryRepair": "Protected exact-head CI and technical release, then owner-context separately authorized L3 process bootstrap and actual occupied-desktop witnessed Send. Follow with independent technical witness/review of a real result, code PR and two consecutive verified development tasks. No autonomous progress claim from source alone.",
+  "nextNecessaryRepair": "Protected CI and owner-authorized exact-head integration, then native Dell-115 source refresh and one-time separately-authorized headless BSA491 owner-session bootstrap; prove two consecutive real code tasks, safe first Send, verified PR handoff, no code self-merge and separate scientific review. This source does not attest deployment or runtime progress.",
   "additionalFailureMode": "BSA482 selected the same durable source-bound engineering incident each tick without producing a verifiable, deduplicated independent-L3 request.",
   "bsa489HandoffPath": "scripts/bosla_bsa489_engineering_handoff.py",
   "independentModelExecutorStillRequired": true,
@@ -43,5 +45,9 @@
   "realModelSendAttemptedInSourceDevelopment": false,
   "actualNativeQuietHostAcceptanceVerified": false,
   "externalModelAccessVerified": false,
-  "protectedMainIntegrationComplete": false
+  "protectedMainIntegrationComplete": false,
+  "bsa491Resident": "scripts/bosla_bsa491_independent_l3_resident.py",
+  "actualL3ResidentStartedOnOwnerAccount": false,
+  "actualProductionCodexSendVerified": false,
+  "firstSendIndependentScientificApprovalGranted": false
 }
