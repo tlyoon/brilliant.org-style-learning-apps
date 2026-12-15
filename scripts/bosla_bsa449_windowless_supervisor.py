@@ -109,6 +109,14 @@ def run_once(
         with redirect_stdout(log), redirect_stderr(log):
             print("BSA449 started", record["startedUtc"], flush=True)
             try:
+                # BSA482 L1 is a sibling of BSA475, not its child. A failed
+                # refresh must not prevent independently grounded engineering
+                # task discovery. No Codex, provider Send or creative worker
+                # is started; the actual academic/runtime gates remain intact.
+                if controller_main is None:
+                    from scripts.bosla_bsa482_acyclic_engineering import precycle
+                    record["independentEngineeringBootstrap"] = precycle(
+                        root=ROOT, state_dir=directory.parent / "BoslaBSA400")
                 # BSA475: this L1 recovery executes BEFORE loading BSA400,
                 # avoiding a stale-source circular dependency after an external
                 # protected-main merge. Existing synthetic controller injections
@@ -147,13 +155,6 @@ def run_once(
                             "BSA475_REFRESH_ALREADY_RECONCILED"):
                         raise HeadlessLaunchHold("BSA475_UNKNOWN_RECOVERY_STAGE")
                     else:
-                        # L1 engineering selector must remain executable even if
-                        # BSA400/L2 is stopped by academic review-first rules.
-                        # This stage does NOT send a model request or launch Codex.
-                        if controller_main is None:
-                            from scripts.bosla_bsa482_acyclic_engineering import precycle
-                            record["independentEngineeringBootstrap"] = precycle(
-                                root=ROOT, state_dir=directory.parent / "BoslaBSA400")
                         if controller_main is None:
                             from scripts.bosla_bsa400_continuation_supervisor import main
                             controller_main = main

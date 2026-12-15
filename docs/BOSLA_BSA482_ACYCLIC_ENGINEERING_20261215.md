@@ -13,3 +13,7 @@ Acceptance: source + fault tests, latest exact-head dual CI, owner/peer protecte
 ## L1 independent recovery when L2 fails
 
 BSA482 now reopens original BSA411 verified signed science frontier and immutable SHA-named BSA460 source-case files if BSA400 last-completed is unavailable or stale. It selects exactly one matching current-main/new-code case and holds ambiguous or tampered case inventories. This avoids requiring the broken L2 controller to produce a new checkpoint before L1 can identify its repair. No worker is claimed started until an independent owner-authorized Codex transport actually returns a genuine start/terminal receipt.
+
+## Separate finite L1 entrypoint
+
+`pythonw.exe -B -m scripts.bosla_bsa482_acyclic_engineering --once` can run from an authenticated clean checkout independently of BSA400 and BSA475; it requires the Windows GUI-subsystem executable and stores a source-bound no-model decision receipt outside checkout. It is NOT automatically scheduled, not a proof of a new code worker, and cannot release protected code by itself. The ordinary BSA449 tick invokes the L1 decision before BSA475 refresh, so one repair lane does not prevent diagnosis in the other. The selector now demands a fresh paginated original GitHub PR audit rather than treating a missing inventory as empty.

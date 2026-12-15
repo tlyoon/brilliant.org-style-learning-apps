@@ -150,12 +150,64 @@ def precycle(*, root: Path, state_dir: Path) -> dict:
         attestation = {
             "contractVerificationMode": report.get("contractVerificationMode"),
             "remoteFreshnessVerifiedThisCycle": False}
+        # Do not infer an empty PR inventory from a stale checkpoint.
+        # Run the same audited, paginated *read-only* GitHub check as L2.
+        prs = governor.audit_open_prs(root)
         plan = select(root=root, state_dir=state_dir, report=report,
-                      current_main_sha=git["mainSha"], project_policy=project,
-                      owner_scope=owner, master_attestation=attestation)
+                      current_main_sha=git["mainSha"], open_prs=prs,
+                      project_policy=project, owner_scope=owner,
+                      master_attestation=attestation)
         return {**response, "status": "BSA482_L1_SOURCE_BOUND_TASK_SELECTED",
                 "sourceMainSha": git["mainSha"],
                 "decision": plan,
                 "reason": "BSA482_SEPARATE_AUTHORIZED_CODE_EXECUTOR_REQUIRED"}
     except (OSError, ValueError, TypeError, KeyError) as exc:
         return {**response, "reason": str(exc)[:160]}
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Finite source-only standalone L1 bootstrap: no BSA400 import.
+
+    Uses pythonw GUI subsystem and durable external outcome receipt; the
+    presence of this program is not a scheduler or a model authorization.
+    """
+    import argparse
+    import sys
+    from hashlib import sha256
+    import tempfile
+    p = argparse.ArgumentParser()
+    p.add_argument("--once", action="store_true", required=True)
+    p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    p.add_argument("--state-dir", type=Path, default=STATE / "BoslaBSA400")
+    args = p.parse_args(argv)
+    if os.name != "nt" or Path(sys.executable).name.casefold() != "pythonw.exe":
+        raise ValueError("BSA482_GUI_SUBSYSTEM_HEADLESS_REQUIRED")
+    result = precycle(root=args.root, state_dir=args.state_dir)
+    target_dir = args.state_dir.parent / "BoslaBSA482"
+    if target_dir.is_symlink() or args.state_dir.is_symlink():
+        raise ValueError("BSA482_UNSAFE_CHECKPOINT_STORAGE")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    body = {"schemaVersion": 1, "kind": "BSA482_L1_DECISION",
+            "result": result,
+            "codeWorkerStarted": False, "modelRequests": 0,
+            "academicAdmissions": 0, "studentPublicationAuthorized": False}
+    raw = json.dumps(body, ensure_ascii=True, sort_keys=True).encode("ascii")
+    stamp = sha256(raw).hexdigest()
+    fd, temporary = tempfile.mkstemp(prefix=".bsa482-", suffix=".tmp",
+                                    dir=str(target_dir))
+    try:
+        with os.fdopen(fd, "wb") as out:
+            out.write(raw)
+            out.flush()
+            os.fsync(out.fileno())
+        if (target_dir / "last.json").is_symlink():
+            raise ValueError("BSA482_UNSAFE_EXISTING_CHECKPOINT")
+        os.replace(temporary, target_dir / "last.json")
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+    # The digest is reproducible from the canonical stored JSON.
+    return 0 if result["status"] == "BSA482_L1_SOURCE_BOUND_TASK_SELECTED" else 3
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

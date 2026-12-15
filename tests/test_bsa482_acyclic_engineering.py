@@ -129,6 +129,18 @@ class BSA482AcyclicRepairTests(unittest.TestCase):
                     bootstrap.recover_without_l2(
                         state_dir=path, main_sha=self.main, private=path)
 
+    def test_l1_source_contains_standalone_entry_and_no_bsa400_import(self):
+        from pathlib import Path
+        module = Path(bootstrap.__file__).read_text(encoding="utf8")
+        self.assertIn("def main(argv:", module)
+        self.assertNotIn("from scripts.bosla_bsa400_continuation_supervisor import", module)
+
+    def test_l1_engineering_decision_precedes_refresh_for_independent_lanes(self):
+        entry = (Path(__file__).resolve().parents[1] /
+                 "scripts/bosla_bsa449_windowless_supervisor.py").read_text(encoding="utf8")
+        self.assertLess(entry.index("record[\"independentEngineeringBootstrap\"]"),
+                        entry.index("recovery = postmerge_precycle("))
+
 
 if __name__ == "__main__":
     unittest.main()
