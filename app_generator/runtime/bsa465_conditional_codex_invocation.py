@@ -79,7 +79,7 @@ def reviewed_policy(root: Path) -> dict:
     policy = _json(root / POLICY_PATH)
     expected = {
         "schemaVersion": 1,
-        "ownerDirectiveDate": "2026-12-12",
+        "ownerDirectiveDate": "2026-12-15",
         "selectionMode": "LOCAL_FIRST_CONDITIONAL_CODEX",
         "existingControllerCadenceMinutes": 15,
         "newScheduledTasksAuthorized": False,
