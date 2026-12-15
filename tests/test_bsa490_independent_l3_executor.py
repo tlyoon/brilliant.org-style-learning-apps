@@ -160,8 +160,34 @@ class BSA490RequestTests(TestCase):
     def test_prior_claim_never_replays_even_after_new_day(self):
         p = self.owner / "BoslaBSA465" / "claims"
         p.mkdir(parents=True)
-        (p / ("claim-" + "0"*64 + ".json")).write_text("{}", encoding="utf-8")
+        claim = {"caseSha256": self.case_sha, "mainSha": MAIN,
+                 "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND"}
+        digest = selector.sha(claim)
+        file = p / ("claim-" + digest + ".json")
+        file.write_bytes(selector.canonical(claim))
         with self.assertRaisesRegex(l3.L3ConsumeHold, "PRIOR_OWNER"):
+            self.eligible()
+        file.write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(l3.L3ConsumeHold, "TAMPERED"):
+            self.eligible()
+
+    def test_completed_other_issue_does_not_freeze_all_future_development(self):
+        claims = self.owner / "BoslaBSA465" / "claims"
+        runs = self.owner / "BoslaBSA465" / "runs"
+        claims.mkdir(parents=True)
+        runs.mkdir()
+        other = {"caseSha256": "d" * 64, "mainSha": MAIN,
+                 "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND"}
+        digest = selector.sha(other)
+        (claims / ("claim-" + digest + ".json")).write_bytes(selector.canonical(other))
+        (runs / ("completed-" + digest + ".json")).write_text(json.dumps({
+            "status": "BSA465_CODEX_PROCESS_COMPLETED",
+            "claimSha256": digest, "exitCode": 0, "errorClass": None
+        }), encoding="utf-8")
+        self.assertEqual(self.eligible()["status"],
+                         "BSA490_ONE_MONITORED_FIRST_SEND_ELIGIBLE")
+        (runs / ("completed-" + digest + ".json")).unlink()
+        with self.assertRaises(l3.L3ConsumeHold):
             self.eligible()
 
     def test_git_claim_is_atomic_and_tied_to_original_case(self):
