@@ -81,6 +81,10 @@ class BSA465WorkerTests(TestCase):
         self.assertEqual(out["exitCode"], 0)
         self.assertEqual(observed["args"][2:4], ["exec", "-C"])
         self.assertIn("workspace-write", observed["args"])
+        self.assertIn("-m", observed["args"])
+        self.assertEqual(
+            observed["args"][observed["args"].index("-m") + 1],
+            runner.engineering_role.EXPECTED_MODEL)
         self.assertEqual(observed["args"][-1], "-")
         self.assertEqual(observed["params"]["cwd"], str(self.worktree))
         prompt = observed["params"]["input"]
