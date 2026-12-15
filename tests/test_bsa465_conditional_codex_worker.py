@@ -81,6 +81,10 @@ class BSA465WorkerTests(TestCase):
         self.assertEqual(out["exitCode"], 0)
         self.assertEqual(observed["args"][2:4], ["exec", "-C"])
         self.assertIn("workspace-write", observed["args"])
+        self.assertIn("-m", observed["args"])
+        self.assertEqual(
+            observed["args"][observed["args"].index("-m") + 1],
+            runner.engineering_role.EXPECTED_MODEL)
         self.assertEqual(observed["args"][-1], "-")
         self.assertEqual(observed["params"]["cwd"], str(self.worktree))
         prompt = observed["params"]["input"]
@@ -88,6 +92,11 @@ class BSA465WorkerTests(TestCase):
         self.assertNotIn("source.pdf", prompt)
         self.assertNotIn("GEMINI_API_KEY", observed["params"]["env"])
         self.assertNotIn("OPENAI_API_KEY", observed["params"]["env"])
+        self.assertEqual(observed["params"]["env"]["CI"], "1")
+        self.assertEqual(observed["params"]["env"]["GIT_TERMINAL_PROMPT"], "0")
+        self.assertEqual(observed["params"]["env"]["GCM_INTERACTIVE"], "never")
+        self.assertIn('approval_policy="never"', observed["args"])
+        self.assertIn('model_reasoning_effort="high"', observed["args"])
         self.assertEqual(out["newAcademicAdmissions"], 0)
         self.assertFalse(out["studentPublicationAuthorized"])
         self.assertFalse(out["mayReplay"])
