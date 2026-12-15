@@ -31,6 +31,7 @@ MAX_TEST_SECONDS = 9
 # receipt. Its nested child is a different process and must have no console.
 _OBSERVER = r'''
 import ctypes, json, os, subprocess, sys, time
+from ctypes import wintypes
 u = ctypes.windll.user32
 k = ctypes.windll.kernel32
 first = int(u.GetForegroundWindow())
@@ -55,7 +56,7 @@ def has_visible_window(pid):
             if owner.value == pid:
                 found[0] = True
         return True
-    u.EnumWindows(ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_ssize_t)(cb), 0)
+    u.EnumWindows(ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)(cb), 0)
     return found[0]
 while child.poll() is None:
     if int(u.GetForegroundWindow()) != first:
