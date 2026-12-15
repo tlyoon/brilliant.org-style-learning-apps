@@ -39,10 +39,64 @@ class BSA487ScopedADCTests(unittest.TestCase):
                                encoding="utf-8")
 
     def test_unconfigured_does_not_modify_env(self):
+        self.credential.unlink()
         env = {}
         with scoped_drive_adc(self.state, environ=env, localappdata=self.local) as status:
             self.assertEqual(status, "BSA487_NO_LOCAL_BINDING")
             self.assertNotIn("GOOGLE_APPLICATION_CREDENTIALS", env)
+
+    def test_preauthorized_identity_without_config(self):
+        from app_generator.runtime.bsa487_scoped_google_adc import PREAUTHORIZED_PRINCIPAL
+        self.credential.write_text(json.dumps({
+            "type": "service_account",
+            "client_email": PREAUTHORIZED_PRINCIPAL,
+            "private_key": "offline test fixture only",
+            "token_uri": "https://oauth2.googleapis.com/token",
+        }), encoding="utf-8")
+        env = {"OTHER": "preserved"}
+        with scoped_drive_adc(self.state, environ=env, localappdata=self.local) as status:
+            self.assertEqual(status, "BSA487_PREAUTHORIZED_LOCAL_SERVICE_ACCOUNT")
+            self.assertEqual(env["GOOGLE_APPLICATION_CREDENTIALS"], str(self.credential))
+        self.assertEqual(env, {"OTHER": "preserved"})
+
+    def test_preauthorized_wrong_identity_fails_closed(self):
+        with self.assertRaises(ScopedADCBindingHold):
+            with scoped_drive_adc(self.state, environ={}, localappdata=self.local):
+                pass
+
+    def test_preauthorized_wrong_token_uri_fails_closed(self):
+        from app_generator.runtime.bsa487_scoped_google_adc import PREAUTHORIZED_PRINCIPAL
+        self.credential.write_text(json.dumps({
+            "type": "service_account", "client_email": PREAUTHORIZED_PRINCIPAL,
+            "private_key": "offline fixture", "token_uri": "https://example.invalid/",
+        }), encoding="utf-8")
+        with self.assertRaises(ScopedADCBindingHold):
+            with scoped_drive_adc(self.state, environ={}, localappdata=self.local):
+                pass
+
+    def test_invalid_owner_config_cannot_fallback(self):
+        from app_generator.runtime.bsa487_scoped_google_adc import PREAUTHORIZED_PRINCIPAL
+        self.credential.write_text(json.dumps({
+            "type": "service_account", "client_email": PREAUTHORIZED_PRINCIPAL,
+            "private_key": "offline fixture",
+            "token_uri": "https://oauth2.googleapis.com/token",
+        }), encoding="utf-8")
+        self._write({"invalid": True})
+        with self.assertRaises(ScopedADCBindingHold):
+            with scoped_drive_adc(self.state, environ={}, localappdata=self.local):
+                pass
+
+    def test_preauthorized_symlink_fails_closed(self):
+        outside = self.root / "outside_credentials.json"
+        outside.write_text(self.credential.read_text(encoding="utf-8"), encoding="utf-8")
+        self.credential.unlink()
+        try:
+            self.credential.symlink_to(outside)
+        except (OSError, NotImplementedError):
+            self.skipTest("OS does not permit symlinks")
+        with self.assertRaises(ScopedADCBindingHold):
+            with scoped_drive_adc(self.state, environ={}, localappdata=self.local):
+                pass
 
     def test_owner_bound_only_during_context(self):
         self._write()
