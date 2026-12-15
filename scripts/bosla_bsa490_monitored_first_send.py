@@ -181,7 +181,7 @@ class MonitoredFirstSend:
             raise PilotHold("BSA490_SECOND_SEND_FORBIDDEN")
         self.called = True
         if (os.name != "nt" or Path(sys.executable).name.casefold() != "pythonw.exe"
-                or type(args) is not list or len(args) < 5
+                or type(args) is not list or len(args) != 18
                 or Path(args[0]).name.casefold() != "node.exe"
                 or Path(args[1]).name != "codex.js"
                 or args[2] != "exec"
@@ -191,10 +191,13 @@ class MonitoredFirstSend:
                 or args[9:11] != ["--color", "never"]
                 or args[11:13] != ["-c", 'approval_policy="never"']
                 or args[13:15] != ["-c", 'model_reasoning_effort="high"']
-                or args[15] != "-o" or len(args) != 18
+                or args[15] != "-o"
                 or args[-1] != "-"
                 or "--dangerously-bypass-approvals-and-sandbox" in args
                 or kw.get("shell") is True
+                or type(kw.get("input")) is not str
+                or kw.get("stdout") is None
+                or type(kw.get("env")) is not dict
                 or kw.get("stderr") is not subprocess.STDOUT
                 or kw.get("timeout", 0) > MAX_SECONDS
                 or kw.get("timeout", 0) < 1
