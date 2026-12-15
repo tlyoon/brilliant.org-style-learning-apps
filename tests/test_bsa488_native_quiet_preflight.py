@@ -119,6 +119,26 @@ class NativePreflightTests(unittest.TestCase):
         self.assertEqual(r["status"], "BSA488_HOST_PREFLIGHT_HELD")
         self.assertFalse(r["noSendInputDesktopObserved"])
 
+    def test_locked_desktop_is_retryable_without_a_model_send(self):
+        from scripts.bosla_bsa484_actual_input_desktop_witness import QuietProbeHold
+
+        def unavailable(**kw):
+            self.calls += 1
+            raise QuietProbeHold("BSA484_REAL_INPUT_DESKTOP_OBSERVER_UNAVAILABLE")
+
+        with patch.object(b.role, "verified_source_scope",
+                          return_value={"l3SourceDevelopmentAuthorized": True}), \
+             patch.object(b.governor, "git_reconcile", return_value={
+                 "mainSha": MAIN, "localSha": MAIN, "branch": ""}):
+            for _ in range(2):
+                r = b.run_once(root=self.root, state=self.state, master=master(),
+                               probe_runner=unavailable, now=NOW)
+                self.assertEqual(r["reason"],
+                                 "BSA488_INPUT_DESKTOP_UNAVAILABLE_RETRY_NEXT_EXISTING_TICK")
+        self.assertEqual(self.calls, 2)
+        self.assertEqual(list(self.state.glob("no-send-*.json")), [])
+        self.assertFalse(r["modelSendAuthorized"])
+
     def test_l1_advances_from_no_send_to_independent_witness_stage(self):
         from scripts import bosla_bsa482_acyclic_engineering as l1
         with patch.object(l1.governor, "git_reconcile",
