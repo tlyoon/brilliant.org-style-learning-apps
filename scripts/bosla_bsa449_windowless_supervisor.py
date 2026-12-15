@@ -63,6 +63,54 @@ def _prepare_log(directory: Path) -> Path:
     return log
 
 
+def collect_quiet_host_preflight(*, root: Path, evidence: dict,
+                                 record: dict, probe=None) -> None:
+    """Attach real measured BSA488 evidence to L1; never fake eligibility.
+
+    Only executed in the normal pythonw cycle; injected probes are test-only.
+    A failure records a hold without affecting BSA475 or BSA400.
+    """
+    master = evidence.get("master")
+    if (type(master) is not dict
+            or master.get("remoteFreshnessVerifiedThisCycle") is not True
+            or master.get("transportAuthenticated") is not True):
+        record["quietHostPreflight"] = {
+            "status": "BSA488_FRESH_REMOTE_MASTER_REQUIRED", "newModelRequests": 0,
+        }
+        return
+    try:
+        if probe is None:
+            from scripts.bosla_bsa488_quiet_host_witness import probe
+        measured = probe(root=root)
+        if (type(measured) is not dict
+                or measured.get("attestationKind") !=
+                    "BSA488_SEPARATE_PROCESS_NATIVE_WINDOWS_QUIET_PROBE"
+                or measured.get("physicalOccupiedDesktopTestPassed") is not True
+                or measured.get("independentWitnessVerified") is not True
+                or measured.get("newModelRequests") != 0
+                or measured.get("newAcademicAdmissions") != 0
+                or measured.get("studentPublicationAuthorized") is not False):
+            raise HeadlessLaunchHold("BSA488_WITNESSED_PROOF_INVALID")
+        evidence["quiet_host"] = measured
+        record["quietHostPreflight"] = {
+            "status": "BSA488_NATIVE_QUIET_TEST_MEASURED",
+            "sourceMainSha": measured["sourceMainSha"],
+            "verifiedAtUtc": measured["verifiedAtUtc"],
+            "newModelRequests": 0,
+            "newAcademicAdmissions": 0,
+        }
+    except Exception as exc:
+        record["quietHostPreflight"] = {
+            "status": "BSA488_NATIVE_QUIET_TEST_HELD",
+            "reason": (str(exc)[:100]
+                       if type(exc).__name__ in
+                       ("QuietHostHold", "HeadlessLaunchHold")
+                       else type(exc).__name__),
+            "newModelRequests": 0,
+            "newAcademicAdmissions": 0,
+        }
+
+
 def run_once(
     argv: list[str] | None = None, *,
     controller_main=None,
@@ -145,34 +193,8 @@ def run_once(
                                            else type(master_exc).__name__),
                                 "noModelRequest": True,
                             }
-                        # BSA488 is a measured, separate-process Windows
-                        # no-console preflight. It never calls a model or
-                        # changes BSA400 permissions; a hold leaves L2 runnable.
-                        # Never synthesize successful host booleans.
-                        if (l1_evidence.get("master", {}).get(
-                                "remoteFreshnessVerifiedThisCycle") is True):
-                            try:
-                                from scripts.bosla_bsa488_quiet_host_witness import (
-                                    probe as quiet_probe,
-                                )
-                                measured = quiet_probe(root=ROOT)
-                                l1_evidence["quiet_host"] = measured
-                                record["quietHostPreflight"] = {
-                                    "status": "BSA488_NATIVE_QUIET_TEST_MEASURED",
-                                    "sourceMainSha": measured["sourceMainSha"],
-                                    "verifiedAtUtc": measured["verifiedAtUtc"],
-                                    "newModelRequests": 0,
-                                    "newAcademicAdmissions": 0,
-                                }
-                            except Exception as host_exc:
-                                record["quietHostPreflight"] = {
-                                    "status": "BSA488_NATIVE_QUIET_TEST_HELD",
-                                    "reason": (str(host_exc)[:100]
-                                               if type(host_exc).__name__ == "QuietHostHold"
-                                               else type(host_exc).__name__),
-                                    "newModelRequests": 0,
-                                    "newAcademicAdmissions": 0,
-                                }
+                        collect_quiet_host_preflight(
+                            root=ROOT, evidence=l1_evidence, record=record)
                         record["independentEngineeringBootstrap"] = precycle(
                             root=ROOT, state_dir=directory.parent / "BoslaBSA400",
                             runtime_evidence=l1_evidence)
