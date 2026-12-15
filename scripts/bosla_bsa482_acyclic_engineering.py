@@ -65,7 +65,10 @@ def recover_without_l2(*, state_dir: Path, main_sha: str,
     )
     if not selector.MAIN40.fullmatch(str(main_sha)):
         raise ValueError("BSA482_INVALID_PROTECTED_MAIN")
-    signed = independently_reopen_latest_signed_stage(private)
+    try:
+        signed = independently_reopen_latest_signed_stage(private)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError("BSA482_SIGNED_FRONTIER_UNAVAILABLE") from exc
     accepted = signed["verifiedCount"]
     if type(accepted) is not int or not 0 <= accepted <= 429:
         raise ValueError("BSA482_INVALID_INDEPENDENT_SIGNED_FRONTIER")
