@@ -148,6 +148,26 @@ def run_once(
                         record["independentEngineeringBootstrap"] = precycle(
                             root=ROOT, state_dir=directory.parent / "BoslaBSA400",
                             runtime_evidence=l1_evidence)
+                        # BSA489: create ONE deduplicated non-executable
+                        # repair request for an independent L3 consumer.
+                        # This never starts Codex from the no-Codex L2 task.
+                        try:
+                            from scripts.bosla_bsa489_engineering_handoff import (
+                                prepare as prepare_engineering_handoff,
+                            )
+                            record["engineeringHandoff"] = prepare_engineering_handoff(
+                                selected=record["independentEngineeringBootstrap"],
+                                state_dir=directory.parent / "BoslaBSA400",
+                                owner_state=directory.parent)
+                        except Exception as handoff_exc:
+                            record["engineeringHandoff"] = {
+                                "status": "BSA489_HANDOFF_HELD",
+                                "reason": (str(handoff_exc)[:100]
+                                           if type(handoff_exc).__name__ == "HandoffHold"
+                                           else type(handoff_exc).__name__),
+                                "newCodeWorkerStarted": False, "modelRequests": 0,
+                                "newAcademicAdmissions": 0,
+                            }
                         # BSA488: a bounded real-input-desktop --version
                         # preflight on this SAME authenticated L3 source.
                         # This is NOT a model Send, independent model witness,
