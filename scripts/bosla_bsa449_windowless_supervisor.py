@@ -147,6 +147,13 @@ def run_once(
                             "BSA475_REFRESH_ALREADY_RECONCILED"):
                         raise HeadlessLaunchHold("BSA475_UNKNOWN_RECOVERY_STAGE")
                     else:
+                        # L1 engineering selector must remain executable even if
+                        # BSA400/L2 is stopped by academic review-first rules.
+                        # This stage does NOT send a model request or launch Codex.
+                        if controller_main is None:
+                            from scripts.bosla_bsa482_acyclic_engineering import precycle
+                            record["independentEngineeringBootstrap"] = precycle(
+                                root=ROOT, state_dir=directory.parent / "BoslaBSA400")
                         if controller_main is None:
                             from scripts.bosla_bsa400_continuation_supervisor import main
                             controller_main = main

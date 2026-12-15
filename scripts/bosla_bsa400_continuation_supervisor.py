@@ -635,6 +635,26 @@ def run_once(*, root: Path = ROOT, private: Path = PRIVATE,
                     "lane": "independentReviewerProvisioning",
                     "errorClass": "BSA461_SOURCE_BOUND_REVIEW_PROVISIONING_HELD"})
                 active["isolatedBlockers"] = blocked
+        # BSA482: source-bound engineering selection is independent of
+        # BSA446's academic review-first browser-proposer gate. No model
+        # launch follows from this decision; an authorized L1 worker must
+        # separately prove headless, current owner policy, claim and quota.
+        try:
+            from app_generator.runtime import (
+                bsa465_conditional_codex_invocation as codex_decision)
+            active["conditionalCodexInvocation"] = codex_decision.inspect(
+                root=root, owner_state=state_dir.parent, state_dir=state_dir,
+                report=active, previous=previous, project_policy=project,
+                owner_authorization=author, master_attestation=authenticated,
+                now=now, open_prs=prs if "prs" in locals() else None)
+        except (OSError, ValueError, TypeError, KeyError) as codex_exc:
+            active["conditionalCodexInvocation"] = {
+                "status": "BSA482_CODEX_DECISION_EVIDENCE_HELD",
+                "errorCode": str(codex_exc)[:160],
+                "codexLaunchPerformed": False, "newCodexCalls": 0,
+                "newAcademicAdmissions": 0,
+                "studentPublicationAuthorized": False,
+            }
         _write(completed_file, active)
         _write(previous_file, active)
         return active

@@ -1,0 +1,92 @@
+"""Historical regression: an exhausted repair must not be selected forever."""
+from __future__ import annotations
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from datetime import datetime, timezone
+
+from app_generator.runtime import bsa465_conditional_codex_invocation as selector
+from scripts import bosla_bsa482_acyclic_engineering as bootstrap
+
+
+class BSA482AcyclicRepairTests(unittest.TestCase):
+    def setUp(self):
+        self.main = "a" * 40
+        self.case_sha = "b" * 64
+        self.repair = {
+            "caseSha256": self.case_sha,
+            "engineeringTaskPrepared": True,
+            "cause": "AUTHORIZED_A107_GEMINI_SOURCE_REVIEW_TRANSPORT_MISSING",
+            "normalRegisteredHandlerExecuted": True,
+            "dependencyClass": "ENGINEERING_REPAIR_REQUIRED",
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }
+        self.case = {
+            "historicalRegisteredRemedyIds": ["BSA-20261212-459"],
+            "normalHandlerExecutionVerified": True,
+            "requiresNewSourceCodePR": True,
+            "registeredIncidentId": "BSA-20261212-459",
+            "observedRootCause": self.repair["cause"],
+        }
+        self.report = {
+            "currentMainSha": self.main, "scientificAccepted": 106,
+            "newAcademicAdmissions": 0, "publicationAuthorized": False,
+            "automaticStructuralRepair": self.repair,
+        }
+
+    def _decide(self, project=None, owner=None, attestation=None):
+        with patch.object(selector, "reviewed_policy", return_value={
+                "enabled": False, "maxLaunchesPerMalaysiaDay": 0,
+                "maxAttemptsPerIssuePerMalaysiaDay": 0}), patch.object(
+                selector, "_verified_case", return_value=self.case):
+            return selector.inspect(root=Path("/tmp"), owner_state=Path("/tmp"),
+                state_dir=Path("/tmp"), report=self.report, previous={},
+                project_policy=project or {"codexAllowed": False},
+                owner_authorization=owner or {"codexAllowed": False},
+                master_attestation=attestation or {}, now=datetime.now(timezone.utc),
+                open_prs=[])
+
+    def test_exhausted_registered_handler_does_not_loop_back_to_known_remedy(self):
+        outcome = self._decide()
+        self.assertEqual(outcome["status"], selector.STATUS_DISABLED)
+        self.assertEqual(outcome["caseSha256"], self.case_sha)
+        self.assertFalse(outcome["codexLaunchPerformed"])
+
+    def test_unexecuted_historical_handler_is_still_reused(self):
+        self.case["normalHandlerExecutionVerified"] = False
+        self.assertEqual(self._decide()["status"], selector.STATUS_KNOWN)
+
+    def test_case_without_new_source_pr_is_known_remedy(self):
+        self.case["requiresNewSourceCodePR"] = False
+        self.assertEqual(self._decide()["status"], selector.STATUS_KNOWN)
+
+    def test_different_root_cause_does_not_claim_exhaustion(self):
+        self.repair["cause"] = "OTHER"
+        self.assertEqual(self._decide()["status"], selector.STATUS_KNOWN)
+
+    def test_no_auto_launch_even_when_case_is_actionable(self):
+        actual = self._decide(project={"codexAllowed": True},
+                owner={"codexAllowed": True},
+                attestation={"contractVerificationMode": "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW",
+                             "remoteFreshnessVerifiedThisCycle": True})
+        self.assertEqual(actual["status"], selector.STATUS_DISABLED)
+        self.assertEqual(actual["newCodexCalls"], 0)
+
+    def test_l1_rejects_stale_main_independently_of_l2(self):
+        with self.assertRaisesRegex(ValueError, "BSA482_STALE"):
+            bootstrap.select(root=Path("/tmp"), state_dir=Path("/tmp"),
+                             report=self.report, current_main_sha="c"*40)
+
+    def test_l1_does_not_import_bsa400_or_launch_model(self):
+        with patch.object(bootstrap.governor, "git_reconcile",
+                          return_value={"localSha": self.main, "mainSha": self.main,
+                                        "branch": "main"}):
+            result = bootstrap.precycle(root=Path("/tmp"), state_dir=Path("/tmp/absent"))
+        self.assertFalse(result["newCodeWorkerStarted"])
+        self.assertFalse(result["codexInvoked"])
+        self.assertEqual(result["reason"], "BSA482_NO_PREDECESSOR_EVIDENCE")
+
+
+if __name__ == "__main__":
+    unittest.main()
