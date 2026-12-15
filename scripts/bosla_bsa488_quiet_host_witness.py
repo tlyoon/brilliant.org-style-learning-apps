@@ -100,9 +100,11 @@ def validate_observation(
     # Boolean false must be an actual false, not a missing value or 0.
     if (type(record.get("observerPid")) is not int
             or type(record.get("nestedPid")) is not int
+            or record["observerPid"] <= 0 or record["nestedPid"] <= 0
             or record["observerPid"] in (owner_pid, record["nestedPid"])
             or record["nestedPid"] == owner_pid
-            or record.get("nestedReturnedPid") != record["nestedPid"]
+            or type(record.get("nestedReturnedPid")) is not int
+            or record["nestedReturnedPid"] != record["nestedPid"]
             or type(record.get("observerConsole")) is not int
             or record["observerConsole"] != 0
             or type(record.get("nestedConsole")) is not int
@@ -163,6 +165,19 @@ def probe(*, root: Path, max_idle_ms: int = MAX_IDLE_MS) -> dict:
     if (before == 0 or int(k.GetConsoleWindow()) != 0
             or _idle_ms() > max_idle_ms):
         raise QuietHostHold("BSA488_OWNER_OCCUPIED_DESKTOP_NOT_OBSERVED")
+    # Do not let a remote sandbox running in the same Windows session pass
+    # as the owner physically using a different security principal.
+    try:
+        import psutil
+        active_pid = wintypes.DWORD()
+        u.GetWindowThreadProcessId(before, ctypes.byref(active_pid))
+        active_owner = psutil.Process(active_pid.value).username().split("\\\\")[-1]
+        if not active_pid.value or active_owner.casefold() != os.getlogin().casefold():
+            raise QuietHostHold("BSA488_FOREGROUND_OWNER_IDENTITY_MISMATCH")
+    except QuietHostHold:
+        raise
+    except (OSError, ValueError, ImportError) as exc:
+        raise QuietHostHold("BSA488_FOREGROUND_OWNER_NOT_VERIFIED") from exc
     paired = Path(sys.executable).with_name("python.exe")
     if not paired.is_file() or paired.is_symlink():
         raise QuietHostHold("BSA488_PAIRED_NATIVE_INTERPRETER_MISSING")
