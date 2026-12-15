@@ -22486,6 +22486,11 @@
           "path": "tests/test_bsa485_authenticated_master_transport.py",
           "kind": "python",
           "marker": "test_hash_drift_and_oversized_unverified_content"
+        },
+        {
+          "path": "tests/test_bsa485_bsa449_native_wiring.py",
+          "kind": "python",
+          "marker": "test_absent_adc_does_not_stop_existing_safe_controller"
         }
       ],
       "lastValidatedDate": "2026-12-15",

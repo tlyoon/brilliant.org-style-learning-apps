@@ -12,11 +12,13 @@
   "handler": "scripts/bosla_bsa485_authenticated_master_transport.py",
   "tests": [
     "tests/test_bsa485_authenticated_master_transport.py",
-    "tests/test_bsa484_actual_input_desktop_witness.py"
+    "tests/test_bsa484_actual_input_desktop_witness.py",
+    "tests/test_bsa485_bsa449_native_wiring.py"
   ],
   "negativeTests": [
     "tests/test_bsa485_authenticated_master_transport.py",
-    "tests/test_bsa484_actual_input_desktop_witness.py"
+    "tests/test_bsa484_actual_input_desktop_witness.py",
+    "tests/test_bsa485_bsa449_native_wiring.py"
   ],
   "createsNewScheduler": false,
   "driveCredentialsInvented": false,
