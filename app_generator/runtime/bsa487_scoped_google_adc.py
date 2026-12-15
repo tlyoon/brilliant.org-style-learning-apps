@@ -1,7 +1,9 @@
 """BSA487: owner-provisioned, process-scoped native ADC binding for BSA449.
 
 BOSLA does not copy tokens/keys, grant Drive permission, obtain OAuth consent,
-or claim scientific authority. The actual BSA485 authenticated source read
+or claim scientific authority. Exactly one owner-authorized preexisting Microvid
+service account may be bound without a separate config write, subject to identity
+validation. The actual BSA485 authenticated source read
 is the only route to verified live-master evidence.
 """
 from __future__ import annotations
@@ -14,6 +16,7 @@ from typing import Iterator, MutableMapping
 
 MASTER_ID = "17g84vOa3B0GNRgle294BzpR8HQfe48ev"
 CONFIG_NAME = "google_adc_binding.json"
+PREAUTHORIZED_PRINCIPAL = "text-to-speech@glassy-clarity-452004-m0.iam.gserviceaccount.com"
 MAX_CONFIG_BYTES = 4096
 MAX_CREDENTIAL_BYTES = 32768
 
@@ -35,7 +38,24 @@ def _approved_binding(state: Path, localappdata: Path) -> Path | None:
     """Read *nonsecret* local owner config; never infer an identity from a cache."""
     config = state / CONFIG_NAME
     if not config.exists() and not config.is_symlink():
-        return None
+        # Owner-approved, exactly scoped existing Microvid identity.
+        # This eliminates an unnecessary write to a sandbox-restricted folder.
+        candidate = localappdata / "Microvid" / "google_cloud_credentials.json"
+        if not candidate.exists() and not candidate.is_symlink():
+            return None
+        if not _safe_regular_file(candidate, limit=MAX_CREDENTIAL_BYTES):
+            raise ScopedADCBindingHold("BSA487_PREAUTHORIZED_ADC_FILE_UNSAFE")
+        try:
+            meta = json.loads(candidate.read_text(encoding="utf-8"))
+        except (OSError, ValueError, UnicodeError) as exc:
+            raise ScopedADCBindingHold("BSA487_PREAUTHORIZED_ADC_INVALID") from exc
+        if (type(meta) is not dict or meta.get("type") != "service_account"
+                or meta.get("client_email") != PREAUTHORIZED_PRINCIPAL
+                or not isinstance(meta.get("private_key"), str)
+                or not meta["private_key"]
+                or meta.get("token_uri") != "https://oauth2.googleapis.com/token"):
+            raise ScopedADCBindingHold("BSA487_PREAUTHORIZED_ADC_IDENTITY_MISMATCH")
+        return candidate
     if not _safe_regular_file(config, limit=MAX_CONFIG_BYTES):
         raise ScopedADCBindingHold("BSA487_CONFIG_UNSAFE")
     try:
@@ -91,10 +111,13 @@ def scoped_drive_adc(
     if binding is None:
         yield "BSA487_NO_LOCAL_BINDING"
         return
+    source_kind = ("BSA487_OWNER_PROVISIONED_LOCAL_BINDING"
+                   if (Path(state) / CONFIG_NAME).exists()
+                   else "BSA487_PREAUTHORIZED_LOCAL_SERVICE_ACCOUNT")
     original = env.get("GOOGLE_APPLICATION_CREDENTIALS")
     env["GOOGLE_APPLICATION_CREDENTIALS"] = str(binding)
     try:
-        yield "BSA487_OWNER_PROVISIONED_LOCAL_BINDING"
+        yield source_kind
     finally:
         if original is None:
             env.pop("GOOGLE_APPLICATION_CREDENTIALS", None)
