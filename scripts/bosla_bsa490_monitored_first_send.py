@@ -189,6 +189,9 @@ class MonitoredFirstSend:
                 or args[5:7] != ["-m", role.EXPECTED_MODEL]
                 or args[7:9] != ["-s", "workspace-write"]
                 or args[9:11] != ["--color", "never"]
+                or args[11:13] != ["-c", 'approval_policy="never"']
+                or args[13:15] != ["-c", 'model_reasoning_effort="high"']
+                or args[15] != "-o" or len(args) != 18
                 or args[-1] != "-"
                 or "--dangerously-bypass-approvals-and-sandbox" in args
                 or kw.get("shell") is True
