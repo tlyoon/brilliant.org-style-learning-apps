@@ -52,10 +52,17 @@ BSA400 NoCodex task is not given Codex privileges.
   prior claims; creates the remote cross-host claim and isolated worktree;
   invokes existing `scripts/bosla_bsa465_conditional_codex_worker.py` once;
   and writes owner-private status receipts.
+- `scripts/bosla_bsa491_independent_l3_resident.py`: **independent**
+  `pythonw.exe --loop` consumer with a native singleflight lock, 900-second
+  cadence, durable real/held status, source-head verification and dynamic
+  import reload after a verified protected-main update. It does not edit or
+  run BSA400, impersonate science acceptance, or create a new scheduled task.
 - `tests/test_bsa490_independent_l3_executor.py`: hostile source case,
   anti-replay, separate previous-case completion, source mismatch, popup,
   missing actual witness, global claim and one-shot regression tests.
 - `tests/test_bsa465_conditional_codex_worker.py`: actual model pin contract.
+- `tests/test_bsa491_independent_l3_resident.py`: idle, stale-main,
+  previous-case anti-replay, one bounded dispatch and no-scheduler tests.
 
 ## Honest acceptance conditions
 
@@ -69,8 +76,11 @@ from a ChatGPT remote sandbox. Actual long-horizon recovery requires:
    from the real signed-in Windows owner account.
 3. A separately authorized **resident L3** source-development process (not
    inside BSA449/BSA400), physically independent of the no-Codex scheduler.
-   The process must call BSA490 once for a valid request. A source file alone
-   is not a resident process and does not satisfy this gate.
+   The BSA491 source is now available, but its actual owner-context process
+   must be started **once** through an authorized, headless owner-session
+   bootstrap, and its PID and lock verified. The prior BSA472 monitor is not
+   an automatic launch hook for BSA491. A source file alone is not a resident
+   process and does not satisfy this gate.
 4. Actual model availability; one live monitored first Send with no popup or
    focus disturbance, a durable process exit/result and a genuine code
    proposal in the isolated source-bound worktree.
