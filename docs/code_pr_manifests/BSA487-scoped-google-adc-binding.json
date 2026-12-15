@@ -1,17 +1,19 @@
 {
   "schemaVersion": 1,
-  "kind": "BOSLA_CODE_PR_MANIFEST",
-  "taskId": "BSA487_SCOPED_GOOGLE_ADC_BINDING",
-  "baseHead": "5fd083aa8c096a8088cf1ede85af0ac5a1949cd0",
-  "scope": "BSA449-only per-process Google ADC binding; owner-managed local config under LOCALAPPDATA/Microvid/BoslaBSA449; never ships credentials",
-  "sourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
-  "requiredEvidence": [
-    "Owner-provisioned reader-only file permission",
-    "Real BSA485 authenticated live Drive API and pinned SHA",
-    "Headless native scheduler receipt",
-    "Exact-head hosted CI and protected authorization"
+  "changeId": "BSA487-scoped-google-adc-binding",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "Unattended BSA449 normal entry lacks a narrowly scoped, owner-provisioned native Google ADC even after authenticated source access becomes possible.",
+  "rootCause": "BSA485 accepts an explicitly provided ADC, but the BSA449 launcher has no per-process way to read validated BOSLA-local credential binding; global Windows ADC and local configuration writes have been denied.",
+  "tests": [
+    "tests/test_bsa487_scoped_google_adc.py"
   ],
-  "noCredentialsInRepository": true,
-  "noSchedulerMutation": true,
-  "noScientificAdmission": true
+  "negativeTests": [
+    "tests/test_bsa487_scoped_google_adc.py"
+  ],
+  "fixesBlocker": false,
+  "sourceFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "baseHead": "5fd083aa8c096a8088cf1ede85af0ac5a1949cd0",
+  "sourceBoundary": "Only BSA449 live-master read; no OAuth, console, model, scheduler, science acceptance or publication mutation.",
+  "note": "Registry incident is not marked automatically resolved. Native config remains blocked by EPERM; do not claim deployed recovery from code-only PR."
 }
