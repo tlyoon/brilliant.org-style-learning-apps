@@ -255,6 +255,23 @@ class MonitoredFirstSend:
                 proc.stdin.close()
                 proc.stdin = None
             while proc.poll() is None:
+                # The no-popup contract is a continuous invariant, not merely
+                # a post-hoc report: terminate promptly if focus is stolen.
+                if (facts.get("focusChanged") is True
+                        or facts.get("cliOrDescendantTookFocus") is True
+                        or facts.get("ownedVisibleWindowCount", 0) > 0
+                        or facts.get("observerError") is True):
+                    facts["hostViolationTerminated"] = True
+                    try:
+                        for child in psutil.Process(proc.pid).children(recursive=True):
+                            try:
+                                child.kill()
+                            except (psutil.Error, OSError):
+                                facts["childInventoryComplete"] = False
+                    except (psutil.Error, OSError):
+                        facts["childInventoryComplete"] = False
+                    proc.kill()
+                    break
                 if time.monotonic() >= deadline:
                     for child in psutil.Process(proc.pid).children(recursive=True):
                         try:
@@ -284,7 +301,8 @@ class MonitoredFirstSend:
             observer.join(timeout=3)
             facts["observerJoined"] = not observer.is_alive()
         report = summarize_real_send(facts)
-        if facts.get("observerError") or facts.get("timedOut") or facts.get("runtimeError"):
+        if (facts.get("observerError") or facts.get("timedOut")
+                or facts.get("runtimeError") or facts.get("hostViolationTerminated")):
             report["status"] = "BSA490_REAL_SEND_HOST_ACCEPTANCE_FAILED"
             report["quietHostObserved"] = False
         self.report = report
