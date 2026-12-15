@@ -1,6 +1,8 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261215-482 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261215-483 | ACTIVE
+
+> BSA483 15 Dec 2026: owner authorizes separately scoped conditional L1/L3 Codex engineering; existing L2 BSA400 task remains no-Codex. Source amendment and scoped policy pending exact-head dual CI, protected core merge, actual Dell physical no-popup, real Codex start and consecutive engineering task witness. No model actually launched from this PR.
 
 > BSA482 15 Dec 2026: PR #319 source candidate against protected main 225a0cc1; historical-handler exhaustion predicate and independent L1/BSA449 source selection added. Source only: no Codex or model call, no code worker, no protected merge, no academic 107/429. CI/review/guarded live deployment still required.
 

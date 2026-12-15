@@ -34,5 +34,19 @@
   "ownerDelegatedBoundedTechnicalCodeIntegrationAvailable": true,
   "twoIndependentGithubCollaboratorsRequiredForEveryCorePR": false,
   "academicIndependentReviewUnchanged": true,
-  "ownerReviewPolicyPath": "docs/bosla_bsa456_owner_review_quorum_policy.json"
+  "ownerReviewPolicyPath": "docs/bosla_bsa456_owner_review_quorum_policy.json",
+  "independentEngineeringCodexAllowed": true,
+  "independentEngineeringCodexRole": "source-bound-independent-L1-L3-only",
+  "independentEngineeringCodexAuthorizationDate": "2026-12-15",
+  "independentEngineeringCodexMaxPerMalaysiaDay": 2,
+  "independentEngineeringCodexPerIssueMaxPerMalaysiaDay": 1,
+  "independentEngineeringCodexPreferredModel": "gpt-6.1-sol",
+  "independentEngineeringCodexReasoningEffort": "high",
+  "independentEngineeringCodexRequiresPhysicalQuietHostProof": true,
+  "independentEngineeringCodexRequiresFreshMasterPerLaunch": true,
+  "independentEngineeringCodexRequiresDistinctWorkerReceipt": true,
+  "independentEngineeringCodexMayModifyL2Authorization": false,
+  "independentEngineeringCodexMaySelfMerge": false,
+  "independentEngineeringCodexMaySignScience": false,
+  "independentEngineeringCodexPublicCoursePublicationAuthorized": false
 }

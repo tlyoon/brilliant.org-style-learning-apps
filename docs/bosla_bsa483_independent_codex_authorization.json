@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "ownerInstructionDate": "2026-12-15",
+  "kind": "BOSLA_INDEPENDENT_ENGINEERING_L3_SCOPED_DIRECTIVE",
+  "ownerInstructionSummary": "Owner expressly requested modifying BOSLA contract and controller and using a suitable Codex model to overcome recurring autonomous-development deadlock.",
+  "approvedForSourceDevelopment": true,
+  "protectedCoreMergeAuthorizedByThisRecord": false,
+  "codexEngineeringRoleAuthorized": true,
+  "existingBSA400NoCodexTaskRemainsUnchanged": true,
+  "codeAuthorMayApproveOwnWork": false,
+  "academicScienceMayBeSignedByCodeAuthor": false,
+  "studentPublicationAuthorized": false,
+  "paidNonCodexProviderAuthorized": false,
+  "allowedEngineerTaskKinds": [
+    "SOURCE_BOUND_CONTROLLER_RECOVERY",
+    "AUTONOMOUS_CODE_DISPATCH",
+    "REGRESSION_AND_HEADLESS_LAUNCH_REPAIR"
+  ],
+  "preferredModel": "gpt-6.1-sol",
+  "modelAvailabilityMustBeCheckedAtCall": true,
+  "maxLaunchesPerMalaysiaDay": 2,
+  "maxLaunchesPerIssuePerMalaysiaDay": 1,
+  "quietHostVerified": false,
+  "quietHostAcceptanceMustPrecedeLaunch": true,
+  "globalSingleFlightRequired": true,
+  "currentLiveMasterAttestationRequired": true,
+  "cleanIsolatedWorktreeRequired": true,
+  "reusedOldModelSendAllowed": false,
+  "exactHeadOwnerTechnicalCodeMergePermissionSeparate": true
+}

@@ -3,12 +3,14 @@
   "project": "tlyoon/brilliant.org-style-learning-apps",
   "contractVersion": "9.0",
   "fileSha256": {
-    "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md": "5be962c12f832ab1365a4576128da2cffbf6a8d8349be2f41ffb307ccb93b042",
-    "docs/bosla_portable_development_policy_v9.json": "d5d26a559f5688d4c4363bf8841ad91b2d6638dc585a6123156bf5db95fef0e7"
+    "docs/BOSLA_PORTABLE_DEVELOPMENT_CONTRACT_v9.md": "b0fb2644e5111917f982eba77c8322796b904a7e8083ba364a2f8d07883f3dab",
+    "docs/bosla_portable_development_policy_v9.json": "f5bd2b1d17fc1ea2961205e2ba6254d1e7c46b29336d1db6b944425846329090"
   },
   "hostRestriction": "none",
   "codexAllowed": false,
   "schedulerAuthorized": false,
   "canonicalIntegrationBranch": "main",
-  "masterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev"
+  "masterFileId": "17g84vOa3B0GNRgle294BzpR8HQfe48ev",
+  "independentEngineeringCodexAllowed": true,
+  "ownerDirectiveDateForEngineering": "2026-12-15"
 }

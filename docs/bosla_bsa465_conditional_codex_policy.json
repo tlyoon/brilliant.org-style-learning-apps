@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "ownerDirectiveDate": "2026-12-12",
+  "ownerDirectiveDate": "2026-12-15",
   "selectionMode": "LOCAL_FIRST_CONDITIONAL_CODEX",
-  "enabled": false,
-  "activationState": "ENGINE_IMPLEMENTATION_ONLY_EXISTING_BOSLA_CODEX_DENIAL_UNCHANGED",
+  "enabled": true,
+  "activationState": "OWNER_SCOPED_L3_ENGINEERING_SOURCE_AUTHORIZED_PHYSICAL_HOST_PROOF_PENDING",
   "existingControllerCadenceMinutes": 15,
-  "maxLaunchesPerMalaysiaDay": 0,
-  "maxAttemptsPerIssuePerMalaysiaDay": 0,
+  "maxLaunchesPerMalaysiaDay": 2,
+  "maxAttemptsPerIssuePerMalaysiaDay": 1,
   "newScheduledTasksAuthorized": false,
   "allowedOutsideMainCheckout": true,
   "paidModelFallbackAllowed": false,
@@ -20,5 +20,7 @@
   "requiresOwnerScopedApprovedCodeWorker": true,
   "requiresProtectedCurrentMainAndGlobalTaskClaim": true,
   "requiresFreshNonPopupHostAcceptance": true,
-  "standaloneCodexEnablerNotThisPolicy": true
+  "standaloneCodexEnablerNotThisPolicy": true,
+  "preferredModel": "gpt-6.1-sol",
+  "preferredReasoningEffort": "high"
 }

@@ -22357,6 +22357,47 @@
       ],
       "lastValidatedDate": "2026-12-15",
       "nextAction": "Run full dual GitHub CI; obtain genuine exact-head owner authorization for sensitive BSA400/BSA449 integration; guarded Dell refresh and two authentic cycles; independently enable physically quiet actual code worker only if genuine source scope and quota permit."
+    },
+    {
+      "id": "BSA-20261215-483",
+      "class": "codex-role-policy-contradiction-and-unsafe-launch-architectural-recursion",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261215-482",
+        "BSA-20261104-109",
+        "BSA-20261214-480"
+      ],
+      "differenceFromLinkedIncident": "Source BSA482 breaks the known-handler loop but BSA400's real no-Codex role is still misapplied globally; the owner has now explicitly approved separately scoped conditional Codex engineering without consenting to visible terminals, self-signature, or protected merge. This repair introduces a separate reviewed L1/L3 source role and keeps BSA400 no-Codex, avoiding self-authorization and recursive bootstrap.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa483_engineering_role_gate.py",
+        "triggerMarker": "BSA483_INDEPENDENT_ENGINEERING_CODEX_SCOPE",
+        "remedyMarker": "BSA483_ENGINEERING_L3_ELIGIBLE_ONLY_AFTER_REAL_HOST_AND_MASTER_EVIDENCE",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa482_acyclic_engineering.py",
+            "marker": "bsa483_engineering_role_gate"
+          },
+          {
+            "path": "scripts/bosla_bsa483_engineering_role_gate.py",
+            "marker": "def evaluate("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa483_engineering_role_gate.py",
+          "kind": "python",
+          "marker": "test_l2_still_denied_even_when_l3_owner_scoped"
+        },
+        {
+          "path": "tests/test_bsa483_engineering_role_gate.py",
+          "kind": "python",
+          "marker": "test_missing_physical_quiet_host_proof_still_holds"
+        }
+      ],
+      "lastValidatedDate": "2026-12-15",
+      "nextAction": "Run current exact-head dual GitHub CI, obtain genuinely owner-authorized protected-core PR release, guarded Dell refresh and independent physical zero-popup runtime verification, then actual Codex worker start plus two-task successor witness; never treat contract source alone as a running worker."
     }
   ]
 }
