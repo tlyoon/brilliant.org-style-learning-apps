@@ -51,6 +51,69 @@ def select(*, root: Path, state_dir: Path, report: dict,
         now=datetime.now(timezone.utc), open_prs=open_prs)
 
 
+
+def recover_without_l2(*, state_dir: Path, main_sha: str,
+                       private: Path) -> dict:
+    """Recover the task from ORIGINAL signed state and immutable cases.
+
+    L1 is independent of any BSA400 last-completed receipt, process, status,
+    scheduler or PR merge. Missing/ambiguous original evidence is an honest
+    hold, not a request to run the broken controller to fix itself.
+    """
+    from scripts.bosla_bsa411_unsigned_science_preflight import (
+        independently_reopen_latest_signed_stage,
+    )
+    if not selector.MAIN40.fullmatch(str(main_sha)):
+        raise ValueError("BSA482_INVALID_PROTECTED_MAIN")
+    signed = independently_reopen_latest_signed_stage(private)
+    accepted = signed["verifiedCount"]
+    if type(accepted) is not int or not 0 <= accepted <= 429:
+        raise ValueError("BSA482_INVALID_INDEPENDENT_SIGNED_FRONTIER")
+    directory = state_dir / "bsa460-recovery-cases"
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError("BSA482_ORIGINAL_SOURCE_CASE_DIRECTORY_ABSENT")
+    cases = sorted(directory.glob("case-*.json"))
+    if len(cases) > 256:
+        raise ValueError("BSA482_UNBOUNDED_RECOVERY_CASES")
+    eligible = []
+    for path in cases:
+        case = _read(path, limit=12000)
+        digest = selector.sha(case)
+        if path.name != "case-" + digest + ".json":
+            raise ValueError("BSA482_TAMPERED_ORIGINAL_CASE")
+        if (case.get("currentProtectedMainSha") != main_sha
+                or case.get("academicAcceptedBefore") != accepted
+                or case.get("dependencyClass") not in (
+                    "ENGINEERING_REPAIR_REQUIRED", "ENGINEERING_TRIAGE_REQUIRED")
+                or case.get("requiresNewSourceCodePR") is not True):
+            continue
+        if (case.get("normalHandlerExecutionVerified") is not True
+                or case.get("newAcademicAdmissions") != 0
+                or case.get("studentPublicationAuthorized") is not False
+                or case.get("rawModelCodeMayExecute") is not False):
+            raise ValueError("BSA482_UNVERIFIED_CURRENT_CASE")
+        eligible.append((path, digest, case))
+    if len(eligible) != 1:
+        raise ValueError("BSA482_CURRENT_CASE_COUNT_" + str(len(eligible)))
+    path, digest, case = eligible[0]
+    repair = {
+        "casePath": str(path), "caseSha256": digest,
+        "cause": case["observedRootCause"],
+        "normalRegisteredHandlerExecuted": True,
+        "engineeringTaskPrepared": True,
+        "dependencyClass": case["dependencyClass"],
+        "newAcademicAdmissions": 0,
+        "studentPublicationAuthorized": False,
+    }
+    return {
+        "currentMainSha": main_sha, "scientificAccepted": accepted,
+        "newAcademicAdmissions": 0, "publicationAuthorized": False,
+        "automaticStructuralRepair": repair,
+        "recoveredIndependentlyOfL2": True,
+        "originalSignedScienceHead": signed["sourceHead"],
+    }
+
+
 def precycle(*, root: Path, state_dir: Path) -> dict:
     """Existing pythonw BSA449 calls this BEFORE importing BSA400.
 
@@ -66,11 +129,18 @@ def precycle(*, root: Path, state_dir: Path) -> dict:
                 git.get("branch") not in ("main", "")):
             return {**response, "reason": "BSA482_SOURCE_NOT_CURRENT"}
         source = state_dir / "last-completed.json"
-        if not source.is_file():
-            return {**response, "reason": "BSA482_NO_PREDECESSOR_EVIDENCE"}
-        report = _read(source)
-        if report.get("currentMainSha") != git["mainSha"]:
-            return {**response, "reason": "BSA482_STALE_PREDECESSOR_MAIN"}
+        if source.is_file():
+            prior = _read(source)
+            if prior.get("currentMainSha") == git["mainSha"]:
+                report = prior
+            else:
+                report = recover_without_l2(
+                    state_dir=state_dir, main_sha=git["mainSha"],
+                    private=state_dir.parent / "BoslaV3ReviewYoga6")
+        else:
+            report = recover_without_l2(
+                state_dir=state_dir, main_sha=git["mainSha"],
+                private=state_dir.parent / "BoslaV3ReviewYoga6")
         project = governor.validate_project_policy(root)
         owner = _read(root / "docs" / "bosla_bsa400_owner_authorization.json")
         # An old read-only L2 lease is never fresh model authorization.

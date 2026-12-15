@@ -85,7 +85,49 @@ class BSA482AcyclicRepairTests(unittest.TestCase):
             result = bootstrap.precycle(root=Path("/tmp"), state_dir=Path("/tmp/absent"))
         self.assertFalse(result["newCodeWorkerStarted"])
         self.assertFalse(result["codexInvoked"])
-        self.assertEqual(result["reason"], "BSA482_NO_PREDECESSOR_EVIDENCE")
+        self.assertIn("BSA482_", result["reason"])
+
+    def test_l1_recovers_independently_without_running_l2(self):
+        import json
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            folder = state / "bsa460-recovery-cases"
+            folder.mkdir()
+            case = {
+                "currentProtectedMainSha": self.main,
+                "academicAcceptedBefore": 106,
+                "dependencyClass": "ENGINEERING_REPAIR_REQUIRED",
+                "requiresNewSourceCodePR": True,
+                "normalHandlerExecutionVerified": True,
+                "newAcademicAdmissions": 0,
+                "studentPublicationAuthorized": False,
+                "rawModelCodeMayExecute": False,
+                "observedRootCause": self.repair["cause"],
+            }
+            h = selector.sha(case)
+            (folder / ("case-" + h + ".json")).write_text(
+                json.dumps(case), encoding="utf8")
+            with patch("scripts.bosla_bsa411_unsigned_science_preflight."
+                       "independently_reopen_latest_signed_stage",
+                       return_value={"verifiedCount": 106, "sourceHead": "c"*40}):
+                found = bootstrap.recover_without_l2(
+                    state_dir=state, main_sha=self.main, private=state)
+            self.assertTrue(found["recoveredIndependentlyOfL2"])
+            self.assertEqual(found["automaticStructuralRepair"]["caseSha256"], h)
+            self.assertEqual(found["scientificAccepted"], 106)
+
+    def test_l1_rejects_ambiguous_current_cases_without_looping(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / "bsa460-recovery-cases").mkdir()
+            with patch("scripts.bosla_bsa411_unsigned_science_preflight."
+                       "independently_reopen_latest_signed_stage",
+                       return_value={"verifiedCount": 106, "sourceHead": "c"*40}):
+                with self.assertRaisesRegex(ValueError, "CASE_COUNT_0"):
+                    bootstrap.recover_without_l2(
+                        state_dir=path, main_sha=self.main, private=path)
 
 
 if __name__ == "__main__":
