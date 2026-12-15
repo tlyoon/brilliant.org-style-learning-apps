@@ -1,21 +1,25 @@
 {
   "schemaVersion": 1,
-  "changeId": "BSA488-bsa489-native-quiet-preflight-and-acyclic-handoff",
+  "changeId": "BSA488-bsa490-monitored-first-send-and-source-bound-handoff",
   "mainIntegrationRequired": true,
   "reviewedSourceBoundaries": true,
   "fixesBlocker": false,
-  "rootCause": "Existing BSA449 selected L1 code repair but never called the already-reviewed BSA484 actual-input-desktop no-Send probe. BSA483 requires independently witnessed real model Send; L2 no-Codex task must remain unchanged.",
-  "failureMode": "BSA482 every-cycle source selection produces BSA483_REAL_QUIET_HOST_ACCEPTANCE_REQUIRED with no ordinary bound route to gather safe real occupied-desktop preflight evidence.",
+  "rootCause": "Existing BSA449 selected L1 code repair but never called the already-reviewed BSA484 actual-input-desktop no-Send probe. BSA483 requires independently witnessed real model Send; L2 no-Codex task must remain unchanged. No separately scoped first-Send stage existed between no-Send preflight and the later independent real-execution witness; BSA465 did not pin its actual CLI model to the reviewed owner model.",
+  "failureMode": "BSA482 every-cycle source selection produces BSA483_REAL_QUIET_HOST_ACCEPTANCE_REQUIRED with no ordinary bound route to gather safe real occupied-desktop preflight evidence. BSA483's original real-Send witness prerequisite cannot be produced by BSA488's deliberately no-Send smoke test, leaving no safe first-Send transition.",
   "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
   "preflightModule": "scripts/bosla_bsa488_native_quiet_preflight.py",
   "sourceBasis": "Current protected main and fresh BSA485 authenticated Drive source in the same BSA449 cycle",
   "tests": [
     "tests/test_bsa488_native_quiet_preflight.py",
-    "tests/test_bsa489_engineering_handoff.py"
+    "tests/test_bsa489_engineering_handoff.py",
+    "tests/test_bsa490_independent_l3_executor.py",
+    "tests/test_bsa465_conditional_codex_worker.py"
   ],
   "negativeTests": [
     "tests/test_bsa488_native_quiet_preflight.py",
-    "tests/test_bsa489_engineering_handoff.py"
+    "tests/test_bsa489_engineering_handoff.py",
+    "tests/test_bsa490_independent_l3_executor.py",
+    "tests/test_bsa465_conditional_codex_worker.py"
   ],
   "existingBSA400Modified": false,
   "existingNoCodexPolicyBypassed": false,
@@ -28,8 +32,16 @@
   "requiresExactHeadCI": true,
   "requiresProtectedCoreAuthorization": true,
   "releaseState": "SOURCE_CANDIDATE_NOT_INSTALLED",
-  "nextNecessaryRepair": "An actual separately authorized L3 consumer must reconcile the single BSA489 request and independently verify fresh master, physical quiet-host proof, model availability, global task claim, clean isolated worktree, and anti-replay before a Codex Send. Neither BSA488 nor BSA489 authorizes itself.",
+  "nextNecessaryRepair": "Protected exact-head CI and technical release, then owner-context separately authorized L3 process bootstrap and actual occupied-desktop witnessed Send. Follow with independent technical witness/review of a real result, code PR and two consecutive verified development tasks. No autonomous progress claim from source alone.",
   "additionalFailureMode": "BSA482 selected the same durable source-bound engineering incident each tick without producing a verifiable, deduplicated independent-L3 request.",
   "bsa489HandoffPath": "scripts/bosla_bsa489_engineering_handoff.py",
-  "independentModelExecutorStillRequired": true
+  "independentModelExecutorStillRequired": true,
+  "bsa490Executor": "scripts/bosla_bsa490_independent_l3_executor.py",
+  "bsa490Monitor": "scripts/bosla_bsa490_monitored_first_send.py",
+  "sourceBoundary": "BSA488 no-Send owner-desktop preflight + BSA489 immutable handoff + standalone BSA490 first monitored model Send. Production BSA400 remains NoCodex. BSA490 may run only from a separate owner-context pythonw L3 launcher and only after current role/master/source, original signed science frontier, safe preflight, global GitHub claim, isolated clean worktree, and BSA465 immutable local claim; original source reviewer and protected merge remain external. No new scheduled task, silent policy reauthorization, independent science signer or publication.",
+  "modelRequestPreflight": 0,
+  "realModelSendAttemptedInSourceDevelopment": false,
+  "actualNativeQuietHostAcceptanceVerified": false,
+  "externalModelAccessVerified": false,
+  "protectedMainIntegrationComplete": false
 }
