@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA488-acyclic-L3-quiet-host-preflight",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "fixesBlocker": false,
+  "rootCause": "Existing BSA449 selected L1 code repair but never called the already-reviewed BSA484 actual-input-desktop no-Send probe. BSA483 requires independently witnessed real model Send; L2 no-Codex task must remain unchanged.",
+  "failureMode": "BSA482 every-cycle source selection produces BSA483_REAL_QUIET_HOST_ACCEPTANCE_REQUIRED with no ordinary bound route to gather safe real occupied-desktop preflight evidence.",
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "preflightModule": "scripts/bosla_bsa488_native_quiet_preflight.py",
+  "sourceBasis": "Current protected main and fresh BSA485 authenticated Drive source in the same BSA449 cycle",
+  "tests": [
+    "tests/test_bsa488_native_quiet_preflight.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa488_native_quiet_preflight.py"
+  ],
+  "existingBSA400Modified": false,
+  "existingNoCodexPolicyBypassed": false,
+  "newSchedulerCreated": false,
+  "modelRequests": 0,
+  "independentRealSendWitnessGranted": false,
+  "globalClaimCreated": false,
+  "academicAdmissions": 0,
+  "studentPublicationAuthorized": false,
+  "requiresExactHeadCI": true,
+  "requiresProtectedCoreAuthorization": true,
+  "releaseState": "SOURCE_CANDIDATE_NOT_INSTALLED",
+  "nextNecessaryRepair": "Independently authorized and monitored actual model Send with immutable witness, current model access, isolated worktree, global claim and anti-replay; this no-Send step alone does not dispatch a code worker."
+}
