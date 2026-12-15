@@ -113,7 +113,7 @@ def run_once(
                 # refresh must not prevent independently grounded engineering
                 # task discovery. No Codex, provider Send or creative worker
                 # is started; the actual academic/runtime gates remain intact.
-                if controller_main is None:
+                if controller_main is None and postmerge_precycle is None:
                     from scripts.bosla_bsa482_acyclic_engineering import precycle
                     record["independentEngineeringBootstrap"] = precycle(
                         root=ROOT, state_dir=directory.parent / "BoslaBSA400")

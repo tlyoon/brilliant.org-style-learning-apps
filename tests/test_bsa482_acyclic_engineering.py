@@ -141,6 +141,14 @@ class BSA482AcyclicRepairTests(unittest.TestCase):
         self.assertLess(entry.index("record[\"independentEngineeringBootstrap\"]"),
                         entry.index("recovery = postmerge_precycle("))
 
+    def test_l1_real_invocation_preserves_mocked_bsa449_injections(self):
+        import inspect
+        source = inspect.getsource(bootstrap.governor.git_reconcile)
+        self.assertIn("git", source)
+        entry = (Path(__file__).resolve().parents[1] /
+                 "scripts/bosla_bsa449_windowless_supervisor.py").read_text(encoding="utf8")
+        self.assertIn("if controller_main is None and postmerge_precycle is None:", entry)
+
 
 if __name__ == "__main__":
     unittest.main()
