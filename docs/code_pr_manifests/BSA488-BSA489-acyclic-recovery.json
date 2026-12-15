@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA488-BSA489-acyclic-witness-and-engineering-handoff",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "baseHead": "867f37e65d7fa1fa963dcf4f159516cf8e5b5e46",
+  "failureMode": "BSA482 selects the same source-grounded repair but no independent executor consumes it; BSA483 receives no real quiet-host proof.",
+  "rootCause": "BSA449 passed fresh master evidence only. No native quiet-desktop witness existed and no write-once request handoff bridged BSA482 selection to a separately authorized L3 consumer.",
+  "sourceBoundary": "Only BSA449 owner-context preflight and source-bound engineering request. No Codex execution, model-access authorization, global task claim, new scheduler, protected merge, independent scientific signer or student publication.",
+  "tests": [
+    "tests/test_bsa488_quiet_host_witness.py",
+    "tests/test_bsa488_bsa449_bridge.py",
+    "tests/test_bsa489_engineering_handoff.py",
+    "tests/test_bsa449_headless_launch.py",
+    "tests/test_bsa482_acyclic_engineering.py",
+    "tests/test_bsa483_engineering_role_gate.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa488_quiet_host_witness.py",
+    "tests/test_bsa488_bsa449_bridge.py",
+    "tests/test_bsa489_engineering_handoff.py"
+  ],
+  "fixesBlocker": false,
+  "nextRequiredIndependentStage": "Install/connect a real authorized L3 consumer with current model access, global GitHub claim, isolated worktree, current master and fresh no-popup Send-boundary witness.",
+  "noPopupDeploymentRequired": true,
+  "codeAuthorMaySelfMerge": false,
+  "academicAdmissionAuthorized": false,
+  "note": "Preliminary 57 targeted Windows offline tests passed (2 symlink skips). No live-owner occupied desktop BSA488 test or L3 worker start claimed. GitHub PR must pass exact-head CI; protected-main merge requires separately verified authorization."
+}
