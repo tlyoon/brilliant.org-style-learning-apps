@@ -171,7 +171,7 @@ def probe(*, root: Path, max_idle_ms: int = MAX_IDLE_MS) -> dict:
         import psutil
         active_pid = wintypes.DWORD()
         u.GetWindowThreadProcessId(before, ctypes.byref(active_pid))
-        active_owner = psutil.Process(active_pid.value).username().split("\\\\")[-1]
+        active_owner = psutil.Process(active_pid.value).username().rsplit(chr(92), 1)[-1]
         if not active_pid.value or active_owner.casefold() != os.getlogin().casefold():
             raise QuietHostHold("BSA488_FOREGROUND_OWNER_IDENTITY_MISMATCH")
     except QuietHostHold:
