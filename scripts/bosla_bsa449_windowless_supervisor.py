@@ -148,6 +148,33 @@ def run_once(
                         record["independentEngineeringBootstrap"] = precycle(
                             root=ROOT, state_dir=directory.parent / "BoslaBSA400",
                             runtime_evidence=l1_evidence)
+                        # BSA488: a bounded real-input-desktop --version
+                        # preflight on this SAME authenticated L3 source.
+                        # This is NOT a model Send, independent model witness,
+                        # BSA400 authorization, scientific review or code worker.
+                        # Run only from the genuine native BSA449 path; mocked
+                        # controller injections do not open subprocesses.
+                        if "master" in l1_evidence:
+                            try:
+                                from scripts.bosla_bsa488_native_quiet_preflight import (
+                                    run_once as bsa488_preflight,
+                                )
+                                record["independentQuietHostPreflight"] = (
+                                    bsa488_preflight(
+                                        root=ROOT,
+                                        state=directory.parent / "BoslaBSA488",
+                                        master=l1_evidence["master"],
+                                    ))
+                            except (OSError, ValueError, TypeError, ImportError) as quiet_error:
+                                record["independentQuietHostPreflight"] = {
+                                    "status": "BSA488_HOST_PREFLIGHT_HELD",
+                                    "reason": type(quiet_error).__name__,
+                                    "modelRequests": 0,
+                                    "modelSendAuthorized": False,
+                                    "independentWitnessVerified": False,
+                                    "newCodeWorkerStarted": False,
+                                    "newScheduledTasks": 0,
+                                }
                     except (OSError, ValueError, TypeError, KeyError, ImportError) as l1_error:
                         # L1 failure must not swallow an independent BSA475
                         # source refresh or an authorized BSA400 read-only tick.
