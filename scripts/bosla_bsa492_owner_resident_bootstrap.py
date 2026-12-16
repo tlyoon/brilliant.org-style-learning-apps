@@ -58,8 +58,9 @@ def _real_owner_and_processes(*, root: Path, executable: Path):
         for file in (root, executable):
             descriptor = win32security.GetFileSecurity(
                 str(file), win32security.OWNER_SECURITY_INFORMATION)
-            if not win32security.EqualSid(
-                    current_sid, descriptor.GetSecurityDescriptorOwner()):
+            if (win32security.ConvertSidToStringSid(current_sid) !=
+                    win32security.ConvertSidToStringSid(
+                        descriptor.GetSecurityDescriptorOwner())):
                 raise ResidentBootstrapHold("BSA492_OWNER_TOKEN_SID_MISMATCH")
     except ResidentBootstrapHold:
         raise
@@ -93,7 +94,7 @@ def verify_source_bound_activation(*, root: Path, owner_state: Path,
     from scripts import bosla_bsa483_engineering_role_gate as role
     from scripts.bosla_bsa490_independent_l3_executor import original_request
 
-    if (type(root) is not Path or type(owner_state) is not Path
+    if (not isinstance(root, Path) or not isinstance(owner_state, Path)
             or root.is_symlink() or owner_state.is_symlink()
             or postmerge not in ALLOWED_POSTMERGE):
         raise ResidentBootstrapHold("BSA492_POSTMERGE_SOURCE_NOT_READY")
