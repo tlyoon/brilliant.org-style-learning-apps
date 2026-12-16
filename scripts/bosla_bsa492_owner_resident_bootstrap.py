@@ -44,12 +44,27 @@ def _real_owner_and_processes(*, root: Path, executable: Path):
     """Never infer that Desktop Commander sandbox is the signed-in owner."""
     import psutil
     username = psutil.Process(os.getpid()).username()
-    # The trusted Git checkout and this launcher must belong to the same
-    # native Windows security principal; no git safe.directory bypass.
-    if not _same_owner(username, root.owner()):
-        raise ResidentBootstrapHold("BSA492_OWNER_TOKEN_NOT_CHECKOUT_OWNER")
-    if not _same_owner(username, executable.owner()):
-        raise ResidentBootstrapHold("BSA492_PYTHONW_OWNER_IDENTITY_MISMATCH")
+    # Python's Path.owner() is NOT supported on this Windows installation.
+    # Compare real Windows owner SIDs with the launcher's token SID instead;
+    # never bypass Git ownership checks or impersonate the owner's token.
+    try:
+        import win32api
+        import win32con
+        import win32security
+        token = win32security.OpenProcessToken(
+            win32api.GetCurrentProcess(), win32con.TOKEN_QUERY)
+        current_sid = win32security.GetTokenInformation(
+            token, win32security.TokenUser)[0]
+        for file in (root, executable):
+            descriptor = win32security.GetFileSecurity(
+                str(file), win32security.OWNER_SECURITY_INFORMATION)
+            if not win32security.EqualSid(
+                    current_sid, descriptor.GetSecurityDescriptorOwner()):
+                raise ResidentBootstrapHold("BSA492_OWNER_TOKEN_SID_MISMATCH")
+    except ResidentBootstrapHold:
+        raise
+    except (OSError, ValueError, ImportError) as exc:
+        raise ResidentBootstrapHold("BSA492_OWNER_SID_CANNOT_BE_VERIFIED") from exc
     running = []
     for proc in psutil.process_iter(["pid", "cmdline"]):
         if proc.pid == os.getpid():
