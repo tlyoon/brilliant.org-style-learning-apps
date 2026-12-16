@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA492-owner-session-resident-recovery",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "baseHead": "da8e8146b696eef8164b8d357c7e5c87dd40d351",
+  "failureMode": "BSA488, BSA489, BSA490 and BSA491 deployed on Dell-115 but the resident L3 worker is never started. Existing BSA449 and BSA472 only monitor / hand off, then request a human PowerShell or Startup shortcut.",
+  "rootCause": "Missing owner-context, no-console, once-only bootstrap from the already authorized BSA449 controller to the independent BSA491 process after BSA400 returns.",
+  "sourceBoundary": "Genuine owner-account native BSA449 scheduled tick may start or retain a separate reviewed BSA491 pythonw.exe --loop process after protected-main, original case, L3 scope, current master, BSA488 preflight and OS-owner SID checks. No BSA400 Codex permission expansion, no direct model Send, no new scheduled task, no owner impersonation, no protected merge or scientific admission.",
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "newModule": "scripts/bosla_bsa492_owner_resident_bootstrap.py",
+  "tests": [
+    "tests/test_bsa492_owner_resident_bootstrap.py",
+    "tests/test_bsa449_headless_launch.py",
+    "tests/test_bsa491_independent_l3_resident.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa492_owner_resident_bootstrap.py",
+    "tests/test_bsa449_headless_launch.py"
+  ],
+  "newScheduledTasks": 0,
+  "createsStartupShortcut": false,
+  "usesUserVisibleTerminal": false,
+  "parentCodexInvocation": false,
+  "childCodexAuthorizationInheritedFromParent": false,
+  "newAcademicAdmissions": 0,
+  "studentPublicationAuthorized": false,
+  "fixesBlocker": false,
+  "releaseState": "SOURCE_CANDIDATE_UNMERGED_UNDEPLOYED",
+  "requiresExactHeadCI": true,
+  "requiresProtectedCoreAuthorization": true,
+  "nextNecessaryRepair": "Verify exact-head CI, separately authorized protected merge, guarded automatic Dell owner BSA475 refresh, then real BSA449 native owner tick spawning (or recognizing) BSA491 with PID, owner-SID, no-popup and independent BSA491 receipt. Only then verify actual Codex first Send and autonomous code proposal integration."
+}

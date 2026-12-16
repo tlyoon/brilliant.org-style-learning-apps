@@ -82,6 +82,11 @@ def run_once(
     if not CONTROLLER.is_file() or CONTROLLER.is_symlink():
         raise HeadlessLaunchHold("BSA449_CONTROLLER_SOURCE_UNVERIFIED")
 
+    # Only the genuine owner-scheduled entry may bootstrap a separate L3
+    # process; injected controller/precycle tests never launch children.
+    native_owner_entry = (controller_main is None and postmerge_precycle is None
+                          and state is None)
+    native_live_master = None
     directory = STATE if state is None else state
     log_path = _prepare_log(directory)
     receipt_path = directory / RECEIPT_NAME
@@ -131,6 +136,7 @@ def run_once(
                             with scoped_drive_adc(directory):
                                 live_master = fetch_current_authenticated_master(ROOT)
                             l1_evidence["master"] = live_master
+                            native_live_master = live_master
                             record["liveMasterTransport"] = {
                                 "status": "BSA485_CURRENT_GOOGLE_DRIVE_SOURCE_ATTESTED",
                                 "sourceSha256": live_master["sha256"],
@@ -264,6 +270,32 @@ def run_once(
             except BaseException:
                 traceback.print_exc(file=log)
                 return_code = 70
+            # BSA492: the existing *owner-account* BSA449 scheduled task
+            # repairs a missing separately authorized BSA491 resident.
+            # This runs AFTER BSA400 returns, never in its no-Codex role.
+            # A refresh-only tick must let the next tick import new source.
+            if native_owner_entry:
+                try:
+                    from scripts.bosla_bsa492_owner_resident_bootstrap import (
+                        ensure_resident,
+                    )
+                    record["ownerL3ResidentRecovery"] = ensure_resident(
+                        root=ROOT, owner_state=directory.parent,
+                        master=native_live_master,
+                        preflight=record.get("independentQuietHostPreflight"),
+                        handoff=record.get("engineeringHandoff"),
+                        postmerge=record.get("postmergeRecoveryStatus") or "",
+                    )
+                except Exception as resident_error:
+                    record["ownerL3ResidentRecovery"] = {
+                        "status": "BSA492_OWNER_L3_BOOTSTRAP_HELD",
+                        "reason": (str(resident_error)[:125]
+                                   if type(resident_error).__name__
+                                      == "ResidentBootstrapHold"
+                                   else type(resident_error).__name__),
+                        "newCodeWorkerStarted": False,
+                        "modelRequests": 0, "newScheduledTasks": 0,
+                    }
             print("BSA449 finished", utc_now(), "exit=", return_code, flush=True)
 
     recovery_only = (return_code == 0 and not record["actualControllerInvoked"]
