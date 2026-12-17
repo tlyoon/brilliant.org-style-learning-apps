@@ -129,7 +129,8 @@ def verify_source_bound_activation(*, root: Path, owner_state: Path,
             or handoff.get("status") not in (
                 "BSA489_SOURCE_BOUND_HANDOFF_CREATED",
                 "BSA489_EXISTING_HANDOFF_REUSED",
-                "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND")
+                "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND",
+                "BSA489_CROSS_HEAD_CANONICAL_TASK_DEFERRED_NO_RESEND")
             or handoff.get("modelRequests") != 0
             or handoff.get("newCodeWorkerStarted") is not False
             or handoff.get("newAcademicAdmissions") != 0):
@@ -155,6 +156,28 @@ def verify_source_bound_activation(*, root: Path, owner_state: Path,
                 or source.get("originalOutcomeStillUncertain") is not True
                 or gate.sha(source) != handoff.get("reconciliationSha256")):
             raise ResidentBootstrapHold("BSA492_OLD_CODEX_EVIDENCE_CHANGED")
+    if handoff["status"] == "BSA489_CROSS_HEAD_CANONICAL_TASK_DEFERRED_NO_RESEND":
+        # A future Git revision may have NO handoff request on disk because
+        # the upstream BSA465 selector correctly quarantined the same task.
+        # Keep the independent L3 resident recoverable without manufacturing
+        # a new handoff or giving the no-Codex controller Send authority.
+        from app_generator.runtime import bsa465_conditional_codex_invocation as gate
+        from scripts import bosla_bsa494_cross_revision_task_reconciliation as cross
+        case_sha = handoff.get("caseSha256")
+        if (handoff.get("sourceMainSha") != head
+                or handoff.get("mayReplayOriginalCase") is not False
+                or not gate.SHA64.fullmatch(str(case_sha))):
+            raise ResidentBootstrapHold("BSA492_CROSS_HEAD_CASE_UNVERIFIED")
+        proof = cross.inspect(
+            owner_state=owner_state, main_sha=head,
+            case_sha=case_sha, root=root)
+        if (proof.get("status") != cross.SAME_TASK
+                or proof.get("canonicalTaskId") !=
+                   handoff.get("canonicalTaskId")
+                or gate.sha(proof) !=
+                   handoff.get("reconciliationSha256")):
+            raise ResidentBootstrapHold("BSA492_CROSS_HEAD_QUARANTINE_CHANGED")
+        return head
     request, case = original_request(
         owner_state=owner_state, main_sha=head,
         state_dir=owner_state / "BoslaBSA400")
