@@ -11,7 +11,8 @@
     "scripts/bosla_bsa489_engineering_handoff.py",
     "scripts/bosla_bsa490_independent_l3_executor.py",
     "scripts/bosla_bsa492_owner_resident_bootstrap.py",
-    "scripts/bosla_bsa465_conditional_codex_worker.py"
+    "scripts/bosla_bsa465_conditional_codex_worker.py",
+    "scripts/bosla_bsa491_independent_l3_resident.py"
   ],
   "newModule": "scripts/bosla_bsa493_historical_uncertain_codex_recovery.py",
   "tests": [
@@ -19,13 +20,15 @@
     "tests/test_bsa489_engineering_handoff.py",
     "tests/test_bsa490_independent_l3_executor.py",
     "tests/test_bsa492_owner_resident_bootstrap.py",
-    "tests/test_bsa465_conditional_codex_worker.py"
+    "tests/test_bsa465_conditional_codex_worker.py",
+    "tests/test_bsa491_independent_l3_resident.py"
   ],
   "negativeTests": [
     "tests/test_bsa493_historical_uncertain_codex_recovery.py",
     "tests/test_bsa490_independent_l3_executor.py",
     "tests/test_bsa465_conditional_codex_worker.py",
-    "tests/test_bsa492_owner_resident_bootstrap.py"
+    "tests/test_bsa492_owner_resident_bootstrap.py",
+    "tests/test_bsa491_independent_l3_resident.py"
   ],
   "newScheduledTasks": 0,
   "originalCodeClaimPreserved": true,
@@ -40,8 +43,8 @@
   "releaseState": "SOURCE_CANDIDATE_CI_REQUIRED",
   "nextNecessaryRepair": "Run exact-head hosted CI, receive separately authorized protected integration, let owner-context BSA475 guarded refresh install source, verify real BSA489 and BSA491 BSA493 reconciliation receipts, select and prove truly independent new eligible source task. No retry of original A107 claim.",
   "futureUnknownSendExceptionGuard": "Before an actual BSA465 reservation, validate the source-reviewed model pin. If an unexpected callback exception occurs after reservation, keep the original MAY_BE_UNKNOWN journal and persist a separate failed/uncertain terminal receipt. BSA493 ages and defers terminal-unknown status without resending.",
-  "historicalRuleActivation": "Automatically invoked from normal BSA449/BSA489 handoff and independently dynamically loaded BSA490 in running BSA491; BSA492 continues verifying/restarting resident on exact historical no-replay evidence.",
-  "offlineWindowsTargetedTests": 48,
+  "historicalRuleActivation": "Automatically invoked from existing BSA449/BSA489 handoff and BSA490 hot-reloaded by the already-running BSA491; BSA491 source also classifies age-qualified historical deferrals at start of normal loop after a future owner-process restart; BSA492 continues verified resident recovery. Existing native runtime is not modified by branch tests.",
+  "offlineWindowsTargetedTests": 58,
   "offlineWindowsFailures": 0,
   "offlineWindowsErrors": 0,
   "offlineWindowsSkips": 1,
