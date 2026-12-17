@@ -7,6 +7,7 @@ with the immutable SHA fields observed on Dell-115.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -198,6 +199,155 @@ class CrossRevisionCanonicalTaskTests(TestCase):
         with self.assertRaisesRegex(cross.CrossRevisionHold, "ORIGINAL_CASE"):
             self.classify()
         self.assertFalse((self.owner / "BoslaBSA494").exists())
+
+    def request(self, main=NEW_MAIN, case_sha=None):
+        from scripts import bosla_bsa489_engineering_handoff as handoff
+        row = {
+            "schemaVersion": 1,
+            "kind": "BSA489_INDEPENDENT_ENGINEERING_SOURCE_HANDOFF",
+            "status": "BSA489_UNCONSUMED_SOURCE_BOUND_REPAIR_REQUEST",
+            "protectedMainSha": main,
+            "caseSha256": case_sha or self.current[0],
+            "issue": ISSUE, "scienceAcceptedBefore": 106,
+            "requiresIndependentWorkerAuthorization": True,
+            "modelAuthorizationFromThisRecord": False,
+            "protectedMergeAuthorized": False,
+            "academicSigningAuthorized": False,
+            "studentPublicationAuthorized": False,
+            "newAcademicAdmissions": 0, "newProviderCalls": 0,
+            "newScheduledTasks": 0,
+        }
+        folder = self.owner / "BoslaBSA489" / "requests"
+        folder.mkdir(parents=True, exist_ok=True)
+        canonical = gate.canonical(row)
+        (folder / ("request-" + sha256(canonical).hexdigest() + ".json")).write_bytes(
+            canonical)
+        return row
+
+    def selected_unknown(self):
+        return {
+            "status": "BSA482_L1_SOURCE_BOUND_TASK_SELECTED",
+            "sourceMainSha": NEW_MAIN,
+            "decision": {
+                "status": gate.STATUS_UNCERTAIN,
+                "nextAction": "RECONCILE_PREVIOUS_REVISION_SAME_CANONICAL_TASK",
+                "sourceMainSha": NEW_MAIN,
+                "caseSha256": self.current[0],
+                "codexLaunchPerformed": False,
+                "newAcademicAdmissions": 0,
+                "studentPublicationAuthorized": False,
+            },
+        }
+
+    def test_bsa489_quarantines_prior_revision_without_new_handoff(self):
+        from scripts import bosla_bsa489_engineering_handoff as handoff
+        with patch.object(prior, "_native_running_codex", return_value=False):
+            first = handoff.prepare(
+                selected=self.selected_unknown(),
+                state_dir=self.owner / "BoslaBSA400",
+                owner_state=self.owner)
+            again = handoff.prepare(
+                selected=self.selected_unknown(),
+                state_dir=self.owner / "BoslaBSA400",
+                owner_state=self.owner)
+        self.assertEqual(
+            first["status"],
+            "BSA489_CROSS_HEAD_CANONICAL_TASK_DEFERRED_NO_RESEND")
+        self.assertEqual(first["reconciliationSha256"],
+                         again["reconciliationSha256"])
+        self.assertFalse(first["mayReplayOriginalCase"])
+        self.assertEqual(first["modelRequests"], 0)
+        self.assertEqual(first["newAcademicAdmissions"], 0)
+        self.assertFalse((self.owner / "BoslaBSA489").exists())
+        self.assertEqual(len(list((self.owner / "BoslaBSA494").rglob("*.json"))), 1)
+
+    def test_bsa492_keeps_idle_resident_restartable_without_forging_handoff(self):
+        from scripts import bosla_bsa489_engineering_handoff as handoff
+        from scripts import bosla_bsa492_owner_resident_bootstrap as boot
+        from scripts import bosla_bsa483_engineering_role_gate as role
+        from scripts import bosla_portable_development_governor as governor
+        with patch.object(prior, "_native_running_codex", return_value=False):
+            deferred = handoff.prepare(
+                selected=self.selected_unknown(),
+                state_dir=self.owner / "BoslaBSA400",
+                owner_state=self.owner)
+            with (patch.object(role, "verified_source_scope", return_value={
+                    "l3SourceDevelopmentAuthorized": True,
+                    "l2CodexAllowed": False,
+                    "protectedMergeAuthorized": False,
+                    "academicAdmissionAuthorized": False}),
+                  patch.object(governor, "git_reconcile", return_value={
+                    "mainSha": NEW_MAIN, "localSha": NEW_MAIN,
+                    "branch": "main"}),
+                  patch.object(governor, "_call", return_value="")):
+                allowed = boot.verify_source_bound_activation(
+                    root=self.root, owner_state=self.owner,
+                    master={
+                        "contractVerificationMode": role.MASTER_STATUS,
+                        "remoteFreshnessVerifiedThisCycle": True,
+                        "transportAuthenticated": True,
+                    },
+                    preflight={
+                        "status": "BSA488_NO_SEND_HOST_OBSERVED",
+                        "sourceMainSha": NEW_MAIN,
+                        "noSendInputDesktopObserved": True,
+                        "independentWitnessVerified": False,
+                        "modelSendAuthorized": False, "modelRequests": 0,
+                    },
+                    handoff=deferred,
+                    postmerge="BSA475_CURRENT_SOURCE_READY")
+        self.assertEqual(allowed, NEW_MAIN)
+        self.assertFalse((self.owner / "BoslaBSA489").exists())
+
+    def test_bsa490_native_entry_quarantines_before_new_model_or_provider(self):
+        from scripts import bosla_bsa490_independent_l3_executor as l3
+        from scripts import bosla_portable_development_governor as governor
+        original = self.request()
+        forbidden = lambda *args, **kwargs: self.fail(
+            "BSA494 attempted new global claim, worktree or Codex Send")
+        with (patch.object(l3.sys, "executable", "C:/trusted/pythonw.exe"),
+              patch.object(governor, "git_reconcile", return_value={
+                  "mainSha": NEW_MAIN, "localSha": NEW_MAIN,
+                  "branch": "main"}),
+              patch.object(l3, "atomic_global_claim", side_effect=forbidden),
+              patch.object(l3, "isolated_worktree", side_effect=forbidden),
+              patch.object(prior, "_native_running_codex", return_value=False)):
+            result = l3.run_once(root=self.root, owner_state=self.owner)
+        self.assertEqual(
+            result["status"], "BSA490_CROSS_HEAD_TASK_QUARANTINED_NO_SEND")
+        self.assertEqual(result["canonicalTaskId"], ID)
+        self.assertFalse(result["mayReplay"])
+        self.assertEqual(result["modelRequests"], 0)
+        self.assertFalse(result["newCodeWorkerStarted"])
+        saved = json.loads((self.owner / "BoslaBSA490" / "last.json").read_text("utf8"))
+        self.assertEqual(saved["sourceMainSha"], NEW_MAIN)
+        self.assertEqual(saved["status"], result["status"])
+
+    def test_bsa491_recognizes_bsa490_quarantine_without_false_worker_success(self):
+        from scripts import bosla_bsa491_independent_l3_resident as resident
+        self.request()
+        count = []
+        def no_model(*, root, owner_state):
+            count.append(1)
+            return {
+                "status": "BSA490_CROSS_HEAD_TASK_QUARANTINED_NO_SEND",
+                "sourceMainSha": NEW_MAIN,
+                "caseSha256": self.current[0],
+                "canonicalTaskId": ID,
+                "reconciliationSha256": "b" * 64,
+                "nextSafeAction": "SELECT_DIFFERENT_VERIFIED_SOURCE_BOUND_TASK",
+                "mayReplay": False, "modelRequests": 0,
+            }
+        result = resident.tick(
+            root=self.root, owner_state=self.owner,
+            state=self.owner / "BoslaBSA491",
+            current_main=NEW_MAIN, consumer=no_model)
+        self.assertEqual(len(count), 1)
+        self.assertEqual(
+            result["status"], "BSA491_CROSS_HEAD_CANONICAL_TASK_QUARANTINED")
+        self.assertFalse(result["newCodeWorkerStarted"])
+        self.assertFalse(result["mayReplayOriginalCase"])
+        self.assertFalse(result["studentPublicationAuthorized"])
 
     def test_terminal_success_on_same_canonical_task_still_blocks_replay(self):
         digest = gate.sha(self.claim)
