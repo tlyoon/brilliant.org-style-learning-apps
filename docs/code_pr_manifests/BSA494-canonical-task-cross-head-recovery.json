@@ -48,7 +48,7 @@
   "failureMode": "After PR #326 merged and Dell-115 owner BSA475 deployed it, original A107 unknown BSA465 claim at main 13fa039b (case d6898f07) was misclassified as a different task from same canonical A107 case e301e62e at main 5069c2fd, because case SHA includes the main revision; BSA490 demanded a nonexistent old completed receipt and repeatedly held, while BSA465/BSA489 reissued the same source task every commit.",
   "registryIncidentId": "BSA-20261217-494",
   "fixesBlocker": false,
-  "offlineTargetedWindowsTests": 80,
+  "offlineTargetedWindowsTests": 81,
   "offlineTargetedFailures": 0,
   "offlineTargetedErrors": 0,
   "offlineTargetedSkips": 1
