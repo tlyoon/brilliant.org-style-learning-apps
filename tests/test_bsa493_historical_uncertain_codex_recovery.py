@@ -143,6 +143,26 @@ class HistoricalUnknownCodexCase(TestCase):
         self.assertFalse(r["mayReplayOriginalCase"])
         self.assertFalse((self.owner / "BoslaBSA493").exists())
 
+    def test_terminal_unknown_exception_is_aged_without_same_case_retry(self):
+        completed = self.runs / ("completed-" + self.stem + ".json")
+        completed.write_text(json.dumps({
+            "status": "BSA465_CODEX_PROCESS_FAILED_OR_UNCERTAIN",
+            "claimSha256": self.stem, "exitCode": None,
+            "errorClass": "UNHANDLED_SEND_EXCEPTION_OUTCOME_UNKNOWN_PilotHold",
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }), encoding="utf8")
+        recent = self.recon(now=START + timedelta(minutes=3))
+        self.assertEqual(recent["status"], "BSA493_ORIGINAL_OUTCOME_TOO_RECENT_TO_DEFER")
+        aged = self.recon()
+        self.assertEqual(aged["status"], "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND")
+        self.assertTrue(aged["terminalUnknownRecorded"])
+        self.assertFalse(aged["mayReplayOriginalCase"])
+        self.assertFalse(aged["modelRequestOutcomeCertain"])
+        self.assertEqual(aged["newModelRequests"], 0)
+        self.assertEqual(aged["terminalErrorClass"],
+                         "UNHANDLED_SEND_EXCEPTION_OUTCOME_UNKNOWN_PilotHold")
+
     def test_bsa490_reuses_historical_resolver_not_fatal_polling_old_name(self):
         # BSA490 is the dynamically reloaded worker already deployed in the
         # owner-resident BSA491. This integration takes effect on new main
