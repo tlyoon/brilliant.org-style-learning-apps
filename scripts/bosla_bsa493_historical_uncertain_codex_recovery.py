@@ -43,8 +43,15 @@ def _file_json(path: Path) -> dict:
 
 
 def _native_running_codex(worktree: Path) -> bool:
-    """Do not let a stale model status mask a still-live actual worker."""
-    import psutil
+    """Do not let a stale model status mask a still-live actual worker.
+
+    psutil is an optional dependency in portable CI, but its absence on a
+    real host must NEVER be interpreted as proof that no Codex process runs.
+    """
+    try:
+        import psutil
+    except ImportError as exc:
+        raise UncertainSendHold("BSA493_PROCESS_INVENTORY_UNAVAILABLE") from exc
     for process in psutil.process_iter(["pid", "cmdline"]):
         try:
             args = process.info["cmdline"] or []
