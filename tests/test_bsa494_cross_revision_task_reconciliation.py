@@ -325,7 +325,15 @@ class CrossRevisionCanonicalTaskTests(TestCase):
         original = self.request()
         forbidden = lambda *args, **kwargs: self.fail(
             "BSA494 attempted new global claim, worktree or Codex Send")
-        with (patch.object(l3.sys, "executable", "C:/trusted/pythonw.exe"),
+        # Do not patch global os.name: pathlib would wrongly create
+        # WindowsPath on Linux CI. Patch only the BSA490 module's native
+        # platform gate; all effects remain mocked and source-only.
+        from types import SimpleNamespace
+        fake_native_os = SimpleNamespace(
+            name="nt", fdopen=l3.os.fdopen, fsync=l3.os.fsync,
+            replace=l3.os.replace)
+        with (patch.object(l3, "os", fake_native_os),
+              patch.object(l3.sys, "executable", "C:/trusted/pythonw.exe"),
               patch.object(governor, "git_reconcile", return_value={
                   "mainSha": NEW_MAIN, "localSha": NEW_MAIN,
                   "branch": "main"}),
