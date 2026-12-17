@@ -22495,6 +22495,70 @@
       ],
       "lastValidatedDate": "2026-12-15",
       "nextAction": "Run exact-head dual GitHub CI and real Dell readback; use only user-provisioned noninteractive authorized Google Application Default Credentials; no ADC means continued explicit hold and BSA400 safe operation. Real Codex model availability, no-focus model-Send witness, global claim and two-task handoff remain unproven."
+    },
+    {
+      "id": "BSA-20261217-493",
+      "class": "codex-unknown-send-anti-replay-reconciliation-missing-from-native-l3-recovery",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261207-432",
+        "BSA-20261212-460",
+        "BSA-20261215-482"
+      ],
+      "differenceFromLinkedIncident": "The existing BSA415/BSA426/BSA431/BSA432 native uncertain model repair already keeps the possible-Send journal immutable, defers an aged uncertain repair and allows only a different verified task. BSA465 introduced another pre-Send claim and MAY_BE_UNKNOWN outcome but lacked its terminal-exception catch and historical aged deferral. Once BSA491 began running, BSA489 rejected the selector's true prior-claim state and BSA490 repeated a generic hold. The original Dell-115 A107 Codex claim is SHA-verified at main, its 0-byte log cannot prove no Send, and no terminal receipt exists. BSA493 reuses the historic no-replay/age-qualified rule with a separate SHA-bound immutable deferral, preserves all original GitHub/local claims, and keeps BSA492 resident auto-recovery available.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa493_historical_uncertain_codex_recovery.py",
+        "triggerMarker": "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN",
+        "remedyMarker": "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa489_engineering_handoff.py",
+            "marker": "reconcile_old_codex_send"
+          },
+          {
+            "path": "scripts/bosla_bsa490_independent_l3_executor.py",
+            "marker": "reconcile_old_codex_send"
+          },
+          {
+            "path": "scripts/bosla_bsa465_conditional_codex_worker.py",
+            "marker": "UNHANDLED_SEND_EXCEPTION_OUTCOME_UNKNOWN_"
+          },
+          {
+            "path": "scripts/bosla_bsa492_owner_resident_bootstrap.py",
+            "marker": "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa493_historical_uncertain_codex_recovery.py",
+          "kind": "python",
+          "marker": "test_age_qualified_uncertain_send_remains_unknown_without_replay"
+        },
+        {
+          "path": "tests/test_bsa493_historical_uncertain_codex_recovery.py",
+          "kind": "python",
+          "marker": "test_terminal_unknown_exception_is_aged_without_same_case_retry"
+        },
+        {
+          "path": "tests/test_bsa493_historical_uncertain_codex_recovery.py",
+          "kind": "python",
+          "marker": "test_changed_forensic_log_after_reconciliation_holds"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_worker.py",
+          "kind": "python",
+          "marker": "test_unknown_exception_after_possible_send_has_durable_terminal_no_replay"
+        },
+        {
+          "path": "tests/test_bsa492_owner_resident_bootstrap.py",
+          "kind": "python",
+          "marker": "test_verified_old_codex_deferral_preserves_resident_restart"
+        }
+      ],
+      "lastValidatedDate": "2026-12-17",
+      "nextAction": "Run exact-head hosted CI, obtain independent owner-approved protected technical integration, let real owner BSA475 guarded deploy, and verify ordinary BSA449+BSA491 trigger BSA493 once. Do NOT delete/retry original A107 claim, infer never sent from empty log, start another scheduler, self-merge, sign science or publish. Selecting a different eligible source-bound task requires separate evidence and permission."
     }
   ]
 }
