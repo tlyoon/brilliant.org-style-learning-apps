@@ -11,12 +11,10 @@ from __future__ import annotations
 
 from datetime import datetime
 from hashlib import sha256
-import json
 import os
 from pathlib import Path
 import re
 import subprocess
-import tempfile
 
 from app_generator.runtime import bsa465_conditional_codex_invocation as gate
 from app_generator.runtime.bsa449_headless_launch import no_console_subprocess_kwargs
@@ -130,7 +128,7 @@ def inspect(*, owner_state: Path, main_sha: str, case_sha: str,
     try:
         claims = gate.read_claims(owner_state)
     except (ValueError, OSError, TypeError) as exc:
-        raise CrossRevisionHold("BSA494_ORIGINAL_CLAIM_JOURNAL_UNVERIFIED") from exc
+        raise CrossRevisionHold("BSA494_TAMPERED_OR_UNVERIFIED_ORIGINAL_CLAIM_JOURNAL") from exc
     if len(claims) > MAX_PRIOR:
         raise CrossRevisionHold("BSA494_UNBOUNDED_PRIOR_CODEX_HISTORY")
     details = []
