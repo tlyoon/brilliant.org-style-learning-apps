@@ -212,6 +212,53 @@ class ConditionalCodexTests(TestCase):
                       isolated_worktree_verified=True,
                       quiet_launcher_verified=True, now=NOW)
 
+    def test_cross_git_revision_same_canonical_task_not_requeued(self):
+        current_file = self.set_case()
+        self.enable_synthetic_policy()
+        current = json.loads(current_file.read_text("utf8"))
+        previous_main = "a" * 40
+        old = {**current, "currentProtectedMainSha": previous_main}
+        old_sha = m.sha(old)
+        (self.state / m.PROTECTED_CASE_DIR /
+         ("case-" + old_sha + ".json")).write_bytes(m.canonical(old))
+        claim = {
+            "schemaVersion": 1,
+            "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND",
+            "mainSha": previous_main,
+            "caseSha256": old_sha,
+            "issue": old["observedRootCause"],
+            "globalClaimSha256": "b" * 64,
+            "createdAtUtc": (NOW - timedelta(hours=3)).isoformat(),
+            "academicAcceptanceAuthorized": False,
+            "studentPublicationAuthorized": False,
+        }
+        claims = self.owner / m.CLAIM_DIR
+        claims.mkdir(parents=True)
+        digest = m.sha(claim)
+        (claims / ("claim-" + digest + ".json")).write_bytes(m.canonical(claim))
+        runs = self.owner / "BoslaBSA465" / "runs"
+        runs.mkdir(parents=True)
+        (runs / ("outcome-" + digest + ".json")).write_bytes(m.canonical({
+            "status": "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN",
+            "claimSha256": digest, "exitCode": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
+        (runs / ("codex-" + digest + ".log")).write_bytes(b"")
+        from scripts import bosla_bsa493_historical_uncertain_codex_recovery as historic
+        # Portable CI can omit psutil; the production no-popup owner observer
+        # is real. Only this isolated synthetic test injects empty liveness.
+        with patch.object(historic, "_native_running_codex", return_value=False):
+            result = self.run_decision()
+        self.assertEqual(result["status"], m.STATUS_UNCERTAIN)
+        self.assertEqual(
+            result["nextAction"],
+            "RECONCILE_PREVIOUS_REVISION_SAME_CANONICAL_TASK")
+        self.assertEqual(result["canonicalTaskId"], current["canonicalTaskId"])
+        self.assertFalse(result["codexLaunchPerformed"])
+        self.assertEqual(result["newCodexCalls"], 0)
+        self.assertFalse((self.owner / "BoslaBSA494").exists())
+
     def test_malaysia_midnight_count_not_utc_day(self):
         self.set_case()
         self.enable_synthetic_policy(day=1)
