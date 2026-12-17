@@ -101,6 +101,36 @@ class OwnerResidentBootstrapTests(TestCase):
                     with self.assertRaises(boot.ResidentBootstrapHold):
                         self.checked(**row)
 
+    def test_verified_old_codex_deferral_preserves_resident_restart(self):
+        from scripts import bosla_bsa483_engineering_role_gate as role
+        from scripts import bosla_bsa493_historical_uncertain_codex_recovery as historic
+        from app_generator.runtime import bsa465_conditional_codex_invocation as gate
+        evidence = {
+            "status": "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND",
+            "caseSha256": CASE, "sourceMainSha": HEAD,
+            "mayReplayOriginalCase": False,
+            "originalOutcomeStillUncertain": True,
+            "newModelRequests": 0,
+        }
+        handed = {
+            **HANDOFF, "status": "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND",
+            "caseSha256": CASE, "reconciliationSha256": gate.sha(evidence),
+            "mayReplayOriginalCase": False,
+        }
+        with (patch.object(role, "MASTER_STATUS",
+                           MASTER["contractVerificationMode"]),
+              patch.object(historic, "inspect", return_value=evidence)):
+            self.assertEqual(self.checked(handoff=handed), HEAD)
+            # Incorrect "safe retry" or altered original claim cannot allow
+            # the owner scheduler to start a worker on forged evidence.
+            for fake in (
+                {**handed, "mayReplayOriginalCase": True},
+                {**handed, "reconciliationSha256": "0" * 64},
+                {**handed, "caseSha256": "e" * 64},
+            ):
+                with self.assertRaises(boot.ResidentBootstrapHold):
+                    self.checked(handoff=fake)
+
     def test_stale_main_dirty_or_unreviewed_role_hold(self):
         from scripts import bosla_bsa483_engineering_role_gate as role
         with patch.object(role, "MASTER_STATUS", MASTER["contractVerificationMode"]):
