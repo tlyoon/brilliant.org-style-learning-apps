@@ -149,6 +149,10 @@ def verify_source_bound_activation(*, root: Path, owner_state: Path,
         source = inspect_old_codex_send(
             owner_state=owner_state, case_sha=old_case, main_sha=head)
         if (source.get("status") != "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND"
+                or source.get("caseSha256") != old_case
+                or source.get("sourceMainSha") != head
+                or source.get("mayReplayOriginalCase") is not False
+                or source.get("originalOutcomeStillUncertain") is not True
                 or gate.sha(source) != handoff.get("reconciliationSha256")):
             raise ResidentBootstrapHold("BSA492_OLD_CODEX_EVIDENCE_CHANGED")
     request, case = original_request(
