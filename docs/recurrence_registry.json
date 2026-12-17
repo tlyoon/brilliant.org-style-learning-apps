@@ -22527,6 +22527,10 @@
           {
             "path": "scripts/bosla_bsa492_owner_resident_bootstrap.py",
             "marker": "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND"
+          },
+          {
+            "path": "scripts/bosla_bsa491_independent_l3_resident.py",
+            "marker": "BSA491_OLD_UNKNOWN_CODEX_SEND_DEFERRED_NO_REPLAY"
           }
         ]
       },
@@ -22555,6 +22559,11 @@
           "path": "tests/test_bsa492_owner_resident_bootstrap.py",
           "kind": "python",
           "marker": "test_verified_old_codex_deferral_preserves_resident_restart"
+        },
+        {
+          "path": "tests/test_bsa491_independent_l3_resident.py",
+          "kind": "python",
+          "marker": "test_historical_uncertain_codex_is_classified_without_resending"
         }
       ],
       "lastValidatedDate": "2026-12-17",
