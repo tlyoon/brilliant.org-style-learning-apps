@@ -265,6 +265,39 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
     if any(claim["caseSha256"] == repair["caseSha256"] for claim in claims):
         return done(STATUS_UNCERTAIN, "RECONCILE_ALREADY_RESERVED_CODEX_TASK",
                     caseSha256=repair["caseSha256"])
+    if claims:
+        # BSA494: a Git main change creates a fresh BSA460 case hash, NOT a
+        # fresh canonicalTaskId or permission to replay an unknown model Send.
+        # This read-only check reopens original source cases and never grants
+        # L2 Codex execution. Normal BSA489 will persist the no-replay proof.
+        try:
+            from scripts import bosla_bsa494_cross_revision_task_reconciliation as cross
+            historic = cross.inspect(
+                owner_state=owner_state, main_sha=main,
+                case_sha=repair["caseSha256"], root=root)
+        except (ValueError, OSError) as exc:
+            return done(
+                STATUS_UNCERTAIN,
+                "HOLD_UNVERIFIED_CROSS_REVISION_CODEX_HISTORY_NO_SEND",
+                caseSha256=repair["caseSha256"],
+                reason=str(exc)[:140])
+        if historic.get("status") == cross.SAME_TASK:
+            return done(
+                STATUS_UNCERTAIN,
+                "RECONCILE_PREVIOUS_REVISION_SAME_CANONICAL_TASK",
+                caseSha256=repair["caseSha256"],
+                canonicalTaskId=historic["canonicalTaskId"],
+                sameTaskPriorClaims=historic["sameTaskPriorClaims"])
+        if historic.get("status") == cross.PRIOR_HOLD:
+            return done(
+                STATUS_UNCERTAIN,
+                "HOLD_UNRECONCILED_PRIOR_CODEX_CLAIM_NO_SEND",
+                caseSha256=repair["caseSha256"],
+                reason=historic.get("reason"))
+        if historic.get("status") != cross.DISTINCT_OK:
+            return done(
+                STATUS_UNCERTAIN, "HOLD_UNKNOWN_CROSS_HEAD_CODEX_STATE_NO_SEND",
+                caseSha256=repair["caseSha256"])
 
     # BSA483: the old provider-free BSA400 task always stays no-Codex.
     # A separately SHA-pinned source engineering role may be evaluated by
