@@ -339,7 +339,6 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
     from scripts.bosla_bsa411_unsigned_science_preflight import (
         independently_reopen_latest_signed_stage,
     )
-    import psutil
 
     git = governor.git_reconcile(root, fetch=True)
     main = git.get("mainSha")
@@ -391,6 +390,12 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
         master = fetch_current_authenticated_master(root)
     no_send = _safe_prior(owner_state / "BoslaBSA488" /
                           ("no-send-" + main + ".json"), main)
+    # A genuine model Send still requires complete Windows process inventory.
+    # The older unknown task is quarantined above, before any model action.
+    try:
+        import psutil
+    except ImportError as exc:
+        raise L3ConsumeHold("BSA490_NATIVE_PROCESS_INVENTORY_UNAVAILABLE") from exc
     # Inspect actual host processes, never claim inventory empty by default.
     active = 0
     for proc in psutil.process_iter(["pid", "cmdline"]):
