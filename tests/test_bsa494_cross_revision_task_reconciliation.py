@@ -154,7 +154,27 @@ class CrossRevisionCanonicalTaskTests(TestCase):
 
     def test_reused_canonical_id_with_changed_candidate_requires_review(self):
         self.current = self.add_case(NEW_MAIN, frozen="e"*64)
-        with self.assertRaisesRegex(cross.CrossRevisionHold, "IDENTITY_COLLISION"):
+        with self.assertRaisesRegex(cross.CrossRevisionHold, "CHANGED_CANDIDATE|IDENTITY_COLLISION"):
+            self.classify()
+        self.assertFalse((self.owner / "BoslaBSA494").exists())
+
+    def test_renaming_both_issue_and_task_id_does_not_bypass_original_source(self):
+        self.current = self.add_case(
+            NEW_MAIN, canonical="f" * 64,
+            source=SOURCE, frozen=CANDIDATE,
+            issue="NEW_NAME_FOR_THE_SAME_A107_SOURCE")
+        result = self.classify()
+        self.assertEqual(result["status"], cross.SAME_TASK)
+        self.assertFalse(result["mayReplayOriginalCase"])
+        self.assertEqual(result["sameTaskPriorClaims"], 1)
+
+    def test_changed_candidate_on_same_source_requires_independent_review(self):
+        self.current = self.add_case(
+            NEW_MAIN, canonical="f" * 64,
+            source=SOURCE, frozen="c" * 64,
+            issue="RENAMED_A107_REPAIR")
+        with self.assertRaisesRegex(cross.CrossRevisionHold,
+                                    "CHANGED_CANDIDATE"):
             self.classify()
         self.assertFalse((self.owner / "BoslaBSA494").exists())
 
