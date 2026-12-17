@@ -125,7 +125,10 @@ class BSA491ResidentTests(TestCase):
             "mayReplayOriginalCase": False, "newModelRequests": 0,
         }
         from scripts import bosla_bsa493_historical_uncertain_codex_recovery as historic
-        with (patch.object(resident.os, "name", "nt"),
+        fake_os = SimpleNamespace(
+            name="nt", fdopen=resident.os.fdopen,
+            fsync=resident.os.fsync, replace=resident.os.replace)
+        with (patch.object(resident, "os", fake_os),
               patch.object(resident.sys, "executable",
                            "C:/trusted/pythonw.exe"),
               patch.object(resident.importlib, "reload",
@@ -150,7 +153,10 @@ class BSA491ResidentTests(TestCase):
             "status": "BSA493_ORIGINAL_CODEX_PROCESS_STILL_ACTIVE",
             "caseSha256": CASE,
         }
-        with (patch.object(resident.os, "name", "nt"),
+        fake_os = SimpleNamespace(
+            name="nt", fdopen=resident.os.fdopen,
+            fsync=resident.os.fsync, replace=resident.os.replace)
+        with (patch.object(resident, "os", fake_os),
               patch.object(resident.sys, "executable",
                            "C:/trusted/pythonw.exe"),
               patch.object(resident.importlib, "reload",
