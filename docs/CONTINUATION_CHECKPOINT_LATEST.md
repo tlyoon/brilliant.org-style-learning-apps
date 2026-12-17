@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261215-485 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261217-493 | ACTIVE
+
+> BSA493 17 Dec 2026: Historical BSA415/BSA426/BSA431/BSA432 age-qualified immutable unknown-Send deferral was found but not applied to the newer BSA465 first-Codex worker. Genuine Dell-115 A107 code claim was SHA-bound with MAY_BE_UNKNOWN, zero-byte log and no terminal receipt; physical Send cannot be inferred absent. New BSA493 candidate PR #326 reuses old journal and age-qualified original-case no-resend semantics; wires BSA489/490/491/492, handles future BSA465 unexpected exceptions with immutable failed/uncertain terminal receipt, registers BSA-20261217-493 in the recurrence ledger and registry. Source-only targeted 58 Windows tests passed (one symlink skip); original A107 claim left untouched; protected merge, native guarded refresh, distinct code task and scientific 107/429 are NOT verified.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261215-485 | ACTIVE
 
 > BSA485 15 Dec 2026: source candidate PR #320 implements noninteractive read-only Google ADC current remote master hash/revision proof in existing BSA449 L1, with explicit missing-credential hold, no Chrome/DriveFS credential reuse, no Codex Send, no scheduler, and no student publication. Prior one-shot authenticated connector read validated current pin, but does not make recurring native ADC provisioned. CI, exact-head owner authorization, protected merge, Dell readback and actual L3 worker are pending.
 
