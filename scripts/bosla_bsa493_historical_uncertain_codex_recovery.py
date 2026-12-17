@@ -114,6 +114,8 @@ def inspect(*, owner_state: Path, case_sha: str, main_sha: str,
             or journal.get("studentPublicationAuthorized") is not False):
         raise UncertainSendHold("BSA493_ORIGINAL_OUTCOME_JOURNAL_CHANGED")
     completed = runs / ("completed-" + digest + ".json")
+    terminal_unknown = False
+    terminal_error = None
     if completed.exists() or completed.is_symlink():
         receipt = _file_json(completed)
         if (receipt.get("claimSha256") != digest
@@ -123,13 +125,22 @@ def inspect(*, owner_state: Path, case_sha: str, main_sha: str,
                 or receipt.get("newAcademicAdmissions") != 0
                 or receipt.get("studentPublicationAuthorized") is not False):
             raise UncertainSendHold("BSA493_TERMINAL_RECEIPT_TAMPERED")
-        return {
-            "status": "BSA493_ORIGINAL_SEND_ALREADY_HAS_TERMINAL_RECEIPT",
-            "caseSha256": case_sha, "sourceMainSha": main_sha,
-            "claimSha256": digest, "terminalStatus": receipt["status"],
-            "modelRequestOutcomeCertain": receipt["exitCode"] == 0,
-            "mayReplayOriginalCase": False, "newModelRequests": 0,
-        }
+        if (receipt["status"] == "BSA465_CODEX_PROCESS_FAILED_OR_UNCERTAIN"
+                and receipt.get("exitCode") is None):
+            # The BSA465 post-reservation handler may now record a
+            # terminal *failed/uncertain* receipt after an exception.
+            # It is still an UNKNOWN Send and must obey the same BSA431
+            # age and no-active-worker rule, never a new-send permit.
+            terminal_unknown = True
+            terminal_error = receipt.get("errorClass")
+        else:
+            return {
+                "status": "BSA493_ORIGINAL_SEND_ALREADY_HAS_TERMINAL_RECEIPT",
+                "caseSha256": case_sha, "sourceMainSha": main_sha,
+                "claimSha256": digest, "terminalStatus": receipt["status"],
+                "modelRequestOutcomeCertain": receipt["exitCode"] == 0,
+                "mayReplayOriginalCase": False, "newModelRequests": 0,
+            }
     worktree = (owner_state / "BoslaBSA465" / "worktrees" /
                 ("case-" + case_sha))
     active = (_native_running_codex(worktree)
@@ -165,6 +176,8 @@ def inspect(*, owner_state: Path, case_sha: str, main_sha: str,
         "claimSha256": digest,
         "originalCreatedAtUtc": claim["createdAtUtc"],
         "journalStatus": journal["status"],
+        "terminalUnknownRecorded": terminal_unknown,
+        "terminalErrorClass": terminal_error,
         "logBytes": logfile.stat().st_size,
         "summaryExists": summary.is_file(),
         "originalOutcomeStillUncertain": True,
