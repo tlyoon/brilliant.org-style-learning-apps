@@ -44,5 +44,12 @@
   "requiresGuardedDellOwnerDeployment": true,
   "requiresActualNativeReceipt": true,
   "releaseState": "UNMERGED_SOURCE_CANDIDATE",
-  "nextNecessaryRepair": "Prove full CI at exact candidate SHA, obtain technical protected release authorization, guarded native owner refresh, observe BSA493 and BSA494 no-replay receipts and old A107 original claim hashes; independently select and complete truly distinct engineering work before claiming long-horizon autonomy."
+  "nextNecessaryRepair": "Prove full CI at exact candidate SHA, obtain technical protected release authorization, guarded native owner refresh, observe BSA493 and BSA494 no-replay receipts and old A107 original claim hashes; independently select and complete truly distinct engineering work before claiming long-horizon autonomy.",
+  "failureMode": "After PR #326 merged and Dell-115 owner BSA475 deployed it, original A107 unknown BSA465 claim at main 13fa039b (case d6898f07) was misclassified as a different task from same canonical A107 case e301e62e at main 5069c2fd, because case SHA includes the main revision; BSA490 demanded a nonexistent old completed receipt and repeatedly held, while BSA465/BSA489 reissued the same source task every commit.",
+  "registryIncidentId": "BSA-20261217-494",
+  "fixesBlocker": false,
+  "offlineTargetedWindowsTests": 80,
+  "offlineTargetedFailures": 0,
+  "offlineTargetedErrors": 0,
+  "offlineTargetedSkips": 1
 }
