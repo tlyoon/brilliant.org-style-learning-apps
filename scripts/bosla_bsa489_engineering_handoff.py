@@ -78,6 +78,38 @@ def prepare(*, selected: dict, state_dir: Path,
     # actual BSA465 claim. Never recreate a request or repeat that Send.
     plan = selected.get("decision") if type(selected) is dict else None
     if type(plan) is dict and plan.get("status") == gate.STATUS_UNCERTAIN:
+        if (plan.get("nextAction") ==
+                "RECONCILE_PREVIOUS_REVISION_SAME_CANONICAL_TASK"):
+            verified = {
+                **selected,
+                "decision": {**plan, "status": gate.STATUS_DISABLED},
+            }
+            main, digest, current_case = _valid_case(verified, state_dir)
+            from scripts import bosla_bsa494_cross_revision_task_reconciliation as cross
+            try:
+                evidence = cross.reconcile(
+                    owner_state=owner_state, main_sha=main,
+                    case_sha=digest,
+                    root=Path(__file__).resolve().parents[1])
+            except cross.CrossRevisionHold as exc:
+                raise HandoffHold(
+                    "BSA489_CROSS_HEAD_ORIGINAL_CLAIM_UNVERIFIED:"
+                    + str(exc)[:110]) from exc
+            if (evidence.get("status") != cross.SAME_TASK
+                    or evidence.get("canonicalTaskId") !=
+                        current_case.get("canonicalTaskId")
+                    or evidence.get("mayReplayOriginalCase") is not False):
+                raise HandoffHold("BSA489_CROSS_HEAD_QUARANTINE_NOT_PROVEN")
+            return {
+                "status": "BSA489_CROSS_HEAD_CANONICAL_TASK_DEFERRED_NO_RESEND",
+                "sourceMainSha": main,
+                "caseSha256": digest,
+                "canonicalTaskId": current_case["canonicalTaskId"],
+                "reconciliationSha256": evidence["reconciliationSha256"],
+                "mayReplayOriginalCase": False,
+                "newCodeWorkerStarted": False, "modelRequests": 0,
+                "newAcademicAdmissions": 0,
+            }
         if plan.get("nextAction") != "RECONCILE_ALREADY_RESERVED_CODEX_TASK":
             raise HandoffHold("BSA489_UNRELATED_UNCERTAIN_EXECUTION_UNVERIFIED")
         verified = {
