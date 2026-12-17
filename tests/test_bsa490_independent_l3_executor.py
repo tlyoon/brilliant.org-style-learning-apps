@@ -34,6 +34,11 @@ class BSA490RequestTests(TestCase):
             "newAcademicAdmissions": 0, "studentPublicationAuthorized": False,
             "rawModelCodeMayExecute": False, "newProviderCalls": 0,
             "observedRootCause": "NEW_ENGINEERING_DEFECT",
+            "canonicalTaskId": "c" * 64,
+            "originalSourceSha256": "d" * 64,
+            "frozenCandidateSha256": "e" * 64,
+            "sourceProofEvidenceSha256": "f" * 64,
+            "noIdenticalRepairReplay": True,
         }
         self.case_sha = selector.sha(self.case)
         (self.cases / ("case-" + self.case_sha + ".json")).write_text(
@@ -172,21 +177,50 @@ class BSA490RequestTests(TestCase):
             self.eligible()
 
     def test_completed_other_issue_does_not_freeze_all_future_development(self):
+        # The prior case must be a *real independently source-verified case*,
+        # not an arbitrary claim with a changed hash and a forged receipt.
         claims = self.owner / "BoslaBSA465" / "claims"
         runs = self.owner / "BoslaBSA465" / "runs"
         claims.mkdir(parents=True)
         runs.mkdir()
-        other = {"caseSha256": "d" * 64, "mainSha": MAIN,
-                 "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND"}
+        other_case = {
+            **self.case,
+            "observedRootCause": "OTHER_INDEPENDENT_TASK",
+            "canonicalTaskId": "8" * 64,
+            "originalSourceSha256": "9" * 64,
+            "frozenCandidateSha256": "7" * 64,
+            "sourceProofEvidenceSha256": "6" * 64,
+        }
+        other_digest = selector.sha(other_case)
+        (self.cases / ("case-" + other_digest + ".json")).write_bytes(
+            selector.canonical(other_case))
+        other = {
+            "schemaVersion": 1, "caseSha256": other_digest,
+            "mainSha": MAIN, "issue": other_case["observedRootCause"],
+            "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND",
+            "createdAtUtc": "2026-12-15T00:00:00+00:00",
+            "globalClaimSha256": "a" * 64,
+            "academicAcceptanceAuthorized": False,
+            "studentPublicationAuthorized": False,
+        }
         digest = selector.sha(other)
         (claims / ("claim-" + digest + ".json")).write_bytes(selector.canonical(other))
-        (runs / ("completed-" + digest + ".json")).write_text(json.dumps({
+        (runs / ("outcome-" + digest + ".json")).write_bytes(selector.canonical({
+            "status": "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN",
+            "claimSha256": digest, "exitCode": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
+        terminal = runs / ("completed-" + digest + ".json")
+        terminal.write_bytes(selector.canonical({
             "status": "BSA465_CODEX_PROCESS_COMPLETED",
-            "claimSha256": digest, "exitCode": 0, "errorClass": None
-        }), encoding="utf-8")
+            "claimSha256": digest, "exitCode": 0, "errorClass": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
         self.assertEqual(self.eligible()["status"],
                          "BSA490_ONE_MONITORED_FIRST_SEND_ELIGIBLE")
-        (runs / ("completed-" + digest + ".json")).unlink()
+        terminal.unlink()
         with self.assertRaises(l3.L3ConsumeHold):
             self.eligible()
 
