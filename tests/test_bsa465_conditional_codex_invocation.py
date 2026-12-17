@@ -22,9 +22,11 @@ class ConditionalCodexTests(TestCase):
         self.temp = Path(tmp.name)
         self.root = self.temp / "repo"
         self.root.mkdir()
-        self.state = self.temp / "BoslaBSA400"
         self.owner = self.temp / "Microvid"
         self.owner.mkdir()
+        # Production stores the signed source-case registry under the
+        # owner state, not beside it. BSA494 must reopen that exact path.
+        self.state = self.owner / "BoslaBSA400"
         self.master = {
             "contractVerificationMode": "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW",
             "remoteFreshnessVerifiedThisCycle": True,
