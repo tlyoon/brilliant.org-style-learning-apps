@@ -80,9 +80,15 @@ def _semantic_match(current: dict, prior: dict) -> bool:
     same_id = current["canonicalTaskId"] == prior["canonicalTaskId"]
     same_source = (
         current["originalSourceSha256"] == prior["originalSourceSha256"]
-        and current["observedRootCause"] == prior["observedRootCause"]
         and current["academicAcceptedBefore"] == prior["academicAcceptedBefore"]
     )
+    if (same_source and
+            current["frozenCandidateSha256"] != prior["frozenCandidateSha256"]):
+        # A changed task name/issue/Codex claim MUST NOT hide reuse of the
+        # same original scientific source with a new candidate. That needs
+        # independent explicit source review, not an automatic retry.
+        raise CrossRevisionHold(
+            "BSA494_SAME_SCIENTIFIC_SOURCE_CHANGED_CANDIDATE_UNREVIEWED")
     if same_id:
         # An ID reused with changed content is not a new task; it is an
         # identity collision and requires independent source reconciliation.
@@ -91,7 +97,8 @@ def _semantic_match(current: dict, prior: dict) -> bool:
                       "academicAcceptedBefore"):
             if current[field] != prior[field]:
                 raise CrossRevisionHold("BSA494_CANONICAL_TASK_IDENTITY_COLLISION_" + field)
-    # A changed canonicalTaskId is not enough to reauthorize the same source.
+    # Neither an issue-string rename nor a changed canonicalTaskId may
+    # reauthorize the same scientific source/candidate and frontier.
     return same_id or same_source
 
 
