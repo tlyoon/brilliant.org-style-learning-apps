@@ -168,6 +168,20 @@ def inspect(*, owner_state: Path, main_sha: str, case_sha: str,
             state == "BSA493_ORIGINAL_SEND_ALREADY_HAS_TERMINAL_RECEIPT"
             and seen.get("terminalStatus") == "BSA465_CODEX_PROCESS_COMPLETED"
             and seen.get("modelRequestOutcomeCertain") is True)
+        if terminal_success:
+            # The older BSA493 report checks exit code and academic flags;
+            # a separate *distinct* Send additionally needs the original
+            # completed receipt's errorClass to be genuinely null.
+            terminal = historical._file_json(
+                owner_state / "BoslaBSA465" / "runs" /
+                ("completed-" + gate.sha(claim) + ".json"))
+            if (terminal.get("claimSha256") != gate.sha(claim)
+                    or terminal.get("errorClass") is not None
+                    or terminal.get("exitCode") != 0
+                    or terminal.get("newAcademicAdmissions") != 0
+                    or terminal.get("studentPublicationAuthorized") is not False):
+                raise CrossRevisionHold(
+                    "BSA494_PRIOR_TERMINAL_SUCCESS_PROOF_INCONSISTENT")
         if not (age_qualified or terminal_success):
             return {
                 "status": PRIOR_HOLD,
