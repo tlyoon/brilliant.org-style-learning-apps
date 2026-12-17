@@ -259,6 +259,26 @@ class CrossRevisionCanonicalTaskTests(TestCase):
             },
         }
 
+    def test_forged_zero_exit_with_terminal_error_does_not_free_disjoint_task(self):
+        self.current = self.add_case(
+            NEW_MAIN, canonical="c" * 64,
+            source="e" * 64, frozen="d" * 64,
+            issue="OTHER_INDEPENDENT_REPAIR_TASK", proof="b" * 64)
+        digest = gate.sha(self.claim)
+        (self.runs / ("completed-" + digest + ".json")).write_bytes(
+            gate.canonical({
+                "status": "BSA465_CODEX_PROCESS_COMPLETED",
+                "claimSha256": digest, "exitCode": 0,
+                "errorClass": "UNVERIFIED_ERROR_DESPITE_EXIT_ZERO",
+                "newAcademicAdmissions": 0,
+                "studentPublicationAuthorized": False,
+            }))
+        with self.assertRaisesRegex(
+                cross.CrossRevisionHold,
+                "PRIOR_TERMINAL_SUCCESS_PROOF_INCONSISTENT"):
+            self.classify(ancestry=lambda r,a,b: True)
+        self.assertFalse((self.owner / "BoslaBSA494").exists())
+
     def test_bsa489_quarantines_prior_revision_without_new_handoff(self):
         from scripts import bosla_bsa489_engineering_handoff as handoff
         with patch.object(prior, "_native_running_codex", return_value=False):
