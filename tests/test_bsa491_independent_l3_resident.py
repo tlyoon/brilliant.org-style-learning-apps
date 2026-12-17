@@ -114,6 +114,54 @@ class BSA491ResidentTests(TestCase):
         self.assertEqual(x["status"], "BSA491_L3_BOUNDED_HOLD")
         self.assertEqual(x["reason"], "BSA491_REPO_REFRESH_PENDING")
 
+    def test_historical_uncertain_codex_is_classified_without_resending(self):
+        self.handoff()
+        from types import SimpleNamespace
+        original = {
+            "status": "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND",
+            "caseSha256": CASE, "sourceMainSha": MAIN,
+            "claimSha256": "c" * 64,
+            "reconciliationSha256": "d" * 64,
+            "mayReplayOriginalCase": False, "newModelRequests": 0,
+        }
+        from scripts import bosla_bsa493_historical_uncertain_codex_recovery as historic
+        with (patch.object(resident.os, "name", "nt"),
+              patch.object(resident.sys, "executable",
+                           "C:/trusted/pythonw.exe"),
+              patch.object(resident.importlib, "reload",
+                           return_value=SimpleNamespace(
+                               reconcile=lambda **kwargs: original))):
+            reply = resident.tick(
+                root=self.root, owner_state=self.owner,
+                state=self.state, current_main=MAIN)
+        self.assertEqual(
+            reply["status"], "BSA491_OLD_UNKNOWN_CODEX_SEND_DEFERRED_NO_REPLAY")
+        self.assertEqual(reply["caseSha256"], CASE)
+        self.assertEqual(reply["nextSafeAction"],
+                         "SELECT_DIFFERENT_VERIFIED_SOURCE_BOUND_TASK")
+        self.assertFalse(reply["newCodeWorkerStarted"])
+        self.assertFalse(reply["mayReplayOriginalCase"])
+        self.assertFalse(reply["studentPublicationAuthorized"])
+
+    def test_old_worker_still_live_never_starts_a_second_send(self):
+        self.handoff()
+        from types import SimpleNamespace
+        old = {
+            "status": "BSA493_ORIGINAL_CODEX_PROCESS_STILL_ACTIVE",
+            "caseSha256": CASE,
+        }
+        with (patch.object(resident.os, "name", "nt"),
+              patch.object(resident.sys, "executable",
+                           "C:/trusted/pythonw.exe"),
+              patch.object(resident.importlib, "reload",
+                           return_value=SimpleNamespace(
+                               reconcile=lambda **kwargs: old))):
+            result = resident.tick(root=self.root, owner_state=self.owner,
+                                   state=self.state, current_main=MAIN)
+        self.assertEqual(
+            result["status"], "BSA491_OLD_CODEX_CASE_REQUIRES_REVIEW_NO_REPLAY")
+        self.assertFalse(result["newCodeWorkerStarted"])
+
     def test_no_second_scheduler_or_old_bsa400_codex_grant(self):
         text = Path(resident.__file__).read_text(encoding="utf8")
         self.assertIn("importlib.reload", text)
