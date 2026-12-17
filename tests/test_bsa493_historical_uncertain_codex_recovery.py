@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 import unittest
 
 from app_generator.runtime import bsa465_conditional_codex_invocation as gate
@@ -130,6 +131,18 @@ class HistoricalUnknownCodexCase(TestCase):
         with self.assertRaisesRegex(historic.UncertainSendHold, "TAMPERED"):
             self.recon()
 
+    def test_missing_process_inventory_dependency_fails_closed(self):
+        # CI does not install psutil; absence is never proof of no worker.
+        from unittest.mock import patch as patch_imports
+        with patch_imports.dict("sys.modules", {"psutil": None}):
+            with self.assertRaisesRegex(
+                    historic.UncertainSendHold,
+                    "BSA493_PROCESS_INVENTORY_UNAVAILABLE"):
+                historic.inspect(
+                    owner_state=self.owner, case_sha=CASE, main_sha=MAIN,
+                    now=NOW, worker_alive=None)
+        self.assertFalse((self.owner / "BoslaBSA493").exists())
+
     def test_terminal_receipt_is_independent_and_never_resends(self):
         completed = self.runs / ("completed-" + self.stem + ".json")
         completed.write_text(json.dumps({
@@ -167,8 +180,11 @@ class HistoricalUnknownCodexCase(TestCase):
         # BSA490 is the dynamically reloaded worker already deployed in the
         # owner-resident BSA491. This integration takes effect on new main
         # without adding a second Windows scheduled task.
-        with self.assertRaisesRegex(
-                l3.L3ConsumeHold, "BSA493_ORIGINAL_SEND_DEFERRED"):
+        # Portable CI may not ship psutil. This test injects only a
+        # measured no-worker inventory; production must use native evidence.
+        with (patch.object(historic, "_native_running_codex", return_value=False),
+              self.assertRaisesRegex(
+                  l3.L3ConsumeHold, "BSA493_ORIGINAL_SEND_DEFERRED")):
             l3._prior_claims_reconciled(self.owner, CASE)
         self.assertEqual(len(list((self.owner / "BoslaBSA493").rglob("*.json"))), 1)
 
@@ -213,10 +229,11 @@ class HistoricalUnknownCodexCase(TestCase):
                 "studentPublicationAuthorized": False,
             }
         }
-        # Real Python-Windows liveness is not injected into BSA489; the
-        # detached native test host has no real Codex on this temp worktree.
-        r = handoff.prepare(selected=selected, state_dir=state,
-                            owner_state=self.owner)
+        # Production BSA489 reads actual native liveness; this isolated
+        # synthetic temp-worktree test injects a verified empty inventory.
+        with patch.object(historic, "_native_running_codex", return_value=False):
+            r = handoff.prepare(selected=selected, state_dir=state,
+                                owner_state=self.owner)
         self.assertEqual(r["status"],
                          "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND")
         self.assertFalse(r["mayReplayOriginalCase"])
