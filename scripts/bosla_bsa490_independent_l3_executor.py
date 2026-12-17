@@ -181,13 +181,21 @@ def _prior_claims_reconciled(owner_state: Path, case_sha: str) -> None:
             # Diagnose the immutable same-case claim and its real outcome;
             # never clear quota, delete global claims or restart this case.
             from scripts.bosla_bsa493_historical_uncertain_codex_recovery import (
+                UncertainSendHold,
                 reconcile as reconcile_old_codex_send,
             )
             original_main = claim.get("mainSha")
-            evidence = reconcile_old_codex_send(
-                owner_state=owner_state,
-                case_sha=case_sha, main_sha=original_main,
-            )
+            try:
+                evidence = reconcile_old_codex_send(
+                    owner_state=owner_state,
+                    case_sha=case_sha, main_sha=original_main,
+                )
+            except UncertainSendHold as exc:
+                # Preserve the original anti-replay hold even when the
+                # forensic journal is malformed or too damaged to classify.
+                raise L3ConsumeHold(
+                    "BSA490_PRIOR_OWNER_CODEX_CLAIM_REQUIRES_RECONCILIATION:"
+                    + str(exc)[:100]) from exc
             if evidence.get("status") == (
                     "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND"):
                 raise L3ConsumeHold(
