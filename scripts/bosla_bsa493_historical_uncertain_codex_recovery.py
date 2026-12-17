@@ -203,12 +203,9 @@ def reconcile(*, owner_state: Path, case_sha: str, main_sha: str,
         fd = os.open(path, os.O_CREAT | os.O_WRONLY | os.O_EXCL, 0o600)
     except FileExistsError:
         existing = _file_json(path)
-        if (existing.get("claimSha256") != stable["claimSha256"]
-                or existing.get("caseSha256") != case_sha
-                or existing.get("sourceMainSha") != main_sha
-                or existing.get("mayReplayOriginalCase") is not False
-                or existing.get("originalOutcomeStillUncertain") is not True
-                or existing.get("status") != stable["status"]):
+        if existing != stable:
+            # A changed post-attempt log/summary is new forensic evidence.
+            # Never silently reuse an older receipt as if nothing changed.
             raise UncertainSendHold("BSA493_PRIOR_RECONCILIATION_TAMPERED")
         return {
             **existing, "reconciliationReused": True,
