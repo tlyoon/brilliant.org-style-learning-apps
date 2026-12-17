@@ -67,6 +67,14 @@ class ConditionalCodexTests(TestCase):
             "dependencyClass": "ENGINEERING_REPAIR_REQUIRED",
             "observedRootCause": issue,
             "sourceBoundFailureRevision": variant,
+            # New native BSA494 production cases require stable immutable
+            # provenance independent of Git HEAD and case-file revision.
+            "canonicalTaskId": sha256(("task:" + issue).encode()).hexdigest(),
+            "originalSourceSha256": sha256(("source:" + issue).encode()).hexdigest(),
+            "frozenCandidateSha256": sha256(("candidate:" + issue).encode()).hexdigest(),
+            "sourceProofEvidenceSha256": sha256(("proof:" + issue).encode()).hexdigest(),
+            "noIdenticalRepairReplay": True,
+            "normalHandlerExecutionVerified": True,
             "historicalRegisteredRemedyIds": (
                 ["BSA-20261211-449"] if known else []),
         }
@@ -230,6 +238,26 @@ class ConditionalCodexTests(TestCase):
                   global_claim_sha256="c"*64, global_claim_verified=True,
                   isolated_worktree_verified=True,
                   quiet_launcher_verified=True, now=NOW)
+        # A DIFFERENT task can consume remaining quota only after genuine
+        # terminal evidence for the original claim. A bare reservation
+        # remains uncertain and must not be treated as a completed send.
+        claimed = next((self.owner / m.CLAIM_DIR).glob("claim-*.json"))
+        original_claim = json.loads(claimed.read_text("utf8"))
+        digest = m.sha(original_claim)
+        runs = self.owner / "BoslaBSA465" / "runs"
+        runs.mkdir(parents=True, exist_ok=True)
+        (runs / ("outcome-" + digest + ".json")).write_bytes(m.canonical({
+            "status": "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN",
+            "claimSha256": digest, "exitCode": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
+        (runs / ("completed-" + digest + ".json")).write_bytes(m.canonical({
+            "status": "BSA465_CODEX_PROCESS_COMPLETED",
+            "claimSha256": digest, "exitCode": 0, "errorClass": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
         self.set_case(issue="OTHER_NEW_DEFECT")
         self.assertEqual(self.run_decision()["status"], m.STATUS_QUOTA)
         self.assertEqual(self.run_decision(now=NOW+timedelta(days=1))["status"],
@@ -244,7 +272,10 @@ class ConditionalCodexTests(TestCase):
                   isolated_worktree_verified=True,
                   quiet_launcher_verified=True, now=NOW)
         self.set_case(variant="fresh-evidence")
-        self.assertEqual(self.run_decision()["status"], m.STATUS_QUOTA)
+        # The case SHA changes, but canonicalTaskId, source and issue do
+        # not. A missing terminal receipt remains uncertain: no quota
+        # reset, no new code Send, and never a new A107 task.
+        self.assertEqual(self.run_decision()["status"], m.STATUS_UNCERTAIN)
         forged = {**old, "caseSha256":
                   self.report["automaticStructuralRepair"]["caseSha256"]}
         with self.assertRaisesRegex(m.ConditionalCodexHold, "PER_ISSUE_QUOTA"):
