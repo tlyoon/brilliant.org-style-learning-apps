@@ -149,7 +149,9 @@ def first_send_eligibility(*, root: Path, owner_state: Path, main_sha: str,
             or verified_workers.get("activeCodeWorkerCount") != 0
             or verified_workers.get("otherUncertainSends") is not False):
         raise L3ConsumeHold("BSA490_UNCERTAIN_OR_ACTIVE_CODE_WORKER")
-    _prior_claims_reconciled(owner_state, original["caseSha256"])
+    _prior_claims_reconciled(
+        owner_state, original["caseSha256"],
+        current_main=main_sha, source_root=root)
     return {
         "status": "BSA490_ONE_MONITORED_FIRST_SEND_ELIGIBLE",
         "sourceMainSha": main_sha,
@@ -163,8 +165,34 @@ def first_send_eligibility(*, root: Path, owner_state: Path, main_sha: str,
     }
 
 
-def _prior_claims_reconciled(owner_state: Path, case_sha: str) -> None:
-    """Other completed cases are allowed; uncertain or same-case Sends are not."""
+def _prior_claims_reconciled(
+        owner_state: Path, case_sha: str, *,
+        current_main: str | None = None, source_root: Path | None = None) -> None:
+    """Quarantine a task across Git revisions, not only one case SHA.
+
+    The original two-argument fail-closed path remains for older diagnostic
+    callers. Production always supplies exact verified current_main/root.
+    """
+    if current_main is not None or source_root is not None:
+        if current_main is None or source_root is None:
+            raise L3ConsumeHold("BSA494_CROSS_REVISION_SOURCE_SCOPE_MISSING")
+        from scripts import bosla_bsa494_cross_revision_task_reconciliation as cross
+        try:
+            evidence = cross.reconcile(
+                owner_state=owner_state, main_sha=current_main,
+                case_sha=case_sha, root=source_root)
+        except cross.CrossRevisionHold as exc:
+            raise L3ConsumeHold(
+                "BSA490_PRIOR_OWNER_CODEX_CLAIM_REQUIRES_RECONCILIATION:"
+                + str(exc)[:105]) from exc
+        if evidence.get("status") == cross.SAME_TASK:
+            raise L3ConsumeHold(
+                "BSA494_SAME_CANONICAL_TASK_ACROSS_MAIN_NO_REPLAY")
+        if evidence.get("status") in (cross.DISTINCT_OK, cross.NO_PRIOR):
+            return
+        raise L3ConsumeHold(
+            "BSA494_PRIOR_CLAIM_STILL_UNCERTAIN_NO_SEND:"
+            + str(evidence.get("reason", evidence.get("status")))[:80])
     folder = owner_state / "BoslaBSA465" / "claims"
     if folder.is_symlink():
         raise L3ConsumeHold("BSA490_UNSAFE_CODEX_CLAIM_JOURNAL")
@@ -322,6 +350,43 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
     request, case = original_request(
         owner_state=owner_state, main_sha=main,
         state_dir=owner_state / "BoslaBSA400")
+    # BSA494 runs *before* any new model claim, worktree, GitHub mutation,
+    # or even a new Google request. A Git main advance changes the case hash,
+    # but not the cryptographically frozen academic task's canonicalTaskId.
+    from scripts import bosla_bsa494_cross_revision_task_reconciliation as cross
+    try:
+        history = cross.reconcile(
+            owner_state=owner_state, main_sha=main,
+            case_sha=request["caseSha256"], root=root)
+    except cross.CrossRevisionHold as exc:
+        event = {
+            "status": "BSA490_CROSS_REVISION_EVIDENCE_UNVERIFIED_NO_SEND",
+            "sourceMainSha": main, "caseSha256": request["caseSha256"],
+            "reason": str(exc)[:180], "mayReplay": False,
+            "newCodeWorkerStarted": False, "modelRequests": 0,
+        }
+        _last_receipt(owner_state, event)
+        return event
+    if history.get("status") in (cross.SAME_TASK, cross.PRIOR_HOLD):
+        same = history["status"] == cross.SAME_TASK
+        event = {
+            "status": ("BSA490_CROSS_HEAD_TASK_QUARANTINED_NO_SEND" if same
+                       else "BSA490_PRIOR_CLAIM_UNCERTAIN_NO_SEND"),
+            "sourceMainSha": main, "caseSha256": request["caseSha256"],
+            "canonicalTaskId": case["canonicalTaskId"],
+            "priorClaims": history.get("priorClaims", []),
+            "priorCaseSha256": history.get("priorCaseSha256"),
+            "reconciliationSha256": history.get("reconciliationSha256"),
+            "reason": history.get("reason"),
+            "mayReplay": False, "newCodeWorkerStarted": False,
+            "modelRequests": 0, "newScheduledTasks": 0,
+            "nextSafeAction": ("SELECT_DIFFERENT_VERIFIED_SOURCE_BOUND_TASK"
+                               if same else "RECONCILE_ORIGINAL_SEND_NO_REPLAY"),
+        }
+        _last_receipt(owner_state, event)
+        return event
+    if history.get("status") not in (cross.NO_PRIOR, cross.DISTINCT_OK):
+        raise L3ConsumeHold("BSA494_INVALID_CROSS_HEAD_CLASSIFICATION")
     with scoped_drive_adc(owner_state / "BoslaBSA449"):
         master = fetch_current_authenticated_master(root)
     no_send = _safe_prior(owner_state / "BoslaBSA488" /
