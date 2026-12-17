@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA493-historical-uncertain-codex-send-reconciliation",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "rootCause": "BSA465 write-ahead Codex outcome remains MAY_BE_UNKNOWN after exception or crash; BSA489 only accepts new-task plans and BSA490 repeats a generic prior-claim hold. Existing BSA415/426/431/432 aged unknown Send deferral was not reused for the Codex lane.",
+  "historicalRemedy": "BSA415/BSA426/BSA431/BSA432: original SHA-bound Send journal preserved, age-qualified unknown Send quarantined and deferred, allow only disjoint eligible tasks, never replay or self-authorize model/academic work.",
+  "failureMode": "Real Dell-115 A107 claim reserved before possible Send; no terminal receipt, zero-byte log, no summary; prior-claim state cycled every 15 minutes without registered definitive no-resend classification.",
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "changedModules": [
+    "scripts/bosla_bsa489_engineering_handoff.py",
+    "scripts/bosla_bsa490_independent_l3_executor.py",
+    "scripts/bosla_bsa492_owner_resident_bootstrap.py"
+  ],
+  "newModule": "scripts/bosla_bsa493_historical_uncertain_codex_recovery.py",
+  "tests": [
+    "tests/test_bsa493_historical_uncertain_codex_recovery.py",
+    "tests/test_bsa489_engineering_handoff.py",
+    "tests/test_bsa490_independent_l3_executor.py",
+    "tests/test_bsa492_owner_resident_bootstrap.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa493_historical_uncertain_codex_recovery.py",
+    "tests/test_bsa490_independent_l3_executor.py"
+  ],
+  "newScheduledTasks": 0,
+  "originalCodeClaimPreserved": true,
+  "originalCodeClaimDeleted": false,
+  "originalCodeClaimRetried": false,
+  "modelCallsInRepair": 0,
+  "reviewerSelfApproval": false,
+  "protectedMergeAuthorizedBySource": false,
+  "studentPublicationAuthorized": false,
+  "newAcademicAdmissions": 0,
+  "fixesBlocker": false,
+  "releaseState": "SOURCE_CANDIDATE_CI_REQUIRED",
+  "nextNecessaryRepair": "Run exact-head hosted CI, receive separately authorized protected integration, let owner-context BSA475 guarded refresh install source, verify real BSA489 and BSA491 BSA493 reconciliation receipts, select and prove truly independent new eligible source task. No retry of original A107 claim."
+}
