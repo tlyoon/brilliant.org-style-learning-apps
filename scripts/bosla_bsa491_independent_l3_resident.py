@@ -158,6 +158,18 @@ def tick(*, root: Path = ROOT, owner_state: Path = OWNER_STATE,
             prev = _read(owner_state / "BoslaBSA490" / "last.json")
             if (prev and prev.get("sourceMainSha") == current_main
                     and prev.get("caseSha256") == case_sha
+                    and prev.get("status") ==
+                        "BSA490_CROSS_HEAD_TASK_QUARANTINED_NO_SEND"
+                    and prev.get("mayReplay") is False):
+                result.update(
+                    status="BSA491_CROSS_HEAD_CANONICAL_TASK_QUARANTINED",
+                    caseSha256=case_sha,
+                    canonicalTaskId=prev.get("canonicalTaskId"),
+                    mayReplayOriginalCase=False,
+                    reconciliationSha256=prev.get("reconciliationSha256"),
+                    nextSafeAction="SELECT_DIFFERENT_VERIFIED_SOURCE_BOUND_TASK")
+            elif (prev and prev.get("sourceMainSha") == current_main
+                    and prev.get("caseSha256") == case_sha
                     and prev.get("mayReplay") is False):
                 result.update(
                     status="BSA491_PREVIOUS_L3_SEND_NOT_REPLAYED",
@@ -179,10 +191,23 @@ def tick(*, root: Path = ROOT, owner_state: Path = OWNER_STATE,
                         and host.get("modelProcessStarted") is True
                         and host.get("quietHostObserved") is True
                         and outcome.get("modelExitCode") == 0)
+                quarantined = (
+                    outcome.get("status") ==
+                    "BSA490_CROSS_HEAD_TASK_QUARANTINED_NO_SEND")
                 result.update(
-                    status=("BSA491_REAL_L3_CODE_WORKER_COMPLETED"
-                            if real else "BSA491_L3_WORKER_FAILED_OR_HELD"),
-                    caseSha256=case_sha, newCodeWorkerStarted=bool(real),
+                    status=("BSA491_CROSS_HEAD_CANONICAL_TASK_QUARANTINED"
+                            if quarantined else
+                            ("BSA491_REAL_L3_CODE_WORKER_COMPLETED"
+                             if real else "BSA491_L3_WORKER_FAILED_OR_HELD")),
+                    caseSha256=case_sha,
+                    canonicalTaskId=(outcome.get("canonicalTaskId")
+                                     if quarantined else None),
+                    mayReplayOriginalCase=(False if quarantined else None),
+                    reconciliationSha256=(outcome.get("reconciliationSha256")
+                                          if quarantined else None),
+                    nextSafeAction=(outcome.get("nextSafeAction")
+                                    if quarantined else None),
+                    newCodeWorkerStarted=bool(real),
                     modelExecution=outcome.get("modelExecution"),
                     hostQuietObserved=(type(host) is dict
                                        and host.get("quietHostObserved") is True),
