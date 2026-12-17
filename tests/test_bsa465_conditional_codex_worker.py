@@ -156,6 +156,38 @@ class BSA465WorkerTests(TestCase):
         with self.assertRaisesRegex(gate.ConditionalCodexHold, "ALREADY_RESERVED"):
             self.run_mock()
 
+    def test_unknown_exception_after_possible_send_has_durable_terminal_no_replay(self):
+        def uncertain(*args, **kwargs):
+            # Simulate a guarded Windows callback throwing after the
+            # irreversible claim but before a model outcome was proven.
+            raise RuntimeError("deliberate injected unknown execution")
+        out, _ = self.run_mock(launcher=uncertain)
+        self.assertEqual(out["status"], "BSA465_CODEX_PROCESS_FAILED_OR_UNCERTAIN")
+        self.assertIsNone(out["exitCode"])
+        self.assertIn("UNHANDLED_SEND_EXCEPTION_OUTCOME_UNKNOWN",
+                      out["errorClass"])
+        self.assertFalse(out["mayReplay"])
+        runs = self.owner / "BoslaBSA465" / "runs"
+        original = __import__("json").loads(next(
+            runs.glob("outcome-*.json")).read_text("utf8"))
+        self.assertEqual(original["status"], "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN")
+        completed = __import__("json").loads(next(
+            runs.glob("completed-*.json")).read_text("utf8"))
+        self.assertEqual(completed["claimSha256"], original["claimSha256"])
+        self.assertIsNone(completed["exitCode"])
+        self.assertFalse(completed["codeIntegrated"])
+        with self.assertRaisesRegex(gate.ConditionalCodexHold, "ALREADY_RESERVED"):
+            self.run_mock()
+
+    def test_unreviewed_model_pin_is_rejected_before_any_reservation(self):
+        target = self.policy_root / gate.POLICY_PATH
+        original = __import__("json").loads(target.read_text("utf8"))
+        original["preferredModel"] = "unreviewed-different-model"
+        target.write_text(__import__("json").dumps(original), encoding="utf8")
+        with self.assertRaisesRegex(runner.CodexLaunchHold, "MODEL_PIN"):
+            self.run_mock()
+        self.assertFalse((self.owner / gate.CLAIM_DIR).exists())
+
     def test_missing_global_claim_fails_before_reservation(self):
         with self.assertRaisesRegex(gate.ConditionalCodexHold, "PRELAUNCH"):
             self.run_mock(global_claim_verified=False)

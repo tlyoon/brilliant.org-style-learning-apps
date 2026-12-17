@@ -118,6 +118,43 @@ def tick(*, root: Path = ROOT, owner_state: Path = OWNER_STATE,
                 raise ResidentHold("BSA491_REPO_REFRESH_PENDING")
         case_sha = _current_request(owner_state, current_main)
         if case_sha is not None:
+            if consumer is None:
+                # BSA493 is a historical, source-bound read/reconciliation,
+                # not a creative worker. No model may be sent or resent by
+                # this path. The resident reloads this *separate* module on
+                # each tick even when its original BSA491 process is old.
+                from scripts import bosla_bsa493_historical_uncertain_codex_recovery
+                importlib.invalidate_caches()
+                historical = importlib.reload(
+                    bosla_bsa493_historical_uncertain_codex_recovery)
+                classification = historical.reconcile(
+                    owner_state=owner_state, case_sha=case_sha,
+                    main_sha=current_main)
+                stage = classification.get("status")
+                if stage == "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND":
+                    result.update(
+                        status="BSA491_OLD_UNKNOWN_CODEX_SEND_DEFERRED_NO_REPLAY",
+                        caseSha256=case_sha,
+                        originalClaimSha256=classification["claimSha256"],
+                        reconciliationSha256=classification["reconciliationSha256"],
+                        mayReplayOriginalCase=False,
+                        nextSafeAction="SELECT_DIFFERENT_VERIFIED_SOURCE_BOUND_TASK",
+                        modelExecution=None, newCodeWorkerStarted=False,
+                    )
+                    _atomic(state, result)
+                    return result
+                if stage in (
+                        "BSA493_ORIGINAL_CODEX_PROCESS_STILL_ACTIVE",
+                        "BSA493_ORIGINAL_OUTCOME_TOO_RECENT_TO_DEFER",
+                        "BSA493_ORIGINAL_SEND_ALREADY_HAS_TERMINAL_RECEIPT"):
+                    result.update(
+                        status="BSA491_OLD_CODEX_CASE_REQUIRES_REVIEW_NO_REPLAY",
+                        caseSha256=case_sha, reason=stage,
+                        mayReplayOriginalCase=False,
+                        newCodeWorkerStarted=False,
+                    )
+                    _atomic(state, result)
+                    return result
             prev = _read(owner_state / "BoslaBSA490" / "last.json")
             if (prev and prev.get("sourceMainSha") == current_main
                     and prev.get("caseSha256") == case_sha

@@ -72,6 +72,40 @@ def prepare(*, selected: dict, state_dir: Path,
     prior request even after a crash. A changed protected main requires a new
     independently verified case. Files are not executable instructions.
     """
+    # BSA493: reuse the established BSA431/BSA432 recovery for an already
+    # reserved Codex Send. An uncertain status is NOT a new task permission.
+    # Independently reopen the immutable BSA460 case, then reconcile the
+    # actual BSA465 claim. Never recreate a request or repeat that Send.
+    plan = selected.get("decision") if type(selected) is dict else None
+    if type(plan) is dict and plan.get("status") == gate.STATUS_UNCERTAIN:
+        if plan.get("nextAction") != "RECONCILE_ALREADY_RESERVED_CODEX_TASK":
+            raise HandoffHold("BSA489_UNRELATED_UNCERTAIN_EXECUTION_UNVERIFIED")
+        verified = {
+            **selected,
+            "decision": {**plan, "status": gate.STATUS_DISABLED},
+        }
+        main, digest, _case = _valid_case(verified, state_dir)
+        from scripts.bosla_bsa493_historical_uncertain_codex_recovery import (
+            reconcile as reconcile_old_codex_send,
+        )
+        evidence = reconcile_old_codex_send(
+            owner_state=owner_state, case_sha=digest, main_sha=main)
+        if evidence["status"] != "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND":
+            return {
+                "status": "BSA489_PRIOR_CODEX_CLAIM_NOT_YET_RECONCILED",
+                "reason": evidence["status"],
+                "caseSha256": digest,
+                "newCodeWorkerStarted": False, "modelRequests": 0,
+                "newAcademicAdmissions": 0,
+            }
+        return {
+            "status": "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND",
+            "caseSha256": digest,
+            "reconciliationSha256": evidence["reconciliationSha256"],
+            "mayReplayOriginalCase": False,
+            "newCodeWorkerStarted": False, "modelRequests": 0,
+            "newAcademicAdmissions": 0,
+        }
     main, digest, case = _valid_case(selected, state_dir)
     issue = case.get("observedRootCause")
     if (type(issue) is not str or not 1 <= len(issue) <= 128

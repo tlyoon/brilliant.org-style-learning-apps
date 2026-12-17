@@ -177,7 +177,32 @@ def _prior_claims_reconciled(owner_state: Path, case_sha: str) -> None:
         if path.name != "claim-" + digest + ".json":
             raise L3ConsumeHold("BSA490_TAMPERED_CODEX_CLAIM")
         if claim.get("caseSha256") == case_sha:
-            raise L3ConsumeHold("BSA490_PRIOR_OWNER_CODEX_CLAIM_REQUIRES_RECONCILIATION")
+            # BSA493 reuses the original BSA431/BSA432 no-resend rule.
+            # Diagnose the immutable same-case claim and its real outcome;
+            # never clear quota, delete global claims or restart this case.
+            from scripts.bosla_bsa493_historical_uncertain_codex_recovery import (
+                UncertainSendHold,
+                reconcile as reconcile_old_codex_send,
+            )
+            original_main = claim.get("mainSha")
+            try:
+                evidence = reconcile_old_codex_send(
+                    owner_state=owner_state,
+                    case_sha=case_sha, main_sha=original_main,
+                )
+            except UncertainSendHold as exc:
+                # Preserve the original anti-replay hold even when the
+                # forensic journal is malformed or too damaged to classify.
+                raise L3ConsumeHold(
+                    "BSA490_PRIOR_OWNER_CODEX_CLAIM_REQUIRES_RECONCILIATION:"
+                    + str(exc)[:100]) from exc
+            if evidence.get("status") == (
+                    "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND"):
+                raise L3ConsumeHold(
+                    "BSA493_ORIGINAL_SEND_DEFERRED_SELECT_DISJOINT_TASK_NO_RESEND")
+            raise L3ConsumeHold(
+                "BSA493_ORIGINAL_SEND_REQUIRES_FURTHER_RECONCILIATION:"
+                + str(evidence.get("status"))[:95])
         completed = owner_state / "BoslaBSA465" / "runs" / (
             "completed-" + digest + ".json")
         receipt = _safe_json(completed)

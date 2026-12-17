@@ -128,11 +128,33 @@ def verify_source_bound_activation(*, root: Path, owner_state: Path,
     if (type(handoff) is not dict
             or handoff.get("status") not in (
                 "BSA489_SOURCE_BOUND_HANDOFF_CREATED",
-                "BSA489_EXISTING_HANDOFF_REUSED")
+                "BSA489_EXISTING_HANDOFF_REUSED",
+                "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND")
             or handoff.get("modelRequests") != 0
             or handoff.get("newCodeWorkerStarted") is not False
             or handoff.get("newAcademicAdmissions") != 0):
         raise ResidentBootstrapHold("BSA492_ORIGINAL_HANDOFF_NOT_VERIFIED")
+    if handoff.get("status") == "BSA489_PRIOR_CODEX_CLAIM_DEFERRED_NO_RESEND":
+        # BSA493's old-claim deferral is NOT a new Codex authorization.
+        # Keep the native L3 resident restartable so it can observe the
+        # previous attempt and help select separate local engineering work.
+        from app_generator.runtime import bsa465_conditional_codex_invocation as gate
+        from scripts.bosla_bsa493_historical_uncertain_codex_recovery import (
+            inspect as inspect_old_codex_send,
+        )
+        old_case = handoff.get("caseSha256")
+        if (handoff.get("mayReplayOriginalCase") is not False
+                or not gate.SHA64.fullmatch(str(old_case))):
+            raise ResidentBootstrapHold("BSA492_OLD_CLAIM_DEFERRAL_UNVERIFIED")
+        source = inspect_old_codex_send(
+            owner_state=owner_state, case_sha=old_case, main_sha=head)
+        if (source.get("status") != "BSA493_AGED_UNCERTAIN_CODEX_DEFERRED_NO_RESEND"
+                or source.get("caseSha256") != old_case
+                or source.get("sourceMainSha") != head
+                or source.get("mayReplayOriginalCase") is not False
+                or source.get("originalOutcomeStillUncertain") is not True
+                or gate.sha(source) != handoff.get("reconciliationSha256")):
+            raise ResidentBootstrapHold("BSA492_OLD_CODEX_EVIDENCE_CHANGED")
     request, case = original_request(
         owner_state=owner_state, main_sha=head,
         state_dir=owner_state / "BoslaBSA400")

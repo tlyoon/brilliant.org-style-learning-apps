@@ -144,6 +144,11 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
     if node.name.lower() not in _ALLOWED_BINARY_NAMES or codex_js.name != "codex.js":
         raise CodexLaunchHold("BSA465_INVALID_CODEX_COMMAND_BINARY_NAMES")
     prompt = _safe_prompt(decision_receipt)
+    # All purely deterministic source/model checks must happen BEFORE the
+    # irreversible BSA465 claim. An invalid reviewed model pin cannot
+    # create another unexplained MAY_BE_UNKNOWN journal.
+    if scope.get("preferredModel") != engineering_role.EXPECTED_MODEL:
+        raise CodexLaunchHold("BSA465_MODEL_PIN_OR_POLICY_DISAGREES")
     # In actual deployment the caller RECHECKS protected main, fresh master
     # authorization, active-worker liveness and the global GitHub claim
     # immediately before calling here. This function is not independently
@@ -173,10 +178,7 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
         out.write(decision.canonical(body))
         out.flush()
         os.fsync(out.fileno())
-    # Pin the actual model in the executable request. A menu preference or
-    # a policy label does not prove the selected model was used.
-    if scope.get("preferredModel") != engineering_role.EXPECTED_MODEL:
-        raise CodexLaunchHold("BSA465_MODEL_PIN_OR_POLICY_DISAGREES")
+    # The reviewed model pin was already verified before reservation.
     args = [str(node), str(codex_js), "exec", "-C", str(worktree),
             "-m", engineering_role.EXPECTED_MODEL,
             "-s", "workspace-write", "--color", "never",
@@ -215,6 +217,14 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
         except OSError:
             exit_code = None
             error = "STARTUP_ERROR_UNKNOWN_SEND"
+        except Exception as exc:
+            # BSA415/BSA431 rule: unexpected exceptions inside the real
+            # guarded Send are NOT proof the child never started. Persist
+            # the original write-ahead uncertainty plus a separate terminal
+            # *failed/uncertain* receipt; never silently drop it or retry.
+            exit_code = None
+            error = ("UNHANDLED_SEND_EXCEPTION_OUTCOME_UNKNOWN_"
+                     + type(exc).__name__[:45])
     # Write-once final evidence, do not rewrite the original MAY_BE_UNKNOWN
     # reservation (which must survive uncertain process death).
     finished = {
