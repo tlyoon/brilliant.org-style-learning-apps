@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA486-native-adc-discovery",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "failureMode": "Existing native BSA485 misses approved Google SDK ADC custom config locations and lacks a bounded credential-presence classification.",
+  "rootCause": "Native Google Drive live verifier requires actual independent Google Application Default Credentials; the ChatGPT connector's Google OAuth session is separate, and no native ADC has been enrolled on Dell-115.",
+  "fixesBlocker": false,
+  "tests": [
+    "tests/test_bsa486_native_drive_credential_recovery.py",
+    "tests/test_bsa485_authenticated_master_transport.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa486_native_drive_credential_recovery.py"
+  ],
+  "scope": "Credential candidate discovery only; no token acquisition, OAuth approval, attestation forgery, science signing, or protected main deployment.",
+  "remainingExternalDependency": "One-time owner-authorized native Google OAuth or approved workload credential enrollment; BSA485 must then perform a real live API read and pinned SHA comparison."
+}
