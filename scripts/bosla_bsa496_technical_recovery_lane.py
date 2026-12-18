@@ -116,7 +116,34 @@ def validate_case(case: dict) -> None:
         raise ValueError("BSA496_UNVERIFIED_TECHNICAL_REGRESSION_CASE")
 
 
+def is_technical_case(case: dict) -> bool:
+    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+    return case.get("caseKind") in (KIND, backlog.KIND)
+
+
+def candidate_rank(case: dict) -> tuple:
+    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+    if case.get("caseKind") == backlog.KIND:
+        backlog.validate_case(case)
+        return (2, case["engineeringBacklogEvidence"]["entry"]["priority"], case["canonicalTaskId"])
+    return (1 if case.get("caseKind") == KIND else 0, 0, "")
+
+
+def decision_fields(case: dict) -> dict:
+    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+    if case.get("caseKind") == backlog.KIND:
+        return backlog.decision_fields(case)
+    validate_case(case)
+    return {"technicalCaseKind": KIND,
+            "technicalProbePath": case["technicalRegressionEvidence"]["testPath"],
+            "technicalTaskId": case["canonicalTaskId"]}
+
+
 def reopen_case(owner: Path, case: dict, root: Path | None = None) -> None:
+    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+    if case.get("caseKind") == backlog.KIND:
+        backlog.reopen_case(owner, case, root)
+        return
     validate_case(case)
     evidence = case["technicalRegressionEvidence"]
     issue = evidence["probe"]
@@ -281,7 +308,7 @@ def select_without_academic_case(*, root: Path, state_dir: Path, main: str,
         key = gate.sha(row)
         if path.name != "case-" + key + ".json":
             raise ValueError("BSA496_TAMPERED_CASE")
-        if (row.get("caseKind") != KIND
+        if (not is_technical_case(row)
                 or row.get("currentProtectedMainSha") != main
                 or row.get("academicAcceptedBefore") != count
                 or (pending and key != pending[0])):
@@ -304,11 +331,15 @@ def select_without_academic_case(*, root: Path, state_dir: Path, main: str,
                 and selected.get("codexLaunchPerformed") is False
                 and selected.get("newAcademicAdmissions") == 0
                 and selected.get("studentPublicationAuthorized") is False):
-            candidates.append(selected)
+            candidates.append((candidate_rank(row), selected, row.get("caseKind")))
     if not candidates:
         return plan, {"status": "BSA496_NO_ELIGIBLE_TECHNICAL_CASE",
                       "newCodeWorkerStarted": False, "newModelRequests": 0}
-    chosen = min(candidates, key=lambda item: item["caseSha256"])
-    return chosen, {"status": "BSA496_VERIFIED_TECHNICAL_CASE_SELECTED",
+    _, chosen, chosen_kind = min(candidates, key=lambda item: (item[0], item[1]["caseSha256"]))
+    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+    selected_status = ("BSA498_VERIFIED_BACKLOG_CASE_SELECTED"
+                       if chosen_kind == backlog.KIND
+                       else "BSA496_VERIFIED_TECHNICAL_CASE_SELECTED")
+    return chosen, {"status": selected_status,
                     "selectedCaseSha256": chosen["caseSha256"],
                     "newCodeWorkerStarted": False, "newModelRequests": 0}

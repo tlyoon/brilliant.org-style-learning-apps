@@ -22819,6 +22819,77 @@
       ],
       "lastValidatedDate": "2026-12-18",
       "nextAction": "15 focused new Linux tests passed; BSA495 native version-only terminal and BSA494 quarantine read back; reconciled with BSA497. Fresh exact-head hosted dual CI, separate protected technical release and guarded native refresh required. Actual source-free assertion failure, authorized distinct quiet worker, proposal and subsequent integration remain separately verifiable. BSA480 real authorized Gemini transport remains absent."
+    },
+    {
+      "id": "BSA-20261218-498",
+      "class": "reviewed-proactive-engineering-backlog-absent",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261215-482",
+        "BSA-20261217-494",
+        "BSA-20261218-496"
+      ],
+      "differenceFromLinkedIncident": "Actual native BSA496 both probes passed on protected 10447b7b, 106/429, no distinct worker. BSA498 uses independently verified protected reviewed unmet technical objectives, no requirement for artificial regression failure, deterministic priority, actual source/policy/test pins and stable semantic claim, preserves academic A107 and all existing authority boundaries.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa498_verified_engineering_backlog.py",
+        "triggerMarker": "def discover(",
+        "remedyMarker": "BSA498_REVIEWED_BACKLOG_DISCOVERY_COMPLETED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa482_acyclic_engineering.py",
+            "marker": "bosla_bsa498_verified_engineering_backlog as backlog"
+          },
+          {
+            "path": "scripts/bosla_bsa496_technical_recovery_lane.py",
+            "marker": "bosla_bsa498_verified_engineering_backlog as backlog"
+          },
+          {
+            "path": "scripts/bosla_bsa490_independent_l3_executor.py",
+            "marker": "bosla_bsa498_verified_engineering_backlog as backlog"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa498_verified_engineering_backlog.py",
+          "kind": "python",
+          "marker": "test_normal_l1_precycle_discovers_backlog_after_both_passing_probes"
+        },
+        {
+          "path": "tests/test_bsa498_verified_engineering_backlog.py",
+          "kind": "python",
+          "marker": "test_real_selector_and_handoff_use_priority_after_passing_regressions"
+        },
+        {
+          "path": "tests/test_bsa498_verified_engineering_backlog.py",
+          "kind": "python",
+          "marker": "test_satisfied_or_unverified_objectives_never_invent_work"
+        },
+        {
+          "path": "tests/test_bsa498_verified_engineering_backlog.py",
+          "kind": "python",
+          "marker": "test_global_claim_reopens_actual_backlog_and_keeps_stable_namespace"
+        },
+        {
+          "path": "tests/test_bsa498_verified_engineering_backlog.py",
+          "kind": "python",
+          "marker": "test_policy_cannot_grant_model_or_science_or_scheduler_permission"
+        },
+        {
+          "path": "tests/test_bsa498_verified_engineering_backlog.py",
+          "kind": "python",
+          "marker": "test_original_academic_canonical_id_cannot_be_relabelled"
+        },
+        {
+          "path": "tests/test_bsa498_verified_engineering_backlog.py",
+          "kind": "python",
+          "marker": "test_historical_target_test_bytes_are_also_pinned"
+        }
+      ],
+      "lastValidatedDate": "2026-12-18",
+      "nextAction": "107 selected staged tests passed. Fresh exact-head CI, independent technical release and guarded native source refresh; real seed backlog receipt, genuine distinct quiet worker and independently verified result/integration required. No A107 replay; BSA480 transport remains absent."
     }
   ]
 }

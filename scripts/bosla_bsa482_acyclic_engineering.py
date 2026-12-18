@@ -84,7 +84,8 @@ def recover_without_l2(*, state_dir: Path, main_sha: str,
         digest = selector.sha(case)
         if path.name != "case-" + digest + ".json":
             raise ValueError("BSA482_TAMPERED_ORIGINAL_CASE")
-        if case.get("caseKind") == "BSA496_VERIFIED_TECHNICAL_REGRESSION":
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        if technical.is_technical_case(case):
             continue
         if (case.get("currentProtectedMainSha") != main_sha
                 or case.get("academicAcceptedBefore") != accepted
@@ -252,6 +253,38 @@ def precycle(*, root: Path, state_dir: Path,
                         root=root, state_dir=state_dir, report=report, plan=plan,
                         decide=decide, read=_read)
                 successor["technicalDiscovery"] = discovery
+                # Do not stop autonomous development merely because reviewed
+                # regression tests pass. Independently check protected roadmap
+                # objectives and reuse the very same claim and handoff gates.
+                if successor.get("status") in ("BSA496_NO_ELIGIBLE_TECHNICAL_CASE",
+                                               "BSA495_NO_DISTINCT_VERIFIED_SUCCESSOR"):
+                    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+                    try:
+                        backlog_discovery = backlog.discover(
+                            root=root, state_dir=state_dir, main=git["mainSha"],
+                            count=report["scientificAccepted"], verify_head=still_current)
+                        if no_primary:
+                            plan, successor = technical.select_without_academic_case(
+                                root=root, state_dir=state_dir, main=git["mainSha"],
+                                count=report["scientificAccepted"], plan=plan,
+                                decide=lambda repair: decide(
+                                    {**report, "automaticStructuralRepair": repair}), read=_read)
+                        else:
+                            plan, successor = find_successor(
+                                root=root, state_dir=state_dir, report=report,
+                                plan=plan, decide=decide, read=_read)
+                        successor["technicalDiscovery"] = discovery
+                        successor["backlogDiscovery"] = backlog_discovery
+                        if successor.get("status") in ("BSA496_NO_ELIGIBLE_TECHNICAL_CASE",
+                                                       "BSA495_NO_DISTINCT_VERIFIED_SUCCESSOR"):
+                            successor["backlogDisposition"] = (
+                                "BSA498_NO_ELIGIBLE_REVIEWED_OBJECTIVE"
+                                if any(row["status"] == "OPEN" for row in backlog_discovery["checks"])
+                                else "BSA498_BACKLOG_EXHAUSTED_OR_UNVERIFIED_REVIEW_TASK_INTAKE")
+                    except (ValueError, OSError, KeyError, TypeError, governor.GateStop) as exc:
+                        successor["backlogDiscovery"] = {
+                            "status": "BSA498_REVIEWED_BACKLOG_DISCOVERY_HELD",
+                            "reason": str(exc)[:120], "newModelRequests": 0}
             except (ValueError, OSError, KeyError, TypeError, governor.GateStop) as exc:
                 successor["technicalDiscovery"] = {
                     "status": "BSA496_TECHNICAL_DISCOVERY_HELD",

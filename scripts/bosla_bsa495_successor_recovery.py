@@ -106,7 +106,8 @@ def find_successor(*, root: Path, state_dir: Path, report: dict, plan: dict,
                 and decision.get("codexLaunchPerformed") is False
                 and decision.get("newAcademicAdmissions") == 0
                 and decision.get("studentPublicationAuthorized") is False):
-            eligible.append(decision)
+            from scripts import bosla_bsa496_technical_recovery_lane as technical
+            eligible.append((technical.candidate_rank(candidate), decision))
     # BSA490 still expects a single current request; do not stage competing
     # work. Preserve unrelated integration and authorization holds.
     if not eligible:
@@ -116,7 +117,7 @@ def find_successor(*, root: Path, state_dir: Path, report: dict, plan: dict,
     # Every member already passed the real selector; stable case digest is
     # a deterministic tie-break, not permission or an extra model request.
     # A previously staged single handoff pins the same choice on restart.
-    selected = min(eligible, key=lambda item: item["caseSha256"])
+    selected = min(eligible, key=lambda item: (item[0], item[1]["caseSha256"]))[1]
     return selected, {**info, "status": "BSA495_DISTINCT_SUCCESSOR_SELECTED",
                       "originalCaseSha256": old,
                       "successorCaseSha256": selected["caseSha256"],

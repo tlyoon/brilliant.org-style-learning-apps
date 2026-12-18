@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "project": "tlyoon/brilliant.org-style-learning-apps",
+  "mode": "protected-reviewed-backlog",
+  "maxTasks": 24,
+  "requiresCurrentCleanProtectedMain": true,
+  "requiresIndependentObjectiveEvidence": true,
+  "modelAuthorizationGranted": false,
+  "protectedMergeAuthorized": false,
+  "academicAuthorizationGranted": false,
+  "newSchedulerAuthorized": false,
+  "studentPublicationAuthorized": false,
+  "rawExternalInstructionsAllowed": false,
+  "replayUnknownSendAllowed": false,
+  "tasks": [
+    {
+      "kind": "PROBE_SUMMARY_INTEGRITY",
+      "sourcePath": "scripts/bosla_bsa496_technical_recovery_lane.py",
+      "testPath": "tests/test_bsa496_technical_recovery_lane.py",
+      "priority": 10
+    }
+  ]
+}

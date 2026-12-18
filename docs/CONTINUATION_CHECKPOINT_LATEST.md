@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261218-496 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261218-498 | ACTIVE
+
+> BSA496 protected main `10447b7b` deployed at 17:46:54 MYT, both actual native probes PASSED at 18:05 so no distinct worker (106/429). Owner explicitly requires proactive independently verified backlog even when tests pass. BSA498 typed protected objective intake, real source/test/policy Git identity, deterministic priority and stable technical claim, existing BSA465/489/490/494 no-replay, no new authority. Seed genuine source-free classifier integrity gap independently reproduced: all-skipped and contradictory exit-zero unittest summaries treated as PASSED. Generic reviewed validation call objective support. 107 selected staged tests passed, fresh exact-head push/PR CI and separate release needed; guarded normal Dell refresh then actual native BSA498 discovery and quiet worker/result/integration. Original A107 remains unknown/no-replay and BSA480 transport separately unresolved.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261218-496 | ACTIVE
 
 > BSA496 candidate reconciled with protected BSA497 main `8d18242f`: the original BSA496 production and regression-test blobs are unchanged. Native BSA495 baseline now independently read back: BSA488 bounded version-only terminal accepted at 08:32:57 UTC, zero visible windows or focus changes, zero model requests; BSA494 original A107 case b227ab6f reconciled with mayReplayOriginalCase=false and maySelectDifferentSourceBoundTask=true. BSA497 native refresh at 09:01:56 UTC, protected main CI passed; pdftotext successfully extracted the real source at 09:16:47 UTC, physical desktop no-popup observation pending. 106/429; no actual distinct creative worker or BSA480 transport yet. Require fresh exact-head dual CI, external exact-head technical authorization, existing guarded native refresh, real BSA496 discovery receipts and separately authorized distinct quiet worker; no A107 replay, new schedule, or science signing.
 
