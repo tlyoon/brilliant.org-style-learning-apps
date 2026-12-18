@@ -22726,6 +22726,33 @@
       ],
       "lastValidatedDate": "2026-12-18",
       "nextAction": "40 focused staged Linux tests passed; require hosted exact-head CI, independently authorized protected integration, guarded native owner deployment, genuine BSA488 observations and BSA495 successor result. BSA480 independent Gemini transport and actual separate creative worker remain unverified."
+    },
+    {
+      "id": "BSA-20261218-497",
+      "class": "pdf-text-extraction-child-console-popup",
+      "status": "active",
+      "rootCauseFamily": "runtime-preflight",
+      "relatedIncidentIds": ["BSA-20261102-097", "BSA-20261211-449", "BSA-20261127-283"],
+      "differenceFromLinkedIncident": "The scheduled pythonw controller hid its own console, but the shared PDF extractor omitted the existing Windows child-process suppression helper. The original text cache only avoids repeated extraction within one process. Each scheduled invocation could still open a console.",
+      "handler": "app_generator/runtime/bsa449_headless_launch.py",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/validation/source_passages.py",
+        "triggerMarker": "def _extract_pages_verified_once(",
+        "remedyMarker": "**no_console_subprocess_kwargs()",
+        "normalEntryPoints": [
+          {"path": "app_generator/validation/source_passages.py", "marker": "def extract_pages("},
+          {"path": "app_generator/runtime/academic_source_provision.py", "marker": "extract_pages(source_pdf)"}
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_v62_single_textbook_pdf_cache.py",
+          "kind": "python",
+          "marker": "test_pdf_extraction_hides_windows_console_and_preserves_byte_capture"
+        }
+      ],
+      "lastValidatedDate": "2026-12-18",
+      "nextAction": "Run focused source-free regression tests, required hosted CI and protected integration. Verify the normal scheduled controller on the real desktop."
     }
   ]
 }

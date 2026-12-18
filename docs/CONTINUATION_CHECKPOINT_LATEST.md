@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261218-495 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261218-497 | ACTIVE
+
+> The recurring PDF extraction console flash is addressed in the shared source-passage extractor using the existing BSA449 Windows no-console helper. Focused tests passed on Windows (23 passed, one symlink-privilege skip). Recovered byte-identical source and test blobs from closed, unmerged PR #330 (prior exact-head push and pull-request CI passed). Renumbered to BSA497 to preserve the separate BSA496 development candidate PR #329. Fresh exact-head CI, protected technical integration and actual desktop verification remain pending.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261218-495 | ACTIVE
 
 > Native Dell-115 BSA449 18 Dec 06:51:51 UTC, protected main a13528b8, current Drive master attested; BSA400 independently reverified 106/429, 970 no-gain cycles. Actual BSA493 and BSA494 immutable reconciliation exist; original A107 remains unknown/no-replay. BSA488 HELD reused an opaque failure, BSA491 no distinct request. Source-only BSA495 candidate introduces bounded before-effect/terminal recovery journal around BSA484/BSA488, classifies safe vs unknown trials, BSA482 explicit terminal hold and independent distinct-case scan after actual BSA494 proof; 40 staged Linux tests passed. No native Windows probe, model request, protected merge, new scheduler, science signing, publication or distinct worker verified by this candidate. Require exact-head CI and technical protected integration, guarded BSA475 readback, real owner BSA488 and BSA495 receipt, and genuine BSA480 transport and successor task. No A107 replay.
 
