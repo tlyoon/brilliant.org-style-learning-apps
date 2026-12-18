@@ -6,9 +6,29 @@ from unittest.mock import patch
 import subprocess
 
 from app_generator.validation import source_passages as passages
+from app_generator.runtime import bsa449_headless_launch as quiet
+from tests.test_bsa449_headless_launch import FakeWindowsSubprocess
 
 
 class OriginalTextbookExtractionTests(TestCase):
+    def test_pdf_extraction_hides_windows_console_and_preserves_byte_capture(self):
+        with TemporaryDirectory() as t:
+            source = Path(t) / "source.pdf"
+            source.write_bytes(b"%PDF-1.7\nsynthetic PDF\n")
+            windows_flags = quiet.no_console_subprocess_kwargs(
+                platform="nt", api=FakeWindowsSubprocess)
+            result = subprocess.CompletedProcess([], 0, b"page\f", b"")
+            with patch.object(passages, "no_console_subprocess_kwargs",
+                              return_value=windows_flags), patch.object(
+                                  passages.subprocess, "run", return_value=result) as run:
+                self.assertEqual(passages.extract_pages(source), ("page",))
+            kwargs = run.call_args.kwargs
+            self.assertEqual(kwargs["creationflags"], FakeWindowsSubprocess.CREATE_NO_WINDOW)
+            self.assertEqual(kwargs["startupinfo"].wShowWindow, FakeWindowsSubprocess.SW_HIDE)
+            self.assertTrue(kwargs["capture_output"])
+            self.assertEqual(kwargs["timeout"], 90)
+            self.assertFalse(kwargs.get("text", False))
+
     def test_identical_original_is_reused_without_another_pdftotext_process(self):
         with TemporaryDirectory() as t:
             source=Path(t)/"source.pdf"
