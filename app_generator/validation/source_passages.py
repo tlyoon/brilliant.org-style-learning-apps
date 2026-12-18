@@ -13,6 +13,8 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+from app_generator.runtime.bsa449_headless_launch import no_console_subprocess_kwargs
+
 
 def _normalized(value: str) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", value)).strip().casefold()
@@ -32,7 +34,7 @@ def _extract_pages_verified_once(
         raise ValueError("BSA283_ORIGINAL_TEXTBOOK_BYTES_CHANGED")
     run = subprocess.run(
         [tool, "-layout", "-enc", "UTF-8", resolved_source, "-"],
-        capture_output=True, timeout=90, check=False,
+        capture_output=True, timeout=90, check=False, **no_console_subprocess_kwargs(),
     )
     if run.returncode != 0:
         raise ValueError("source PDF text extraction failed")
