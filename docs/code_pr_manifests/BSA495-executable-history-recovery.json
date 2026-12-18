@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA495-executable-history-recovery",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "baseHead": "a13528b8f792e0930da70a5a9e7215d01d08c9d4",
+  "failureMode": "Native BSA449 and BSA491 cycle on 18 Dec 2026 at 06:51 UTC reverified 106/429 and 970 no-gain cycles, BSA494 correctly quarantined original A107, but BSA488 reused an opaque HELD version-probe receipt and BSA491 had no distinct request.",
+  "rootCause": "BSA488 discarded diagnostic distinctions and recorded intent after its effect; BSA482 used one primary case even after BSA494 immutable quarantine and therefore never examined actual other eligible source cases.",
+  "historicalRemedy": "Reuse existing BSA484 strict no-Send probe, BSA488 prelaunch retry, BSA493 and BSA494 no-replay proofs, and BSA465 and BSA489 exact-case selection/dispatch. Persist bounded before-effect and terminal journals, and select only genuine verified independent cases.",
+  "newModule": "scripts/bosla_bsa495_preflight_recovery.py",
+  "changedModules": [
+    "scripts/bosla_bsa484_actual_input_desktop_witness.py",
+    "scripts/bosla_bsa488_native_quiet_preflight.py",
+    "scripts/bosla_bsa482_acyclic_engineering.py",
+    "scripts/bosla_bsa495_successor_recovery.py"
+  ],
+  "tests": [
+    "tests/test_bsa495_preflight_recovery.py",
+    "tests/test_bsa495_successor_recovery.py",
+    "tests/test_bsa488_native_quiet_preflight.py",
+    "tests/test_bsa484_actual_input_desktop_witness.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa495_preflight_recovery.py",
+    "tests/test_bsa495_successor_recovery.py"
+  ],
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "normalNestedConsumer": "scripts/bosla_bsa482_acyclic_engineering.py",
+  "registryIncidentId": "BSA-20261218-495",
+  "newScheduledTasks": 0,
+  "originalCodeClaimPreserved": true,
+  "originalCodeClaimRetried": false,
+  "actualModelSendAuthorizedByChange": false,
+  "newAcademicAdmissions": 0,
+  "scientificAcceptanceAuthorized": false,
+  "protectedMergeAuthorizedByCode": false,
+  "studentPublicationAuthorized": false,
+  "requiresExactHeadCI": true,
+  "requiresGuardedDellOwnerDeployment": true,
+  "requiresActualNativeReceipt": true,
+  "releaseState": "UNMERGED_SOURCE_CANDIDATE",
+  "offlineTargetedLinuxTests": 40,
+  "offlineTargetedFailures": 0,
+  "offlineTargetedErrors": 0,
+  "fixesBlocker": false,
+  "nextNecessaryRepair": "Verify exact-head hosted CI and authorized protected merge, let native BSA475 refresh, witness BSA488 genuine version observation and BSA495 successor path; preserve original A107 no-replay and separately obtain authentic BSA480 review transport. Do not claim distinct work absent an eligible case."
+}

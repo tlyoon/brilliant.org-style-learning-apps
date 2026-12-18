@@ -179,10 +179,24 @@ def precycle(*, root: Path, state_dir: Path,
         # Do not infer an empty PR inventory from a stale checkpoint.
         # Run the same audited, paginated *read-only* GitHub check as L2.
         prs = governor.audit_open_prs(root)
-        plan = select(root=root, state_dir=state_dir, report=report,
-                      current_main_sha=git["mainSha"], open_prs=prs,
-                      project_policy=project, owner_scope=owner,
-                      master_attestation=attestation)
+        def decide(candidate_report):
+            return select(root=root, state_dir=state_dir, report=candidate_report,
+                          current_main_sha=git["mainSha"], open_prs=prs,
+                          project_policy=project, owner_scope=owner,
+                          master_attestation=attestation)
+        plan = decide(report)
+        from scripts.bosla_bsa495_successor_recovery import find_successor
+        # Reuse the real BSA494 proof before looking elsewhere. The current
+        # A107 case remains quarantined; a different verified case must
+        # independently pass the same BSA465 gates, not a renamed A107.
+        try:
+            plan, successor = find_successor(
+                root=root, state_dir=state_dir, report=report, plan=plan,
+                decide=decide, read=_read)
+        except (OSError, ValueError, TypeError, KeyError) as recovery_error:
+            successor = {"status": "BSA495_SUCCESSOR_EVIDENCE_HELD",
+                         "reason": str(recovery_error)[:120],
+                         "newCodeWorkerStarted": False, "newModelRequests": 0}
         # The independent L3 source role and the physical no-Send trial
         # have separate meanings. Do not advertise a launched worker while
         # BSA483 is still awaiting an independently witnessed model Send.
@@ -196,6 +210,9 @@ def precycle(*, root: Path, state_dir: Path,
         elif (host_receipt is not None
               and host_receipt.get("status") == "BSA488_NO_SEND_HOST_OBSERVED"):
             action = "BSA488_INDEPENDENT_REAL_SEND_WITNESS_REQUIRED"
+        elif (host_receipt is not None
+              and host_receipt.get("status") == "BSA488_HOST_PREFLIGHT_HELD"):
+            action = "BSA495_TERMINAL_PREFLIGHT_HELD_DO_NOT_REPEAT"
         elif scoped.get("reason") == "BSA483_REAL_QUIET_HOST_ACCEPTANCE_REQUIRED":
             action = "BSA488_RUN_BOUNDED_NO_SEND_PREFLIGHT"
         else:
@@ -203,6 +220,7 @@ def precycle(*, root: Path, state_dir: Path,
                 "BSA482_SEPARATE_AUTHORIZED_CODE_EXECUTOR_REQUIRED")
         return {**response, "status": "BSA482_L1_SOURCE_BOUND_TASK_SELECTED",
                 "sourceMainSha": git["mainSha"], "decision": plan,
+                "historicalSuccessorRecovery": successor,
                 "quietHostPreflightRecorded": host_receipt is not None,
                 "nextSafeAction": action,
                 "reason": action}

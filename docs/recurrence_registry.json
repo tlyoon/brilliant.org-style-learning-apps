@@ -22656,6 +22656,76 @@
       ],
       "lastValidatedDate": "2026-12-17",
       "nextAction": "Source branch requires hosted exact-head dual CI, independent protected technical approval, guarded headless Dell-115 native owner BSA475 refresh, exact BSA493/BSA494 durable receipts, unchanged old A107 claim/outcome/log/global claim and no model replay; then independently verify a genuinely different source-bound engineering task. No new scheduler, self-review, Codex budget grant, HMAC science or student publication."
+    },
+    {
+      "id": "BSA-20261218-495",
+      "class": "historical-version-preflight-terminal-replay-and-quarantined-successor-selection-gap",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261215-484",
+        "BSA-20261215-482",
+        "BSA-20261217-493",
+        "BSA-20261217-494"
+      ],
+      "differenceFromLinkedIncident": "Actual Dell owner BSA449 06:51 UTC 18 Dec verified main a13528b8, current live master, 106/429 and BSA494 immutable A107 no-replay; 970 no-gain cycles and BSA491 idle. BSA488 reused opaque HELD receipt which did not preserve actual observation class and wrote intent after effect. The historical locked prelaunch retry is generalized only for evidence-proven safe version-only failures, with exclusive before-effect journal, immutable result, bounded cadence and fail-closed ambiguity. BSA482 also scans real distinct eligible current-head cases after actual BSA494 quarantine, independently reopens signed frontier, and routes one through existing BSA465/BSA489. No old claim cleared, no Send approval, no forged case or science.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa495_preflight_recovery.py",
+        "triggerMarker": "BSA488_NO_SEND_HOST_TRIAL_NOT_ACCEPTED",
+        "remedyMarker": "BSA495_VERSION_ONLY_INTENT",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa488_native_quiet_preflight.py",
+            "marker": "recovery.begin(state=state"
+          },
+          {
+            "path": "scripts/bosla_bsa482_acyclic_engineering.py",
+            "marker": "find_successor("
+          },
+          {
+            "path": "scripts/bosla_bsa449_windowless_supervisor.py",
+            "marker": "bsa488_preflight("
+          },
+          {
+            "path": "scripts/bosla_bsa495_successor_recovery.py",
+            "marker": "BSA495_DISTINCT_SUCCESSOR_SELECTED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa495_preflight_recovery.py",
+          "kind": "python",
+          "marker": "test_known_prelaunch_failure_reuses_historical_fix_next_tick"
+        },
+        {
+          "path": "tests/test_bsa495_preflight_recovery.py",
+          "kind": "python",
+          "marker": "test_crash_after_intent_never_replays_version_probe"
+        },
+        {
+          "path": "tests/test_bsa495_preflight_recovery.py",
+          "kind": "python",
+          "marker": "test_incomplete_process_inventory_never_retries"
+        },
+        {
+          "path": "tests/test_bsa495_successor_recovery.py",
+          "kind": "python",
+          "marker": "test_distinct_verified_existing_case_routes_to_real_selector"
+        },
+        {
+          "path": "tests/test_bsa495_successor_recovery.py",
+          "kind": "python",
+          "marker": "test_renamed_same_source_never_reaches_selector"
+        },
+        {
+          "path": "tests/test_bsa495_successor_recovery.py",
+          "kind": "python",
+          "marker": "test_existing_handoff_prevents_competing_case"
+        }
+      ],
+      "lastValidatedDate": "2026-12-18",
+      "nextAction": "40 focused staged Linux tests passed; require hosted exact-head CI, independently authorized protected integration, guarded native owner deployment, genuine BSA488 observations and BSA495 successor result. BSA480 independent Gemini transport and actual separate creative worker remain unverified."
     }
   ]
 }
