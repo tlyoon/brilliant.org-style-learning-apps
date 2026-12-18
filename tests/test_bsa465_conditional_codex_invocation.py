@@ -22,9 +22,11 @@ class ConditionalCodexTests(TestCase):
         self.temp = Path(tmp.name)
         self.root = self.temp / "repo"
         self.root.mkdir()
-        self.state = self.temp / "BoslaBSA400"
         self.owner = self.temp / "Microvid"
         self.owner.mkdir()
+        # Production stores the signed source-case registry under the
+        # owner state, not beside it. BSA494 must reopen that exact path.
+        self.state = self.owner / "BoslaBSA400"
         self.master = {
             "contractVerificationMode": "WITHIN_RECENT_LIVE_ATTESTATION_WINDOW",
             "remoteFreshnessVerifiedThisCycle": True,
@@ -67,6 +69,14 @@ class ConditionalCodexTests(TestCase):
             "dependencyClass": "ENGINEERING_REPAIR_REQUIRED",
             "observedRootCause": issue,
             "sourceBoundFailureRevision": variant,
+            # New native BSA494 production cases require stable immutable
+            # provenance independent of Git HEAD and case-file revision.
+            "canonicalTaskId": sha256(("task:" + issue).encode()).hexdigest(),
+            "originalSourceSha256": sha256(("source:" + issue).encode()).hexdigest(),
+            "frozenCandidateSha256": sha256(("candidate:" + issue).encode()).hexdigest(),
+            "sourceProofEvidenceSha256": sha256(("proof:" + issue).encode()).hexdigest(),
+            "noIdenticalRepairReplay": True,
+            "normalHandlerExecutionVerified": True,
             "historicalRegisteredRemedyIds": (
                 ["BSA-20261211-449"] if known else []),
         }
@@ -202,6 +212,53 @@ class ConditionalCodexTests(TestCase):
                       isolated_worktree_verified=True,
                       quiet_launcher_verified=True, now=NOW)
 
+    def test_cross_git_revision_same_canonical_task_not_requeued(self):
+        current_file = self.set_case()
+        self.enable_synthetic_policy()
+        current = json.loads(current_file.read_text("utf8"))
+        previous_main = "a" * 40
+        old = {**current, "currentProtectedMainSha": previous_main}
+        old_sha = m.sha(old)
+        (self.state / m.PROTECTED_CASE_DIR /
+         ("case-" + old_sha + ".json")).write_bytes(m.canonical(old))
+        claim = {
+            "schemaVersion": 1,
+            "status": "BSA465_RESERVED_BEFORE_POSSIBLE_SEND",
+            "mainSha": previous_main,
+            "caseSha256": old_sha,
+            "issue": old["observedRootCause"],
+            "globalClaimSha256": "b" * 64,
+            "createdAtUtc": (NOW - timedelta(hours=3)).isoformat(),
+            "academicAcceptanceAuthorized": False,
+            "studentPublicationAuthorized": False,
+        }
+        claims = self.owner / m.CLAIM_DIR
+        claims.mkdir(parents=True)
+        digest = m.sha(claim)
+        (claims / ("claim-" + digest + ".json")).write_bytes(m.canonical(claim))
+        runs = self.owner / "BoslaBSA465" / "runs"
+        runs.mkdir(parents=True)
+        (runs / ("outcome-" + digest + ".json")).write_bytes(m.canonical({
+            "status": "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN",
+            "claimSha256": digest, "exitCode": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
+        (runs / ("codex-" + digest + ".log")).write_bytes(b"")
+        from scripts import bosla_bsa493_historical_uncertain_codex_recovery as historic
+        # Portable CI can omit psutil; the production no-popup owner observer
+        # is real. Only this isolated synthetic test injects empty liveness.
+        with patch.object(historic, "_native_running_codex", return_value=False):
+            result = self.run_decision()
+        self.assertEqual(result["status"], m.STATUS_UNCERTAIN)
+        self.assertEqual(
+            result["nextAction"],
+            "RECONCILE_PREVIOUS_REVISION_SAME_CANONICAL_TASK")
+        self.assertEqual(result["canonicalTaskId"], current["canonicalTaskId"])
+        self.assertFalse(result["codexLaunchPerformed"])
+        self.assertEqual(result["newCodexCalls"], 0)
+        self.assertFalse((self.owner / "BoslaBSA494").exists())
+
     def test_malaysia_midnight_count_not_utc_day(self):
         self.set_case()
         self.enable_synthetic_policy(day=1)
@@ -230,6 +287,26 @@ class ConditionalCodexTests(TestCase):
                   global_claim_sha256="c"*64, global_claim_verified=True,
                   isolated_worktree_verified=True,
                   quiet_launcher_verified=True, now=NOW)
+        # A DIFFERENT task can consume remaining quota only after genuine
+        # terminal evidence for the original claim. A bare reservation
+        # remains uncertain and must not be treated as a completed send.
+        claimed = next((self.owner / m.CLAIM_DIR).glob("claim-*.json"))
+        original_claim = json.loads(claimed.read_text("utf8"))
+        digest = m.sha(original_claim)
+        runs = self.owner / "BoslaBSA465" / "runs"
+        runs.mkdir(parents=True, exist_ok=True)
+        (runs / ("outcome-" + digest + ".json")).write_bytes(m.canonical({
+            "status": "BSA465_CODEX_RESULT_MAY_BE_UNKNOWN",
+            "claimSha256": digest, "exitCode": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
+        (runs / ("completed-" + digest + ".json")).write_bytes(m.canonical({
+            "status": "BSA465_CODEX_PROCESS_COMPLETED",
+            "claimSha256": digest, "exitCode": 0, "errorClass": None,
+            "newAcademicAdmissions": 0,
+            "studentPublicationAuthorized": False,
+        }))
         self.set_case(issue="OTHER_NEW_DEFECT")
         self.assertEqual(self.run_decision()["status"], m.STATUS_QUOTA)
         self.assertEqual(self.run_decision(now=NOW+timedelta(days=1))["status"],
@@ -244,7 +321,10 @@ class ConditionalCodexTests(TestCase):
                   isolated_worktree_verified=True,
                   quiet_launcher_verified=True, now=NOW)
         self.set_case(variant="fresh-evidence")
-        self.assertEqual(self.run_decision()["status"], m.STATUS_QUOTA)
+        # The case SHA changes, but canonicalTaskId, source and issue do
+        # not. A missing terminal receipt remains uncertain: no quota
+        # reset, no new code Send, and never a new A107 task.
+        self.assertEqual(self.run_decision()["status"], m.STATUS_UNCERTAIN)
         forged = {**old, "caseSha256":
                   self.report["automaticStructuralRepair"]["caseSha256"]}
         with self.assertRaisesRegex(m.ConditionalCodexHold, "PER_ISSUE_QUOTA"):

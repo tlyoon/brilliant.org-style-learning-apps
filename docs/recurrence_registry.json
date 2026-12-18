@@ -22568,6 +22568,94 @@
       ],
       "lastValidatedDate": "2026-12-17",
       "nextAction": "Run exact-head hosted CI, obtain independent owner-approved protected technical integration, let real owner BSA475 guarded deploy, and verify ordinary BSA449+BSA491 trigger BSA493 once. Do NOT delete/retry original A107 claim, infer never sent from empty log, start another scheduler, self-merge, sign science or publish. Selecting a different eligible source-bound task requires separate evidence and permission."
+    },
+    {
+      "id": "BSA-20261217-494",
+      "class": "canonical-task-identity-changes-across-protected-main-and-bypasses-uncertain-code-send-no-replay",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261217-493",
+        "BSA-20261212-460",
+        "BSA-20261214-475"
+      ],
+      "differenceFromLinkedIncident": "BSA493 correctly ages and quarantines the original A107 unknown Send for its old BSA460 case. However BSA460's case SHA contains currentProtectedMainSha and changes on every merge; the BSA490 previous-claim loop misclassified the same canonical A107 task at the new Git main as an unrelated prior send, required a nonexistent terminal completed receipt and repeated BSA490_MISSING_OR_UNSAFE_SOURCE_RECEIPT. BSA465 selector and BSA489 handoff also reissued revision-scoped source requests, so the historical remedy never connected to the new case. Authentic Dell-115 old case d6898f07b5745da8886e81fab4db216e5f08ad88e1bce789e28ac0e90442eee8 and new case e301e62e9d3947c91baba8a50cba5d2d5345c68afd11e4af034c2142c71a90f6 have identical canonicalTaskId 66847a8e6236deb38f974aa73bef327868559e39affa63daac770053478de881, source/candidate hashes, frontier and issue, even though different Git heads. BSA494 reopens both SHA-bound cases, verifies canonical and source identity, reuses BSA493's immutable old unknown-Send receipt, records a separate exact one-time no-replay proof, prevents issue/canonical rename and changed-candidate bypasses, and permits only independently source-proven distinct tasks with verified protected Git ancestry, existing Codex role/quota and no-popup gates.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa494_cross_revision_task_reconciliation.py",
+        "triggerMarker": "BSA490_MISSING_OR_UNSAFE_SOURCE_RECEIPT",
+        "remedyMarker": "BSA494_SAME_CANONICAL_TASK_ACROSS_MAIN_NO_REPLAY",
+        "normalEntryPoints": [
+          {
+            "path": "app_generator/runtime/bsa465_conditional_codex_invocation.py",
+            "marker": "RECONCILE_PREVIOUS_REVISION_SAME_CANONICAL_TASK"
+          },
+          {
+            "path": "scripts/bosla_bsa489_engineering_handoff.py",
+            "marker": "BSA489_CROSS_HEAD_CANONICAL_TASK_DEFERRED_NO_RESEND"
+          },
+          {
+            "path": "scripts/bosla_bsa490_independent_l3_executor.py",
+            "marker": "BSA490_CROSS_HEAD_TASK_QUARANTINED_NO_SEND"
+          },
+          {
+            "path": "scripts/bosla_bsa491_independent_l3_resident.py",
+            "marker": "BSA491_CROSS_HEAD_CANONICAL_TASK_QUARANTINED"
+          },
+          {
+            "path": "scripts/bosla_bsa492_owner_resident_bootstrap.py",
+            "marker": "BSA492_CROSS_HEAD_QUARANTINE_CHANGED"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_actual_a107_across_main_is_not_a_new_send"
+        },
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_renaming_both_issue_and_task_id_does_not_bypass_original_source"
+        },
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_changed_candidate_on_same_source_requires_independent_review"
+        },
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_truly_distinct_task_may_proceed_only_after_old_claim_deferred"
+        },
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_bsa489_quarantines_prior_revision_without_new_handoff"
+        },
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_bsa492_keeps_idle_resident_restartable_without_forging_handoff"
+        },
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_bsa490_native_entry_quarantines_before_new_model_or_provider"
+        },
+        {
+          "path": "tests/test_bsa494_cross_revision_task_reconciliation.py",
+          "kind": "python",
+          "marker": "test_bsa491_recognizes_bsa490_quarantine_without_false_worker_success"
+        },
+        {
+          "path": "tests/test_bsa465_conditional_codex_invocation.py",
+          "kind": "python",
+          "marker": "test_cross_git_revision_same_canonical_task_not_requeued"
+        }
+      ],
+      "lastValidatedDate": "2026-12-17",
+      "nextAction": "Source branch requires hosted exact-head dual CI, independent protected technical approval, guarded headless Dell-115 native owner BSA475 refresh, exact BSA493/BSA494 durable receipts, unchanged old A107 claim/outcome/log/global claim and no model replay; then independently verify a genuinely different source-bound engineering task. No new scheduler, self-review, Codex budget grant, HMAC science or student publication."
     }
   ]
 }
