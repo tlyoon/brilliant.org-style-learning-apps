@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261218-495 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261218-496 | ACTIVE
+
+> BSA496 draft candidate on protected BSA495 `2f369497`: independent typed source-free technical regression discovery from bounded reviewed suites, real failure only, write-once evidence and stable technical global claim; reuse BSA465/489/490/494, preserve original A107. Actual Dell BSA475 refreshed BSA495 at 08:16:54 UTC; native BSA495 recovery baseline still pending. 106/429; new separate tasks, physics review transport, actual quiet creative worker and verified integration NOT demonstrated. Draft/no merge until exact-head CI and baseline; no new schedule/model Send/academic signature.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261218-495 | ACTIVE
 
 > Native Dell-115 BSA449 18 Dec 06:51:51 UTC, protected main a13528b8, current Drive master attested; BSA400 independently reverified 106/429, 970 no-gain cycles. Actual BSA493 and BSA494 immutable reconciliation exist; original A107 remains unknown/no-replay. BSA488 HELD reused an opaque failure, BSA491 no distinct request. Source-only BSA495 candidate introduces bounded before-effect/terminal recovery journal around BSA484/BSA488, classifies safe vs unknown trials, BSA482 explicit terminal hold and independent distinct-case scan after actual BSA494 proof; 40 staged Linux tests passed. No native Windows probe, model request, protected merge, new scheduler, science signing, publication or distinct worker verified by this candidate. Require exact-head CI and technical protected integration, guarded BSA475 readback, real owner BSA488 and BSA495 receipt, and genuine BSA480 transport and successor task. No A107 replay.
 

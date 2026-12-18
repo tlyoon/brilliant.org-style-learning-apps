@@ -22726,6 +22726,72 @@
       ],
       "lastValidatedDate": "2026-12-18",
       "nextAction": "40 focused staged Linux tests passed; require hosted exact-head CI, independently authorized protected integration, guarded native owner deployment, genuine BSA488 observations and BSA495 successor result. BSA480 independent Gemini transport and actual separate creative worker remain unverified."
+    },
+    {
+      "id": "BSA-20261218-496",
+      "class": "independent-technical-regression-discovery-absent",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261206-413",
+        "BSA-20261215-482",
+        "BSA-20261217-494",
+        "BSA-20261218-495"
+      ],
+      "differenceFromLinkedIncident": "Actual Dell BSA400 08:04:31 UTC 18 Dec reported 975 no-gain cycles at 106/429, BSA480 transport unavailable, no creative worker. BSA495 only scans existing current-head cases; BSA460 uses academic identity. New narrow independent source-free verified assertion regression discovery uses existing BSA449 headless tests, BSA465/489/490 and BSA494 immutable typed source provenance, stable technical global claim and one request per head. No A107 replay or fake source; no model send from L1.",
+      "automaticRemedy": {
+        "runtimePath": "scripts/bosla_bsa496_technical_recovery_lane.py",
+        "triggerMarker": "BSA495_NO_DISTINCT_VERIFIED_SUCCESSOR",
+        "remedyMarker": "BSA496_TECHNICAL_PROBES_COMPLETED",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa482_acyclic_engineering.py",
+            "marker": "technical.discover("
+          },
+          {
+            "path": "scripts/bosla_bsa496_technical_recovery_lane.py",
+            "marker": "BSA496_VERIFIED_TECHNICAL_CASE_SELECTED"
+          },
+          {
+            "path": "scripts/bosla_bsa490_independent_l3_executor.py",
+            "marker": "stable_technical_task"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_two_distinct_verified_regressions_no_academic_identity"
+        },
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_repeat_same_head_never_reexecutes_or_recreates_case"
+        },
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_independent_selection_with_no_academic_case_and_one_handoff"
+        },
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_technical_global_claim_stable_across_heads_preserves_legacy_ref"
+        },
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_missing_original_terminal_cannot_be_dispatched"
+        },
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_clean_and_environment_error_do_not_invent_a_task"
+        }
+      ],
+      "lastValidatedDate": "2026-12-18",
+      "nextAction": "15 focused new Linux tests passed; exact-head hosted dual CI and separate protected technical release required only after BSA495 native baseline. Actual source-free assertion failure, authorized distinct quiet worker, proposal and subsequent integration remain separately verifiable. BSA480 real authorized Gemini transport remains absent."
     }
   ]
 }

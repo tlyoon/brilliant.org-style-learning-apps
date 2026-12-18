@@ -136,6 +136,12 @@ def _verified_case(state_dir: Path, repair: dict, main: str, count: int) -> dict
             or repair.get("newAcademicAdmissions") != 0
             or repair.get("studentPublicationAuthorized") is not False):
         raise ConditionalCodexHold("BSA465_CONTROLLER_REPAIR_CLAIM_CONTRADICTS_CASE")
+    if "caseKind" in item:
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        try:
+            technical.reopen_case(state_dir.parent, item)
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            raise ConditionalCodexHold("BSA496_TECHNICAL_PROBE_REOPEN_FAILED") from exc
     history = item.get("historicalRegisteredRemedyIds")
     if not isinstance(history, list) or len(history) > 20 or any(
             not isinstance(v, str) or not v.startswith("BSA-")
@@ -240,6 +246,8 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
             title = p.get("title")
             if (isinstance(title, str) and
                     (case_key in title or
+                     (case.get("caseKind") == "BSA496_VERIFIED_TECHNICAL_REGRESSION"
+                      and case["canonicalTaskId"] in title) or
                      (isinstance(registered, str) and
                       len(registered) >= 12 and registered in title))):
                 return done(STATUS_INTEGRATION,
@@ -333,6 +341,10 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
     return done(STATUS_READY, "RESERVE_GLOBAL_EXACT_TASK_CLAIM_BEFORE_ANY_CODEX_SEND",
                 codexAuthorizationVerified=True,
                 caseSha256=repair["caseSha256"], issue=issue,
+                **({"technicalCaseKind": case["caseKind"],
+                    "technicalProbePath": case["technicalRegressionEvidence"]["testPath"],
+                    "technicalTaskId": case["canonicalTaskId"]}
+                   if "caseKind" in case else {}),
                 dailyBudget=policy["maxLaunchesPerMalaysiaDay"],
                 perIssueBudget=policy["maxAttemptsPerIssuePerMalaysiaDay"],
                 usedToday=used, issueAttemptsToday=per_issue,

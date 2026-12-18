@@ -61,6 +61,12 @@ def _valid_case(source: dict, state_dir: Path) -> tuple[str, str, dict]:
             or case.get("studentPublicationAuthorized") is not False
             or case.get("rawModelCodeMayExecute") is not False):
         raise HandoffHold("BSA489_SOURCE_CASE_INCONSISTENT")
+    if "caseKind" in case:
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        try:
+            technical.reopen_case(state_dir.parent, case)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise HandoffHold("BSA496_TECHNICAL_HANDOFF_UNVERIFIED") from exc
     return main, digest, case
 
 

@@ -268,6 +268,7 @@ def _last_receipt(owner_state: Path, event: dict) -> None:
 
 
 def atomic_global_claim(*, root: Path, case_sha: str, main_sha: str,
+                        stable_technical_task: str | None = None,
                         runner=run_captured_without_console) -> str:
     """Atomic, cross-PC GitHub first-creator-wins lease; NEVER overwrite."""
     if not SHA64.fullmatch(case_sha) or not SHA40.fullmatch(main_sha):
@@ -275,7 +276,16 @@ def atomic_global_claim(*, root: Path, case_sha: str, main_sha: str,
     executable = shutil.which("gh")
     if not executable or Path(executable).is_symlink():
         raise L3ConsumeHold("BSA490_AUTHENTICATED_GITHUB_CLI_UNAVAILABLE")
-    ref = "refs/heads/bosla-l3-claim-" + case_sha
+    if stable_technical_task is not None:
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        if stable_technical_task not in {
+                technical.task_id(issue) for issue in technical.PROBES}:
+            raise L3ConsumeHold("BSA496_UNREVIEWED_GLOBAL_TECHNICAL_ID")
+        # Same regression cannot get a second global claim from a different
+        # source head or another PC, even with a fresh local case hash.
+        ref = "refs/heads/bosla-l3-tech-claim-" + stable_technical_task
+    else:
+        ref = "refs/heads/bosla-l3-claim-" + case_sha
     cmd = [executable, "api", "--method", "POST",
            "repos/" + REPO + "/git/refs", "-f", "ref=" + ref,
            "-f", "sha=" + main_sha]
@@ -454,7 +464,9 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
         root=root, owner_state=owner_state, main_sha=main,
         case_sha=request["caseSha256"])
     global_digest = atomic_global_claim(
-        root=root, case_sha=request["caseSha256"], main_sha=main)
+        root=root, case_sha=request["caseSha256"], main_sha=main,
+        **({"stable_technical_task": case["canonicalTaskId"]}
+           if case.get("caseKind") == "BSA496_VERIFIED_TECHNICAL_REGRESSION" else {}))
     # Reopen protected main once more AT THE POSSIBLE SEND BOUNDARY.
     # A changed source must hold, even though the global claim is consumed.
     last_head = governor.git_reconcile(root, fetch=True)
@@ -515,3 +527,4 @@ if __name__ == "__main__":
                         ("L3ConsumeHold", "PilotHold") else type(exc).__name__),
              "newCodeWorkerStarted": False, "newAcademicAdmissions": 0})
         raise SystemExit(3)
+

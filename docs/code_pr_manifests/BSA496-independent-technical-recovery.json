@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA496-independent-technical-recovery",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "baseHead": "2f369497b9a120e3db2fe3519908e6bdd3d3a985",
+  "failureMode": "Actual BSA400 08:04:31 UTC recorded 975 no-gain cycles at 106/429, BSA480 absent transport and no creative worker; BSA495 can only select already existing source cases.",
+  "rootCause": "All BSA460 recovery cases use academic source identity; independent source-free technical regression work cannot be discovered when academic case is missing or quarantined.",
+  "historicalRemedy": "Reuse BSA482 standalone L1, BSA449 bounded headless test runner, BSA465/489 independent task dispatch and BSA493/494 immutable cross-head no-replay. Add typed technical evidence and stable cross-PC claim without scientific identity.",
+  "newModule": "scripts/bosla_bsa496_technical_recovery_lane.py",
+  "changedModules": [
+    "scripts/bosla_bsa496_technical_recovery_lane.py",
+    "scripts/bosla_bsa482_acyclic_engineering.py",
+    "scripts/bosla_bsa489_engineering_handoff.py",
+    "scripts/bosla_bsa494_cross_revision_task_reconciliation.py",
+    "scripts/bosla_bsa490_independent_l3_executor.py",
+    "scripts/bosla_bsa465_conditional_codex_worker.py",
+    "app_generator/runtime/bsa465_conditional_codex_invocation.py"
+  ],
+  "tests": [
+    "tests/test_bsa496_technical_recovery_lane.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa496_technical_recovery_lane.py"
+  ],
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "normalNestedConsumer": "scripts/bosla_bsa482_acyclic_engineering.py",
+  "registryIncidentId": "BSA-20261218-496",
+  "newScheduledTasks": 0,
+  "originalCodeClaimPreserved": true,
+  "originalCodeClaimRetried": false,
+  "actualModelSendAuthorizedByChange": false,
+  "newAcademicAdmissions": 0,
+  "scientificAcceptanceAuthorized": false,
+  "protectedMergeAuthorizedByCode": false,
+  "studentPublicationAuthorized": false,
+  "requiresExactHeadCI": true,
+  "requiresGuardedDellOwnerDeployment": true,
+  "requiresActualNativeReceipt": true,
+  "releaseState": "UNMERGED_SOURCE_CANDIDATE",
+  "offlineTargetedLinuxTests": 15,
+  "offlineTargetedFailures": 0,
+  "offlineTargetedErrors": 0,
+  "fixesBlocker": false,
+  "nextNecessaryRepair": "Complete BSA495 native baseline first, hosted exact-head CI and separate protected release; real distinct technical failure, independently authorized model Send, independently verified code result and subsequent task are still required. BSA480 authorized Gemini transport remains absent."
+}
