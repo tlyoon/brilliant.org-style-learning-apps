@@ -1,5 +1,5 @@
 """BSA488: adversarial zero-Send and one-attempt-per-head regressions."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -130,9 +130,10 @@ class NativePreflightTests(unittest.TestCase):
                           return_value={"l3SourceDevelopmentAuthorized": True}), \
              patch.object(b.governor, "git_reconcile", return_value={
                  "mainSha": MAIN, "localSha": MAIN, "branch": ""}):
-            for _ in range(2):
+            for tick in range(2):
                 r = b.run_once(root=self.root, state=self.state, master=master(),
-                               probe_runner=unavailable, now=NOW)
+                               probe_runner=unavailable,
+                               now=NOW + timedelta(minutes=15 * tick))
                 self.assertEqual(r["reason"],
                                  "BSA488_INPUT_DESKTOP_UNAVAILABLE_RETRY_NEXT_EXISTING_TICK")
         self.assertEqual(self.calls, 2)

@@ -199,6 +199,13 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
         observer.join(timeout=2)
         raise QuietProbeHold("BSA484_REAL_INPUT_DESKTOP_OBSERVER_UNAVAILABLE")
 
+    # Historical BSA488 locked-desktop recovery also applies when the
+    # foreground disappears before any launch. No version process has begun.
+    if not facts["foregroundInitiallyPresent"]:
+        completed.set()
+        observer.join(timeout=2)
+        raise QuietProbeHold("BSA484_FOREGROUND_UNAVAILABLE_BEFORE_LAUNCH")
+
     si = subprocess.STARTUPINFO()
     si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
     si.wShowWindow = subprocess.SW_HIDE
@@ -233,6 +240,11 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
     return {
         **result,
         "observedInputDesktop": facts["inputDesktopName"],
+        "foregroundInitiallyPresent": facts["foregroundInitiallyPresent"],
+        "exitCode": facts["exitCode"],
+        "onlyVersionFlagExecuted": facts["onlyVersionFlagExecuted"],
+        "launchedWithoutShell": facts["launchedWithoutShell"],
+        "windowsCreateNoWindow": facts["windowsCreateNoWindow"],
         "sampleCount": facts["sampleCount"],
         "foregroundChanged": facts["foregroundChanged"],
         "ownedVisibleWindowCount": facts["ownedVisibleWindowCount"],

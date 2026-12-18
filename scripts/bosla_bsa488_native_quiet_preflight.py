@@ -15,6 +15,7 @@ import re
 
 from scripts import bosla_portable_development_governor as governor
 from scripts import bosla_bsa483_engineering_role_gate as role
+from scripts import bosla_bsa495_preflight_recovery as recovery
 
 NODE = Path(r"C:\Program Files\nodejs\node.exe")
 CODEX = Path.home() / "AppData" / "Roaming" / "npm" / "node_modules" / "@openai" / "codex" / "bin" / "codex.js"
@@ -68,8 +69,10 @@ def run_once(*, root: Path, state: Path, master: dict | None,
              probe_runner=None, now: datetime | None = None,
              binary_node: Path | None = None,
              binary_codex: Path | None = None) -> dict:
-    """At most one no-Send version trial per reviewed exact main SHA.
+    """Bounded, journaled recovery of a no-Send version observation.
 
+    Reuse earlier accepted or opaque terminal receipts. Only three explicitly
+    safe version-only attempts per reviewed exact head, at 15-minute intervals.
     Actual model Send still requires an independent witnessed acceptance,
     model availability, global cross-PC claim and isolated worktree.
     """
@@ -105,56 +108,101 @@ def run_once(*, root: Path, state: Path, master: dict | None,
         return {**prior, "reusedPriorTrial": True}
     if os.name != "nt" and probe_runner is None:
         return {**result, "reason": "BSA488_REAL_WINDOWS_INPUT_DESKTOP_REQUIRED"}
-    if now is None:
+    native_clock = now is None
+    if native_clock:
         now = datetime.now(timezone.utc)
     if now.tzinfo is None or now.utcoffset() is None:
         raise NativePreflightHold("BSA488_AWARE_CLOCK_REQUIRED")
-    from scripts.bosla_bsa484_actual_input_desktop_witness import (
-        run_pinned_version_probe, QuietProbeHold,
-    )
-    probe = run_pinned_version_probe if probe_runner is None else probe_runner
-    try:
-        observed = probe(
-            node=NODE if binary_node is None else binary_node,
-            codex_js=CODEX if binary_codex is None else binary_codex,
-            expected_node_sha256=NODE_SHA,
-            expected_codex_js_sha256=CODEX_SHA,
-            timeout_seconds=7.0,
+    attempt = recovery.begin(state=state, main=main, node=NODE_SHA,
+                             codex=CODEX_SHA, now=now)
+    if attempt["status"] == "COOLDOWN":
+        return {**result, "reason": "BSA495_SAFE_PREFLIGHT_RETRY_COOLDOWN",
+                "sourceMainSha": main,
+                "retryNotBeforeUtc": attempt["retryNotBeforeUtc"]}
+    if attempt["status"] in ("TERMINAL", "EXHAUSTED"):
+        body = {**attempt["result"]}
+        if attempt["status"] == "EXHAUSTED":
+            body["retryExhausted"] = True
+            body["failureDisposition"] = "BSA495_SAFE_PREFLIGHT_RETRY_EXHAUSTED"
+    else:
+        from scripts.bosla_bsa484_actual_input_desktop_witness import (
+            run_pinned_version_probe, QuietProbeHold,
         )
-        # Never accept an injected success flag without the known BSA484
-        # positive status AND its separate no-model observation.
-        accepted = (type(observed) is dict
-                    and observed.get("status") == POSITIVE
-                    and observed.get("actualInputDesktopProbePassed") is True
-                    and observed.get("noModelRequest") is True
-                    and observed.get("codexInvoked") is False
-                    and observed.get("independentWitnessVerified") is False)
-        reason = ("BSA488_SEPARATE_REAL_SEND_WITNESS_REQUIRED" if accepted
-                  else "BSA488_NO_SEND_HOST_TRIAL_NOT_ACCEPTED")
-    except QuietProbeHold as exc:
-        if str(exc) == "BSA484_REAL_INPUT_DESKTOP_OBSERVER_UNAVAILABLE":
-            # Locked or unavailable input desktop is transient. No model Send
-            # was attempted. Keep this retryable on the NEXT existing tick;
-            # do not persist a permanent once-per-head failure checkpoint.
-            return {**result, "reason":
-                    "BSA488_INPUT_DESKTOP_UNAVAILABLE_RETRY_NEXT_EXISTING_TICK",
-                    "sourceMainSha": main}
-        accepted = False
-        reason = "BSA488_NO_SEND_HOST_TRIAL_FAILED_CLOSED"
-    except (OSError, ValueError, TypeError, RuntimeError):
-        accepted = False
-        reason = "BSA488_NO_SEND_HOST_TRIAL_FAILED_CLOSED"
-    body = {
-        **result,
-        "status": ("BSA488_NO_SEND_HOST_OBSERVED" if accepted
-                   else "BSA488_HOST_PREFLIGHT_HELD"),
-        "reason": reason, "sourceMainSha": main,
-        "checkedUtc": now.astimezone(timezone.utc).isoformat(),
-        "nodeSha256": NODE_SHA, "codexJsSha256": CODEX_SHA,
-        "noSendInputDesktopObserved": accepted,
-        "reusedPriorTrial": False,
-    }
-    # Exclusive immutable intent. On uncertain write do not rerun the trial.
+        probe = run_pinned_version_probe if probe_runner is None else probe_runner
+        observed = None
+        prelaunch_code = None
+        try:
+            observed = probe(
+                node=NODE if binary_node is None else binary_node,
+                codex_js=CODEX if binary_codex is None else binary_codex,
+                expected_node_sha256=NODE_SHA,
+                expected_codex_js_sha256=CODEX_SHA,
+                timeout_seconds=7.0,
+            )
+            accepted = (type(observed) is dict
+                        and observed.get("status") == POSITIVE
+                        and observed.get("actualInputDesktopProbePassed") is True
+                        and observed.get("noModelRequest") is True
+                        and observed.get("codexInvoked") is False
+                        and observed.get("independentWitnessVerified") is False)
+            reason = ("BSA488_SEPARATE_REAL_SEND_WITNESS_REQUIRED" if accepted
+                      else "BSA488_NO_SEND_HOST_TRIAL_NOT_ACCEPTED")
+            disposition = ("ACCEPTED" if accepted else
+                           recovery.observation_disposition(observed))
+        except QuietProbeHold as exc:
+            accepted = False
+            reason = "BSA488_NO_SEND_HOST_TRIAL_FAILED_CLOSED"
+            if str(exc) in recovery.PRELAUNCH:
+                prelaunch_code = str(exc)
+                disposition = "PRELAUNCH_NO_EFFECT"
+            else:
+                disposition = "VERSION_PROBE_FAILED_CLOSED"
+        except (OSError, ValueError, TypeError, RuntimeError):
+            accepted = False
+            reason = "BSA488_NO_SEND_HOST_TRIAL_FAILED_CLOSED"
+            disposition = "UNKNOWN_OR_UNSAFE_VERSION_PROBE_FAILURE"
+        # Persist only bounded observational fields, not arbitrary provider
+        # text or logs. A held observation is never equivalent to a PASS.
+        keys = (
+            "status", "observedInputDesktop", "foregroundInitiallyPresent",
+            "sampleCount", "foregroundChanged", "ownedVisibleWindowCount",
+            "cliOrDescendantTookFocus", "childInventoryComplete",
+            "sourceBinaryHashesMatched", "onlyVersionFlagExecuted",
+            "launchedWithoutShell", "windowsCreateNoWindow", "exitCode",
+            "noModelRequest", "codexInvoked", "independentWitnessVerified",
+            "realModelSendQuietHostAccepted",
+        )
+        observation = ({k: observed[k] for k in keys
+                        if k in observed and type(observed[k]) in (str, int, bool)
+                        and (type(observed[k]) is not str or len(observed[k]) <= 120)}
+                       if type(observed) is dict else {})
+        finished = datetime.now(timezone.utc) if native_clock else now
+        body = {
+            **result,
+            "status": ("BSA488_NO_SEND_HOST_OBSERVED" if accepted
+                       else "BSA488_HOST_PREFLIGHT_HELD"),
+            "reason": reason, "sourceMainSha": main,
+            "checkedUtc": finished.astimezone(timezone.utc).isoformat(),
+            "nodeSha256": NODE_SHA, "codexJsSha256": CODEX_SHA,
+            "noSendInputDesktopObserved": accepted,
+            "reusedPriorTrial": False,
+            "failureDisposition": disposition,
+            "observation": observation,
+        }
+        if prelaunch_code is not None:
+            body["prelaunchFailureCode"] = prelaunch_code
+        recovery.finish(attempt, result=body, disposition=disposition, now=finished)
+        if disposition in recovery.RETRYABLE:
+            if attempt["scope"]["attempt"] < recovery.MAX_ATTEMPTS:
+                return {**body,
+                        "reason": ("BSA488_INPUT_DESKTOP_UNAVAILABLE_RETRY_NEXT_EXISTING_TICK"
+                                   if disposition == "PRELAUNCH_NO_EFFECT" else
+                                   "BSA495_COMPLETE_NO_SEND_UNATTRIBUTED_FOCUS_CHANGE_RETRY"),
+                        "retryNotBeforeUtc": (finished + recovery.COOLDOWN).isoformat()}
+            body["retryExhausted"] = True
+            body["failureDisposition"] = "BSA495_SAFE_PREFLIGHT_RETRY_EXHAUSTED"
+    # Terminal result is write-once. An interrupted canonical write may be
+    # helped only by reopening the completed journal, never a second probe.
     try:
         with path.open("x", encoding="utf-8") as f:
             json.dump(body, f, sort_keys=True, ensure_ascii=True)
@@ -162,5 +210,8 @@ def run_once(*, root: Path, state: Path, master: dict | None,
             f.flush()
             os.fsync(f.fileno())
     except FileExistsError:
-        raise NativePreflightHold("BSA488_CONCURRENT_PREFLIGHT_UNCERTAIN_NO_REPLAY")
+        old = _safe_prior(path, main)
+        if old != body:
+            raise NativePreflightHold("BSA488_CONCURRENT_PREFLIGHT_UNCERTAIN_NO_REPLAY")
+        return {**old, "reusedPriorTrial": True}
     return body
