@@ -246,7 +246,7 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
             title = p.get("title")
             if (isinstance(title, str) and
                     (case_key in title or
-                     (case.get("caseKind") == "BSA496_VERIFIED_TECHNICAL_REGRESSION"
+                     ("caseKind" in case
                       and case["canonicalTaskId"] in title) or
                      (isinstance(registered, str) and
                       len(registered) >= 12 and registered in title))):
@@ -338,13 +338,14 @@ def inspect(*, root: Path, owner_state: Path, state_dir: Path,
         return done(STATUS_QUOTA, "WAIT_FOR_NEXT_AUTHORIZED_MALAYSIA_DAY",
                     usedToday=used, issueAttemptsToday=per_issue,
                     caseSha256=repair["caseSha256"])
+    fields = {}
+    if "caseKind" in case:
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        fields = technical.decision_fields(case)
     return done(STATUS_READY, "RESERVE_GLOBAL_EXACT_TASK_CLAIM_BEFORE_ANY_CODEX_SEND",
                 codexAuthorizationVerified=True,
                 caseSha256=repair["caseSha256"], issue=issue,
-                **({"technicalCaseKind": case["caseKind"],
-                    "technicalProbePath": case["technicalRegressionEvidence"]["testPath"],
-                    "technicalTaskId": case["canonicalTaskId"]}
-                   if "caseKind" in case else {}),
+                **fields,
                 dailyBudget=policy["maxLaunchesPerMalaysiaDay"],
                 perIssueBudget=policy["maxAttemptsPerIssuePerMalaysiaDay"],
                 usedToday=used, issueAttemptsToday=per_issue,

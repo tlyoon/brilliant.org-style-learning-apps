@@ -269,6 +269,7 @@ def _last_receipt(owner_state: Path, event: dict) -> None:
 
 def atomic_global_claim(*, root: Path, case_sha: str, main_sha: str,
                         stable_technical_task: str | None = None,
+                        backlog_case: dict | None = None, owner_state: Path | None = None,
                         runner=run_captured_without_console) -> str:
     """Atomic, cross-PC GitHub first-creator-wins lease; NEVER overwrite."""
     if not SHA64.fullmatch(case_sha) or not SHA40.fullmatch(main_sha):
@@ -278,13 +279,25 @@ def atomic_global_claim(*, root: Path, case_sha: str, main_sha: str,
         raise L3ConsumeHold("BSA490_AUTHENTICATED_GITHUB_CLI_UNAVAILABLE")
     if stable_technical_task is not None:
         from scripts import bosla_bsa496_technical_recovery_lane as technical
-        if stable_technical_task not in {
+        if backlog_case is not None:
+            from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+            try:
+                if (owner_state is None or selector.sha(backlog_case) != case_sha
+                        or backlog_case["currentProtectedMainSha"] != main_sha
+                        or backlog_case["canonicalTaskId"] != stable_technical_task):
+                    raise ValueError("BSA498_GLOBAL_CLAIM_MISMATCH")
+                backlog.reopen_case(owner_state, backlog_case, root, live=True)
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                raise L3ConsumeHold("BSA498_UNVERIFIED_GLOBAL_BACKLOG_TASK") from exc
+        elif stable_technical_task not in {
                 technical.task_id(issue) for issue in technical.PROBES}:
             raise L3ConsumeHold("BSA496_UNREVIEWED_GLOBAL_TECHNICAL_ID")
         # Same regression cannot get a second global claim from a different
         # source head or another PC, even with a fresh local case hash.
         ref = "refs/heads/bosla-l3-tech-claim-" + stable_technical_task
     else:
+        if backlog_case is not None:
+            raise L3ConsumeHold("BSA498_MISSING_STABLE_BACKLOG_TASK_ID")
         ref = "refs/heads/bosla-l3-claim-" + case_sha
     cmd = [executable, "api", "--method", "POST",
            "repos/" + REPO + "/git/refs", "-f", "ref=" + ref,
@@ -463,10 +476,15 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
     worktree = isolated_worktree(
         root=root, owner_state=owner_state, main_sha=main,
         case_sha=request["caseSha256"])
+    from scripts import bosla_bsa496_technical_recovery_lane as technical
+    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+    claim_fields = {}
+    if technical.is_technical_case(case):
+        claim_fields["stable_technical_task"] = case["canonicalTaskId"]
+    if case.get("caseKind") == backlog.KIND:
+        claim_fields.update(backlog_case=case, owner_state=owner_state)
     global_digest = atomic_global_claim(
-        root=root, case_sha=request["caseSha256"], main_sha=main,
-        **({"stable_technical_task": case["canonicalTaskId"]}
-           if case.get("caseKind") == "BSA496_VERIFIED_TECHNICAL_REGRESSION" else {}))
+        root=root, case_sha=request["caseSha256"], main_sha=main, **claim_fields)
     # Reopen protected main once more AT THE POSSIBLE SEND BOUNDARY.
     # A changed source must hold, even though the global claim is consumed.
     last_head = governor.git_reconcile(root, fetch=True)

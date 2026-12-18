@@ -62,7 +62,21 @@ def _safe_prompt(status: dict) -> str:
             or any(ord(ch) < 32 or ord(ch) > 126 for ch in issue)):
         raise CodexLaunchHold("BSA465_UNTRUSTED_CODEX_TASK_PROMPT_ID")
     technical_prompt = ""
-    if "technicalCaseKind" in status:
+    task_intro = "Investigate exact private sanitized failure receipt only inside your isolated clean worktree. "
+    source_scope = ("Use registered historical repair before any new code; if still genuinely "
+                    "new, change only independently reviewed allowed Python validation/test "
+                    "files; write adversarial regressions, preserve recovery registry and "
+                    "document proposed integration. ")
+    from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+    if status.get("technicalCaseKind") == backlog.KIND:
+        try:
+            technical_prompt = backlog.prompt_for(status)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise CodexLaunchHold("BSA498_UNVERIFIED_BACKLOG_PROMPT") from exc
+        task_intro = "Implement the independently verified objective only inside your isolated clean worktree. "
+        source_scope = ("Follow only the exact reviewed objective and paths above; write "
+                        "adversarial regressions and a reviewable proposal. ")
+    elif "technicalCaseKind" in status:
         from scripts import bosla_bsa496_technical_recovery_lane as technical
         if (status["technicalCaseKind"] != technical.KIND
                 or issue not in technical.PROBES
@@ -79,17 +93,14 @@ def _safe_prompt(status: dict) -> str:
         )
     return (
         "BOSLA bounded source-code repair; no user interface and no paid API fallback.\n"
-        "Investigate exact private sanitized failure receipt only inside your "
-        "isolated clean worktree. No original textbook PDFs, personal credentials, "
+        + task_intro +
+        "No original textbook PDFs, personal credentials, "
         "scientific PASS or private signer bytes are supplied or permitted.\n"
         f"Current original protected-main base: {status['sourceMainSha']}\n"
         f"Prevalidated engineering-case SHA256: {case}\n"
         f"Code failure family: {issue}\n"
-        + technical_prompt +
-        "Use registered historical repair before any new code; if still genuinely "
-        "new, change only independently reviewed allowed Python validation/test "
-        "files; write adversarial regressions, preserve recovery registry and "
-        "document proposed integration. Do NOT merge, publish, sign academic "
+        + technical_prompt + source_scope +
+        "Do NOT merge, publish, sign academic "
         "evidence, alter protected permissions or start a new scheduler.\n"
     )
 
@@ -169,7 +180,12 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
         try:
             case = decision._json(case_path, 12000)
             technical.reopen_case(owner_state, case, policy_root)
-            if (decision.sha(case) != decision_receipt["caseSha256"]
+            from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+            if case.get("caseKind") == backlog.KIND:
+                backlog.reopen_case(owner_state, case, policy_root, live=True)
+            fields = technical.decision_fields(case)
+            if (any(decision_receipt.get(k) != v for k, v in fields.items())
+                    or decision.sha(case) != decision_receipt["caseSha256"]
                     or case["currentProtectedMainSha"] != protected_main_sha
                     or case["canonicalTaskId"] != decision_receipt["technicalTaskId"]
                     or case["observedRootCause"] != decision_receipt["issue"]):
