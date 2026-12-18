@@ -1,8 +1,12 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261218-497 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261218-496 | ACTIVE
 
-> The recurring PDF extraction console flash is addressed in the shared source-passage extractor using the existing BSA449 Windows no-console helper. Focused tests passed on Windows (23 passed, one symlink-privilege skip). Recovered byte-identical source and test blobs from closed, unmerged PR #330 (prior exact-head push and pull-request CI passed). Renumbered to BSA497 to preserve the separate BSA496 development candidate PR #329. Fresh exact-head CI, protected technical integration and actual desktop verification remain pending.
+> BSA496 candidate reconciled with protected BSA497 main `8d18242f`: the original BSA496 production and regression-test blobs are unchanged. Native BSA495 baseline now independently read back: BSA488 bounded version-only terminal accepted at 08:32:57 UTC, zero visible windows or focus changes, zero model requests; BSA494 original A107 case b227ab6f reconciled with mayReplayOriginalCase=false and maySelectDifferentSourceBoundTask=true. BSA497 native refresh at 09:01:56 UTC, protected main CI passed; pdftotext successfully extracted the real source at 09:16:47 UTC, physical desktop no-popup observation pending. 106/429; no actual distinct creative worker or BSA480 transport yet. Require fresh exact-head dual CI, external exact-head technical authorization, existing guarded native refresh, real BSA496 discovery receipts and separately authorized distinct quiet worker; no A107 replay, new schedule, or science signing.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261218-497 | ACTIVE
+
+> The recurring PDF extraction console flash is addressed in the shared source-passage extractor using the existing BSA449 Windows no-console helper. Focused tests passed on Windows (23 passed, one symlink-privilege skip). Recovered byte-identical source and test blobs from closed, unmerged PR #330 (prior exact-head push and pull-request CI passed). Renumbered to BSA497 to preserve the separate BSA496 development candidate PR #329. PR #331 merged as `8d18242f`; dual exact-head and post-merge CI passed and guarded native refresh verified 09:01:56 UTC. Source PDF extraction succeeded on normal cycle at 09:16:47 UTC. Actual occupied-desktop no-popup verification remains pending.
 
 > HISTORICAL RECOVERY CHECKPOINT: BSA-20261218-495 | ACTIVE
 

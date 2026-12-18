@@ -61,6 +61,22 @@ def _safe_prompt(status: dict) -> str:
             or any(ch in issue for ch in "\r\n\t{}<>\"'\\")
             or any(ord(ch) < 32 or ord(ch) > 126 for ch in issue)):
         raise CodexLaunchHold("BSA465_UNTRUSTED_CODEX_TASK_PROMPT_ID")
+    technical_prompt = ""
+    if "technicalCaseKind" in status:
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        if (status["technicalCaseKind"] != technical.KIND
+                or issue not in technical.PROBES
+                or status.get("technicalTaskId") != technical.task_id(issue)
+                or status.get("technicalProbePath") != "tests/" + technical.PROBES[issue]):
+            raise CodexLaunchHold("BSA496_UNVERIFIED_TECHNICAL_PROMPT")
+        technical_prompt = (
+            "This is a source-free TECHNICAL regression, NOT the A107 task. "
+            "Reproduce the recorded failing reviewed test suite: "
+            + status["technicalProbePath"] + ". Repair the underlying source "
+            "without weakening checks. Never reopen, resend, alter or use "
+            "any quarantined academic model claim. Stable technical ID: "
+            + status["technicalTaskId"] + ".\n"
+        )
     return (
         "BOSLA bounded source-code repair; no user interface and no paid API fallback.\n"
         "Investigate exact private sanitized failure receipt only inside your "
@@ -69,6 +85,7 @@ def _safe_prompt(status: dict) -> str:
         f"Current original protected-main base: {status['sourceMainSha']}\n"
         f"Prevalidated engineering-case SHA256: {case}\n"
         f"Code failure family: {issue}\n"
+        + technical_prompt +
         "Use registered historical repair before any new code; if still genuinely "
         "new, change only independently reviewed allowed Python validation/test "
         "files; write adversarial regressions, preserve recovery registry and "
@@ -143,6 +160,22 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
             raise CodexLaunchHold("BSA465_CODEX_RUNTIME_BINARY_SHA_CHANGED")
     if node.name.lower() not in _ALLOWED_BINARY_NAMES or codex_js.name != "codex.js":
         raise CodexLaunchHold("BSA465_INVALID_CODEX_COMMAND_BINARY_NAMES")
+    if "technicalCaseKind" in decision_receipt:
+        if not decision.SHA64.fullmatch(str(decision_receipt.get("caseSha256"))):
+            raise CodexLaunchHold("BSA496_INVALID_TECHNICAL_CASE_DIGEST")
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        case_path = (owner_state / "BoslaBSA400" / decision.PROTECTED_CASE_DIR /
+                     ("case-" + str(decision_receipt.get("caseSha256")) + ".json"))
+        try:
+            case = decision._json(case_path, 12000)
+            technical.reopen_case(owner_state, case, policy_root)
+            if (decision.sha(case) != decision_receipt["caseSha256"]
+                    or case["currentProtectedMainSha"] != protected_main_sha
+                    or case["canonicalTaskId"] != decision_receipt["technicalTaskId"]
+                    or case["observedRootCause"] != decision_receipt["issue"]):
+                raise ValueError("BSA496_CASE_DECISION_MISMATCH")
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            raise CodexLaunchHold("BSA496_TECHNICAL_SEND_EVIDENCE_UNVERIFIED") from exc
     prompt = _safe_prompt(decision_receipt)
     # All purely deterministic source/model checks must happen BEFORE the
     # irreversible BSA465 claim. An invalid reviewed model pin cannot
@@ -242,3 +275,4 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
         out.flush()
         os.fsync(out.fileno())
     return {**finished, "resultPath": str(result_path), "mayReplay": False}
+

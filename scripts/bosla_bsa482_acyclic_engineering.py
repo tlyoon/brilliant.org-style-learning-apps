@@ -84,6 +84,8 @@ def recover_without_l2(*, state_dir: Path, main_sha: str,
         digest = selector.sha(case)
         if path.name != "case-" + digest + ".json":
             raise ValueError("BSA482_TAMPERED_ORIGINAL_CASE")
+        if case.get("caseKind") == "BSA496_VERIFIED_TECHNICAL_REGRESSION":
+            continue
         if (case.get("currentProtectedMainSha") != main_sha
                 or case.get("academicAcceptedBefore") != accepted
                 or case.get("dependencyClass") not in (
@@ -148,18 +150,36 @@ def precycle(*, root: Path, state_dir: Path,
                 git.get("branch") not in ("main", "")):
             return {**response, "reason": "BSA482_SOURCE_NOT_CURRENT"}
         source = state_dir / "last-completed.json"
+        def standalone_report():
+            try:
+                return recover_without_l2(
+                    state_dir=state_dir, main_sha=git["mainSha"],
+                    private=state_dir.parent / "BoslaV3ReviewYoga6")
+            except ValueError as exc:
+                # Absence (not ambiguity or corruption) of an academic case
+                # is not a reason to halt independently scoped engineering.
+                if str(exc) not in ("BSA482_CURRENT_CASE_COUNT_0",
+                                   "BSA482_ORIGINAL_SOURCE_CASE_DIRECTORY_ABSENT"):
+                    raise
+                from scripts.bosla_bsa411_unsigned_science_preflight import (
+                    independently_reopen_latest_signed_stage,
+                )
+                signed = independently_reopen_latest_signed_stage(
+                    state_dir.parent / "BoslaV3ReviewYoga6")
+                count = signed["verifiedCount"]
+                if type(count) is not int or not 0 <= count <= 429:
+                    raise ValueError("BSA496_SIGNED_FRONTIER_UNVERIFIED")
+                return {"currentMainSha": git["mainSha"], "scientificAccepted": count,
+                        "newAcademicAdmissions": 0, "publicationAuthorized": False,
+                        "recoveredIndependentlyOfL2": True}
         if source.is_file():
             prior = _read(source)
             if prior.get("currentMainSha") == git["mainSha"]:
                 report = prior
             else:
-                report = recover_without_l2(
-                    state_dir=state_dir, main_sha=git["mainSha"],
-                    private=state_dir.parent / "BoslaV3ReviewYoga6")
+                report = standalone_report()
         else:
-            report = recover_without_l2(
-                state_dir=state_dir, main_sha=git["mainSha"],
-                private=state_dir.parent / "BoslaV3ReviewYoga6")
+            report = standalone_report()
         project = governor.validate_project_policy(root)
         owner = _read(root / "docs" / "bosla_bsa400_owner_authorization.json")
         # Independently verified real L1/L3 source role supersedes only for
@@ -197,6 +217,45 @@ def precycle(*, root: Path, state_dir: Path,
             successor = {"status": "BSA495_SUCCESSOR_EVIDENCE_HELD",
                          "reason": str(recovery_error)[:120],
                          "newCodeWorkerStarted": False, "newModelRequests": 0}
+        # Only an independently verified BSA494 quarantine and explicit
+        # lack of another eligible case permit separate source-free discovery.
+        # Never relabel A107, and never start a model from this L2/L1 path.
+        no_primary = plan.get("status") == selector.STATUS_NO_TASK
+        if (no_primary or
+                successor.get("status") == "BSA495_NO_DISTINCT_VERIFIED_SUCCESSOR"):
+            from scripts import bosla_bsa496_technical_recovery_lane as technical
+            def still_current():
+                actual = governor.git_reconcile(root, fetch=False)
+                return (actual.get("mainSha") == git["mainSha"]
+                        and actual.get("localSha") == git["mainSha"]
+                        and actual.get("branch") in ("main", ""))
+            try:
+                from scripts.bosla_bsa411_unsigned_science_preflight import (
+                    independently_reopen_latest_signed_stage,
+                )
+                signed = independently_reopen_latest_signed_stage(
+                    state_dir.parent / "BoslaV3ReviewYoga6")
+                if signed.get("verifiedCount") != report["scientificAccepted"]:
+                    raise ValueError("BSA496_SIGNED_FRONTIER_CHANGED")
+                discovery = technical.discover(
+                    root=root, state_dir=state_dir, main=git["mainSha"],
+                    count=report["scientificAccepted"], verify_head=still_current)
+                if no_primary:
+                    plan, successor = technical.select_without_academic_case(
+                        root=root, state_dir=state_dir, main=git["mainSha"],
+                        count=report["scientificAccepted"], plan=plan,
+                        decide=lambda repair: decide(
+                            {**report, "automaticStructuralRepair": repair}),
+                        read=_read)
+                else:
+                    plan, successor = find_successor(
+                        root=root, state_dir=state_dir, report=report, plan=plan,
+                        decide=decide, read=_read)
+                successor["technicalDiscovery"] = discovery
+            except (ValueError, OSError, KeyError, TypeError, governor.GateStop) as exc:
+                successor["technicalDiscovery"] = {
+                    "status": "BSA496_TECHNICAL_DISCOVERY_HELD",
+                    "reason": str(exc)[:120], "newModelRequests": 0}
         # The independent L3 source role and the physical no-Send trial
         # have separate meanings. Do not advertise a launched worker while
         # BSA483 is still awaiting an independently witnessed model Send.

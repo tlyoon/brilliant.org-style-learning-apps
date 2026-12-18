@@ -36,7 +36,7 @@ class CrossRevisionHold(ValueError):
     """Source/lineage/claim proof insufficient to classify task as distinct."""
 
 
-def _case(owner_state: Path, main_sha: str, case_sha: str) -> dict:
+def _case(owner_state: Path, main_sha: str, case_sha: str, root=None) -> dict:
     """Reopen original BSA460 SHA-pinned case via the existing BSA489 gate."""
     if (not SHA40.fullmatch(str(main_sha))
             or not SHA64.fullmatch(str(case_sha))):
@@ -58,10 +58,17 @@ def _case(owner_state: Path, main_sha: str, case_sha: str) -> dict:
         raise CrossRevisionHold("BSA494_IMMUTABLE_ORIGINAL_CASE_UNVERIFIED") from exc
     if verified_main != main_sha or digest != case_sha:
         raise CrossRevisionHold("BSA494_ORIGINAL_CASE_SOURCE_MISMATCH")
-    for field in ("canonicalTaskId", "originalSourceSha256",
-                  "frozenCandidateSha256", "sourceProofEvidenceSha256"):
-        if not SHA64.fullmatch(str(row.get(field))):
-            raise CrossRevisionHold("BSA494_STABLE_TASK_PROVENANCE_MISSING_" + field)
+    if "caseKind" in row:
+        from scripts import bosla_bsa496_technical_recovery_lane as technical
+        try:
+            technical.reopen_case(owner_state, row, root)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            raise CrossRevisionHold("BSA496_TECHNICAL_PROVENANCE_MISSING") from exc
+    else:
+        for field in ("canonicalTaskId", "originalSourceSha256",
+                      "frozenCandidateSha256", "sourceProofEvidenceSha256"):
+            if not SHA64.fullmatch(str(row.get(field))):
+                raise CrossRevisionHold("BSA494_STABLE_TASK_PROVENANCE_MISSING_" + field)
     if (row.get("noIdenticalRepairReplay") is not True
             or type(row.get("academicAcceptedBefore")) is not int
             or not 0 <= row["academicAcceptedBefore"] <= 429
@@ -78,6 +85,16 @@ def _case(owner_state: Path, main_sha: str, case_sha: str) -> dict:
 def _semantic_match(current: dict, prior: dict) -> bool:
     """Never mistake a changed Git SHA for a different source-bound task."""
     same_id = current["canonicalTaskId"] == prior["canonicalTaskId"]
+    if "caseKind" in current or "caseKind" in prior:
+        # Both technical cases were independently reopened and have task
+        # IDs derived solely from their allowlisted probe, not academic data.
+        if current.get("caseKind") != prior.get("caseKind"):
+            if same_id:
+                raise CrossRevisionHold("BSA496_CROSS_DOMAIN_IDENTITY_COLLISION")
+            return False
+        # An identical probe remains the same task across HEAD, evidence and
+        # frontier changes; this never authorizes an ambiguous replay.
+        return same_id
     same_source = (
         current["originalSourceSha256"] == prior["originalSourceSha256"]
         and current["academicAcceptedBefore"] == prior["academicAcceptedBefore"]
@@ -131,7 +148,7 @@ def inspect(*, owner_state: Path, main_sha: str, case_sha: str,
     """
     if owner_state.is_symlink() or not SHA40.fullmatch(str(main_sha)):
         raise CrossRevisionHold("BSA494_UNTRUSTED_OWNER_OR_PROTECTED_MAIN")
-    current = _case(owner_state, main_sha, case_sha)
+    current = _case(owner_state, main_sha, case_sha, root)
     try:
         claims = gate.read_claims(owner_state)
     except (ValueError, OSError, TypeError) as exc:
@@ -141,7 +158,7 @@ def inspect(*, owner_state: Path, main_sha: str, case_sha: str,
     details = []
     for claim in claims:
         prior_main, prior_case = claim["mainSha"], claim["caseSha256"]
-        source = _case(owner_state, prior_main, prior_case)
+        source = _case(owner_state, prior_main, prior_case, root)
         if (claim.get("issue") != source["observedRootCause"]
                 or claim.get("academicAcceptanceAuthorized") is not False
                 or claim.get("studentPublicationAuthorized") is not False):
