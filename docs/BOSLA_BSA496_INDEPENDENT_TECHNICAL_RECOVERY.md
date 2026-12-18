@@ -7,7 +7,9 @@ UTC its actual BSA400 receipt reported 106/429, 975 no-gain cycles, no
 creative worker and BSA480 transport unavailable. At 08:16:54 UTC the
 existing BSA475 owner task actually refreshed to the BSA495 merge;
 BSA449 exited zero without invoking stale controller source. BSA495
-native recovery itself is a subsequent acceptance gate.
+native recovery itself was a subsequent acceptance gate.
+
+Reconciliation, 18 Dec: branch based on protected BSA497 `8d18242f3e04830255c77c1326907c86056f51da`, keeping the original BSA496 code/test blobs intact and preserving the separate MiKTeX fix. Direct native BSA488 terminal-01 for BSA495 reported ACCEPTED at 08:32:57 UTC, real version-only input-desktop observation, zero owned visible windows/focus change/model requests; BSA494 original A107 reconciliation `b227ab6f...` verified `mayReplayOriginalCase=false` and `maySelectDifferentSourceBoundTask=true`. This is sufficient baseline to test/deploy the independent discovery mechanism, not evidence of real model Send or new autonomous code authoring. BSA497 refresh and ordinary PDF extraction succeeded; no-popup observation remains separate. Both previous BSA496 CI events passed; the reconciled exact head must pass again.
 
 ## Structural root and actual correction
 
@@ -67,7 +69,6 @@ proposal, protected release, or academic advance.
   execution, proposal review/test/integration and consecutive verified
   development progress. No A107 replay.
 - Full exact-head push and PR CI, separate protected technical release
-  and baseline BSA495 native evidence are required before deployment.
-  Keep the candidate draft/unmerged while baseline is running. No new
+  and guarded native refresh are required before deployment. The native BSA495 baseline has been read back; keep candidate unmerged until fresh exact-head authorization and CI. No new
   scheduler, visible terminal, model Send, paid provider, credential
   provision, science signing, publication or protected self-approval.

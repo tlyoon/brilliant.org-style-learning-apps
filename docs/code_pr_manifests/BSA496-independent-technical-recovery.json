@@ -3,7 +3,7 @@
   "changeId": "BSA496-independent-technical-recovery",
   "mainIntegrationRequired": true,
   "reviewedSourceBoundaries": true,
-  "baseHead": "2f369497b9a120e3db2fe3519908e6bdd3d3a985",
+  "baseHead": "8d18242f3e04830255c77c1326907c86056f51da",
   "failureMode": "Actual BSA400 08:04:31 UTC recorded 975 no-gain cycles at 106/429, BSA480 absent transport and no creative worker; BSA495 can only select already existing source cases.",
   "rootCause": "All BSA460 recovery cases use academic source identity; independent source-free technical regression work cannot be discovered when academic case is missing or quarantined.",
   "historicalRemedy": "Reuse BSA482 standalone L1, BSA449 bounded headless test runner, BSA465/489 independent task dispatch and BSA493/494 immutable cross-head no-replay. Add typed technical evidence and stable cross-PC claim without scientific identity.",
@@ -42,5 +42,5 @@
   "offlineTargetedFailures": 0,
   "offlineTargetedErrors": 0,
   "fixesBlocker": false,
-  "nextNecessaryRepair": "Complete BSA495 native baseline first, hosted exact-head CI and separate protected release; real distinct technical failure, independently authorized model Send, independently verified code result and subsequent task are still required. BSA480 authorized Gemini transport remains absent."
+  "nextNecessaryRepair": "Native BSA495 version-only terminal accepted and original BSA494 no-replay baseline read back; fresh exact-head CI on reconciled protected BSA497 and separate technical release; real distinct technical failure, independently authorized model Send, independently verified code result and subsequent task are still required. BSA480 authorized Gemini transport remains absent."
 }
