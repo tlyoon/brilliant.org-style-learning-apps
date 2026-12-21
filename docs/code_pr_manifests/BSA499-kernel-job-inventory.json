@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA499-kernel-job-inventory",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "baseHead": "2dc96d717b2f0477696f80ccd1695cbee29814d5",
+  "failureMode": "Actual Dell BSA488 incomplete descendant inventory terminal; BSA498 new handoff exists but worker is held.",
+  "rootCause": "Polling the parent PID process tree can miss short-lived descendants or lose root identity at process exit; native receipt does not identify exact cause of inventory error.",
+  "historicalRemedy": "Reuse actual input desktop BSA484 and bounded no-replay BSA495; use Windows job containment before resume and independent kernel accounting for BSA484 and BSA490.",
+  "newModule": "app_generator/runtime/bsa499_windows_job_inventory.py",
+  "changedModules": [
+    "app_generator/runtime/bsa499_windows_job_inventory.py",
+    "scripts/bosla_bsa484_actual_input_desktop_witness.py",
+    "scripts/bosla_bsa490_monitored_first_send.py",
+    "scripts/bosla_bsa488_native_quiet_preflight.py"
+  ],
+  "tests": [
+    "tests/test_bsa499_windows_job_inventory.py",
+    "tests/test_bsa396_portable_five_gates.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa499_windows_job_inventory.py"
+  ],
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "normalNestedConsumer": "scripts/bosla_bsa484_actual_input_desktop_witness.py",
+  "registryIncidentId": "BSA-20261221-499",
+  "newScheduledTasks": 0,
+  "originalCodeClaimPreserved": true,
+  "originalCodeClaimRetried": false,
+  "actualModelSendAuthorizedByChange": false,
+  "newAcademicAdmissions": 0,
+  "scientificAcceptanceAuthorized": false,
+  "protectedMergeAuthorizedByCode": false,
+  "studentPublicationAuthorized": false,
+  "requiresExactHeadCI": true,
+  "requiresGuardedDellOwnerDeployment": true,
+  "requiresActualNativeReceipt": true,
+  "releaseState": "UNMERGED_SOURCE_CANDIDATE",
+  "offlineTargetedLinuxTests": 129,
+  "offlineTargetedFailures": 0,
+  "offlineTargetedErrors": 0,
+  "offlineNativeWindowsTestsSkipped": 1,
+  "fixesBlocker": false,
+  "nextNecessaryRepair": "Exact dual CI including actual Windows short-child kernel accounting, separate exact-head release and BSA475 native refresh; real BSA488 complete inventory and an authorized distinct BSA498 worker start and result, preserving A107."
+}

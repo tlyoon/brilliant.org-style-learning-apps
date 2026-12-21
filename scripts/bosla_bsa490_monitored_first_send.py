@@ -18,6 +18,7 @@ import time
 from typing import Any
 
 from scripts import bosla_bsa483_engineering_role_gate as role
+from app_generator.runtime.bsa499_windows_job_inventory import WindowsJob, launch_contained
 
 MAX_SECONDS = 1200
 MAX_INPUT_IDLE_MS = 180_000
@@ -65,7 +66,9 @@ def summarize_real_send(sample: dict) -> dict:
 
 def _start_input_desktop_observer(facts: dict, ready: threading.Event,
                                   stop: threading.Event,
-                                  target_pids: set[int]) -> threading.Thread:
+                                  target_pids: set[int],
+                                  visible_owners: set[tuple[int, int]],
+                                  focus_owners: set[int]) -> threading.Thread:
     """Observe the *input* desktop, not a sandbox's possibly empty desktop."""
     import ctypes
     from ctypes import wintypes
@@ -91,6 +94,7 @@ def _start_input_desktop_observer(facts: dict, ready: threading.Event,
             user.EnumWindows.argtypes = [
                 ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND,
                                    wintypes.LPARAM), wintypes.LPARAM]
+            user.EnumWindows.restype = wintypes.BOOL
             user.GetUserObjectInformationW.argtypes = [
                 wintypes.HANDLE, wintypes.INT, ctypes.c_void_p,
                 wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
@@ -136,6 +140,10 @@ def _start_input_desktop_observer(facts: dict, ready: threading.Event,
                 owned = wintypes.DWORD()
                 if focus:
                     user.GetWindowThreadProcessId(focus, ctypes.byref(owned))
+                if int(owned.value) != int(owner.value):
+                    facts["focusChanged"] = True
+                if owned.value:
+                    focus_owners.add(int(owned.value))
                 if int(owned.value) in target_pids:
                     facts["cliOrDescendantTookFocus"] = True
 
@@ -143,10 +151,19 @@ def _start_input_desktop_observer(facts: dict, ready: threading.Event,
                     if user.IsWindowVisible(window):
                         pid = wintypes.DWORD()
                         user.GetWindowThreadProcessId(window, ctypes.byref(pid))
-                        if int(pid.value) in target_pids:
-                            facts["ownedVisibleWindowCount"] += 1
+                        if pid.value:
+                            visible_owners.add((int(window), int(pid.value)))
+                        else:
+                            facts["observerError"] = True
                     return True
-                user.EnumWindows(callback(visit), 0)
+                if not user.EnumWindows(callback(visit), 0):
+                    facts["observerError"] = True
+                    break
+                facts["ownedVisibleWindowCount"] = sum(
+                    pid in target_pids for _window, pid in visible_owners)
+                if len(visible_owners) > 100000 or len(focus_owners) > 100000:
+                    facts["observerError"] = True
+                    break
         except (OSError, ValueError, AttributeError):
             facts["observerError"] = True
         finally:
@@ -211,7 +228,6 @@ class MonitoredFirstSend:
         # this is an additional *during-Send* observation, not a replacement.
         import ctypes
         from ctypes import wintypes
-        import psutil
         k = ctypes.WinDLL("kernel32", use_last_error=True)
         u = ctypes.WinDLL("user32", use_last_error=True)
         if int(k.GetConsoleWindow()) != 0:
@@ -221,6 +237,7 @@ class MonitoredFirstSend:
         last = LASTINPUTINFO(ctypes.sizeof(LASTINPUTINFO), 0)
         if not u.GetLastInputInfo(ctypes.byref(last)):
             raise PilotHold("BSA490_LAST_INPUT_UNAVAILABLE")
+        k.GetTickCount64.restype = ctypes.c_ulonglong
         tick = int(k.GetTickCount64()) & 0xFFFFFFFF
         if (tick - last.dwTime) & 0xFFFFFFFF > MAX_INPUT_IDLE_MS:
             raise PilotHold("BSA490_OWNER_DESKTOP_NOT_RECENTLY_ACTIVE")
@@ -232,19 +249,25 @@ class MonitoredFirstSend:
             "foregroundInitiallyPresent": False, "sampleCount": 0,
             "focusChanged": False, "ownedVisibleWindowCount": 0,
             "cliOrDescendantTookFocus": False,
-            "childInventoryComplete": True, "observerJoined": False,
+            "childInventoryComplete": False, "observerJoined": False,
+            "inventoryMethod": "BSA499_KERNEL_JOB_ACCOUNTING",
+            "jobTotalProcesses": -1, "jobActiveProcesses": -1, "jobObservedUniqueProcesses": 0,
             "modelProcessStarted": False,
         }
         ready, stop, pids = threading.Event(), threading.Event(), set()
-        observer = _start_input_desktop_observer(facts, ready, stop, pids)
+        visible_owners, focus_owners = set(), set()
+        observer = _start_input_desktop_observer(
+            facts, ready, stop, pids, visible_owners, focus_owners)
         proc = None
+        job = None
         try:
             if not ready.wait(3) or facts["observerReadyBeforeLaunch"] is not True:
                 raise PilotHold("BSA490_ACTUAL_INPUT_DESKTOP_UNOBSERVABLE")
-            # No shell or detached process. All console suppression is
-            # preserved from BSA465; no window or focus may be created.
-            proc = subprocess.Popen(
-                args, cwd=kw.get("cwd"), stdin=subprocess.PIPE,
+            # Assign the suspended root before it can execute or create any
+            # descendant. A failed assignment never starts an unconfined Send.
+            job = WindowsJob()
+            proc = launch_contained(
+                job, args, cwd=kw.get("cwd"), stdin=subprocess.PIPE,
                 stdout=kw.get("stdout"), stderr=subprocess.STDOUT,
                 text=kw.get("text", True),
                 encoding=kw.get("encoding", "utf-8"),
@@ -260,53 +283,51 @@ class MonitoredFirstSend:
                 proc.stdin.write(prompt)
                 proc.stdin.close()
                 proc.stdin = None
-            while proc.poll() is None:
-                # The no-popup contract is a continuous invariant, not merely
-                # a post-hoc report: terminate promptly if focus is stolen.
+            while True:
+                total, active = job.collect()
+                pids.update(job.inventory.seen)
                 if (facts.get("focusChanged") is True
                         or facts.get("cliOrDescendantTookFocus") is True
                         or facts.get("ownedVisibleWindowCount", 0) > 0
                         or facts.get("observerError") is True):
                     facts["hostViolationTerminated"] = True
-                    try:
-                        for child in psutil.Process(proc.pid).children(recursive=True):
-                            try:
-                                child.kill()
-                            except (psutil.Error, OSError):
-                                facts["childInventoryComplete"] = False
-                    except (psutil.Error, OSError):
-                        facts["childInventoryComplete"] = False
-                    proc.kill()
+                    job.terminate()
+                    break
+                if proc.poll() is not None and active == 0:
+                    total, active = job.collect()
+                    pids.update(job.inventory.seen)
+                    facts["childInventoryComplete"] = job.inventory.complete(total, active)
+                    facts.update(jobTotalProcesses=total, jobActiveProcesses=active,
+                                 jobObservedUniqueProcesses=len(job.inventory.seen))
                     break
                 if time.monotonic() >= deadline:
-                    for child in psutil.Process(proc.pid).children(recursive=True):
-                        try:
-                            child.kill()
-                        except (psutil.Error, OSError):
-                            facts["childInventoryComplete"] = False
-                    proc.kill()
+                    job.terminate()
                     facts["timedOut"] = True
                     break
-                try:
-                    pids.update(child.pid for child in
-                                psutil.Process(proc.pid).children(recursive=True))
-                except (psutil.Error, OSError):
-                    facts["childInventoryComplete"] = False
-                    break
                 time.sleep(0.025)
-            if proc.poll() is None:
-                proc.kill()
             proc.wait(timeout=3)
-        except (OSError, ValueError, TimeoutError) as exc:
+        except (OSError, ValueError, TimeoutError, RuntimeError, subprocess.TimeoutExpired) as exc:
             facts["runtimeError"] = type(exc).__name__
-            if proc is not None and proc.poll() is None:
-                proc.kill()
-                proc.wait(timeout=3)
         finally:
+            if job is not None:
+                job.close()
+            if proc is not None and proc.poll() is None:
+                try:
+                    proc.wait(timeout=3)
+                except (OSError, subprocess.TimeoutExpired):
+                    facts["childInventoryComplete"] = False
             stop.set()
             observer.join(timeout=3)
             facts["observerJoined"] = not observer.is_alive()
+            if facts["observerJoined"]:
+                facts["cliOrDescendantTookFocus"] |= bool(focus_owners & pids)
+                facts["ownedVisibleWindowCount"] = sum(
+                    pid in pids for _window, pid in visible_owners)
+            else:
+                facts["childInventoryComplete"] = False
         report = summarize_real_send(facts)
+        report.update({k: facts[k] for k in ("inventoryMethod", "jobTotalProcesses",
+                                             "jobActiveProcesses", "jobObservedUniqueProcesses")})
         if (facts.get("observerError") or facts.get("timedOut")
                 or facts.get("runtimeError") or facts.get("hostViolationTerminated")):
             report["status"] = "BSA490_REAL_SEND_HOST_ACCEPTANCE_FAILED"
@@ -316,3 +337,4 @@ class MonitoredFirstSend:
         exit_code = (actual if report["quietHostObserved"] and actual is not None
                      else FAIL_CLOSED_EXIT)
         return subprocess.CompletedProcess(args, exit_code)
+

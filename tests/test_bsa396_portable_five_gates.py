@@ -294,3 +294,12 @@ class PortableDevelopmentFiveGates(TestCase):
             encoding="utf8")
         self.assertIn('"workerStarted": False',source)
         self.assertNotIn("subprocess.Popen",source)
+
+
+class BSA499NativeWindowsGate(TestCase):
+    def test_source_free_short_lived_tree_containment(self):
+        import os
+        if os.name != "nt":
+            self.skipTest("native Windows process containment")
+        from tests.test_bsa499_windows_job_inventory import actual_windows_short_lived_tree
+        actual_windows_short_lived_tree()

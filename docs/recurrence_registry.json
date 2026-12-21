@@ -22890,6 +22890,77 @@
       ],
       "lastValidatedDate": "2026-12-18",
       "nextAction": "107 selected staged tests passed. Fresh exact-head CI, independent technical release and guarded native source refresh; real seed backlog receipt, genuine distinct quiet worker and independently verified result/integration required. No A107 replay; BSA480 transport remains absent."
+    },
+    {
+      "id": "BSA-20261221-499",
+      "class": "native-quiet-host-process-descendant-inventory-exit-race",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261215-484",
+        "BSA-20261218-495",
+        "BSA-20261218-498"
+      ],
+      "differenceFromLinkedIncident": "Actual protected BSA498 native seed discovered and handoff reused; BSA488 incomplete inventory remains terminal. Source shows parent-poll and recursive children race plus transient-child omission; the receipt does not identify exact underlying OS error. Real repair is suspended root and independently complete Windows job accounting, not replay or fake no-popup evidence.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa499_windows_job_inventory.py",
+        "triggerMarker": "BSA499_JOB_SNAPSHOT_INCOMPLETE",
+        "remedyMarker": "def launch_contained(",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa484_actual_input_desktop_witness.py",
+            "marker": "bsa499_windows_job_inventory import WindowsJob"
+          },
+          {
+            "path": "scripts/bosla_bsa490_monitored_first_send.py",
+            "marker": "bsa499_windows_job_inventory import WindowsJob"
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa499_windows_job_inventory.py",
+          "kind": "python",
+          "marker": "test_fast_parent_exit_keeps_complete_kernel_accounting"
+        },
+        {
+          "path": "tests/test_bsa499_windows_job_inventory.py",
+          "kind": "python",
+          "marker": "test_missed_short_lived_child_is_not_a_pass"
+        },
+        {
+          "path": "tests/test_bsa499_windows_job_inventory.py",
+          "kind": "python",
+          "marker": "test_root_waits_for_job_before_resume"
+        },
+        {
+          "path": "tests/test_bsa499_windows_job_inventory.py",
+          "kind": "python",
+          "marker": "test_attach_failure_kills_suspended_root_never_resumes"
+        },
+        {
+          "path": "tests/test_bsa499_windows_job_inventory.py",
+          "kind": "python",
+          "marker": "test_breakaway_and_missing_no_window_rejected_before_create"
+        },
+        {
+          "path": "tests/test_bsa499_windows_job_inventory.py",
+          "kind": "python",
+          "marker": "test_preflight_and_real_send_both_use_kernel_inventory"
+        },
+        {
+          "path": "tests/test_bsa499_windows_job_inventory.py",
+          "kind": "python",
+          "marker": "test_windows_kernel_observes_exited_child"
+        },
+        {
+          "path": "tests/test_bsa396_portable_five_gates.py",
+          "kind": "python",
+          "marker": "test_source_free_short_lived_tree_containment"
+        }
+      ],
+      "lastValidatedDate": "2026-12-21",
+      "nextAction": "129 selected local passes, Windows integration must run in dual CI; owner-exact protected release, guarded Dell native refresh, actual complete quiet-host no-Send witness and distinct authorized BSA498 worker. Preserve original A107 and previous terminal journals."
     }
   ]
 }
