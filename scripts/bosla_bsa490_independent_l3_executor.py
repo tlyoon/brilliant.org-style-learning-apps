@@ -350,6 +350,9 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
     """Operational separate L3 entry, never called by old BSA449/BSA400."""
     if os.name != "nt" or Path(sys.executable).name.lower() != "pythonw.exe":
         raise L3ConsumeHold("BSA490_INDEPENDENT_WINDOWS_PYTHONW_PROCESS_REQUIRED")
+    from app_generator.runtime.bsa500_ui_only import codex_paused, PAUSED
+    if codex_paused(owner_state):
+        raise L3ConsumeHold(PAUSED)
     from scripts.bosla_bsa465_conditional_codex_worker import execute_once
     from scripts.bosla_bsa490_monitored_first_send import MonitoredFirstSend
     from scripts.bosla_bsa485_authenticated_master_transport import (
@@ -483,6 +486,8 @@ def run_once(*, root: Path, owner_state: Path) -> dict:
         claim_fields["stable_technical_task"] = case["canonicalTaskId"]
     if case.get("caseKind") == backlog.KIND:
         claim_fields.update(backlog_case=case, owner_state=owner_state)
+    if codex_paused(owner_state):
+        raise L3ConsumeHold(PAUSED)
     global_digest = atomic_global_claim(
         root=root, case_sha=request["caseSha256"], main_sha=main, **claim_fields)
     # Reopen protected main once more AT THE POSSIBLE SEND BOUNDARY.
@@ -545,4 +550,3 @@ if __name__ == "__main__":
                         ("L3ConsumeHold", "PilotHold") else type(exc).__name__),
              "newCodeWorkerStarted": False, "newAcademicAdmissions": 0})
         raise SystemExit(3)
-

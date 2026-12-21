@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "changeId": "BSA500-ui-only-engineering",
+  "mainIntegrationRequired": true,
+  "reviewedSourceBoundaries": true,
+  "baseHead": "2fad961de4d2ab37ac18029622e6d5c87d2fea89",
+  "failureMode": "Native BSA498 classifier objective OPEN; prior exact task Codex outcome unknown; no replay plus owner temporary Codex stop.",
+  "rootCause": "Exit-zero summary classifier accepts all skipped and contradictory results; controller cannot infer creative worker success from old unknown Send.",
+  "historicalRemedy": "Honor BSA493/BSA494 no replay, reuse BSA498 actual reviewed objective; use independent UI source correction and explicitly non-executable local context with fail-closed pause.",
+  "newModule": "app_generator/runtime/bsa500_ui_only.py",
+  "changedModules": [
+    "scripts/bosla_bsa496_technical_recovery_lane.py",
+    "app_generator/runtime/bsa500_ui_only.py",
+    "scripts/bosla_bsa482_acyclic_engineering.py",
+    "scripts/bosla_bsa488_native_quiet_preflight.py",
+    "scripts/bosla_bsa490_independent_l3_executor.py",
+    "scripts/bosla_bsa465_conditional_codex_worker.py",
+    "scripts/bosla_bsa449_windowless_supervisor.py"
+  ],
+  "tests": [
+    "tests/test_bsa496_technical_recovery_lane.py",
+    "tests/test_bsa500_ui_only.py"
+  ],
+  "negativeTests": [
+    "tests/test_bsa496_technical_recovery_lane.py",
+    "tests/test_bsa500_ui_only.py"
+  ],
+  "normalEntryPoint": "scripts/bosla_bsa449_windowless_supervisor.py",
+  "normalNestedConsumer": "scripts/bosla_bsa482_acyclic_engineering.py",
+  "registryIncidentId": "BSA-20261221-500",
+  "newScheduledTasks": 0,
+  "originalCodeClaimPreserved": true,
+  "originalCodeClaimRetried": false,
+  "actualModelSendAuthorizedByChange": false,
+  "newAcademicAdmissions": 0,
+  "scientificAcceptanceAuthorized": false,
+  "protectedMergeAuthorizedByCode": false,
+  "studentPublicationAuthorized": false,
+  "requiresExactHeadCI": true,
+  "requiresGuardedDellOwnerDeployment": true,
+  "requiresActualNativeReceipt": true,
+  "releaseState": "UNMERGED_SOURCE_CANDIDATE",
+  "fixesBlocker": false,
+  "nextNecessaryRepair": "Verify actual exact-head CI, separate owner release, guarded Dell refresh, pause and UI context receipts; review new backlog objectives independently. No auto UI Send or worker proof claimed."
+}

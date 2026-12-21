@@ -83,6 +83,9 @@ def run_once(*, root: Path, state: Path, master: dict | None,
         "newAcademicAdmissions": 0, "studentPublicationAuthorized": False,
         "newScheduledTasks": 0,
     }
+    from app_generator.runtime.bsa500_ui_only import codex_paused, PAUSED
+    if codex_paused(state.parent):
+        return {**result, "status": PAUSED, "reason": PAUSED}
     if (type(master) is not dict
             or master.get("contractVerificationMode") != role.MASTER_STATUS
             or master.get("remoteFreshnessVerifiedThisCycle") is not True):
@@ -217,4 +220,3 @@ def run_once(*, root: Path, state: Path, master: dict | None,
             raise NativePreflightHold("BSA488_CONCURRENT_PREFLIGHT_UNCERTAIN_NO_REPLAY")
         return {**old, "reusedPriorTrial": True}
     return body
-

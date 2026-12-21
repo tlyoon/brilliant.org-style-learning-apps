@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261221-499 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261221-500 | ACTIVE
+
+> 21 Dec 22:10 MYT native BSA499 deployed on `2fad961d`. BSA498 seed is OPEN and prior distinct BSA498 claim terminal failed/uncertain at 16:43; BSA495 refuses duplicate model Send as intended. Owner temporary GPT-6.2 Sol High UI-only. Staged independent BSA500 source candidate repairs classifier and adds fail-closed pause and non-executable reviewed UI context, without changing historical claims or schedule. Exact dual CI, protected owner release, guarded Dell refresh, actual pause and source-only UI context receipt required. Marker created locally; old code does not enforce it. No new model request or 107/429 claim.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261221-499 | ACTIVE
 
 > 21 December Dell-115 online. 10:18 BSA475 confirms BSA498 protected main `2dc96d7`; 10:23 BSA449 shows BSA498 genuine OPEN seed and distinct BSA489 request `89334062`, stable handoff reused, no creative worker. BSA488 18 Dec terminal INCOMPLETE_DESCENDANT_INVENTORY_HOLD (root exit 0, 15 samples, no recorded focus/windows; inventory not complete) still prevents BSA492 owner L3 bootstrap. BSA499 permanent shared native Windows job containment and kernel accounting source repair; 129 targeted Linux passes and one native Windows skip. Exact dual CI incl actual short-lived-child Windows test and separately authorized protected integration, followed by existing guarded native refresh and genuine BSA488/worker receipts. No A107 replay; science 106/429, BSA480 separate.
 
