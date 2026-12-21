@@ -272,9 +272,9 @@ def resume_suspended(proc):
 
 def launch_contained(job, args, *, popen=None, resume=None, **kwargs):
     """Attach before resume, or terminate the suspended process, never run it."""
+    no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     if (os.name != "nt" or kwargs.get("shell") is not False
-            or not kwargs.get("creationflags", 0) & getattr(subprocess, "CREATE_NO_WINDOW", 0)
-            or kwargs.get("creationflags", 0) & 0x01000000):
+            or not no_window or kwargs.get("creationflags") != no_window):
         raise JobInventoryHold("BSA499_WINDOWLESS_CONTAINMENT_REQUIRED")
     popen = subprocess.Popen if popen is None else popen
     resume = resume_suspended if resume is None else resume

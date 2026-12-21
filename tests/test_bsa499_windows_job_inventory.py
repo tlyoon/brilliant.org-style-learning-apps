@@ -87,7 +87,8 @@ class InventoryTests(unittest.TestCase):
         job.close.assert_called_once()
 
     def test_breakaway_and_missing_no_window_rejected_before_create(self):
-        for flags in (0, 0x01000000 | 0x08000000):
+        # CREATE_NEW_CONSOLE and DETACHED_PROCESS would override no-window.
+        for flags in (0, 0x01000000 | 0x08000000, 0x08000010, 0x08000008):
             events, _job, _proc, out = self.launch(flags=flags)
             self.assertEqual(events, [])
             self.assertIsNone(out)
