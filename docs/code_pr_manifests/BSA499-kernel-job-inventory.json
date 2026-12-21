@@ -41,5 +41,6 @@
   "offlineTargetedErrors": 0,
   "offlineNativeWindowsTestsSkipped": 1,
   "fixesBlocker": false,
-  "nextNecessaryRepair": "Exact dual CI including actual Windows short-child kernel accounting, separate exact-head release and BSA475 native refresh; real BSA488 complete inventory and an authorized distinct BSA498 worker start and result, preserving A107."
+  "nextNecessaryRepair": "Exact dual CI including actual Windows short-child kernel accounting, separate exact-head release and BSA475 native refresh; real BSA488 complete inventory and an authorized distinct BSA498 worker start and result, preserving A107.",
+  "initialHostedWindowsTestFailure": "Actual job accounting included four processes with zero active and successful exit, but test assumed exactly two. Revised test independently checks reported parent/child identities against complete membership."
 }

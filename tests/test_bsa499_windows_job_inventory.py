@@ -107,9 +107,10 @@ def actual_windows_short_lived_tree():
     job = jobs.WindowsJob()
     proc = None
     try:
-        script = ("import subprocess,sys; "
-                  "p=subprocess.Popen([sys.executable,'-c','pass'], "
-                  "creationflags=subprocess.CREATE_NO_WINDOW); p.wait()")
+        script = ("import os,subprocess,sys; "
+                  "child=subprocess.check_output([sys.executable,'-c','import os; print(os.getpid())'], "
+                  "creationflags=subprocess.CREATE_NO_WINDOW); "
+                  "print(os.getpid()); print(child.decode().strip())")
         proc = jobs.launch_contained(
             job, [sys.executable, "-c", script], shell=False,
             creationflags=subprocess.CREATE_NO_WINDOW,
@@ -120,8 +121,15 @@ def actual_windows_short_lived_tree():
         while time.monotonic() < deadline:
             total, active = job.collect()
             if job.inventory.complete(total, active):
-                if total != 2 or proc.returncode != 0:
-                    raise AssertionError((total, active, proc.returncode))
+                # Windows hosted Python may include launcher/shim processes.
+                # Independently check the actual parent and child reported PIDs
+                # and all accounted job members, not a fixed process count.
+                output, error = proc.communicate(timeout=3)
+                reported = [int(row) for row in output.decode("ascii").splitlines()]
+                if (total < 2 or proc.returncode != 0 or error or len(reported) != 2
+                        or reported[0] == reported[1]
+                        or not set(reported).issubset(job.inventory.seen)):
+                    raise AssertionError((total, active, proc.returncode, reported))
                 return
             time.sleep(0.02)
         raise AssertionError(("kernel inventory incomplete", total, active, job.inventory.seen))
