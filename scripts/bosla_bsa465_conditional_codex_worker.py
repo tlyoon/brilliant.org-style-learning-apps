@@ -125,6 +125,9 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
     """
     if (os.name != "nt" and command_runner is None):
         raise CodexLaunchHold("BSA465_WINDOWS_HEADLESS_WORKER_REQUIRED")
+    from app_generator.runtime.bsa500_ui_only import codex_paused, PAUSED
+    if codex_paused(owner_state):
+        raise CodexLaunchHold(PAUSED)
     # A forged/cached READY JSON is NEVER a standalone execution permit.
     # At the possible-Send boundary, independently reopen protected
     # repo policy and both separately authenticated project/owner scopes.
@@ -202,6 +205,8 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
     # authorization, active-worker liveness and the global GitHub claim
     # immediately before calling here. This function is not independently
     # entitled to attest a remote GitHub lease.
+    if codex_paused(owner_state):
+        raise CodexLaunchHold(PAUSED)
     reserved = decision.reserve(
         decision=decision_receipt, owner_state=owner_state,
         global_claim_sha256=global_claim_sha256,
@@ -254,6 +259,10 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
     error = None
     with log.open("x", encoding="utf8") as writer:
         try:
+            # Recheck at the last possible boundary even if the pause arrived
+            # after reservation. Preserve the claim and terminal evidence.
+            if codex_paused(owner_state):
+                raise CodexLaunchHold(PAUSED)
             result = run(
                 args, cwd=str(worktree), input=prompt, stdout=writer,
                 stderr=subprocess.STDOUT, text=True, encoding="utf8",
@@ -291,4 +300,3 @@ def execute_once(*, decision_receipt: dict, owner_state: Path,
         out.flush()
         os.fsync(out.fileno())
     return {**finished, "resultPath": str(result_path), "mayReplay": False}
-

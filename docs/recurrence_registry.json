@@ -22961,6 +22961,75 @@
       ],
       "lastValidatedDate": "2026-12-21",
       "nextAction": "129 selected local passes, Windows integration must run in dual CI; owner-exact protected release, guarded Dell native refresh, actual complete quiet-host no-Send witness and distinct authorized BSA498 worker. Preserve original A107 and previous terminal journals."
+    },
+    {
+      "id": "BSA-20261221-500",
+      "class": "reviewed-backlog-uncertain-worker-ui-only-and-probe-integrity",
+      "status": "active",
+      "rootCauseFamily": "integration-readiness",
+      "relatedIncidentIds": [
+        "BSA-20261218-496",
+        "BSA-20261218-498",
+        "BSA-20261221-499"
+      ],
+      "differenceFromLinkedIncident": "Real BSA498 OPEN task has immutable earlier failed/uncertain Send claim; do not replay, repair the reviewed source independently. BSA496 accepted contradictory/all-skipped exit-zero unittest summaries. Owner pauses Codex and requests GPT-6.2 Sol High via UI, requiring revocation without changing scheduler.",
+      "automaticRemedy": {
+        "runtimePath": "app_generator/runtime/bsa500_ui_only.py",
+        "triggerMarker": "BSA500_OWNER_UI_ONLY_CODEX_PAUSED",
+        "remedyMarker": "def prepare_reviewed_ui_handoff(",
+        "normalEntryPoints": [
+          {
+            "path": "scripts/bosla_bsa482_acyclic_engineering.py",
+            "marker": "prepare_reviewed_ui_handoff("
+          },
+          {
+            "path": "scripts/bosla_bsa449_windowless_supervisor.py",
+            "marker": "codex_paused(directory.parent)"
+          },
+          {
+            "path": "scripts/bosla_bsa490_independent_l3_executor.py",
+            "marker": "codex_paused(owner_state)"
+          },
+          {
+            "path": "scripts/bosla_bsa496_technical_recovery_lane.py",
+            "marker": "def _probe("
+          }
+        ]
+      },
+      "regressions": [
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_probe_summary_integrity_rejects_false_passes"
+        },
+        {
+          "path": "tests/test_bsa496_technical_recovery_lane.py",
+          "kind": "python",
+          "marker": "test_bsa498_seed_observes_actual_corrected_classifier"
+        },
+        {
+          "path": "tests/test_bsa500_ui_only.py",
+          "kind": "python",
+          "marker": "test_paused_native_preflight_never_calls_version_probe"
+        },
+        {
+          "path": "tests/test_bsa500_ui_only.py",
+          "kind": "python",
+          "marker": "test_paused_worker_rejects_before_any_model_or_reservation"
+        },
+        {
+          "path": "tests/test_bsa500_ui_only.py",
+          "kind": "python",
+          "marker": "test_ui_context_is_immutable_non_executable_and_does_not_touch_old_claims"
+        },
+        {
+          "path": "tests/test_bsa500_ui_only.py",
+          "kind": "python",
+          "marker": "test_ui_context_does_not_duplicate_pending_task_pr_or_accept_stale_head"
+        }
+      ],
+      "lastValidatedDate": "2026-12-21",
+      "nextAction": "Source candidate; tests not executed at authoring. Exact dual CI, owner protected release and guarded Dell update; real source-only UI handoff/pause receipts and independent next substantive task. Never auto-Send or bypass either prior claim."
     }
   ]
 }

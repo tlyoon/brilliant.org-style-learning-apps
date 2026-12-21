@@ -27,7 +27,6 @@ PROBES = {
 }
 SHA40 = re.compile(r"[0-9a-f]{40}\Z")
 SHA64 = re.compile(r"[0-9a-f]{64}\Z")
-FAILURE = re.compile(r"^FAILED \(failures=([1-9][0-9]{0,2})(?:, skipped=[0-9]+)?\)$", re.M)
 
 
 def canonical(body: dict) -> bytes:
@@ -197,20 +196,40 @@ def _probe(root: Path, test: str, runner) -> tuple[str, int]:
         [console_python_for_captured_child(sys.executable), "-B", "-m",
          "unittest", "discover", "-s", "tests", "-p", test],
         cwd=root, timeout=120)
-    # No raw stdout/stderr or private paths are persisted or sent to a model.
-    if result.returncode == 0:
-        if re.search(r"^Ran [1-9][0-9]* tests? in ", result.stderr, re.M):
+    # A positive return code alone, or a 'Ran N tests' line, is NOT a
+    # genuine pass. Reconcile one complete terminal unittest summary with
+    # the exit status and counts. No raw output is persisted.
+    output = getattr(result, "stderr", None)
+    exit_code = getattr(result, "returncode", None)
+    if (type(output) is not str or len(output) > 2_000_000
+            or type(exit_code) is not int or exit_code not in (0, 1)):
+        return "UNVERIFIED", 0
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    runs = [line for line in lines if line.startswith("Ran ")]
+    verdicts = [line for line in lines if re.match(r"^(?:OK|FAILED)\b", line)]
+    if len(runs) != 1 or len(verdicts) != 1 or not lines or lines[-1] != verdicts[0]:
+        return "UNVERIFIED", 0
+    match = re.fullmatch(r"Ran ([1-9][0-9]{0,8}) tests? in [0-9]+(?:\.[0-9]+)?s", runs[0])
+    if not match or lines.index(runs[0]) >= len(lines) - 1:
+        return "UNVERIFIED", 0
+    count = int(match.group(1))
+    if any(line.startswith("ERROR:") for line in lines):
+        return "UNVERIFIED", 0
+    if exit_code == 0:
+        passed = re.fullmatch(r"OK(?: \(skipped=([1-9][0-9]{0,8})\))?", verdicts[0])
+        skipped = int(passed.group(1) or 0) if passed else count
+        if (passed and skipped < count
+                and not any(line.startswith("FAIL:") for line in lines)):
             return "PASSED", 0
         return "UNVERIFIED", 0
-    match = FAILURE.search(result.stderr)
-    # Import errors, timeouts, zero-test discovery, dependency errors and
-    # unexpected exit are not independently proven code defects.
-    if (result.returncode == 1 and match
-            and re.search(r"^Ran [1-9][0-9]* tests? in ", result.stderr, re.M)
-            and "ERROR:" not in result.stderr):
-        return "ASSERTION_FAILED", int(match.group(1))
+    failed = re.fullmatch(
+        r"FAILED \(failures=([1-9][0-9]{0,2})(?:, skipped=([1-9][0-9]{0,8}))?\)", verdicts[0])
+    if failed:
+        failures = int(failed.group(1))
+        skipped = int(failed.group(2) or 0)
+        if failures + skipped <= count:
+            return "ASSERTION_FAILED", failures
     return "UNVERIFIED", 0
-
 
 def discover(*, root: Path, state_dir: Path, main: str, count: int,
              verify_head, runner=run_captured_without_console) -> dict:

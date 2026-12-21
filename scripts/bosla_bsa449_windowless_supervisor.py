@@ -158,13 +158,20 @@ def run_once(
                         # repair request for an independent L3 consumer.
                         # This never starts Codex from the no-Codex L2 task.
                         try:
-                            from scripts.bosla_bsa489_engineering_handoff import (
-                                prepare as prepare_engineering_handoff,
-                            )
-                            record["engineeringHandoff"] = prepare_engineering_handoff(
-                                selected=record["independentEngineeringBootstrap"],
-                                state_dir=directory.parent / "BoslaBSA400",
-                                owner_state=directory.parent)
+                            from app_generator.runtime.bsa500_ui_only import codex_paused, PAUSED
+                            if codex_paused(directory.parent):
+                                record["engineeringHandoff"] = {
+                                    "status": PAUSED, "modelRequests": 0,
+                                    "newCodeWorkerStarted": False, "newAcademicAdmissions": 0,
+                                }
+                            else:
+                                from scripts.bosla_bsa489_engineering_handoff import (
+                                    prepare as prepare_engineering_handoff,
+                                )
+                                record["engineeringHandoff"] = prepare_engineering_handoff(
+                                    selected=record["independentEngineeringBootstrap"],
+                                    state_dir=directory.parent / "BoslaBSA400",
+                                    owner_state=directory.parent)
                         except Exception as handoff_exc:
                             record["engineeringHandoff"] = {
                                 "status": "BSA489_HANDOFF_HELD",
@@ -276,16 +283,23 @@ def run_once(
             # A refresh-only tick must let the next tick import new source.
             if native_owner_entry:
                 try:
-                    from scripts.bosla_bsa492_owner_resident_bootstrap import (
-                        ensure_resident,
-                    )
-                    record["ownerL3ResidentRecovery"] = ensure_resident(
-                        root=ROOT, owner_state=directory.parent,
-                        master=native_live_master,
-                        preflight=record.get("independentQuietHostPreflight"),
-                        handoff=record.get("engineeringHandoff"),
-                        postmerge=record.get("postmergeRecoveryStatus") or "",
-                    )
+                    from app_generator.runtime.bsa500_ui_only import codex_paused, PAUSED
+                    if codex_paused(directory.parent):
+                        record["ownerL3ResidentRecovery"] = {
+                            "status": PAUSED, "modelRequests": 0,
+                            "newCodeWorkerStarted": False, "newScheduledTasks": 0,
+                        }
+                    else:
+                        from scripts.bosla_bsa492_owner_resident_bootstrap import (
+                            ensure_resident,
+                        )
+                        record["ownerL3ResidentRecovery"] = ensure_resident(
+                            root=ROOT, owner_state=directory.parent,
+                            master=native_live_master,
+                            preflight=record.get("independentQuietHostPreflight"),
+                            handoff=record.get("engineeringHandoff"),
+                            postmerge=record.get("postmergeRecoveryStatus") or "",
+                        )
                 except Exception as resident_error:
                     record["ownerL3ResidentRecovery"] = {
                         "status": "BSA492_OWNER_L3_BOOTSTRAP_HELD",

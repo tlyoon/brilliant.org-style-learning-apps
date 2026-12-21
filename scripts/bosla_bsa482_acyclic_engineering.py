@@ -200,6 +200,31 @@ def precycle(*, root: Path, state_dir: Path,
         # Do not infer an empty PR inventory from a stale checkpoint.
         # Run the same audited, paginated *read-only* GitHub check as L2.
         prs = governor.audit_open_prs(root)
+        from app_generator.runtime.bsa500_ui_only import (
+            codex_paused, prepare_reviewed_ui_handoff, PAUSED,
+        )
+        if codex_paused(state_dir.parent):
+            # No model dispatch and no claim change in UI-only mode. Reopen
+            # existing protected backlog independently of Codex eligibility.
+            from scripts.bosla_bsa411_unsigned_science_preflight import (
+                independently_reopen_latest_signed_stage,
+            )
+            signed = independently_reopen_latest_signed_stage(
+                state_dir.parent / "BoslaV3ReviewYoga6")
+            if signed.get("verifiedCount") != report["scientificAccepted"]:
+                raise ValueError("BSA500_SIGNED_FRONTIER_CHANGED")
+
+            def ui_current():
+                actual = governor.git_reconcile(root, fetch=False)
+                return (actual.get("mainSha") == git["mainSha"]
+                        and actual.get("localSha") == git["mainSha"]
+                        and actual.get("branch") in ("main", ""))
+            handoff = prepare_reviewed_ui_handoff(
+                root=root, state_dir=state_dir, main=git["mainSha"],
+                count=report["scientificAccepted"], open_prs=prs, verify_head=ui_current)
+            return {**response, "status": PAUSED, "sourceMainSha": git["mainSha"],
+                    "uiEngineeringHandoff": handoff, "nextSafeAction": "UI_SOURCE_EDIT_ONLY",
+                    "reason": PAUSED}
         def decide(candidate_report):
             return select(root=root, state_dir=state_dir, report=candidate_report,
                           current_main_sha=git["mainSha"], open_prs=prs,

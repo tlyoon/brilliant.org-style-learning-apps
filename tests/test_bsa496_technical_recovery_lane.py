@@ -213,3 +213,43 @@ class TechnicalRecoveryTests(TestCase):
                                          runner=run)
         self.assertEqual(seen, ["refs/heads/bosla-l3-tech-claim-" + stable,
                                 "refs/heads/bosla-l3-claim-" + "3"*64])
+
+    def test_probe_summary_integrity_rejects_false_passes(self):
+        def assess(code, stderr):
+            return technical._probe(
+                self.root, next(iter(technical.PROBES.values())),
+                lambda *a, **kw: SimpleNamespace(returncode=code, stderr=stderr))
+        cases = [
+            (0, "Ran 8 tests in 0.1s\nOK (skipped=8)\n"),
+            (0, "Ran 8 tests in 0.1s\nFAILED (failures=1)\n"),
+            (0, "Ran 8 tests in 0.1s\n"),
+            (0, "Ran 8 tests in 0.1s\nOK\nFAILED (failures=1)\n"),
+            (0, "Ran 8 tests in 0.1s\nRan 1 test in 0.1s\nOK\n"),
+            (0, "Ran 8 tests in 0.1s\nOK (skipped=9)\n"),
+            (0, "ERROR: fixture\nRan 8 tests in 0.1s\nOK\n"),
+            (0, "FAIL: fixture\nRan 8 tests in 0.1s\nOK\n"),
+            (0, "Ran 8 tests in 0.1s\nOK\ntrailing contradictory content\n"),
+            (1, "Ran 1 test in 0.1s\nFAILED (failures=2)\n"),
+            (1, "Ran 8 tests in 0.1s\nFAILED (failures=4, skipped=5)\n"),
+            (1, "Ran 8 tests in 0.1s\nOK\n"),
+            (1, "Ran 8 tests in 0.1s\nFAILED (errors=1)\n"),
+            (0, None),
+        ]
+        for code, summary in cases:
+            with self.subTest(code=code, summary=summary):
+                self.assertEqual(assess(code, summary), ("UNVERIFIED", 0))
+        self.assertEqual(assess(0, "Ran 8 tests in 0.1s\nOK\n"), ("PASSED", 0))
+        self.assertEqual(assess(0, "Ran 8 tests in 0.1s\nOK (skipped=7)\n"),
+                         ("PASSED", 0))
+        self.assertEqual(assess(1, "Ran 8 tests in 0.1s\nFAILED (failures=2, skipped=6)\n"),
+                         ("ASSERTION_FAILED", 2))
+
+    def test_bsa498_seed_observes_actual_corrected_classifier(self):
+        from scripts import bosla_bsa498_verified_engineering_backlog as backlog
+        entry = {"kind": "PROBE_SUMMARY_INTEGRITY", "sourcePath": backlog.SEED_SOURCE,
+                 "testPath": backlog.SEED_TEST, "priority": 10}
+        root = Path(technical.__file__).resolve().parents[1]
+        observation = backlog._observe(entry, (root / backlog.SEED_SOURCE).read_bytes(), root)
+        self.assertEqual(observation, {"genuinePass": "PASSED", "allSkipped": "UNVERIFIED",
+                                       "contradictory": "UNVERIFIED"})
+        self.assertEqual(backlog._assessment(entry, observation), "SATISFIED")
