@@ -16,6 +16,8 @@ import threading
 import time
 from typing import Any
 
+from app_generator.runtime.bsa499_windows_job_inventory import WindowsJob, launch_contained
+
 MIN_SAMPLES = 5
 MAX_TIMEOUT_SECONDS = 12
 
@@ -91,10 +93,6 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
 
     import ctypes
     from ctypes import wintypes
-    try:
-        import psutil
-    except ImportError as exc:
-        raise QuietProbeHold("BSA484_NATIVE_CHILD_INVENTORY_UNAVAILABLE") from exc
 
     user = ctypes.WinDLL("user32", use_last_error=True)
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -116,10 +114,16 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
     user.IsWindowVisible.restype = wintypes.BOOL
     callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
     user.EnumWindows.argtypes = [callback_type, wintypes.LPARAM]
+    user.EnumWindows.restype = wintypes.BOOL
+    user.CloseDesktop.argtypes = [wintypes.HANDLE]
+    kernel.GetCurrentThreadId.restype = wintypes.DWORD
 
     started = threading.Event()
     completed = threading.Event()
     target_pids: set[int] = set()
+    observer_error = threading.Event()
+    visible_owners: set[tuple[int, int]] = set()
+    focus_owners: set[int] = set()
     facts: dict[str, Any] = {
         "inputDesktopName": "",
         "actualInputDesktopObserved": False,
@@ -130,6 +134,8 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
         "sampleCount": 0,
         "exitCode": None,
         "childInventoryComplete": False,
+        "inventoryMethod": "BSA499_KERNEL_JOB_ACCOUNTING",
+        "jobTotalProcesses": -1, "jobActiveProcesses": -1, "jobObservedUniqueProcesses": 0,
         "exactSourceBinaryHashesMatched": True,
         "onlyVersionFlagExecuted": True,
         "launchedWithoutShell": True,
@@ -137,60 +143,70 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
     }
 
     def witness() -> None:
-        desktop = user.OpenInputDesktop(0, False, 0x0001 | 0x0002 | 0x0040)
-        if not desktop:
-            started.set()
-            return
-        # The observer thread has not created any HWND and is the only thread
-        # that attaches to the user's input desktop. Never SwitchDesktop().
-        if not user.SetThreadDesktop(desktop):
-            started.set()
-            return
-        current = user.GetThreadDesktop(kernel.GetCurrentThreadId())
-        name_buffer = ctypes.create_unicode_buffer(128)
-        needed = wintypes.DWORD()
-        if not user.GetUserObjectInformationW(
-            current, 2, name_buffer, ctypes.sizeof(name_buffer),
-            ctypes.byref(needed),
-        ):
-            started.set()
-            return
-        facts["inputDesktopName"] = name_buffer.value
-        facts["actualInputDesktopObserved"] = name_buffer.value == "Default"
+        desktop = None
+        try:
+            desktop = user.OpenInputDesktop(0, False, 0x0001 | 0x0002 | 0x0040)
+            if not desktop or not user.SetThreadDesktop(desktop):
+                return
+            # Attach only this fresh observer thread; never SwitchDesktop().
+            current = user.GetThreadDesktop(kernel.GetCurrentThreadId())
+            name_buffer = ctypes.create_unicode_buffer(128)
+            needed = wintypes.DWORD()
+            if not user.GetUserObjectInformationW(
+                    current, 2, name_buffer, ctypes.sizeof(name_buffer), ctypes.byref(needed)):
+                return
+            facts["inputDesktopName"] = name_buffer.value
+            facts["actualInputDesktopObserved"] = name_buffer.value == "Default"
 
-        def foreground() -> tuple[int, int]:
-            hwnd = user.GetForegroundWindow()
-            if not hwnd:
-                return 0, 0
-            owned = wintypes.DWORD()
-            user.GetWindowThreadProcessId(hwnd, ctypes.byref(owned))
-            return int(hwnd), int(owned.value)
+            def foreground() -> tuple[int, int]:
+                hwnd = user.GetForegroundWindow()
+                if not hwnd:
+                    return 0, 0
+                owned = wintypes.DWORD()
+                user.GetWindowThreadProcessId(hwnd, ctypes.byref(owned))
+                return int(hwnd), int(owned.value)
 
-        baseline = foreground()
-        facts["foregroundInitiallyPresent"] = baseline[0] != 0
-        facts["foregroundChanged"] = False
-        facts["cliOrDescendantTookFocus"] = False
-        facts["ownedVisibleWindowCount"] = 0
-        observed: set[int] = set()
-        started.set()
-        while not completed.wait(0.015):
-            window, owner_pid = foreground()
-            facts["sampleCount"] += 1
-            if window != baseline[0]:
-                facts["foregroundChanged"] = True
-            if owner_pid and owner_pid in target_pids:
-                facts["cliOrDescendantTookFocus"] = True
+            baseline = foreground()
+            facts["foregroundInitiallyPresent"] = baseline[0] != 0 and baseline[1] != 0
+            facts["foregroundChanged"] = False
+            facts["cliOrDescendantTookFocus"] = False
+            facts["ownedVisibleWindowCount"] = 0
+            started.set()
+            while not completed.wait(0.015):
+                window, owner_pid = foreground()
+                facts["sampleCount"] += 1
+                if window != baseline[0] or owner_pid != baseline[1]:
+                    facts["foregroundChanged"] = True
+                if owner_pid:
+                    focus_owners.add(owner_pid)
+                if owner_pid in target_pids:
+                    facts["cliOrDescendantTookFocus"] = True
 
-            def visit(hwnd: int, unused: int) -> bool:
-                if user.IsWindowVisible(hwnd):
-                    process_id = wintypes.DWORD()
-                    user.GetWindowThreadProcessId(hwnd, ctypes.byref(process_id))
-                    if int(process_id.value) in target_pids:
-                        observed.add(int(hwnd))
-                return True
-            user.EnumWindows(callback_type(visit), 0)
-        facts["ownedVisibleWindowCount"] = len(observed)
-        # Closing the desktop handle is managed when the thread terminates.
+                def visit(hwnd: int, unused: int) -> bool:
+                    if user.IsWindowVisible(hwnd):
+                        process_id = wintypes.DWORD()
+                        user.GetWindowThreadProcessId(hwnd, ctypes.byref(process_id))
+                        if not process_id.value:
+                            observer_error.set()
+                        else:
+                            visible_owners.add((int(hwnd), int(process_id.value)))
+                    return True
+                if len(visible_owners) > 100000 or len(focus_owners) > 100000:
+                    observer_error.set()
+                    break
+                if not user.EnumWindows(callback_type(visit), 0):
+                    observer_error.set()
+                    break
+                # Membership may arrive after the window observation. Retain
+                # ownership for final reconciliation against all job members.
+                facts["ownedVisibleWindowCount"] = sum(
+                    pid in target_pids for _hwnd, pid in visible_owners)
+        except (OSError, ValueError, AttributeError):
+            observer_error.set()
+        finally:
+            started.set()
+            if desktop:
+                user.CloseDesktop(desktop)
 
     observer = threading.Thread(target=witness, daemon=True)
     observer.start()
@@ -210,32 +226,51 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
     si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
     si.wShowWindow = subprocess.SW_HIDE
     created = time.monotonic()
+    job = None
+    proc = None
     try:
-        proc = subprocess.Popen(
-            [str(node), str(codex_js), "--version"],
+        job = WindowsJob()
+        proc = launch_contained(
+            job, [str(node), str(codex_js), "--version"],
             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, shell=False, close_fds=True,
             creationflags=subprocess.CREATE_NO_WINDOW, startupinfo=si,
         )
         target_pids.add(proc.pid)
-        while proc.poll() is None and time.monotonic() - created < timeout_seconds:
-            try:
-                target_pids.update(x.pid for x in psutil.Process(proc.pid).children(recursive=True))
-                facts["childInventoryComplete"] = True
-            except (psutil.AccessDenied, psutil.NoSuchProcess):
-                facts["childInventoryComplete"] = False
+        deadline = created + timeout_seconds
+        while True:
+            total, active = job.collect()
+            target_pids.update(job.inventory.seen)
+            if proc.poll() is not None and active == 0:
+                # Read notifications after the final kernel accounting update.
+                total, active = job.collect()
+                target_pids.update(job.inventory.seen)
+                facts["childInventoryComplete"] = job.inventory.complete(total, active)
+                facts.update(jobTotalProcesses=total, jobActiveProcesses=active,
+                             jobObservedUniqueProcesses=len(job.inventory.seen))
+                break
+            if (observer_error.is_set() or facts["cliOrDescendantTookFocus"]
+                    or facts["ownedVisibleWindowCount"] > 0
+                    or time.monotonic() >= deadline):
+                job.terminate()
                 break
             time.sleep(0.01)
-        if proc.poll() is None:
-            proc.kill()
         output, error = proc.communicate(timeout=2)
         facts["exitCode"] = proc.returncode
         facts["versionReply"] = output.decode("utf-8", "replace").strip()[:100]
         facts["stderrPresent"] = bool(error)
         time.sleep(0.1)
     finally:
+        if job is not None:
+            job.close()
         completed.set()
         observer.join(timeout=3)
+        if observer.is_alive() or observer_error.is_set():
+            facts["childInventoryComplete"] = False
+        if not observer.is_alive():
+            facts["cliOrDescendantTookFocus"] |= bool(focus_owners & target_pids)
+            facts["ownedVisibleWindowCount"] = sum(
+                pid in target_pids for _hwnd, pid in visible_owners)
     result = assess_no_send_probe(facts)
     return {
         **result,
@@ -250,8 +285,11 @@ def run_pinned_version_probe(*, node: Path, codex_js: Path,
         "ownedVisibleWindowCount": facts["ownedVisibleWindowCount"],
         "cliOrDescendantTookFocus": facts["cliOrDescendantTookFocus"],
         "childInventoryComplete": facts["childInventoryComplete"],
+        **{k: facts[k] for k in ("inventoryMethod", "jobTotalProcesses",
+                                "jobActiveProcesses", "jobObservedUniqueProcesses")},
         "nodeSha256": expected_node_sha256,
         "codexJsSha256": expected_codex_js_sha256,
         "versionReply": facts.get("versionReply"),
         "sourceBinaryHashesMatched": True,
     }
+

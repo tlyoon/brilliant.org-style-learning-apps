@@ -1,6 +1,10 @@
 # Latest Continuation Checkpoint — Brilliant-style learning apps
 
-> CURRENT RECOVERY CHECKPOINT: BSA-20261218-498 | ACTIVE
+> CURRENT RECOVERY CHECKPOINT: BSA-20261221-499 | ACTIVE
+
+> 21 December Dell-115 online. 10:18 BSA475 confirms BSA498 protected main `2dc96d7`; 10:23 BSA449 shows BSA498 genuine OPEN seed and distinct BSA489 request `89334062`, stable handoff reused, no creative worker. BSA488 18 Dec terminal INCOMPLETE_DESCENDANT_INVENTORY_HOLD (root exit 0, 15 samples, no recorded focus/windows; inventory not complete) still prevents BSA492 owner L3 bootstrap. BSA499 permanent shared native Windows job containment and kernel accounting source repair; 129 targeted Linux passes and one native Windows skip. Exact dual CI incl actual short-lived-child Windows test and separately authorized protected integration, followed by existing guarded native refresh and genuine BSA488/worker receipts. No A107 replay; science 106/429, BSA480 separate.
+
+> HISTORICAL RECOVERY CHECKPOINT: BSA-20261218-498 | ACTIVE
 
 > BSA496 protected main `10447b7b` deployed at 17:46:54 MYT, both actual native probes PASSED at 18:05 so no distinct worker (106/429). Owner explicitly requires proactive independently verified backlog even when tests pass. BSA498 typed protected objective intake, real source/test/policy Git identity, deterministic priority and stable technical claim, existing BSA465/489/490/494 no-replay, no new authority. Seed genuine source-free classifier integrity gap independently reproduced: all-skipped and contradictory exit-zero unittest summaries treated as PASSED. Generic reviewed validation call objective support. 107 selected staged tests passed, fresh exact-head push/PR CI and separate release needed; guarded normal Dell refresh then actual native BSA498 discovery and quiet worker/result/integration. Original A107 remains unknown/no-replay and BSA480 transport separately unresolved.
 

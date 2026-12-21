@@ -167,6 +167,8 @@ def run_once(*, root: Path, state: Path, master: dict | None,
             "status", "observedInputDesktop", "foregroundInitiallyPresent",
             "sampleCount", "foregroundChanged", "ownedVisibleWindowCount",
             "cliOrDescendantTookFocus", "childInventoryComplete",
+            "inventoryMethod", "jobTotalProcesses", "jobActiveProcesses",
+            "jobObservedUniqueProcesses",
             "sourceBinaryHashesMatched", "onlyVersionFlagExecuted",
             "launchedWithoutShell", "windowsCreateNoWindow", "exitCode",
             "noModelRequest", "codexInvoked", "independentWitnessVerified",
@@ -215,3 +217,4 @@ def run_once(*, root: Path, state: Path, master: dict | None,
             raise NativePreflightHold("BSA488_CONCURRENT_PREFLIGHT_UNCERTAIN_NO_REPLAY")
         return {**old, "reusedPriorTrial": True}
     return body
+
